@@ -363,6 +363,7 @@ button.navrow{width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
     </div></details>
   </div>
   <p class="sum">Species list: BirdLife South Africa Checklist 2026, v16.1 (884 species), plus 94 species of Namibia, Botswana, Zimbabwe and Mozambique taken from SABAP2 records. Report vagrants to rarities@birdlife.org.za</p>
+  <p class="sum" id="ver"></p>
   <p class="sum" id="rng-src"></p>
 </section>
 
@@ -456,6 +457,7 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 .blk{display:grid;gap:10px;padding:18px 0 0}
 .blk h3{font-size:17px;font-weight:700}
 .blk .rows{background:var(--bg);border-radius:16px}
+#upd{position:fixed;z-index:40;left:50%;top:10px;transform:translateX(-50%);width:max-content;max-width:92%;padding:12px 18px;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent,#151614);font:700 14px/1.2 inherit;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer}
 #toast{position:fixed;z-index:30;left:50%;bottom:104px;transform:translateX(-50%);width:max-content;max-width:min(92%,480px);display:flex;align-items:center;gap:14px;padding:12px 18px;border-radius:16px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px}
 #toast.big{background:var(--accent);color:var(--on-accent);font:700 18px var(--display);padding:16px 20px}
 #toast button{border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
@@ -478,6 +480,14 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
+// An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
+var BUILD='2026-12-21 23:47';
+function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
+  fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
+    var b=document.createElement('button');b.id='upd';b.type='button';b.textContent='A new version of LIFER is ready. Tap to update.';b.onclick=function(){location.reload()};document.body.appendChild(b)}).catch(function(){})}
+setTimeout(checkUpdate,4000);var lastUpd=Date.now();
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-lastUpd>120000){lastUpd=Date.now();checkUpdate()}});
+document.addEventListener('DOMContentLoaded',function(){var v=document.getElementById('ver');if(v)v.textContent='App version: '+BUILD});
 // Outside Claude, make the site installable ("Install app" / "Add to Home screen") and usable offline.
 if(SOLO){try{var mf=document.createElement('link');mf.rel='manifest';mf.href='manifest.webmanifest';document.head.appendChild(mf);
   var ai=document.createElement('link');ai.rel='apple-touch-icon';ai.href='icon-192.png';document.head.appendChild(ai);
