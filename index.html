@@ -132,6 +132,7 @@ a{color:var(--ink)}
     <div class="hero-t"><strong id="s-life-l">birds on your life list</strong><span id="s-pct">of 978 species on the southern African list</span><span class="next" id="s-next">Loading your sightings</span><button class="next nextb" type="button" id="s-list" hidden></button></div>
     <div class="hseg" id="h-seg" role="group" aria-label="Count birds by how you recorded them"></div>
   </div>
+  <button class="btn areabtn" type="button" data-areas><span><b>Area lists</b><span class="muted small" id="h-areas-s">South Africa and each province</span></span><span aria-hidden="true">›</span></button>
   <div id="h-tg-wrap" hidden><div class="sec-h"><h2 id="h-tg-t">Likeliest lifers</h2><a href="#birds">Checklist</a></div><ul class="card rows" id="h-tg"></ul><p class="sum" style="margin-top:8px">Birds not on your life list, ranked by the share of SABAP2 atlas lists that include them there.</p></div>
   <div class="year">
     <div class="year-h"><b id="y-n">–</b><span id="y-l">species this year</span></div>
@@ -296,7 +297,7 @@ td.z{color:var(--muted);opacity:.6}
     <div class="tile"><b id="t-pct">–</b><span>of the southern African list seen</span></div>
   </div>
   <div><div class="sec-h"><h2>Year by year</h2></div><div class="card scroll"><table id="h-period"></table></div></div>
-  <div><div class="sec-h"><h2>Provinces</h2></div><div class="card prov" id="h-prov"></div></div>
+  <div><div class="sec-h"><h2>Provinces</h2><button class="linkbtn" type="button" data-areas>Area lists</button></div><div class="card prov" id="h-prov"></div></div>
   <div id="h-trips-wrap" hidden><div class="sec-h"><h2>Trips and outings</h2></div><div class="card scroll"><table id="h-trips"></table></div></div>
 </section>
 
@@ -433,6 +434,20 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 .pic.none{min-height:0}
 .pic img{display:block;max-width:100%;width:auto;height:auto;max-height:250px;object-fit:contain}
 .pic.none{grid-auto-flow:column;gap:12px;justify-content:start;padding:10px 0;color:color-mix(in srgb,var(--ink) 45%,transparent);font-size:13px;font-weight:600}
+.pic .cred{font-size:11px;font-weight:600;opacity:.7;margin-top:4px;color:inherit}
+.wiki{margin:0 0 10px;font-size:14px;line-height:1.5}.wiki a{white-space:nowrap}
+.mapbtn{width:100%;margin:0 0 10px}
+#map{height:62vh;min-height:320px;border-radius:16px;overflow:hidden;background:var(--bg);z-index:0}
+.areabtn{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:14px 16px;font-size:22px}.areabtn>span:first-child{display:grid;gap:2px;font-size:15px}
+.arow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.arow b{font-weight:700}.arow .n{font-variant-numeric:tabular-nums;font-weight:700}.arow .bar{grid-column:1/-1;height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden}.arow .bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.arow.sub b{font-weight:600;padding-left:12px}
+#am-bar{margin:0 0 10px}#am-bar .btn{width:100%;text-align:left}#am-bar.on .btn{background:var(--accent);color:var(--on-accent);border-color:transparent;font-weight:700}
+.dmap{display:block;width:100%;max-width:420px;margin:2px auto 8px;background:color-mix(in srgb,#7fa9c9 18%,var(--bg));border-radius:14px}
+.dleg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;font-weight:600;margin-bottom:8px}.dleg span{display:inline-flex;align-items:center;gap:6px}.dleg i{width:14px;height:14px;border-radius:4px;border:1px solid var(--muted);display:inline-block}
+.pmz{position:absolute;right:10px;top:10px;display:grid;gap:6px}.pmz button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:22px;font-weight:700;line-height:1}
+#map{position:relative}.pm-town{font:600 11px/1 inherit;color:#4a4c45;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff;width:auto!important;height:auto!important}
+#map .leaflet-popup-content{font:14px/1.4 inherit;margin:10px 12px}
 .pic.none svg{width:64px;height:44px;fill:currentColor;opacity:.55}
 .band .sci{font-size:15px;color:var(--ink)}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin:0;font-size:15px}
@@ -462,6 +477,11 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
+// Outside Claude, make the site installable ("Install app" / "Add to Home screen") and usable offline.
+if(SOLO){try{var mf=document.createElement('link');mf.rel='manifest';mf.href='manifest.webmanifest';document.head.appendChild(mf);
+  var ai=document.createElement('link');ai.rel='apple-touch-icon';ai.href='icon-192.png';document.head.appendChild(ai);
+  var tc=document.createElement('meta');tc.name='theme-color';tc.content='#111210';document.head.appendChild(tc);
+  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){})}catch(x){}}
 var T0=Date.now(),SPLASH=2000; // the loading artwork stays up for two seconds on every open, then fades
 function hideSplash(){var el=$('#splash');if(!el)return;setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove()},600)},Math.max(0,SPLASH-(Date.now()-T0)))} // keep the artwork up long enough to be seen
 var CY=new Date().getFullYear(), FIRST=2026, PRIOR='Historical (Details Unknown)', OLDPRIOR='Prior to 2026', TOTAL=978,SATOTAL=884;
@@ -743,6 +763,8 @@ function scope(){
   if(bySight){for(var i=sights.length-1;i>=0;i--){var s=sights[i];if(!byId.has(s.sp))continue;var o=seen.get(s.sp);if(!o)seen.set(s.sp,o={first:s.d,q:false,pq:0,how:''});if(s.q)o.q=true;if(s.pq>o.pq)o.pq=s.pq;if(s.how==='s')o.how='s';else if(!o.how)o.how='h'}}
   else D.life.forEach(function(l,id){if(spOk(byId.get(id)))seen.set(id,{first:l.first,q:l.q,pq:l.pq,how:l.how})});
   if(tp)(D.ticks.get(tp)||new Set()).forEach(function(id){var sp=byId.get(id);if(sp&&spOk(sp)&&!seen.has(id)){var hx=tp===PRIOR&&D.hist[id]||{};seen.set(id,{first:'',q:(+hx.pq||0)>0,pq:+hx.pq||0,how:hx.how||''})}});
+  if(F.regions.length&&!F.from&&!F.to&&!F.trip&&!F.loc)Object.keys(D.hist).forEach(function(k){var id=+k,sp=byId.get(id),l=D.life.get(id);if(!sp||!l||!spOk(sp)||seen.has(id))return;
+    var a=regOf(id);if(F.regions.some(function(R){return regHit(a,R)}))seen.set(id,{first:'',q:l.q,pq:l.pq,how:l.how,area:true})}); // ticked for this area with no dated sighting there
   if(F.photo||F.how){seen.forEach(function(o,id){
     var ok=(!F.photo||(F.photo==='yes'?o.pq>0:F.photo==='good'?o.pq>=2:F.photo==='rec'?o.pq===1:o.pq===0))&&(!F.how||o.how===F.how);
     if(!ok)seen.delete(id)});sights=sights.filter(function(s){return seen.has(s.sp)})}
@@ -837,7 +859,7 @@ function drawHome(AF){
   // lifers and recent sightings
   var lf=D.lifeList.filter(function(id){return seen.has(id)&&!D.life.get(id).hist});
   if(sc.bySight){var here=new Set();sights.forEach(function(s){if(D.liferSid.has(s.sid))here.add(s.sp)});lf=lf.filter(function(id){return here.has(id)})}
-  var rr=rateRegions(),tg=rr.length?SP.filter(function(sp){return spOk(sp)&&!D.life.has(sp.id)&&rateOf(sp,rr)>0}).sort(function(a,b){return rateOf(b,rr)-rateOf(a,rr)}).slice(0,5):[];
+  var rr=rateRegions(),tg=rr.length?SP.filter(function(sp){return spOk(sp)&&!D.life.has(sp.id)&&rateOf(sp,rr)>0&&inSeason(sp)}).sort(function(a,b){return rateOf(b,rr)-rateOf(a,rr)}).slice(0,5):[];
   $('#h-tg-wrap').hidden=!tg.length;$('#h-tg-t').textContent='Likeliest lifers in '+rr.join(', ');
   $('#h-tg').innerHTML=tg.map(function(sp){return birdRow(sp,false,'',rateMeta(sp,rr))}).join('');
   $('#h-lifers-wrap').hidden=!lf.length;$('#h-lifers-t').textContent=AF?'Lifers in your filter':'Latest lifers';
@@ -897,7 +919,7 @@ function openTrip(tid){
     '<div class="duo"><button class="save" type="button" data-triplog="'+esc(tid)+'">Log a sighting</button><button class="save alt" type="button" data-tripedit="'+esc(tid)+'">Edit trip</button></div>'+
     '<button class="btn" style="text-align:left" type="button" data-tripquick="'+esc(tid)+'">Start a quick list for this trip: tap birds to log them</button>'+
     '<button class="btn" style="text-align:left" type="button" data-tripactive="'+esc(tid)+'" aria-pressed="'+isAct+'">'+(isAct?'Logging every new sighting to this trip. Tap to stop.':'Log every new sighting to this trip until I stop')+'</button>'+
-    (st.rec?'<div class="btns"><button class="btn" type="button" data-tripsee="'+esc(tid)+'">Show its sightings in the Logbook</button><button class="btn" type="button" data-tripcopy="'+esc(tid)+'">Copy trip report</button></div>':'')+
+    (st.rec?'<div class="btns"><button class="btn" type="button" data-tripsee="'+esc(tid)+'">Show its sightings in the Logbook</button><button class="btn" type="button" data-tripcopy="'+esc(tid)+'">Copy trip report</button><button class="btn" type="button" data-tripshare="'+esc(tid)+'">Share</button>'+(st.list.some(hasPin)?'<button class="btn" type="button" data-map="trip:'+esc(tid)+'">Map</button>':'')+'</div>':'')+
     '<div class="blk" style="padding-top:6px"><h3>Species on this trip</h3>'+(ids.length?'<ul class="rows">'+ids.map(function(id){return birdRow(byId.get(id),true,'','',statusPills(agg[id]))}).join('')+'</ul>':'<p class="muted" style="margin:0">Nothing logged on this trip yet.</p>')+'</div></div>',sheetKind==='trip'&&sheetArg===tid);
 }
 function openTripEdit(tid){
@@ -940,7 +962,7 @@ function renderLogbook(){
   if(q)list=list.filter(function(s){var sp=byId.get(s.sp);return norm([sp?sp.n:'',sp?sp.af:'',s.loc,s.trip,s.notes,s.prov].join(' ')).indexOf(q)>=0});
   if(!list.length){$('#sight-list').innerHTML='<div class="card empty">'+(D.all.length?'No sightings match'+(sc.active?' your filter'+(q?' and search':''):' that search')+'.':'Nothing logged yet. Tap the orange plus to add your first bird.')+'</div>';return}
   var days=[],cur=null;list.forEach(function(s){if(!cur||cur.d!==s.d)days.push(cur={d:s.d,a:[]});cur.a.push(s)});
-  $('#sight-list').innerHTML=days.map(function(g){return '<p class="day">'+nice(g.d)+'<span>'+plural(g.a.length,'sighting')+'</span></p><ul class="card rows">'+g.a.map(function(s){return sightRow(s,false)}).join('')+'</ul>'}).join('');
+  $('#sight-list').innerHTML=(list.some(hasPin)?'<button class="btn mapbtn" type="button" data-map="all">Show these sightings on a map</button>':'')+days.map(function(g){return '<p class="day">'+nice(g.d)+'<span>'+plural(g.a.length,'sighting')+'</span></p><ul class="card rows">'+g.a.map(function(s){return sightRow(s,false)}).join('')+'</ul>'}).join('');
 }
 var GPRE=[
   {n:'Roberts Birds',u:'https://play.google.com/store/apps/details?id=co.za.highbranching.robertsbirds',ios:'https://apps.apple.com/za/app/roberts-birds/id6737166138'},
@@ -992,7 +1014,7 @@ function renderBirds(){
   var list=searchSp(ui.q).filter(function(sp){if(!inPool.has(sp.id))return false;var on=seen.has(sp.id);return ui.show==='all'||(ui.show==='seen')===on});
   function srt(id){var l=D.life.get(id);return bySight?(first[id]||''):l?l.sort:''}
   if(ui.show==='seen'&&!q)list=list.slice().sort(function(a,b){var x=srt(a.id),y=srt(b.id);return x<y?1:x>y?-1:b.id-a.id});
-  if(byLifer){var rk=new Map();list.forEach(function(sp,i){rk.set(sp.id,[D.life.has(sp.id)?1:0,-rateOf(sp,rr),i])});
+  if(byLifer){var rk=new Map();list.forEach(function(sp,i){rk.set(sp.id,[D.life.has(sp.id)?1:0,-rateOf(sp,rr)*(inSeason(sp)?1:0.001),i])});
     list=list.slice().sort(function(a,b){var x=rk.get(a.id),y=rk.get(b.id);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]})}
   $('#b-rows').innerHTML=list.length?list.map(function(sp){var on=seen.has(sp.id),l=D.life.get(sp.id),meta='';
     if(on){var d=bySight?first[sp.id]:(l&&l.first);
@@ -1040,6 +1062,7 @@ function render(){
   if(sheetKind==='species')openSpecies(sheetArg,true);
   if(sheetKind==='filter')openFilter(true);
   if(sheetKind==='trip')openTrip(sheetArg);
+  if(sheetKind==='areas')openAreas();
 }
 function route(){
   var v=(location.hash||'').slice(1);if(v==='trips')ui.lb='trips';v=ALIAS[v]||v;if(!TITLES[v])v='home';
@@ -1075,26 +1098,29 @@ function openSpecies(id,keep){
       '<div class="pic none"><svg viewBox="0 0 120 80" aria-hidden="true"><ellipse cx="56" cy="42" rx="25" ry="16" transform="rotate(-18 56 42)"/><circle cx="80" cy="25" r="10.5"/><path d="M89 22l13 4-13 3zM37 49L10 60l25-3zM52 56l-3 12h3l4-11zM64 55l-2 13h3l3-12z"/><rect x="16" y="67" width="88" height="4" rx="2"/></svg><span>Illustration to come</span></div>')+'<span class="sci"><i>'+esc(sp.s)+'</i>'+(sp.af?' · '+esc(sp.af):'')+(sp.zu?' · '+esc(sp.zu):'')+'</span>'+
      '<span>'+(l&&!l.hist?'<span class="b b-lifer">Lifer no. '+l.no+'</span> ':'')+badges(sp)+'</span>'+
      '<span>'+(l?(l.hist&&!l.first?'On your life list from before '+FIRST+' (details unknown)':'On your life list since '+esc(l.first?fmt(l.first):l.period))+(l.n?' · '+plural(l.n,'sighting'):'')+(l.how==='h'?' · heard only':'')+(l.pq?' · best photo: '+PQ[l.pq].toLowerCase():l.how?' · no photo yet':''):'Not on your life list yet')+'</span></div>'+
-   '<div class="blk"><div class="duo"><button class="save" type="button" data-log="'+sp.id+'">Log a sighting</button>'+(mg?'<a class="save alt" data-gn="'+esc(mg.n)+'" data-nm="'+esc(sp.n)+'" href="'+esc(guideUrl(mg,sp))+'">'+esc(mg.n)+' ↗</a>':'<button class="save alt" type="button" data-gopen>Add a field guide</button>')+'</div>'+
+   '<div class="blk"><div class="duo"><button class="save" type="button" data-log="'+sp.id+'">Log a sighting</button>'+(sp.eb?'<a class="save alt" data-merlin="'+esc(sp.eb)+'" href="https://merlinbirds.org/species/'+esc(sp.eb)+'">Open in Merlin ↗</a>':mg?'<a class="save alt" data-gn="'+esc(mg.n)+'" data-nm="'+esc(sp.n)+'" href="'+esc(guideUrl(mg,sp))+'">'+esc(mg.n)+' ↗</a>':'<button class="save alt" type="button" data-gopen>Add a field guide</button>')+'</div>'+
      '<a class="callbtn" href="https://xeno-canto.org/explore?query='+sci+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg>Listen to its calls on Xeno-canto ↗</a></div>'+
    '<div class="blk"><h3>Your records</h3>'+(l?'<div class="st" style="margin:0">'+statusPills(l)+(l.hist?'<span class="b">Historical</span>':'<span class="b b-lifer">Lifer no. '+l.no+'</span>')+'</div>'+
        '<dl class="facts">'+fact('Sightings',a.length?String(a.length):'None with a date')+fact('First seen',l.first?fmt(l.first):'')+fact('Last seen',l.last&&l.last!==l.first?fmt(l.last):'')+fact('Trips',esc(trs.join(', ')))+fact('Places',esc(plc.slice(0,4).join(', ')+(plc.length>4?' and '+(plc.length-4)+' more':'')))+'</dl>'
        :'<p class="muted" style="margin:0">You have not recorded this bird yet.</p>')+
+     ((a.some(hasPin)||l)?'<div class="btns">'+(a.some(hasPin)?'<button class="btn" type="button" data-map="sp:'+sp.id+'">Map of your sightings</button>':'')+(l?'<button class="btn" type="button" data-sharesp="'+sp.id+'">Share this bird</button>':'')+'</div>':'')+
      (a.length?'<ul class="rows">'+a.map(function(s){return sightRow(s,true,true)}).join('')+'</ul>':'')+
      (histOn?'<div class="hist"><strong>Historical (Details Unknown)</strong><span class="muted small">Ticked as seen before '+FIRST+', with no date, place or trip. Add what you remember:</span>'+
        '<div class="seg" style="background:var(--surface)">'+[['','Not sure'],['s','Seen'],['h','Heard only']].map(function(o){return '<button type="button" data-hh="'+o[0]+'" data-id="'+sp.id+'" aria-pressed="'+((hx.how||'')===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>'+
        '<div class="seg" style="background:var(--surface)">'+[[0,'No photo'],[1,'Record shot'],[2,'Good'],[3,'Excellent']].map(function(o){return '<button type="button" data-hp="'+o[0]+'" data-id="'+sp.id+'" aria-pressed="'+((+hx.pq||0)===o[0])+'">'+o[1]+'</button>'}).join('')+'</div></div>':'')+
      '<span class="lab">Seen in (tap to tick a period without logging a sighting)</span><div class="chips" style="flex-wrap:wrap">'+
-     D.periods.slice().reverse().map(function(p){var r=D.per.get(p).get(sp.id),on=D.seen.get(p).has(sp.id);return '<button class="chip alt" type="button" data-tick="'+sp.id+'" data-p="'+esc(p)+'" aria-pressed="'+on+'">'+esc(p)+(r?' · '+r.n:'')+'</button>'}).join('')+'</div></div>'+
-   '<div class="blk"><h3>About this bird</h3><dl class="facts">'+
-     fact('Status in SA',sp.x?'Not on the South African list':esc(sp.st||'Resident / regular'))+fact('Endemism',sp.x?'':sp.e?esc(END[sp.e]||sp.e):'Not endemic')+fact('Red Data',rd)+fact('Range note',esc(sp.rn))+fact('Former name',esc(sp.fn))+fact('Checklist name',esc(sp.c))+'</dl>'+
+     D.periods.slice().reverse().map(function(p){var r=D.per.get(p).get(sp.id),on=D.seen.get(p).has(sp.id);return '<button class="chip alt" type="button" data-tick="'+sp.id+'" data-p="'+esc(p)+'" aria-pressed="'+on+'">'+esc(p)+(r?' · '+r.n:'')+'</button>'}).join('')+'</div>'+
+     (l?'<span class="lab">Counts for these areas (tap to add it to an area list, no details needed)</span><div class="chips" style="flex-wrap:wrap">'+
+       AREAS.map(function(R){var lg=a.some(function(x){return inReg(x,R)}),on=lg||regHit(regOf(sp.id),R);return '<button class="chip alt" type="button" data-area="'+esc(R)+'" data-id="'+sp.id+'" aria-pressed="'+on+'">'+esc(R)+(lg?' · logged':'')+'</button>'}).join('')+'</div>':'')+'</div>'+
+   '<div class="blk" id="sp-dist" hidden></div><div class="blk"><h3>About this bird</h3><p class="wiki" id="sp-wiki" hidden></p><dl class="facts">'+
+     fact('Status in SA',sp.x?'Not on the South African list':esc(sp.st||'Resident / regular'))+fact('Season',seasonNote(sp))+fact('Recorded in',recIn(sp))+fact('Endemism',sp.x?'':sp.e?esc(END[sp.e]||sp.e):'Not endemic')+fact('Red Data',rd)+fact('Range note',esc(sp.rn))+fact('Former name',esc(sp.fn))+fact('Checklist name',esc(sp.c))+'</dl>'+
      '<details class="more" id="sp-ref"'+(open?' open':'')+'><summary>Field guide and atlas numbers</summary><div class="in"><dl class="facts">'+
      fact('Roberts VII no.',esc(sp.r7))+fact('Roberts VI no.',esc(sp.r6))+fact('SABAP2 no.',esc(sp.sab))+fact('Sasol 4 page',esc(sp.sas))+'</dl></div></details>'+
-     '<div class="btns"><a class="btn" href="https://www.gbif.org/species/search?q='+sci+'&rank=SPECIES&qField=SCIENTIFIC">Name history on GBIF</a><a class="btn" href="https://en.wikipedia.org/wiki/Special:Search?search='+sci+'&go=Go">Wikipedia</a>'+D.guides.filter(function(g){return /^https:\/\//.test(g.u)&&g!==mg}).map(function(g){return '<a class="btn" href="'+esc(guideUrl(g,sp))+'">'+esc(g.n)+'</a>'}).join('')+'</div></div>'+
+     '<div class="btns">'+D.guides.filter(function(g){return /^https:\/\//.test(g.u)&&(g!==mg||sp.eb)}).sort(function(x,y){return (y===mg)-(x===mg)}).map(function(g){return '<a class="btn" data-gn="'+esc(g.n)+'" data-nm="'+esc(sp.n)+'" href="'+esc(guideUrl(g,sp))+'">'+esc(g.n)+' ↗</a>'}).join('')+'<a class="btn" href="https://www.gbif.org/species/search?q='+sci+'&rank=SPECIES&qField=SCIENTIFIC">Name history on GBIF</a><a class="btn" href="https://en.wikipedia.org/wiki/Special:Search?search='+sci+'&go=Go">Wikipedia</a></div></div>'+
    '<div class="blk"><h3>Your photos</h3><div class="fld"><label for="sp-link">Link to your album of this bird</label><input id="sp-link" type="url" inputmode="url" placeholder="https://" value="'+esc(link)+'"></div><p class="err" id="sp-link-err" hidden></p>'+
      '<div class="btns"><button class="btn" type="button" data-savelink="'+sp.id+'">Save link</button>'+(/^https:\/\//.test(link)?'<a class="btn" href="'+esc(link)+'">Open photos</a>':'')+'</div></div>'+
    '';
-  openSheet('species',sp.id,sp.n,h,keep);
+  openSheet('species',sp.id,sp.n,h,keep);wikiFill(sp.id);distFill(sp.id);
 }
 function openIdent(){
   openSheet('ident',null,'Identify a call','<div class="form"><p class="muted" style="margin:0">LIFER cannot use your microphone, so the listening happens in a sound ID app. Open one, let it listen, then come back and log the bird.</p>'+
@@ -1200,9 +1226,171 @@ function csvRows(sep){
 /* ---------- targets: how often SABAP2 atlasers record each bird in a region ---------- */
 var RATES=null;
 function rateRegions(){return RATES?F.regions.filter(function(r){return RATES.regions.indexOf(r)>=0}):[]}
+
+
+/* ---------- Area lists: a life list for South Africa, each province and each neighbouring country ---------- */
+// A bird counts for an area when a sighting was logged there, or when it was ticked for the area with no details (kept with the bird's historical details).
+var AREAS=['South Africa'].concat(FPROV.filter(function(x){return SAPROV.indexOf(x)>=0}),['Lesotho','Eswatini'],XREG),AM=null;
+function regOf(id){var h=D&&D.hist[id];return h&&h.reg?String(h.reg).split('|').filter(Boolean):[]}
+function regHit(a,R){return a.indexOf(R)>=0||(R==='South Africa'&&a.some(function(x){return SAPROV.indexOf(x)>=0}))}
+function setReg(id,R,on){var h=D.hist[id]||{},a=regOf(id).filter(function(x){return x!==R});if(on)a.push(R);return {t:'h',id:id,v:{how:h.how||'',pq:+h.pq||0,reg:a.join('|')}}}
+function loggedIn(id,R){return (D.recs.get(id)||[]).some(function(x){return inReg(x,R)})}
+function areaSeen(R){var set=new Set();D.all.forEach(function(x){if(byId.has(x.sp)&&inReg(x,R))set.add(x.sp)});Object.keys(D.hist).forEach(function(k){if(byId.has(+k)&&D.life.has(+k)&&regHit(regOf(+k),R))set.add(+k)});return set}
+function areaTotal(R){if(R==='South Africa')return SATOTAL;var i=RNG?RNG.regions.indexOf(R):-1,n=0;if(i<0)return 0;SP.forEach(function(sp){if(sp._r!=null&&(sp._r&(1<<i)))n++});return n}
+function histLoose(){var a=[];(D.ticks.get(PRIOR)||new Set()).forEach(function(id){var sp=byId.get(id);if(sp&&!sp.x&&!regHit(regOf(id),'South Africa')&&!loggedIn(id,'South Africa'))a.push(id)});return a}
+function openAreas(){var loose=histLoose();
+  function row(R,sub){var n=areaSeen(R).size,t=areaTotal(R),pc=t?Math.min(100,Math.round(n/t*1000)/10):0;
+    return '<button class="arow'+(sub?' sub':'')+'" type="button" data-areago="'+esc(R)+'"><b>'+esc(R)+'</b><span class="n">'+n+(t?' <span class="muted small">of '+t+(n?' · '+pc+'%':'')+'</span>':'')+'</span><span class="bar"><i style="width:'+pc+'%"></i></span></button>'}
+  openSheet('areas',null,'Area lists','<div class="form">'+
+    '<p class="muted small" style="margin:0">Birds you have seen in each area: sightings logged there, plus birds you have ticked for the area. Tap an area to open its checklist. All '+plural(D.life.size,'bird')+' on your life list count overall.</p>'+
+    (loose.length?'<div class="card" style="display:grid;gap:8px;padding:12px 14px"><span><b>'+plural(loose.length,'historical bird')+'</b> on your life list '+(loose.length===1?'is':'are')+' not counted for South Africa yet, because historical ticks have no place.</span><button class="save" type="button" data-areabulk>Count '+(loose.length===1?'it':'all '+loose.length)+' for South Africa</button><span class="muted small">Only do this if you saw them in South Africa. You can untick any bird on its page.</span></div>':'')+
+    '<div>'+row('South Africa')+AREAS.slice(1,10).map(function(R){return row(R,true)}).join('')+AREAS.slice(10).map(function(R){return row(R)}).join('')+'</div>'+
+    '<p class="muted small" style="margin:0">To fill a province list quickly: tap the province, then choose "Tick birds I have seen in…" at the top of its checklist. Totals are the birds recorded in each area by SABAP2.</p></div>',sheetKind==='areas')}
+function amBar(){var el=$('#am-bar');if(!el){el=document.createElement('div');el.id='am-bar';var bs=$('#b-sum');if(!bs)return;bs.parentNode.insertBefore(el,bs.nextSibling)}
+  var R=F.regions.length===1&&AREAS.indexOf(F.regions[0])>=0&&!F.from&&!F.to&&!F.trip&&!F.loc?F.regions[0]:null;if(AM&&AM!==R)AM=null;
+  el.hidden=!R||!!QK;el.className=AM?'on':'';if(!R)return;
+  el.innerHTML='<button class="btn" type="button" data-amode>'+(AM?'Ticking birds seen in '+esc(R)+'. Tap a circle to tick or untick. Tap here when done.':'Tick birds I have seen in '+esc(R)+' (no dates needed)')+'</button>'}
+var _renderBirds=renderBirds;renderBirds=function(){_renderBirds();amBar()};
+var _renderHome=renderHome;renderHome=function(){_renderHome();var e=$('#h-areas-s');if(e&&D)e.textContent='South Africa '+areaSeen('South Africa').size+' of '+SATOTAL+' · tap for each province'};
+document.addEventListener('click',function(e){var c=e.target.closest?e.target.closest('#b-rows [data-tick]'):null;if(!c||!AM||!D)return;
+  e.preventDefault();e.stopImmediatePropagation();var id=+c.getAttribute('data-tick'),ex=regOf(id).indexOf(AM)>=0;
+  if(loggedIn(id,AM)){toast('You have a sighting logged there, so it already counts');return}
+  var ops=[setReg(id,AM,!ex)];if(!ex&&!D.life.has(id))ops.push({t:'k',p:PRIOR,id:id,on:true});bulk(ops)},true);
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-areas],[data-areago],[data-areabulk],[data-amode],[data-area]'):null;if(!t||!D)return;var d=t.dataset;
+  if('areas' in d)openAreas();
+  else if(d.areago){F.regions=[d.areago];F.from='';F.to='';F.trip='';F.loc='';closeSheet();setF();location.hash='birds'}
+  else if('areabulk' in d){var ids=histLoose();bulk(ids.map(function(id){return setReg(id,'South Africa',true)}));openAreas();toast(plural(ids.length,'bird')+' now count for South Africa')}
+  else if('amode' in d){AM=AM?null:F.regions[0];ui.show='all';renderBirds()}
+  else if(d.area){var id=+d.id,R=d.area,a=regOf(id);
+    if(loggedIn(id,R)){toast('You have a sighting logged there, so it already counts');return}
+    if(a.indexOf(R)<0&&regHit(a,R)){toast('It already counts for South Africa through a province');return}
+    queue(setReg(id,R,a.indexOf(R)<0))}});
+/* ---------- Season, map, Wikipedia photo and text, sharing ---------- */
+// Months a migrant is mostly here (first month, last month). Broad, approximate windows for well-known visitors.
+var MIGSRC={'10-4':'Barn Swallow|Western House Martin|Sand Martin|Blue-cheeked Bee-eater|European Roller|Eurasian Hobby|Lesser Kestrel|Common (Steppe) Buzzard|Montagu’s Harrier|Pallid Harrier|White Stork|Abdim’s Stork|Woodland Kingfisher|African Pygmy Kingfisher|Jacobin Cuckoo|Levaillant’s Cuckoo|Common Cuckoo|Spotted Flycatcher|Willow Warbler|Red-backed Shrike|Lesser Grey Shrike|Eurasian Golden Oriole|Violet-backed Starling|European Nightjar|Western Yellow Wagtail|Harlequin Quail',
+ '9-4':'European Bee-eater|Diederik Cuckoo|Great Spotted Cuckoo|African Cuckoo|Grey-headed Kingfisher|Broad-billed Roller|African Golden Oriole|Blue Swallow',
+ '9-3':'Red-chested Cuckoo|Black Cuckoo|Black Kite|Caspian Plover|Pennant-winged Nightjar',
+ '8-4':'Southern Carmine Bee-eater|Wahlberg’s Eagle|Greater Striped Swallow|Red-breasted Swallow|White-throated Swallow|South African Cliff Swallow|Wood Sandpiper|Common Sandpiper|Curlew Sandpiper|Little Stint|Ruff|Common Greenshank|Marsh Sandpiper',
+ '8-5':'White-rumped Swift','10-3':'Common Swift|Lesser Spotted Eagle|Steppe Eagle|Tree Pipit|Black-winged Pratincole',
+ '11-4':'Amur Falcon|European Honey Buzzard|Garden Warbler|Sedge Warbler|Great Reed Warbler|Common Whitethroat|Dwarf Bittern|African Crake|Dusky Lark',
+ '11-3':'Red-footed Falcon|Icterine Warbler|Olive-tree Warbler|Corn Crake','12-3':'Marsh Warbler|River Warbler|Thrush Nightingale|Striped Crake','12-4':'Lesser Moorhen|Allen’s Gallinule','9-4b':'White-winged Tern|Common Ringed Plover'};
+var MIG={};Object.keys(MIGSRC).forEach(function(k){var m=k.replace('b','').split('-');MIGSRC[k].split('|').forEach(function(n){MIG[norm(n)]=[+m[0],+m[1]]})});
+function inSeason(sp){var g=sp._mig;if(!g)return true;var m=new Date().getMonth()+1;return g[0]<=g[1]?(m>=g[0]&&m<=g[1]):(m>=g[0]||m<=g[1])}
+function seasonNote(sp){var g=sp._mig;return g?'Summer visitor, mostly here '+MON[g[0]-1]+' to '+MON[g[1]-1]+' (approximate)'+(inSeason(sp)?'':'. Mostly away now'):''}
+function recIn(sp){if(!RNG||sp._r==null||!sp._r)return '';var a=[];RNG.regions.forEach(function(r,i){if(sp._r&(1<<i))a.push(r)});return esc(a.join(', '))}
+function hasPin(s){return s&&s.lat!=null&&s.lng!=null}
+
+// Wikipedia photo and summary: only outside Claude, where the page may reach other sites.
+var WIKI={};try{WIKI=JSON.parse(localStorage.getItem('sabirds.wiki')||'{}')||{}}catch(x){}
+function wikiGet(sp){var k=sp.s;if(WIKI[k])return Promise.resolve(WIKI[k]);
+  return fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(k.replace(/ /g,'_'))).then(function(r){return r.ok?r.json():null}).then(function(j){
+    if(!j||j.type==='disambiguation'||!j.extract)return null;var t=j.extract;if(t.length>420){t=t.slice(0,420);t=t.slice(0,Math.max(t.lastIndexOf('. ')+1,200))}
+    var o={t:t,u:(j.content_urls&&j.content_urls.mobile&&j.content_urls.mobile.page)||'',i:(j.thumbnail&&j.thumbnail.source)||''};
+    WIKI[k]=o;try{var ks=Object.keys(WIKI);if(ks.length>300)delete WIKI[ks[0]];localStorage.setItem('sabirds.wiki',JSON.stringify(WIKI))}catch(x){}return o}).catch(function(){return null})}
+function wikiFill(id){var sp=byId.get(+id);if(!SOLO||!sp)return;wikiGet(sp).then(function(o){
+  if(!o||sheetKind!=='species'||+sheetArg!==sp.id)return;var w=$('#sp-wiki'),pn=$('#sheet-body .pic.none');
+  if(w&&o.t){w.innerHTML=esc(o.t)+(/^https:\/\//.test(o.u)?' <a href="'+esc(o.u)+'">Wikipedia ↗</a>':'');w.hidden=false}
+  if(pn&&/^https:\/\/upload\.wikimedia\.org\//.test(o.i)){pn.className='pic';pn.style.gridAutoFlow='row';pn.innerHTML='<img data-fb="1" src="'+esc(o.i)+'" alt="Photo of '+esc(sp.n)+'">'+(/^https:\/\//.test(o.u)?'<a class="cred" href="'+esc(o.u)+'">Photo from Wikipedia. Tap for credit and licence</a>':'')}})}
+
+// Map of pinned sightings (Leaflet and OpenStreetMap, loaded when first opened).
+var leafP=null;
+function leaflet(){return leafP||(leafP=new Promise(function(ok,no){if(window.L)return ok();
+  var c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(c);
+  var j=document.createElement('script');j.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';j.onload=function(){ok()};j.onerror=function(){leafP=null;no()};document.head.appendChild(j);
+  setTimeout(function(){if(!window.L){leafP=null;no()}},9000)}))}
+function mapData(arg){var p=String(arg).split(':'),list=p[0]==='sp'?(D.recs.get(+p[1])||[]):p[0]==='trip'?tripStats(p[1]).list:scope().sights,g={},n=0;
+  list.forEach(function(s){if(!hasPin(s))return;n++;var k=(+s.lat).toFixed(3)+','+(+s.lng).toFixed(3),o=g[k]||(g[k]={lat:+s.lat,lng:+s.lng,loc:'',sp:[],n:0,d:''});
+    o.n++;if(s.loc&&!o.loc)o.loc=s.loc;if(s.d>o.d)o.d=s.d;var b=byId.get(s.sp);if(b&&o.sp.indexOf(b.n)<0)o.sp.push(b.n)});
+  return {pts:Object.keys(g).map(function(k){return g[k]}),pinned:n,total:list.length,title:p[0]==='sp'?(byId.get(+p[1])||{}).n:p[0]==='trip'?((D.trips.filter(function(t){return t.tid===p[1]})[0]||{}).n||'Trip'):'Your sightings'}}
+// Distribution map: each province and country shaded by how often the bird is on SABAP2 atlas lists there.
+var DCLS=[['Not recorded','var(--surface)'],['Rare: under 1% of lists','color-mix(in srgb,#f58220 22%,var(--surface))'],['Uncommon: 1 to 10%','color-mix(in srgb,#f58220 48%,var(--surface))'],['Common: 10 to 40%','color-mix(in srgb,#f58220 76%,var(--surface))'],['Very common: over 40%','#d9620a']];
+function distFill(id){var sp=byId.get(+id);if(!sp||!RNG||sp._r==null)return;basemap().then(function(B){var el=$('#sp-dist');
+  if(!B||!el||sheetKind!=='species'||+sheetArg!==sp.id)return;
+  var K=Math.cos(26*Math.PI/180),used={},any=false;
+  function cls(n){var i=RNG.regions.indexOf(n);if(i<0||!(sp._r&(1<<i)))return 0;any=true;var v=RATES?rateOf(sp,[n]):0;return v>=40?4:v>=10?3:v>=1?2:1}
+  function shape(c,dash){var k=cls(c.n);used[k]=1;var v=k&&RATES?rateOf(sp,[c.n]):0;
+    return '<path d="'+c.r.map(function(r){return 'M'+r.map(function(q){return (q[0]*K).toFixed(2)+' '+(-q[1]).toFixed(2)}).join('L')+'Z'}).join('')+'" fill="'+DCLS[k][1]+'" stroke="var(--muted)" stroke-width="'+(dash?0.05:0.09)+'"><title>'+esc(c.n)+': '+(k?(v?rateLabel(v)+' of atlas lists':'recorded'):'not recorded')+'</title></path>'}
+  var sa=B.c.filter(function(c){return c.n==='South Africa'}),rest=B.c.filter(function(c){return c.n!=='South Africa'&&c.n!=='Lesotho'&&c.n!=='Eswatini'}),small=B.c.filter(function(c){return c.n==='Lesotho'||c.n==='Eswatini'});
+  var svg='<svg class="dmap" viewBox="'+(11.2*K).toFixed(2)+' 10 '+((41.2-11.2)*K).toFixed(2)+' 25.4" role="img" aria-label="Distribution map of '+esc(sp.n)+' by province and country">'+
+    B.n.map(function(c){return '<path d="'+c.r.map(function(r){return 'M'+r.map(function(q){return (q[0]*K).toFixed(2)+' '+(-q[1]).toFixed(2)}).join('L')+'Z'}).join('')+'" fill="color-mix(in srgb,var(--ink) 5%,var(--bg))" stroke="var(--line)" stroke-width=".06"/>'}).join('')+
+    rest.map(function(c){return shape(c)}).join('')+B.p.map(function(c){return shape(c,true)}).join('')+
+    sa.map(function(c){return '<path d="'+c.r.map(function(r){return 'M'+r.map(function(q){return (q[0]*K).toFixed(2)+' '+(-q[1]).toFixed(2)}).join('L')+'Z'}).join('')+'" fill="none" stroke="var(--muted)" stroke-width=".09"/>'}).join('')+
+    small.map(function(c){return shape(c)}).join('')+'</svg>';
+  if(!any){el.hidden=true;return}
+  el.innerHTML='<h3>Where it occurs</h3>'+svg+'<div class="dleg">'+[4,3,2,1,0].filter(function(k){return used[k]}).map(function(k){return '<span><i style="background:'+DCLS[k][1]+'"></i>'+DCLS[k][0]+'</span>'}).join('')+'</div>'+
+    '<p class="muted small" style="margin:0">Shaded by province and country from SABAP2 atlas lists'+(sp._mig?', all months together':'')+'. It shows how often the bird is reported in each region, not exactly where in the region it lives.</p>';el.hidden=false})}
+var baseP=null;function basemap(){return baseP||(baseP=fetch('basemap.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}))}
+// Built-in map: country and province outlines with towns, drawn by the app itself, so it works with no signal (and inside Claude).
+function plainMap(el,m,B){
+  var K=Math.cos(28*Math.PI/180),X=function(lng){return lng*K},Y=function(lat){return -lat};
+  function path(rs){return rs.map(function(r){return 'M'+r.map(function(q){return X(q[0]).toFixed(2)+' '+Y(q[1]).toFixed(2)}).join('L')+'Z'}).join('')}
+  var xs=m.pts.map(function(o){return X(o.lng)}),ys=m.pts.map(function(o){return Y(o.lat)}),vb;
+  if(xs.length){var x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys),w=Math.max(x1-x0,y1-y0,1.2)*1.5;vb=[(x0+x1)/2-w/2,(y0+y1)/2-w/2,w,w]}else vb=[X(11),Y(-15),X(41)-X(11),21];
+  el.innerHTML='<svg id="pm" role="img" aria-label="Map of your pinned sightings" style="width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;display:block;background:color-mix(in srgb,#7fa9c9 22%,var(--bg))"><g id="pm-b">'+
+    (B?B.n.map(function(c){return '<path d="'+path(c.r)+'" fill="color-mix(in srgb,var(--ink) 6%,var(--bg))" stroke="var(--line)"/>'}).join('')+
+       B.c.map(function(c){return '<path d="'+path(c.r)+'" fill="var(--surface)" stroke="var(--muted)"/>'}).join('')+
+       B.p.map(function(c){return '<path d="'+path(c.r)+'" fill="none" stroke="var(--muted)" stroke-dasharray="3 3" opacity=".6"/>'}).join(''):'')+'</g><g id="pm-t"></g><g id="pm-d"></g></svg>'+
+    '<div class="pmz"><button type="button" data-pmz="0.6" aria-label="Zoom in">+</button><button type="button" data-pmz="1.6" aria-label="Zoom out">−</button></div>';
+  var svg=el.querySelector('svg'),sel=-1;
+  function draw(){svg.setAttribute('viewBox',vb.join(' '));var u=vb[2]/el.clientWidth||0.01; // u: map units per screen pixel
+    svg.querySelectorAll('#pm-b path').forEach(function(q){q.setAttribute('stroke-width',u*1.1)});
+    $('#pm-t').innerHTML=B?B.t.filter(function(t){return vb[2]<9||t[3]||vb[2]<16&&/Cape Town|Durban|Johannesburg|Gqeberha|Bloemfontein|Beira|Bulawayo|Walvis|Maun|Kimberley|Polokwane/.test(t[0])}).map(function(t){return '<circle cx="'+X(t[2])+'" cy="'+Y(t[1])+'" r="'+u*2.2+'" fill="var(--muted)"/><text x="'+(X(t[2])+u*5)+'" y="'+(Y(t[1])+u*4)+'" font-size="'+u*11+'" fill="var(--muted)" font-weight="600">'+esc(t[0])+'</text>'}).join('')+
+      (vb[2]>7?B.c.map(function(c){var r=c.r.slice().sort(function(a,b){return b.length-a.length})[0],cx=0,cy=0;r.forEach(function(q){cx+=X(q[0]);cy+=Y(q[1])});return c.n==='South Africa'||c.n==='Lesotho'||c.n==='Eswatini'?'':'<text x="'+cx/r.length+'" y="'+cy/r.length+'" font-size="'+u*12+'" text-anchor="middle" fill="var(--muted)" opacity=".7" font-weight="800" letter-spacing="'+u+'">'+esc(c.n.toUpperCase())+'</text>'}).join(''):''):'';
+    $('#pm-d').innerHTML=m.pts.map(function(o,i){return '<circle data-pmi="'+i+'" cx="'+X(o.lng)+'" cy="'+Y(o.lat)+'" r="'+u*Math.min(16,7+Math.sqrt(o.sp.length)*2)*(i===sel?1.25:1)+'" fill="#f58220" stroke="'+(i===sel?'#fff':'#151614')+'" stroke-width="'+u*2+'" style="cursor:pointer"/>'}).join('')}
+  function zoom(f,cx,cy){var w=Math.min(60,Math.max(0.05,vb[2]*f));f=w/vb[2];cx=cx==null?vb[0]+vb[2]/2:cx;cy=cy==null?vb[1]+vb[3]/2:cy;vb=[cx-(cx-vb[0])*f,cy-(cy-vb[1])*f,vb[2]*f,vb[3]*f];draw()}
+  function fit(){var r=el.clientHeight/el.clientWidth||1,c=vb[1]+vb[3]/2;vb[3]=vb[2]*r;vb[1]=c-vb[3]/2}
+  var P={},d0=0;function pt(e){var r=svg.getBoundingClientRect();return [vb[0]+(e.clientX-r.left)/r.width*vb[2],vb[1]+(e.clientY-r.top)/r.height*vb[3]]}
+  svg.addEventListener('pointerdown',function(e){P[e.pointerId]=[e.clientX,e.clientY];P.moved=false;P.t=e.target;try{svg.setPointerCapture(e.pointerId)}catch(x){}});
+  svg.addEventListener('pointermove',function(e){var a=P[e.pointerId];if(!a)return;var ids=Object.keys(P).filter(function(k){return k!=='moved'&&k!=='t'}),u=vb[2]/el.clientWidth;
+    if(ids.length>=2){var o=P[ids[0]==String(e.pointerId)?ids[1]:ids[0]],d=Math.hypot(e.clientX-o[0],e.clientY-o[1]);if(d0&&d)zoom(d0/d);d0=d;P.moved=true}
+    else{var dx=e.clientX-a[0],dy=e.clientY-a[1];if(Math.abs(dx)+Math.abs(dy)>3)P.moved=true;vb[0]-=dx*u;vb[1]-=dy*u;draw()}
+    P[e.pointerId]=[e.clientX,e.clientY]});
+  function up(e){var t=P.t,was=P.moved;delete P[e.pointerId];d0=0;if(!was&&t&&t.getAttribute&&t.getAttribute('data-pmi')!=null){sel=+t.getAttribute('data-pmi');draw();show(m.pts[sel])}}
+  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',function(e){delete P[e.pointerId];d0=0});
+  svg.addEventListener('wheel',function(e){e.preventDefault();var q=pt(e);zoom(e.deltaY>0?1.25:0.8,q[0],q[1])},{passive:false});
+  el.addEventListener('click',function(e){var z=e.target.closest('[data-pmz]');if(z)zoom(+z.dataset.pmz)});
+  function show(o){var b=$('#map-info');if(!b)return;b.hidden=false;b.innerHTML='<strong>'+esc(o.loc||'Pinned place')+'</strong><span class="muted small">'+plural(o.sp.length,'species')+' · '+plural(o.n,'sighting')+' · last '+esc(fmt(o.d))+'</span><span class="small">'+esc(o.sp.slice(0,12).join(', '))+(o.sp.length>12?' and '+(o.sp.length-12)+' more':'')+'</span><a class="btn" style="justify-self:start" href="https://www.google.com/maps/search/?api=1&query='+o.lat+','+o.lng+'">Open in Google Maps ↗</a>'}
+  fit();draw();if(m.pts.length===1)show(m.pts[0])}
+function openMap(arg){var m=mapData(arg);
+  openSheet('map',arg,'Map: '+m.title,'<div class="form"><div id="map"></div><div id="map-info" class="card" style="display:grid;gap:4px;padding:12px 14px" hidden></div><p class="muted small" id="map-note" style="margin:0">'+plural(m.pinned,'sighting')+' at '+plural(m.pts.length,'place')+(m.total>m.pinned?'. '+(m.total-m.pinned)+' more without a map pin '+(m.total-m.pinned===1?'is':'are')+' not shown':'')+'.</p></div>');
+  $('#map-info').hidden=true;
+  function plain(){basemap().then(function(B){var el=$('#map');if(!el||sheetKind!=='map')return;plainMap(el,m,B);var n=$('#map-note');if(n)n.textContent+=' Offline map: outlines only. Tap a dot for details.'})}
+  if(!SOLO||navigator.onLine===false&&!window.L&&!('serviceWorker' in navigator&&navigator.serviceWorker.controller)){plain();return}
+  leaflet().then(function(){var el=$('#map');if(!el||sheetKind!=='map')return;var L=window.L,mp=L.map(el,{zoomControl:true,attributionControl:true}),lined=false;
+    function outlines(){if(lined)return;lined=true;basemap().then(function(B){if(!B)return;var st={color:'#6a6c64',weight:1.2,fill:false,interactive:false};
+      B.c.concat(B.p).forEach(function(c){c.r.forEach(function(r){L.polyline(r.map(function(q){return [q[1],q[0]]}),st).addTo(mp)})});
+      B.t.forEach(function(t){L.marker([t[1],t[2]],{interactive:false,icon:L.divIcon({className:'pm-town',html:esc(t[0]),iconSize:null})}).addTo(mp)})})}
+    var tl=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'});tl.on('tileerror',outlines);tl.addTo(mp);if(navigator.onLine===false)outlines();
+    var b=[];m.pts.forEach(function(o){b.push([o.lat,o.lng]);L.circleMarker([o.lat,o.lng],{radius:Math.min(16,7+Math.sqrt(o.sp.length)*2),color:'#151614',weight:2,fillColor:'#f58220',fillOpacity:.9}).addTo(mp)
+      .bindPopup('<b>'+esc(o.loc||'Pinned place')+'</b><br>'+plural(o.sp.length,'species')+' · '+plural(o.n,'sighting')+' · last '+esc(fmt(o.d))+'<br>'+esc(o.sp.slice(0,8).join(', '))+(o.sp.length>8?' and '+(o.sp.length-8)+' more':''))});
+    if(b.length>1)mp.fitBounds(b,{padding:[30,30],maxZoom:13});else mp.setView(b[0]||[-29,25],b.length?12:5);setTimeout(function(){mp.invalidateSize()},250)},plain)}
+
+// Sharing: the phone's share sheet where there is one, otherwise copy or download.
+function shareText(title,txt){if(navigator.share){navigator.share({title:title,text:txt}).catch(function(){})}else copyText(txt,'Copied, ready to paste')}
+function shareBird(id){var sp=byId.get(+id),l=sp&&D.life.get(sp.id);if(!l)return;var a=(D.recs.get(sp.id)||[])[0]||{};
+  var W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#2f3a17');g.addColorStop(.55,'#55632a');g.addColorStop(1,'#151614');x.fillStyle=g;x.fillRect(0,0,W,H);
+  var F='"Outfit","Segoe UI",system-ui,sans-serif';
+  function fit(t,size,wt,max){do{x.font=wt+' '+size+'px '+F;size-=4}while(x.measureText(t).width>max&&size>40)}
+  function draw(img){
+    if(img){var r=Math.min(900/img.width,560/img.height),w=img.width*r,h=img.height*r;x.drawImage(img,(W-w)/2,150+(560-h)/2,w,h)}
+    var y=img?820:520;x.textAlign='center';x.fillStyle='#ff9238';x.font='800 44px '+F;x.fillText((l.hist?'ON MY LIFE LIST':'LIFER NO. '+l.no).toUpperCase(),W/2,y);
+    x.fillStyle='#fff';fit(sp.n,104,'800',960);x.fillText(sp.n,W/2,y+120);
+    x.fillStyle='rgba(255,255,255,.8)';x.font='italic 400 44px '+F;x.fillText(sp.s,W/2,y+190);
+    var sub=[l.first?fmt(l.first):'',a.loc||a.prov||''].filter(Boolean).join(' · ');if(sub){x.font='500 42px '+F;fit(sub,42,'500',960);x.fillText(sub,W/2,y+270)}
+    x.fillStyle='rgba(255,255,255,.65)';x.font='700 34px '+F;x.fillText('LIFER.  Southern African Birding',W/2,H-70);
+    var txt=(l.hist?sp.n+' is on my life list':'Lifer no. '+l.no+': '+sp.n)+(sub?' ('+sub+')':'')+'.';
+    function fb(){shareText(sp.n,txt)}
+    try{c.toBlob(function(b){if(!b)return fb();var f;try{f=new File([b],sp.n.replace(/[^A-Za-z0-9 ]/g,'')+'.png',{type:'image/png'})}catch(e){return fb()}
+      if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:sp.n,text:txt}).catch(function(){});
+      else if(SOLO){var u=URL.createObjectURL(b),k=document.createElement('a');k.href=u;k.download=f.name;document.body.appendChild(k);k.click();k.remove();setTimeout(function(){URL.revokeObjectURL(u)},5000);toast('Picture saved to your downloads')}
+      else fb()},'image/png')}catch(e){fb()}}
+  var src=PICS[sp.id];if(!src)return draw(null);var im=new Image(),done=false;function go(v){if(done)return;done=true;draw(v)}
+  im.onload=function(){go(im)};im.onerror=function(){getPacked().then(function(d){var u=(d.f||{})[sp.id];if(!u)return go(null);var i2=new Image();i2.onload=function(){go(i2)};i2.onerror=function(){go(null)};i2.src='data:image/webp;base64,'+u})};im.src=src;setTimeout(function(){go(null)},6000)}
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-map],[data-sharesp],[data-tripshare]'):null;if(!t||!D)return;var d=t.dataset;
+  if(d.map)openMap(d.map);else if(d.sharesp)shareBird(d.sharesp);else if(d.tripshare){var tr=D.trips.filter(function(q){return q.tid===d.tripshare})[0];shareText(tr?tr.n:'Trip report',tripReport(d.tripshare))}});
 function rateOf(sp,rr){if(!sp._q)return 0;var m=0;rr.forEach(function(r){var q=parseInt(sp._q.charAt(RATES.regions.indexOf(r)),36)||0,v=q?0.01*Math.pow(10,(q-1)*4/34):0;if(v>m)m=v});return m}
 function rateLabel(v){return v>=99?'over 85%':v>=10?'≈'+Math.round(v)+'%':v>=1?'≈'+(Math.round(v*10)/10)+'%':v>0?'under 1%':''} // rates are stored on a coarse scale, so they are approximate
-function rateMeta(sp,rr){var v=rr.length?rateOf(sp,rr):0;return v?'<b>'+rateLabel(v)+'</b><span>of lists</span>':''}
+function rateMeta(sp,rr){var v=rr.length?rateOf(sp,rr):0;return v?'<b>'+rateLabel(v)+'</b><span>'+(inSeason(sp)?'of lists':'away now')+'</span>':''}
 
 /* ---------- quick list: set date and place once, then tap birds ---------- */
 var QK=lsGet('sabirds.quick',null);if(!QK||typeof QK.map!=='object'||!QK.d)QK=null;
@@ -1302,7 +1490,7 @@ function restoreFrom(text){
   (o.trips||[]).forEach(function(t){if(t&&t.tid)ops.push({t:'tr',tid:str(t.tid),v:{n:str(t.n),type:str(t.type),from:str(t.from),to:str(t.to),loc:str(t.loc),prov:str(t.prov),country:str(t.country),notes:str(t.notes),t:+t.t||Date.now()}})});
   (o.guides||[]).forEach(function(g){if(g&&g.gid&&/^https:\/\//.test(g.u||''))ops.push({t:'g',gid:str(g.gid),v:{n:str(g.n),u:str(g.u),ios:/^https:\/\//.test(g.ios||'')?str(g.ios):'',main:!!g.main,home:false}})});
   Object.keys(o.links||{}).forEach(function(k){if(byId.has(+k)&&/^https:\/\//.test(o.links[k]||''))ops.push({t:'l',id:+k,url:str(o.links[k])})});
-  Object.keys(o.hist||{}).forEach(function(k){var h=o.hist[k];if(byId.has(+k)&&h)ops.push({t:'h',id:+k,v:{how:h.how==='s'||h.how==='h'?h.how:'',pq:Math.max(0,Math.min(3,+h.pq||0))}})});
+  Object.keys(o.hist||{}).forEach(function(k){var h=o.hist[k];if(byId.has(+k)&&h)ops.push({t:'h',id:+k,v:{how:h.how==='s'||h.how==='h'?h.how:'',pq:Math.max(0,Math.min(3,+h.pq||0)),reg:String(h.reg||'').split('|').filter(function(x){return AREAS.indexOf(x)>=0}).join('|')}})});
   Object.keys(o.ticks||{}).forEach(function(p){if(p!==PRIOR&&!/^\d{4}$/.test(p))return;(o.ticks[p]||[]).forEach(function(id){if(byId.has(+id)){ops.push({t:'k',p:p,id:+id,on:true});nk++}})});
   o.sightings.forEach(function(s){if(!s||!s.sid||!byId.has(+s.sp)||!/^\d{4}-\d\d-\d\d$/.test(s.d||''))return;
     ops.push({t:'s',sid:str(s.sid),v:sightV({d:s.d,sp:+s.sp,loc:str(s.loc),n:Math.max(1,Math.floor(+s.n||1)),how:s.how==='h'?'h':'s',pq:Math.max(0,Math.min(3,+s.pq||0)),url:/^https:\/\//.test(s.url||'')?s.url:'',notes:str(s.notes),prov:str(s.prov),country:str(s.country),t:+s.t||Date.now(),lat:typeof s.lat==='number'?s.lat:null,lng:typeof s.lng==='number'?s.lng:null},str(s.tid))});ns++});
@@ -1393,7 +1581,7 @@ document.addEventListener('click',function(e){
   if(d.fx){if(d.fx.indexOf('r:')===0)F.regions=F.regions.filter(function(r){return r!==d.fx.slice(2)});else if(d.fx==='d'){F.from='';F.to=''}else F[d.fx]=d.fx==='type'?'all':'';setF();return}
   if('fclear' in d){F=Object.assign({},F0,{regions:[]});setF();return}
   if(d.gdel){var gx=D.guides.filter(function(x){return x.gid===d.gdel})[0];askSure('This removes '+(gx?gx.n:'this guide')+' from your field guides.',function(){queue({t:'g',gid:d.gdel,v:null});toast('Guide removed')});return}
-  if('hh' in d||'hp' in d){var hid=+d.id,hc=D.hist[hid]||{};queue({t:'h',id:hid,v:{how:'hh' in d?d.hh:(hc.how||''),pq:'hp' in d?+d.hp:(+hc.pq||0)}});return}
+  if('hh' in d||'hp' in d){var hid=+d.id,hc=D.hist[hid]||{};queue({t:'h',id:hid,v:{how:'hh' in d?d.hh:(hc.how||''),pq:'hp' in d?+d.hp:(+hc.pq||0),reg:hc.reg||''}});return}
   if(d.tripactive){var on=!(activeTrip()&&activeTrip().tid===d.tripactive);lsSet('sabirds.activetrip',on?d.tripactive:'');render();toast(on?'New sightings will go to this trip until you stop':'Stopped. New sightings go by date again');return}
   if(d.lb){ui.lb=d.lb;renderFbar();renderLogbook();return}
   if('tripnew' in d){openTripEdit(null);return}
@@ -1528,6 +1716,10 @@ document.addEventListener('click',function(e){
   // as a website of its own, open outside links in a new tab so the app and any half-filled form stay open
   var a=SOLO&&e.target.closest?e.target.closest('a[href]'):null;
   if(a&&/^https?:\/\//i.test(a.getAttribute('href'))){a.target='_blank';a.rel='noopener'}
+  // On Android, hand the Merlin link straight to the Merlin app; the browser falls back to the web page if the app can't take it
+  var ml=SOLO&&/Android/i.test(navigator.userAgent)&&e.target.closest?e.target.closest('a[data-merlin]'):null;
+  if(ml){e.preventDefault();var mu='merlinbirds.org/species/'+ml.getAttribute('data-merlin');
+    location.href='intent://'+mu+'#Intent;scheme=https;package=com.labs.merlinbirdid.app;S.browser_fallback_url='+encodeURIComponent('https://'+mu)+';end';return}
   // Roberts has no link to a bird's page, so copy the name ready to paste into its Name Search, and on Android open the app itself
   var g=e.target.closest?e.target.closest('a[data-gn]'):null;
   if(g&&(/roberts/i.test(g.getAttribute('data-gn'))||/robertsbirds|id6737166138/.test(g.getAttribute('href')))){
@@ -1546,7 +1738,7 @@ Promise.all([fetch('species.json').then(function(r){return r.json()}),fetch('cha
   RATES=r[3]&&Array.isArray(r[3].regions)&&r[3].sab?r[3]:null;
   SP=r[0];CH=r[1];TOTAL=SP.length;SATOTAL=SP.filter(function(sp){return !sp.x}).length;RNG=r[2]&&Array.isArray(r[2].regions)&&r[2].sab?r[2]:null;
   var rs=$('#rng-src');if(rs&&RNG)rs.textContent='Regional ranges: '+RNG.src+', read '+fmt(RNG.date)+'. A bird counts for a region when it is on at least 1 in every 10,000 atlas cards there, and never fewer than 3.';
-  SP.forEach(function(sp){byId.set(sp.id,sp);sp._r=RNG&&sp.sab?parseInt(RNG.sab[sp.sab]||'0',16):null;sp._q=RATES&&sp.sab?RATES.sab[sp.sab]||'':'';sp._n=norm(sp.n);sp._h=norm([sp.n,sp.c,sp.s,sp.af,sp.zu,sp.fn].join(' '));
+  SP.forEach(function(sp){byId.set(sp.id,sp);sp._r=RNG&&sp.sab?parseInt(RNG.sab[sp.sab]||'0',16):null;sp._q=RATES&&sp.sab?RATES.sab[sp.sab]||'':'';sp._n=norm(sp.n);sp._mig=MIG[sp._n]||null;sp._h=norm([sp.n,sp.c,sp.s,sp.af,sp.zu,sp.fn].join(' '));
     sp._g=(sp.c||sp.n).split(',')[0].replace(/^[^A-Za-z]+/,'')||sp.n;var h=0;for(var i=0;i<sp._g.length;i++)h=(h*31+sp._g.charCodeAt(i))%997;sp._c=h%6});
   CH.sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0});chgLatest=CH.length?CH[0].d:'';
   CH.forEach(function(c){c._h=norm(c.d+' '+c.c+' '+c.r);var t=' '+norm(c.c)+' ';c._ids=SP.filter(function(sp){return t.indexOf(' '+sp._n+' ')>=0}).map(function(sp){return sp.id})});
