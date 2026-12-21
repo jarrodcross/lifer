@@ -1352,7 +1352,21 @@ function distFill(id){var sp=byId.get(+id);if(!sp||!RNG||sp._r==null)return;base
     small.map(function(c){return shape(c)}).join('')+'</svg>';
   if(!any){el.hidden=true;return}
   el.innerHTML='<h3>Where it occurs</h3>'+svg+'<div class="dleg">'+[4,3,2,1,0].filter(function(k){return used[k]}).map(function(k){return '<span><i style="background:'+DCLS[k][1]+'"></i>'+DCLS[k][0]+'</span>'}).join('')+'</div>'+
+    (SOLO?'<div class="btns" style="margin-bottom:8px"><button class="btn" type="button" data-gbif="'+sp.id+'">Detailed map of records (needs a connection)</button></div>':'')+
     '<p class="muted small" style="margin:0">Shaded by province and country from SABAP2 atlas lists'+(sp._mig?', all months together':'')+'. It shows how often the bird is reported in each region, not exactly where in the region it lives.</p>';el.hidden=false})}
+// Detailed map: where the bird has been recorded, drawn live from GBIF's map service (which includes the SABAP2 and eBird records).
+var GKEY={};try{GKEY=JSON.parse(localStorage.getItem('sabirds.gbif')||'{}')||{}}catch(x){}
+function gbifKey(sp){if(GKEY[sp.s])return Promise.resolve(GKEY[sp.s]);
+  return fetch('https://api.gbif.org/v1/species/match?class=Aves&name='+encodeURIComponent(sp.s)).then(function(r){return r.ok?r.json():null}).then(function(j){
+    var k=j&&(j.speciesKey||(j.rank==='SPECIES'&&j.usageKey));if(!k)throw new Error('no match');GKEY[sp.s]=k;try{localStorage.setItem('sabirds.gbif',JSON.stringify(GKEY))}catch(x){}return k})}
+function openGbif(id){var sp=byId.get(+id);if(!sp)return;
+  openSheet('gbif',sp.id,'Records: '+sp.n,'<div class="form"><div id="map"></div><p class="muted small" id="map-note" style="margin:0">Loading the map…</p><div class="btns"><button class="btn" type="button" data-open="'+sp.id+'">Back to '+esc(sp.n)+'</button></div></div>');
+  function bad(){var n=$('#map-note'),el=$('#map');if(!n||sheetKind!=='gbif')return;if(el)el.style.display='none';n.textContent='The detailed map could not load. It needs a connection. The province map on the bird page works offline.'}
+  Promise.all([leaflet(),gbifKey(sp)]).then(function(a){var el=$('#map');if(!el||sheetKind!=='gbif'||+sheetArg!==sp.id)return;var L=window.L,mp=L.map(el,{zoomControl:true,attributionControl:true,maxZoom:11});
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:11,attribution:'&copy; OpenStreetMap contributors'}).addTo(mp);
+    L.tileLayer('https://api.gbif.org/v2/map/occurrence/density/{z}/{x}/{y}@1x.png?srs=EPSG:3857&taxonKey='+a[1]+'&year=2000,2030&bin=hex&hexPerTile=45&style=classic-noborder.poly',{maxZoom:11,opacity:.8,attribution:'Records: GBIF.org'}).addTo(mp);
+    mp.fitBounds([[-35,15.5],[-16,36]]);setTimeout(function(){mp.invalidateSize()},250);
+    $('#map-note').textContent='Each cell is an area where '+sp.n+' has been recorded since 2000; redder cells have more records. Records come from GBIF.org, which includes SABAP2 and eBird. More records can also mean more birders, so read it as where the bird occurs, not how common it is.'},bad)}
 var baseP=null;function basemap(){return baseP||(baseP=fetch('basemap.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}))}
 // Built-in map: country and province outlines with towns, drawn by the app itself, so it works with no signal (and inside Claude).
 function plainMap(el,m,B){
@@ -1420,8 +1434,8 @@ function shareBird(id){var sp=byId.get(+id),l=sp&&D.life.get(sp.id);if(!l)return
       else fb()},'image/png')}catch(e){fb()}}
   var src=PICS[sp.id];if(!src)return draw(null);var im=new Image(),done=false;function go(v){if(done)return;done=true;draw(v)}
   im.onload=function(){go(im)};im.onerror=function(){getPacked().then(function(d){var u=(d.f||{})[sp.id];if(!u)return go(null);var i2=new Image();i2.onload=function(){go(i2)};i2.onerror=function(){go(null)};i2.src='data:image/webp;base64,'+u})};im.src=src;setTimeout(function(){go(null)},6000)}
-document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-map],[data-sharesp],[data-tripshare]'):null;if(!t||!D)return;var d=t.dataset;
-  if(d.map)openMap(d.map);else if(d.sharesp)shareBird(d.sharesp);else if(d.tripshare){var tr=D.trips.filter(function(q){return q.tid===d.tripshare})[0];shareText(tr?tr.n:'Trip report',tripReport(d.tripshare))}});
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-map],[data-sharesp],[data-tripshare],[data-gbif]'):null;if(!t||!D)return;var d=t.dataset;
+  if(d.gbif)openGbif(d.gbif);else if(d.map)openMap(d.map);else if(d.sharesp)shareBird(d.sharesp);else if(d.tripshare){var tr=D.trips.filter(function(q){return q.tid===d.tripshare})[0];shareText(tr?tr.n:'Trip report',tripReport(d.tripshare))}});
 function rateOf(sp,rr){if(!sp._q)return 0;var m=0;rr.forEach(function(r){var q=parseInt(sp._q.charAt(RATES.regions.indexOf(r)),36)||0,v=q?0.01*Math.pow(10,(q-1)*4/34):0;if(v>m)m=v});return m}
 function rateLabel(v){return v>=99?'over 85%':v>=10?'≈'+Math.round(v)+'%':v>=1?'≈'+(Math.round(v*10)/10)+'%':v>0?'under 1%':''} // rates are stored on a coarse scale, so they are approximate
 function rateMeta(sp,rr){var v=rr.length?rateOf(sp,rr):0;return v?'<b>'+rateLabel(v)+'</b><span>'+(inSeason(sp)?'of lists':'away now')+'</span>':''}
