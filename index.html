@@ -349,14 +349,54 @@ button.navrow{width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
       <div class="fld"><label for="im-file">Import sightings from a CSV file (eBird, BirdLasser or a LIFER export)</label><input id="im-file" type="file" accept=".csv,text/csv,text/plain"></div>
       <p class="err" id="io-err" hidden></p>
     </div></details>
-    <details><summary>How it works</summary><div class="in">
+    <details><summary>Getting started</summary><div class="in">
       <ul class="how">
-        <li>Tap the orange plus to log a bird. Only the bird is needed.</li>
-        <li>To add a bird without a sighting, open Checklist and tap the plus next to it.</li>
-        <li>A bird counts once per year and once for life.</li>
+        <li>Tap the orange plus to log a bird. Only the bird is needed; date, place, trip and photo quality are optional.</li>
+        <li>To tick a bird you saw years ago, open Checklist and tap the plus next to it. It counts as a lifer with no date.</li>
         <li>On an outing, use Start a quick list in the Checklist: set the date and place once, then tap birds.</li>
+        <li>A bird counts once per year and once for life. Heard-only birds are counted separately from seen birds.</li>
+      </ul>
+    </div></details>
+    <details><summary>Lists, areas and filters</summary><div class="in">
+      <ul class="how">
+        <li>Area lists on Home show your total for South Africa, each province and each neighbouring country.</li>
+        <li>Old ticks with no place do not count for any area until you say where. Open Area lists and use the tick mode to add them in bulk.</li>
+        <li>Filter narrows every screen: by region, dates, month, trip, place, bird type (such as raptors or seabirds), photo quality and seen or heard.</li>
         <li>Pick a region in Filter to see which birds occur there and how often atlasers record them.</li>
-        <li>To hear a bird, open it and tap Listen to its calls. To name a bird from its call, tap Identify a call on Home, which opens a sound ID app.</li>
+      </ul>
+    </div></details>
+    <details><summary>The bird page</summary><div class="in">
+      <ul class="how">
+        <li><b>About this bird</b> gives a plain summary, with tags such as Endemic or Vagrant. Tap a tag for its meaning.</li>
+        <li><b>How rare is it?</b> opens to grade the bird in each province, from Common to Rarity. It is a guide from atlas lists, not the official rarities list.</li>
+        <li><b>Where it occurs</b> has up to three maps. Range is a smoothed picture of atlas records. Squares shows the exact 9 km atlas squares. Live shows recent records from GBIF and lets you pick the years.</li>
+        <li>The bar chart under the map shows which months the bird is reported.</li>
+        <li>Listen to its calls opens recordings of the bird. Open in Merlin takes you to photos, sounds and identification help.</li>
+        <li>My Field Guide on Home opens the Roberts app. It cannot jump to a bird, so the app copies the bird's name for you to paste into its search.</li>
+      </ul>
+    </div></details>
+    <details><summary>What needs a connection</summary><div class="in">
+      <ul class="how">
+        <li>Your lists, logging, the Range and Squares maps, the month chart and the rarity guide all work with no signal.</li>
+        <li>The Live map, the street map of your sightings, and the size, habitat and breeding text need a connection.</li>
+        <li>Those online parts, and the "where I am now" check, only work on the web version at jarrodcross.github.io/lifer. Inside Claude they are switched off.</li>
+        <li>On a phone, open the web version and choose Add to Home Screen (or Install app) to use it like an app.</li>
+        <li>When a newer version is ready a bar appears at the top. Tap it to update. The build date at the bottom of this page shows which version you have.</li>
+      </ul>
+    </div></details>
+    <details><summary>Keeping your records safe</summary><div class="in">
+      <ul class="how">
+        <li>On the web version your records live on that device, in that browser. Clearing the browser's data, or switching phone, loses them unless you have a backup. The copy inside Claude keeps its own separate records in your Claude account.</li>
+        <li>Use Back up, restore and import above to download a backup file, and keep it somewhere safe. The app reminds you when a backup is due.</li>
+        <li>To move to a new phone, download a backup on the old one and restore it on the new one. Restoring adds records and never deletes.</li>
+      </ul>
+    </div></details>
+    <details><summary>Where the data comes from</summary><div class="in">
+      <ul class="how">
+        <li>Species list: BirdLife South Africa Checklist 2026, plus birds of Namibia, Botswana, Zimbabwe and Mozambique.</li>
+        <li>Maps, months and rarity grades: the Southern African Bird Atlas Project 2 (SABAP2), all years since 2007, read on the date shown under each map.</li>
+        <li>Live map: GBIF.org, which gathers records from SABAP2, eBird and others.</li>
+        <li>Size, habitat and breeding text: Wikipedia, under the CC BY-SA licence.</li>
       </ul>
     </div></details>
     <details><summary>What the codes mean</summary><div class="in">
@@ -460,7 +500,9 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 #dpent{height:380px;border-radius:14px;overflow:hidden;position:relative;background:var(--bg)}
 .mchart{display:flex;align-items:flex-end;gap:4px;height:64px;margin-top:12px}.mchart span{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}
 .mchart i{display:block;width:100%;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--accent) 55%,var(--surface))}.mchart .now i{background:var(--accent)}.mchart b{font-size:10px;font-weight:700;color:var(--muted)}.mchart .now b{color:var(--ink)}
+#dpent,#dmapl{margin-left:18px;margin-right:18px}
 #dmapl{height:360px;border-radius:14px;overflow:hidden;background:var(--bg);position:relative;z-index:0}
+.pmhint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(20,20,20,.78);color:#fff;font-weight:600;font-size:13px;padding:7px 14px;border-radius:99px;white-space:nowrap;pointer-events:none;z-index:500}.pmhint[hidden]{display:none}
 .pmz{position:absolute;right:10px;top:10px;display:grid;gap:6px}.pmz button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:22px;font-weight:700;line-height:1}
 #map{position:relative}.pm-town{font:600 11px/1 inherit;color:#4a4c45;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff;width:auto!important;height:auto!important}
 #map .leaflet-popup-content{font:14px/1.4 inherit;margin:10px 12px}
@@ -495,7 +537,7 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-22 09:11';
+var BUILD='2026-12-22 12:52';
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
     var b=document.createElement('button');b.id='upd';b.type='button';b.textContent='A new version of LIFER is ready. Tap to update.';b.onclick=function(){location.reload()};document.body.appendChild(b)}).catch(function(){})}
@@ -1155,7 +1197,7 @@ function openSpecies(id,keep){
    '<div class="blk"><h3>Your records</h3>'+(l?'<div class="st" style="margin:0">'+statusPills(l)+(l.hist?'<span class="b">Historical</span>':'<span class="b b-lifer">Lifer no. '+l.no+'</span>')+'</div>'+
        '<dl class="facts">'+fact('Sightings',a.length?String(a.length):'None with a date')+fact('First seen',l.first?fmt(l.first):'')+fact('Last seen',l.last&&l.last!==l.first?fmt(l.last):'')+fact('Trips',esc(trs.join(', ')))+fact('Places',esc(plc.slice(0,4).join(', ')+(plc.length>4?' and '+(plc.length-4)+' more':'')))+'</dl>'
        :'<p class="muted" style="margin:0">You have not recorded this bird yet.</p>')+
-     ((a.some(hasPin)||l)?'<div class="btns">'+(a.some(hasPin)?'<button class="btn" type="button" data-map="sp:'+sp.id+'">Map of your sightings</button>':'')+(l?'<button class="btn" type="button" data-sharesp="'+sp.id+'">Share this bird</button>':'')+'</div>':'')+
+     (a.some(hasPin)?'<div class="btns">'+(true?'<button class="btn" type="button" data-map="sp:'+sp.id+'">Map of your sightings</button>':'')+'</div>':'')+
      (a.length?'<ul class="rows">'+a.map(function(s){return sightRow(s,true,true)}).join('')+'</ul>':'')+
      (histOn?'<div class="hist"><strong>Historical (Details Unknown)</strong><span class="muted small">Ticked as seen before '+FIRST+', with no date, place or trip. Add what you remember:</span>'+
        '<div class="seg" style="background:var(--surface)">'+[['','Not sure'],['s','Seen'],['h','Heard only']].map(function(o){return '<button type="button" data-hh="'+o[0]+'" data-id="'+sp.id+'" aria-pressed="'+((hx.how||'')===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>'+
@@ -1413,7 +1455,7 @@ function distFill(id){var sp=byId.get(+id);if(!sp||!RNG||sp._r==null)return;base
     function press(mode){el.querySelectorAll('[data-dmode]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.dmode===mode))})}
     function show(mode){var body=$('#dist-body');if(!body)return;if(mode==='atlas')mode='range';if(!opts.some(function(o){return o[0]===mode}))mode=D0;press(mode);
       if(mode==='range'||mode==='cells'){var sm=mode==='range';body.innerHTML='<div id="dpent"></div><div class="dleg" style="margin-top:8px">'+(sm?'<span><i style="background:#c8560a"></i>Common</span><span><i style="background:#ee9c4a"></i>Regular</span><span><i style="background:#f6cfa0"></i>Scarce</span><span><i style="background:#ee9c4a;border-radius:50%;width:9px;height:9px"></i>Scattered records</span>':'<span><i style="background:#c8560a"></i>Over 25% of lists</span><span><i style="background:#ee9c4a"></i>5 to 25%</span><span><i style="background:#f6cfa0"></i>Under 5%</span><span><i style="background:rgba(128,128,128,.25)"></i>Surveyed, not recorded</span>')+'</div>'+
-        '<p class="muted small" style="margin:0">'+(sm?'The range is drawn by smoothing SABAP2 atlas records, so edges are approximate; switch to Squares for the exact 9 km atlas cells.':'Each square is an atlas pentad, about 9 km across, coloured by the share of SABAP2 lists there that include this bird. Blank areas have no atlas lists.')+' Tap to zoom in, drag to move, pinch or use + and − to zoom, ⟲ to reset. Data read '+esc(PJ.date||'')+'.</p>';pentMap($('#dpent'),sp,PJ,B,cells,sm)}
+        '<p class="muted small" style="margin:0">'+(sm?'The range is drawn by smoothing SABAP2 atlas records, so edges are approximate; switch to Squares for the exact 9 km atlas cells.':'Each square is an atlas pentad, about 9 km across, coloured by the share of SABAP2 lists there that include this bird. Blank areas have no atlas lists.')+' Swiping over the map scrolls the page. Tap the map to zoom in; after that you can drag it. Pinch or use + and − to zoom, ⟲ to reset. Data read '+esc(PJ.date||'')+'.</p>';pentMap($('#dpent'),sp,PJ,B,cells,sm)}
       else if(mode==='gbif'){body.innerHTML='<div id="dmapl"></div><p class="muted small" id="dmapl-n" style="margin:8px 0 0">Loading the live map…</p>';gbifInto(sp,function(why){why=esc(why||'no connection');if(D0==='gbif'){var b3=$('#dist-body');if(b3)b3.innerHTML='<p class="muted small" style="margin:0">The live map could not load: '+why+'. This bird has no atlas map.</p>';return}show(D0);var b2=$('#dist-body');if(b2)b2.insertAdjacentHTML('afterbegin','<p class="muted small" style="margin:0 0 8px">The live map could not load: '+why+'. Showing the atlas map instead.</p>')})}
       else body.innerHTML=prov}
     var opts=[];if(hasA)opts.push(['range','Range'],['cells','Squares']);else if(any)opts.push(['prov','Province']);if(SOLO)opts.push(['gbif','Live']);if(!opts.length){el.hidden=true;return}var D0=opts[0][0];
@@ -1523,7 +1565,7 @@ function pentShapes(j,cells,K){
 function pentMap(box,sp,j,B,cells,smooth){
   var K=Math.cos(26*Math.PI/180),cs=getComputedStyle(document.documentElement),col=function(v){return cs.getPropertyValue(v).trim()||'#888'};
   var COL=['','#f6cfa0','#ee9c4a','#c8560a'],surf=col('--surface'),line=col('--muted'),bg=col('--bg'),dark=matchMedia('(prefers-color-scheme:dark)').matches;
-  box.innerHTML='<canvas style="width:100%;height:100%;display:block;touch-action:none;border-radius:14px"></canvas><div class="pmz"><button type="button" data-pmz="0.6" aria-label="Zoom in">+</button><button type="button" data-pmz="1.6" aria-label="Zoom out">−</button><button type="button" data-pmr aria-label="Reset the map" style="font-size:15px">⟲</button></div>';
+  box.innerHTML='<canvas style="width:100%;height:100%;display:block;touch-action:pan-y;border-radius:14px"></canvas><span class="pmhint">Tap the map to move it</span><div class="pmz"><button type="button" data-pmz="0.6" aria-label="Zoom in">+</button><button type="button" data-pmz="1.6" aria-label="Zoom out">−</button><button type="button" data-pmr aria-label="Reset the map" style="font-size:15px">⟲</button></div>';
   var SH=null,cv=box.querySelector('canvas'),x=cv.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2),W=0,H=0,vb;
   // start on the bird's own range, with a margin, but never closer than about a province
   var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,any=false;for(var i=0;i<j.n;i++){if((cells[i>>2]>>((i&3)*2))&3){any=true;var cx=j.C[i]/12*K,cy=j.R[i]/12;if(cx<x0)x0=cx;if(cx>x1)x1=cx;if(cy<y0)y0=cy;if(cy>y1)y1=cy}}
@@ -1547,18 +1589,23 @@ function pentMap(box,sp,j,B,cells,smooth){
         x.beginPath();x.arc(tx,ty,2*u,0,7);x.fill();x.lineJoin='round';x.lineWidth=3*u;x.strokeStyle=dark?'rgba(0,0,0,.6)':'rgba(255,255,255,.75)';x.strokeText(t[0],tx+5*u,ty+4*u);x.fillText(t[0],tx+5*u,ty+4*u)})}}
   function zoom(f,cx,cy){var w=Math.min(full[2]*1.3,Math.max(0.6,vb[2]*f));f=w/vb[2];cx=cx==null?vb[0]+vb[2]/2:cx;cy=cy==null?vb[1]+vb[3]/2:cy;vb=[cx-(cx-vb[0])*f,cy-(cy-vb[1])*f,vb[2]*f,vb[3]*f];draw()}
   var P={},d0=0;
-  var moved=0,start=null;
+  var moved=0,start=null,live=false,hint=box.querySelector('.pmhint');
+  // until the map is tapped or zoomed, a finger on it scrolls the page instead of dragging the map
+  function wake(on){live=on;cv.style.touchAction=on?'none':'pan-y';if(hint)hint.hidden=on}
+  // once the map has been scrolled off the screen it goes back to letting the page scroll over it (the zoom is kept)
+  if(window.IntersectionObserver){var io=new IntersectionObserver(function(en){if(!document.body.contains(cv)){io.disconnect();return}if(live&&en[en.length-1].intersectionRatio<0.35)wake(false)},{threshold:[0.35]});io.observe(box)}
   cv.addEventListener('pointerdown',function(e){P[e.pointerId]=[e.clientX,e.clientY];moved=0;start=vb.slice();try{cv.setPointerCapture(e.pointerId)}catch(z){}});
   cv.addEventListener('pointermove',function(e){var a=P[e.pointerId];if(!a)return;var ids=Object.keys(P),u=vb[2]/W;
-    if(ids.length>=2){var o=P[ids[0]==String(e.pointerId)?ids[1]:ids[0]],d=Math.hypot(e.clientX-o[0],e.clientY-o[1]);if(d0&&d)zoom(d0/d);d0=d}
+    if(ids.length>=2){if(!live)wake(true);var o=P[ids[0]==String(e.pointerId)?ids[1]:ids[0]],d=Math.hypot(e.clientX-o[0],e.clientY-o[1]);if(d0&&d)zoom(d0/d);d0=d}
+    else if(!live&&e.pointerType!=='mouse'){moved+=Math.abs(e.clientX-a[0])+Math.abs(e.clientY-a[1])}
     else{moved+=Math.abs(e.clientX-a[0])+Math.abs(e.clientY-a[1]);vb[0]-=(e.clientX-a[0])*u;vb[1]-=(e.clientY-a[1])*u;draw()}
     P[e.pointerId]=[e.clientX,e.clientY]});
   function up(e){var one=Object.keys(P).length===1&&P[e.pointerId];delete P[e.pointerId];d0=0;
-    if(one&&moved<6&&e.type==='pointerup'){var r=cv.getBoundingClientRect();zoom(0.5,vb[0]+(e.clientX-r.left)/r.width*vb[2],vb[1]+(e.clientY-r.top)/r.height*vb[3])}} // a tap (not a drag) zooms in on that spot
+    if(one&&moved<6&&e.type==='pointerup'){wake(true);var r=cv.getBoundingClientRect();zoom(0.5,vb[0]+(e.clientX-r.left)/r.width*vb[2],vb[1]+(e.clientY-r.top)/r.height*vb[3])}} // a tap (not a drag) zooms in on that spot
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-  cv.addEventListener('wheel',function(e){e.preventDefault();var r=cv.getBoundingClientRect();zoom(e.deltaY>0?1.25:0.8,vb[0]+(e.clientX-r.left)/r.width*vb[2],vb[1]+(e.clientY-r.top)/r.height*vb[3])},{passive:false});
+  cv.addEventListener('wheel',function(e){if(!live&&!e.ctrlKey)return;e.preventDefault();var r=cv.getBoundingClientRect();zoom(e.deltaY>0?1.25:0.8,vb[0]+(e.clientX-r.left)/r.width*vb[2],vb[1]+(e.clientY-r.top)/r.height*vb[3])},{passive:false});
   var home=vb.slice();
-  box.addEventListener('click',function(e){var z=e.target.closest('[data-pmz]');if(z)zoom(+z.dataset.pmz);else if(e.target.closest('[data-pmr]')){vb=home.slice();draw()}});
+  box.addEventListener('click',function(e){var z=e.target.closest('[data-pmz]');if(z){wake(true);zoom(+z.dataset.pmz)}else if(e.target.closest('[data-pmr]')){vb=home.slice();wake(false);draw()}});
   draw()}
 // Month-by-month reporting, from the same atlas data
 function monthChart(sp){var m=MONTHS&&MONTHS[sp.sab];if(!m)return '';var mx=Math.max.apply(0,m);if(!mx)return '';var now=new Date().getMonth();
@@ -1569,7 +1616,9 @@ function gbifKey(sp){if(GKEY[sp.s])return Promise.resolve(GKEY[sp.s]);
   function ask(q){return fetch('https://api.gbif.org/v1/species/match?'+q+'name='+encodeURIComponent(sp.s)).then(function(r){if(!r.ok)throw new Error('GBIF did not answer ('+r.status+')');return r.json()},function(){throw new Error('GBIF could not be reached')}).then(function(j){return j&&(j.speciesKey||((j.rank==='SPECIES'||j.rank==='SUBSPECIES')&&j.usageKey))||0})}
   return ask('class=Aves&').then(function(k){return k||ask('')}).then(function(k){if(!k)throw new Error('GBIF has no records under the name '+sp.s);GKEY[sp.s]=k;try{localStorage.setItem('sabirds.gbif',JSON.stringify(GKEY))}catch(x){}return k})}
 function gbifInto(sp,bad){
-  Promise.all([leaflet(),gbifKey(sp)]).then(function(a){var box=$('#dmapl'),n=$('#dmapl-n');if(!box||sheetKind!=='species'||+sheetArg!==sp.id)return;try{var L=window.L,mp=L.map(box,{zoomControl:true,attributionControl:true,maxZoom:11,scrollWheelZoom:false});
+  Promise.all([leaflet(),gbifKey(sp)]).then(function(a){var box=$('#dmapl'),n=$('#dmapl-n');if(!box||sheetKind!=='species'||+sheetArg!==sp.id)return;try{var L=window.L,touchy=!!(L.Browser&&(L.Browser.mobile||L.Browser.touch))&&matchMedia('(pointer:coarse)').matches,mp=L.map(box,{zoomControl:true,attributionControl:true,maxZoom:11,scrollWheelZoom:false,dragging:!touchy});
+    if(touchy){var hn=document.createElement('span');hn.className='pmhint';hn.textContent='Tap the map to move it';box.appendChild(hn);var arm=function(){mp.dragging.disable();hn.hidden=false;mp.once('click',wk);mp.once('zoomstart',wk)},wk=function(){mp.off('click',wk);mp.off('zoomstart',wk);mp.dragging.enable();hn.hidden=true};mp.once('click',wk);mp.once('zoomstart',wk);
+      if(window.IntersectionObserver){var io2=new IntersectionObserver(function(en){if(!document.body.contains(box)){io2.disconnect();return}if(hn.hidden&&en[en.length-1].intersectionRatio<0.35)arm()},{threshold:[0.35]});io2.observe(box)}}
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:11,attribution:'&copy; OpenStreetMap contributors'}).addTo(mp);
     var Y=new Date().getFullYear(),YR=[[2000,'Since 2000'],[Y-9,'Last 10 years'],[Y-4,'Last 5 years'],[Y-1,'Last 2 years'],[Y,'This year']],lay=null;
     function layer(from){if(lay&&mp.removeLayer)mp.removeLayer(lay);lay=L.tileLayer('https://api.gbif.org/v2/map/occurrence/density/{z}/{x}/{y}@1x.png?srs=EPSG:3857&taxonKey='+a[1]+'&year='+from+','+Y+'&bin=hex&hexPerTile=45&style=classic-noborder.poly',{maxZoom:11,opacity:.8,attribution:'Records: GBIF.org'});lay.addTo(mp)}
