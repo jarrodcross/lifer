@@ -495,7 +495,7 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-22 08:49';
+var BUILD='2026-12-22 09:03';
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
     var b=document.createElement('button');b.id='upd';b.type='button';b.textContent='A new version of LIFER is ready. Tap to update.';b.onclick=function(){location.reload()};document.body.appendChild(b)}).catch(function(){})}
@@ -831,7 +831,7 @@ function renderFbar(){
     (t.length?'<button class="linkbtn" type="button" data-fclear>Clear all</button></div>':'')+
     (fSight()&&!tickPeriod()?'<p class="sum">Birds you ticked without a sighting have no date or place, so they are left out while this filter is on.</p>':'');
   var fb=h.indexOf('</button>')+9,mg=mainGuide(),BK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4zM5 16a4 4 0 0 1 4-4h9"/></svg>';
-  var gh=mg?'<a class="gbtn ico" data-gn="'+esc(mg.n)+'" href="'+esc(guideUrl(mg,{n:'',s:'',r7:''}))+'" title="Open '+esc(mg.n)+'">'+BK+'<span>'+esc(mg.n)+'</span></a>':'<button class="gbtn ghost ico" type="button" data-gopen title="Add a field guide">'+BK+'<span>Add field guide</span></button>';
+  var gh=mg?'<a class="gbtn ico" data-gn="'+esc(mg.n)+'" href="'+esc(guideUrl(mg,{n:'',s:'',r7:''}))+'" title="Open '+esc(mg.n)+'">'+BK+'<span>My Field Guide</span></a>':'<button class="gbtn ghost ico" type="button" data-gopen title="Add a field guide">'+BK+'<span>Add field guide</span></button>';
   document.querySelectorAll('[data-fbar]').forEach(function(el){var k=el.closest('section').id.slice(2),t='<h2 class="vt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(VICON[k]||'')+'"/></svg>'+esc(TITLES[k]||'')+'</h2>';
     el.innerHTML=t+(k==='logbook'&&ui.lb==='trips'?'':k==='home'?h.slice(0,fb)+gh+h.slice(fb):h)});
 }
@@ -1164,11 +1164,11 @@ function openSpecies(id,keep){
      D.periods.slice().reverse().map(function(p){var r=D.per.get(p).get(sp.id),on=D.seen.get(p).has(sp.id);return '<button class="chip alt" type="button" data-tick="'+sp.id+'" data-p="'+esc(p)+'" aria-pressed="'+on+'">'+esc(p)+(r?' · '+r.n:'')+'</button>'}).join('')+'</div>'+
      (l?'<span class="lab">Counts for these areas (tap to add it to an area list, no details needed)</span><div class="chips" style="flex-wrap:wrap">'+
        AREAS.map(function(R){var lg=a.some(function(x){return inReg(x,R)}),on=lg||regHit(regOf(sp.id),R);return '<button class="chip alt" type="button" data-area="'+esc(R)+'" data-id="'+sp.id+'" aria-pressed="'+on+'">'+esc(R)+(lg?' · logged':'')+'</button>'}).join('')+'</div>':'')+'</div>'+
-   '<div class="blk"><h3>About this bird</h3>'+(function(){var tg=birdTags(sp);return (tg.length?'<div class="chips" style="flex-wrap:wrap;margin-bottom:6px">'+tg.map(function(k){return '<button class="chip alt term" type="button" data-term="'+esc(k)+'" aria-expanded="false">'+esc(k)+'</button>'}).join('')+'</div><p class="termdef" id="term-def" hidden></p>':'')+'<p class="plain">'+esc(plainWords(sp))+'</p>'+rarityHtml(sp)})()+'<div class="wiki" id="sp-wiki" hidden></div>'+'</div><div class="blk" id="sp-dist" hidden></div><div class="blk"><h3>Names and status</h3>'+(sp.eb?'<p class="wiki">For identification, photos and sounds: <a href="https://ebird.org/species/'+esc(sp.eb)+'">'+esc(sp.n)+' on eBird ↗</a></p>':'')+'<dl class="facts">'+
+   '<div class="blk"><h3>About this bird</h3>'+(function(){var tg=birdTags(sp);return (tg.length?'<div class="chips" style="flex-wrap:wrap;margin-bottom:6px">'+tg.map(function(k){return '<button class="chip alt term" type="button" data-term="'+esc(k)+'" aria-expanded="false">'+esc(k)+'</button>'}).join('')+'</div><p class="termdef" id="term-def" hidden></p>':'')+'<p class="plain">'+esc(plainWords(sp))+'</p>'+rarityHtml(sp)})()+'<div class="wiki" id="sp-wiki" hidden></div>'+(SOLO?'':'<p class="termdef" style="margin:0 0 4px"><b>Viewing inside Claude.</b> Size, habitat, breeding, the Live map and the "where I am now" check cannot load here, because Claude blocks outside websites. They work on the web version: <a href="https://jarrodcross.github.io/lifer/" target="_blank" rel="noopener">jarrodcross.github.io/lifer ↗</a></p>')+'</div><div class="blk" id="sp-dist" hidden></div><div class="blk"><h3>Names and status</h3>'+(sp.eb?'<p class="wiki">For identification, photos and sounds: <a href="https://ebird.org/species/'+esc(sp.eb)+'">'+esc(sp.n)+' on eBird ↗</a></p>':'')+'<dl class="facts">'+
      fact('Status in SA',sp.x?'Not on the South African list':esc(sp.st||'Resident / regular'))+fact('Endemism',sp.x?'':sp.e?esc(END[sp.e]||sp.e):'Not endemic')+fact('Red Data',rd)+fact('Range note',esc(sp.rn))+fact('Former name',esc(sp.fn))+fact('Checklist name',esc(sp.c))+'</dl>'+
      '<details class="more" id="sp-ref"'+(open?' open':'')+'><summary>Field guide and atlas numbers</summary><div class="in"><dl class="facts">'+
      fact('Roberts VII no.',esc(sp.r7))+fact('Roberts VI no.',esc(sp.r6))+fact('SABAP2 no.',esc(sp.sab))+fact('Sasol 4 page',esc(sp.sas))+'</dl></div></details>'+
-     '<div class="btns"><a class="btn" data-gn="'+esc(mg.n)+'" data-nm="'+esc(sp.n)+'" href="'+esc(guideUrl(mg,sp))+'">'+esc(mg.n)+' ↗</a></div></div>'+
+     '</div>'+
    '<div class="blk"><h3>Your photos</h3><div class="fld"><label for="sp-link">Link to your album of this bird</label><input id="sp-link" type="url" inputmode="url" placeholder="https://" value="'+esc(link)+'"></div><p class="err" id="sp-link-err" hidden></p>'+
      '<div class="btns"><button class="btn" type="button" data-savelink="'+sp.id+'">Save link</button>'+(/^https:\/\//.test(link)?'<a class="btn" href="'+esc(link)+'">Open photos</a>':'')+'</div></div>'+
    '';
@@ -1344,19 +1344,20 @@ function recIn(sp){if(!RNG||sp._r==null||!sp._r)return '';var a=[];RNG.regions.f
 function hasPin(s){return s&&s.lat!=null&&s.lng!=null}
 
 // Wikipedia photo and summary: only outside Claude, where the page may reach other sites.
-var WIKI={};try{WIKI=JSON.parse(localStorage.getItem('sabirds.wiki6')||'{}')||{}}catch(x){}
+var WIKI={};try{WIKI=JSON.parse(localStorage.getItem('sabirds.wiki7')||'{}')||{}}catch(x){}
 // One request to Wikipedia per bird: its opening text, its habitat or distribution section, a photo and the article link (text is CC BY-SA).
 function wikiCut(t,max){t=String(t||'').replace(/\s+\n/g,'\n').trim();if(t.length<=max)return t;var c=t.slice(0,max),e=Math.max(c.lastIndexOf('. '),c.lastIndexOf('.\n'));return e>max*0.4?c.slice(0,e+1):c.replace(/\s+\S*$/,'')+'…'}
 // Body length and weight, where the article states them in a recognisable way ("15–17 cm long", "weighs 30 g"). Wingspan, tail, bill and egg sizes are skipped.
 function wikiSize(x){var out={},N='(\\d{1,4}(?:\\.\\d)?)(?:\\s*(?:–|—|-|to)\\s*(\\d{1,4}(?:\\.\\d)?))?',PAR='(?:\\s*\\([^)]{0,32}\\))?',m,re,bad=/wingspan|wing|tail|bill|beak|egg|nest|tarsus|clutch|crest|streamer|chick|hatch/i;
   function rng(a,b,u){return a+(b?'–'+b:'')+' '+u}
+  function pm(a,b,u){return (b?'':'±')+rng(a,b,u)} // a single figure is an average, so it is shown as ±
   function before(i){var p=x.slice(Math.max(0,i-70),i),k=Math.max(p.lastIndexOf('. '),p.lastIndexOf('.\n'),p.lastIndexOf('; '));return k>=0?p.slice(k+1):p} // the same sentence, up to the number
   re=new RegExp(N+'\\s*(?:cm|centimetres|centimeters)\\b'+PAR+'([^.;]{0,30}?)\\b(long|in length|in total length|length)\\b','gi');
   while((m=re.exec(x))){if(bad.test(m[3])||bad.test(before(m.index)))continue;var v=+m[1];if(v>=6&&v<=300){out.len=rng(m[1],m[2],'cm');break}}
   if(!out.len){re=new RegExp('\\b(?:length|long)\\b([^.;]{0,35}?)'+N+'\\s*(?:cm|centimetres|centimeters)\\b','gi');while((m=re.exec(x))){if(bad.test(m[1])||bad.test(before(m.index)))continue;var v2=+m[2];if(v2>=6&&v2<=300){out.len=rng(m[2],m[3],'cm');break}}}
   if(!out.len){re=new RegExp('\\b(?:measur\\w*|is about|is around|is approximately|averag\\w*|reach\\w*|grows to)\\s+(?:about |around |approximately |up to )?'+N+'\\s*(?:cm|centimetres|centimeters)\\b','gi');while((m=re.exec(x))){if(bad.test(before(m.index))||/^\s*(?:\([^)]{0,32}\))?\s*(?:wing|tail|bill|beak|across)/i.test(x.slice(re.lastIndex,re.lastIndex+50)))continue;var v3=+m[1];if(v3>=6&&v3<=300){out.len=rng(m[1],m[2],'cm');break}}}
   re=new RegExp('\\b(?:weigh\\w*|mass|weight)\\b([^.;]{0,40}?)'+N+'\\s*(kg|g|grams|kilograms)\\b','gi');
-  while((m=re.exec(x))){if(bad.test(m[1])||bad.test(before(m.index)))continue;out.wt=rng(m[2],m[3],/^k/i.test(m[4])?'kg':'g');break}
+  while((m=re.exec(x))){if(bad.test(m[1])||bad.test(before(m.index)))continue;out.wt=pm(m[2],m[3],/^k/i.test(m[4])?'kg':'g');break}
   return out}
 function wikiParse(pg){var x=String(pg.extract||''),parts=x.split(/\n(==+)\s*([^=\n]+?)\s*==+\s*\n/),intro=parts[0].trim(),hab='',on=false,br='',bon=0,done=0;
   for(var i=1;i<parts.length;i+=3){var lvl=parts[i].length,hd=parts[i+1],body=(parts[i+2]||'').trim();
@@ -1368,7 +1369,7 @@ function wikiParse(pg){var x=String(pg.extract||''),parts=x.split(/\n(==+)\s*([^
 function wikiGet(sp){var k=sp.s;if(WIKI[k])return Promise.resolve(WIKI[k]);
   return fetch('https://en.wikipedia.org/w/api.php?action=query&prop=extracts%7Cpageimages%7Cinfo&explaintext=1&exsectionformat=wiki&redirects=1&pithumbsize=640&inprop=url&format=json&formatversion=2&origin=*&titles='+encodeURIComponent(k)).then(function(r){return r.ok?r.json():null}).then(function(j){
     var ps=j&&j.query&&j.query.pages,pg=Array.isArray(ps)?ps[0]:ps&&ps[Object.keys(ps)[0]];if(!pg||pg.missing||pg.missing===''||!pg.extract)return null;
-    var o=wikiParse(pg);if(!o.t)return null;WIKI[k]=o;try{var ks=Object.keys(WIKI);if(ks.length>120)delete WIKI[ks[0]];localStorage.setItem('sabirds.wiki6',JSON.stringify(WIKI))}catch(x){}return o}).catch(function(){return null})}
+    var o=wikiParse(pg);if(!o.t)return null;WIKI[k]=o;try{var ks=Object.keys(WIKI);if(ks.length>120)delete WIKI[ks[0]];localStorage.setItem('sabirds.wiki7',JSON.stringify(WIKI))}catch(x){}return o}).catch(function(){return null})}
 function wikiPara(t){return esc(t).split(/\n+/).map(function(q){return '<p>'+q+'</p>'}).join('')}
 function wikiFill(id){var sp=byId.get(+id);if(!SOLO||!sp)return;wikiGet(sp).then(function(o){
   if(!o||sheetKind!=='species'||+sheetArg!==sp.id)return;var w=$('#sp-wiki'),pn=$('#sheet-body .pic.none'),link=/^https:\/\//.test(o.u);
