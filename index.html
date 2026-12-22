@@ -495,7 +495,7 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-22 08:45';
+var BUILD='2026-12-22 08:49';
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
     var b=document.createElement('button');b.id='upd';b.type='button';b.textContent='A new version of LIFER is ready. Tap to update.';b.onclick=function(){location.reload()};document.body.appendChild(b)}).catch(function(){})}
@@ -1344,7 +1344,7 @@ function recIn(sp){if(!RNG||sp._r==null||!sp._r)return '';var a=[];RNG.regions.f
 function hasPin(s){return s&&s.lat!=null&&s.lng!=null}
 
 // Wikipedia photo and summary: only outside Claude, where the page may reach other sites.
-var WIKI={};try{WIKI=JSON.parse(localStorage.getItem('sabirds.wiki5')||'{}')||{}}catch(x){}
+var WIKI={};try{WIKI=JSON.parse(localStorage.getItem('sabirds.wiki6')||'{}')||{}}catch(x){}
 // One request to Wikipedia per bird: its opening text, its habitat or distribution section, a photo and the article link (text is CC BY-SA).
 function wikiCut(t,max){t=String(t||'').replace(/\s+\n/g,'\n').trim();if(t.length<=max)return t;var c=t.slice(0,max),e=Math.max(c.lastIndexOf('. '),c.lastIndexOf('.\n'));return e>max*0.4?c.slice(0,e+1):c.replace(/\s+\S*$/,'')+'…'}
 // Body length and weight, where the article states them in a recognisable way ("15–17 cm long", "weighs 30 g"). Wingspan, tail, bill and egg sizes are skipped.
@@ -1363,11 +1363,12 @@ function wikiParse(pg){var x=String(pg.extract||''),parts=x.split(/\n(==+)\s*([^
     if(lvl===2){if(on)done=1;on=!done&&/habitat|distribution|range/i.test(hd)&&!/taxonom|subspecies/i.test(hd);if(on&&body)hab=body}
     else if(on&&body)hab+=(hab?'\n\n':'')+body;
     if(bon&&lvl<=bon)bon=0;if(!br&&!bon&&/breed|reproduc|nesting/i.test(hd)&&!/non-?breed/i.test(hd))bon=lvl;if(bon&&body&&br.length<900)br+=(br?'\n\n':'')+body}
+  if(!br){var ps=x.slice(parts[0].length).split(/\n+/);for(var q=0;q<ps.length;q++)if(!/^==/.test(ps[q])&&/\b(breed(s|ing)?|nests?|nesting|clutch|eggs)\b/i.test(ps[q])&&ps[q].length>60){br=ps[q].trim();break}}
   var sz=wikiSize(x);return {len:sz.len||'',wt:sz.wt||'',t:wikiCut(intro,1400),h:wikiCut(hab,2600),b:wikiCut(br,900),u:pg.fullurl||pg.canonicalurl||('https://en.wikipedia.org/wiki/'+encodeURIComponent(String(pg.title||'').replace(/ /g,'_'))),i:(pg.thumbnail&&pg.thumbnail.source)||''}}
 function wikiGet(sp){var k=sp.s;if(WIKI[k])return Promise.resolve(WIKI[k]);
   return fetch('https://en.wikipedia.org/w/api.php?action=query&prop=extracts%7Cpageimages%7Cinfo&explaintext=1&exsectionformat=wiki&redirects=1&pithumbsize=640&inprop=url&format=json&formatversion=2&origin=*&titles='+encodeURIComponent(k)).then(function(r){return r.ok?r.json():null}).then(function(j){
     var ps=j&&j.query&&j.query.pages,pg=Array.isArray(ps)?ps[0]:ps&&ps[Object.keys(ps)[0]];if(!pg||pg.missing||pg.missing===''||!pg.extract)return null;
-    var o=wikiParse(pg);if(!o.t)return null;WIKI[k]=o;try{var ks=Object.keys(WIKI);if(ks.length>120)delete WIKI[ks[0]];localStorage.setItem('sabirds.wiki5',JSON.stringify(WIKI))}catch(x){}return o}).catch(function(){return null})}
+    var o=wikiParse(pg);if(!o.t)return null;WIKI[k]=o;try{var ks=Object.keys(WIKI);if(ks.length>120)delete WIKI[ks[0]];localStorage.setItem('sabirds.wiki6',JSON.stringify(WIKI))}catch(x){}return o}).catch(function(){return null})}
 function wikiPara(t){return esc(t).split(/\n+/).map(function(q){return '<p>'+q+'</p>'}).join('')}
 function wikiFill(id){var sp=byId.get(+id);if(!SOLO||!sp)return;wikiGet(sp).then(function(o){
   if(!o||sheetKind!=='species'||+sheetArg!==sp.id)return;var w=$('#sp-wiki'),pn=$('#sheet-body .pic.none'),link=/^https:\/\//.test(o.u);
