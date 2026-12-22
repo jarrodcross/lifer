@@ -485,7 +485,7 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-22 01:29';
+var BUILD='2026-12-22 01:39';
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
     var b=document.createElement('button');b.id='upd';b.type='button';b.textContent='A new version of LIFER is ready. Tap to update.';b.onclick=function(){location.reload()};document.body.appendChild(b)}).catch(function(){})}
@@ -1460,9 +1460,13 @@ function gbifKey(sp){if(GKEY[sp.s])return Promise.resolve(GKEY[sp.s]);
 function gbifInto(sp,bad){
   Promise.all([leaflet(),gbifKey(sp)]).then(function(a){var box=$('#dmapl'),n=$('#dmapl-n');if(!box||sheetKind!=='species'||+sheetArg!==sp.id)return;var L=window.L,mp=L.map(box,{zoomControl:true,attributionControl:true,maxZoom:11,scrollWheelZoom:false});
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:11,attribution:'&copy; OpenStreetMap contributors'}).addTo(mp);
-    L.tileLayer('https://api.gbif.org/v2/map/occurrence/density/{z}/{x}/{y}@1x.png?srs=EPSG:3857&taxonKey='+a[1]+'&year=2000,2030&bin=hex&hexPerTile=45&style=classic-noborder.poly',{maxZoom:11,opacity:.8,attribution:'Records: GBIF.org'}).addTo(mp);
+    var Y=new Date().getFullYear(),YR=[[2000,'Since 2000'],[Y-9,'Last 10 years'],[Y-4,'Last 5 years'],[Y-1,'Last 2 years'],[Y,'This year']],lay=null;
+    function layer(from){if(lay&&mp.removeLayer)mp.removeLayer(lay);lay=L.tileLayer('https://api.gbif.org/v2/map/occurrence/density/{z}/{x}/{y}@1x.png?srs=EPSG:3857&taxonKey='+a[1]+'&year='+from+','+Y+'&bin=hex&hexPerTile=45&style=classic-noborder.poly',{maxZoom:11,opacity:.8,attribution:'Records: GBIF.org'});lay.addTo(mp)}
+    var from=+lsGet('sabirds.gyear',2000);if(!YR.some(function(o){return o[0]===from}))from=2000;layer(from);
+    if(n){n.insertAdjacentHTML('beforebegin','<div class="chips" id="gyr" style="flex-wrap:wrap;margin-top:8px" role="group" aria-label="Years to show">'+YR.map(function(o){return '<button class="chip alt" type="button" data-gy="'+o[0]+'" aria-pressed="'+(o[0]===from)+'">'+o[1]+'</button>'}).join('')+'</div>');
+      $('#gyr').onclick=function(e){var b=e.target.closest('[data-gy]');if(!b)return;from=+b.dataset.gy;lsSet('sabirds.gyear',from);layer(from);this.querySelectorAll('[data-gy]').forEach(function(q){q.setAttribute('aria-pressed',String(+q.dataset.gy===from))})}}
     mp.fitBounds([[-35,15.5],[-16,36]]);setTimeout(function(){mp.invalidateSize()},250);
-    if(n)n.textContent='Each cell is an area where '+sp.n+' has been recorded since 2000; redder cells have more records. Pinch or use + and − to zoom in. Records come from GBIF.org, which includes SABAP2 and eBird. More records can also mean more birders, so read it as where the bird occurs, not how common it is.'},function(){if($('#dmapl')&&sheetKind==='species'&&+sheetArg===sp.id)bad()})}
+    if(n)n.textContent='Each cell is an area where '+sp.n+' has been recorded in the years chosen; redder cells have more records. Pinch or use + and − to zoom in. Records come from GBIF.org, which includes SABAP2 and eBird. More records can also mean more birders, so read it as where the bird occurs, not how common it is.'},function(){if($('#dmapl')&&sheetKind==='species'&&+sheetArg===sp.id)bad()})}
 var baseP=null;function basemap(){return baseP||(baseP=fetch('basemap.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}))}
 // Built-in map: country and province outlines with towns, drawn by the app itself, so it works with no signal (and inside Claude).
 function plainMap(el,m,B){
