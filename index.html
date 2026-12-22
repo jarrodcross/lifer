@@ -495,7 +495,7 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-22 09:03';
+var BUILD='2026-12-22 09:11';
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
     var b=document.createElement('button');b.id='upd';b.type='button';b.textContent='A new version of LIFER is ready. Tap to update.';b.onclick=function(){location.reload()};document.body.appendChild(b)}).catch(function(){})}
@@ -831,7 +831,7 @@ function renderFbar(){
     (t.length?'<button class="linkbtn" type="button" data-fclear>Clear all</button></div>':'')+
     (fSight()&&!tickPeriod()?'<p class="sum">Birds you ticked without a sighting have no date or place, so they are left out while this filter is on.</p>':'');
   var fb=h.indexOf('</button>')+9,mg=mainGuide(),BK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4zM5 16a4 4 0 0 1 4-4h9"/></svg>';
-  var gh=mg?'<a class="gbtn ico" data-gn="'+esc(mg.n)+'" href="'+esc(guideUrl(mg,{n:'',s:'',r7:''}))+'" title="Open '+esc(mg.n)+'">'+BK+'<span>My Field Guide</span></a>':'<button class="gbtn ghost ico" type="button" data-gopen title="Add a field guide">'+BK+'<span>Add field guide</span></button>';
+  var gh=mg?'<a class="gbtn" data-gn="'+esc(mg.n)+'" href="'+esc(guideUrl(mg,{n:'',s:'',r7:''}))+'" title="Open '+esc(mg.n)+'">'+BK+'<span>My Field Guide</span></a>':'<button class="gbtn ghost ico" type="button" data-gopen title="Add a field guide">'+BK+'<span>Add field guide</span></button>';
   document.querySelectorAll('[data-fbar]').forEach(function(el){var k=el.closest('section').id.slice(2),t='<h2 class="vt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(VICON[k]||'')+'"/></svg>'+esc(TITLES[k]||'')+'</h2>';
     el.innerHTML=t+(k==='logbook'&&ui.lb==='trips'?'':k==='home'?h.slice(0,fb)+gh+h.slice(fb):h)});
 }
