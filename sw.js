@@ -1,7 +1,7 @@
 // LIFER offline support: always try the network first so updates show at once; fall back to the saved copy when offline.
-var C='lifer-v2',T='lifer-tiles',LEAF=['https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js','https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'];
+var C='lifer-v3',T='lifer-tiles',LEAF=['https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js','https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'];
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){
-  return Promise.all(['./','species.json','ranges.json','rates.json','changes.json','pics.json','basemap.json','bird.png','splash.jpg'].map(function(u){return c.add(u).catch(function(){})})
+  return Promise.all(['./','species.json','ranges.json','rates.json','changes.json','pics.json','basemap.json','months.json','pentads.json','bird.png','splash.jpg'].map(function(u){return c.add(u).catch(function(){})})
     .concat(LEAF.map(function(u){return fetch(u,{mode:'cors',credentials:'omit'}).then(function(r){if(r.ok)return c.put(u,r)}).catch(function(){})})))}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n!==C&&n!==T}).map(function(n){return caches.delete(n)}))}).then(function(){return self.clients.claim()}))});
 function trim(){caches.open(T).then(function(c){c.keys().then(function(k){if(k.length>900)k.slice(0,300).forEach(function(r){c.delete(r)})})})}
