@@ -495,7 +495,7 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-22 08:12';
+var BUILD='2026-12-22 08:28';
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
     var b=document.createElement('button');b.id='upd';b.type='button';b.textContent='A new version of LIFER is ready. Tap to update.';b.onclick=function(){location.reload()};document.body.appendChild(b)}).catch(function(){})}
@@ -1164,7 +1164,7 @@ function openSpecies(id,keep){
      D.periods.slice().reverse().map(function(p){var r=D.per.get(p).get(sp.id),on=D.seen.get(p).has(sp.id);return '<button class="chip alt" type="button" data-tick="'+sp.id+'" data-p="'+esc(p)+'" aria-pressed="'+on+'">'+esc(p)+(r?' · '+r.n:'')+'</button>'}).join('')+'</div>'+
      (l?'<span class="lab">Counts for these areas (tap to add it to an area list, no details needed)</span><div class="chips" style="flex-wrap:wrap">'+
        AREAS.map(function(R){var lg=a.some(function(x){return inReg(x,R)}),on=lg||regHit(regOf(sp.id),R);return '<button class="chip alt" type="button" data-area="'+esc(R)+'" data-id="'+sp.id+'" aria-pressed="'+on+'">'+esc(R)+(lg?' · logged':'')+'</button>'}).join('')+'</div>':'')+'</div>'+
-   '<div class="blk" id="sp-dist" hidden></div><div class="blk"><h3>About this bird</h3>'+(function(){var tg=birdTags(sp);return (tg.length?'<div class="chips" style="flex-wrap:wrap;margin-bottom:6px">'+tg.map(function(k){return '<button class="chip alt term" type="button" data-term="'+esc(k)+'" aria-expanded="false">'+esc(k)+'</button>'}).join('')+'</div><p class="termdef" id="term-def" hidden></p>':'')+'<p class="plain">'+esc(plainWords(sp))+'</p>'+rarityHtml(sp)})()+'<div class="wiki" id="sp-wiki" hidden></div>'+(sp.eb?'<p class="wiki">For identification, photos and sounds: <a href="https://ebird.org/species/'+esc(sp.eb)+'">'+esc(sp.n)+' on eBird ↗</a></p>':'')+'<dl class="facts">'+
+   '<div class="blk"><h3>About this bird</h3>'+(function(){var tg=birdTags(sp);return (tg.length?'<div class="chips" style="flex-wrap:wrap;margin-bottom:6px">'+tg.map(function(k){return '<button class="chip alt term" type="button" data-term="'+esc(k)+'" aria-expanded="false">'+esc(k)+'</button>'}).join('')+'</div><p class="termdef" id="term-def" hidden></p>':'')+'<p class="plain">'+esc(plainWords(sp))+'</p>'+rarityHtml(sp)})()+'<div class="wiki" id="sp-wiki" hidden></div>'+'</div><div class="blk" id="sp-dist" hidden></div><div class="blk"><h3>Names and status</h3>'+(sp.eb?'<p class="wiki">For identification, photos and sounds: <a href="https://ebird.org/species/'+esc(sp.eb)+'">'+esc(sp.n)+' on eBird ↗</a></p>':'')+'<dl class="facts">'+
      fact('Status in SA',sp.x?'Not on the South African list':esc(sp.st||'Resident / regular'))+fact('Endemism',sp.x?'':sp.e?esc(END[sp.e]||sp.e):'Not endemic')+fact('Red Data',rd)+fact('Range note',esc(sp.rn))+fact('Former name',esc(sp.fn))+fact('Checklist name',esc(sp.c))+'</dl>'+
      '<details class="more" id="sp-ref"'+(open?' open':'')+'><summary>Field guide and atlas numbers</summary><div class="in"><dl class="facts">'+
      fact('Roberts VII no.',esc(sp.r7))+fact('Roberts VI no.',esc(sp.r6))+fact('SABAP2 no.',esc(sp.sab))+fact('Sasol 4 page',esc(sp.sas))+'</dl></div></details>'+
@@ -1398,22 +1398,21 @@ function distFill(id){var sp=byId.get(+id);if(!sp||!RNG||sp._r==null)return;base
     rest.map(function(c){return shape(c)}).join('')+B.p.map(function(c){return shape(c,true)}).join('')+
     sa.map(function(c){return '<path d="'+c.r.map(function(r){return 'M'+r.map(function(q){return (q[0]*K).toFixed(2)+' '+(-q[1]).toFixed(2)}).join('L')+'Z'}).join('')+'" fill="none" stroke="var(--muted)" stroke-width=".09"/>'}).join('')+
     small.map(function(c){return shape(c)}).join('')+'</svg>';
-  if(!any){el.hidden=true;return}
   var prov=svg+'<div class="dleg">'+[4,3,2,1,0].filter(function(k){return used[k]}).map(function(k){return '<span><i style="background:'+DCLS[k][1]+'"></i>'+DCLS[k][0]+'</span>'}).join('')+'</div>'+
     '<p class="muted small" style="margin:0">Shaded by province and country from SABAP2 atlas lists'+(sp._mig?', all months together':'')+'. It shows how often the bird is reported in each region, not exactly where in the region it lives.</p>';
   var mch=monthChart(sp);
   pentads().then(function(PJ){if(!$('#sp-dist')||sheetKind!=='species'||+sheetArg!==sp.id)return;var cells=PJ&&sp.sab?pentCells(PJ,sp.sab):null,hasA=!!cells;
     function press(mode){el.querySelectorAll('[data-dmode]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.dmode===mode))})}
-    function show(mode){var body=$('#dist-body');if(!body)return;if(mode==='atlas')mode='range';if((mode==='range'||mode==='cells')&&!hasA)mode='prov';if(mode==='prov'&&hasA)mode='range';if(mode==='gbif'&&!SOLO)mode=hasA?'range':'prov';press(mode);
+    function show(mode){var body=$('#dist-body');if(!body)return;if(mode==='atlas')mode='range';if(!opts.some(function(o){return o[0]===mode}))mode=D0;press(mode);
       if(mode==='range'||mode==='cells'){var sm=mode==='range';body.innerHTML='<div id="dpent"></div><div class="dleg" style="margin-top:8px">'+(sm?'<span><i style="background:#c8560a"></i>Common</span><span><i style="background:#ee9c4a"></i>Regular</span><span><i style="background:#f6cfa0"></i>Scarce</span><span><i style="background:#ee9c4a;border-radius:50%;width:9px;height:9px"></i>Scattered records</span>':'<span><i style="background:#c8560a"></i>Over 25% of lists</span><span><i style="background:#ee9c4a"></i>5 to 25%</span><span><i style="background:#f6cfa0"></i>Under 5%</span><span><i style="background:rgba(128,128,128,.25)"></i>Surveyed, not recorded</span>')+'</div>'+
         '<p class="muted small" style="margin:0">'+(sm?'The range is drawn by smoothing SABAP2 atlas records, so edges are approximate; switch to Squares for the exact 9 km atlas cells.':'Each square is an atlas pentad, about 9 km across, coloured by the share of SABAP2 lists there that include this bird. Blank areas have no atlas lists.')+' Tap to zoom in, drag to move, pinch or use + and − to zoom, ⟲ to reset. Data read '+esc(PJ.date||'')+'.</p>';pentMap($('#dpent'),sp,PJ,B,cells,sm)}
-      else if(mode==='gbif'){body.innerHTML='<div id="dmapl"></div><p class="muted small" id="dmapl-n" style="margin:8px 0 0">Loading the live map…</p>';gbifInto(sp,function(){show(hasA?'range':'prov');var b2=$('#dist-body');if(b2)b2.insertAdjacentHTML('afterbegin','<p class="muted small" style="margin:0 0 8px">The live map could not load (it needs a connection).</p>')})}
+      else if(mode==='gbif'){body.innerHTML='<div id="dmapl"></div><p class="muted small" id="dmapl-n" style="margin:8px 0 0">Loading the live map…</p>';gbifInto(sp,function(){if(D0==='gbif'){var b3=$('#dist-body');if(b3)b3.innerHTML='<p class="muted small" style="margin:0">The live map could not load (it needs a connection), and this bird has no atlas map.</p>';return}show(D0);var b2=$('#dist-body');if(b2)b2.insertAdjacentHTML('afterbegin','<p class="muted small" style="margin:0 0 8px">The live map could not load (it needs a connection).</p>')})}
       else body.innerHTML=prov}
-    var opts=[];if(hasA)opts.push(['range','Range'],['cells','Squares']);else opts.push(['prov','Province']);if(SOLO)opts.push(['gbif','Live']);
+    var opts=[];if(hasA)opts.push(['range','Range'],['cells','Squares']);else if(any)opts.push(['prov','Province']);if(SOLO)opts.push(['gbif','Live']);if(!opts.length){el.hidden=true;return}var D0=opts[0][0];
     el.innerHTML='<h3>Where it occurs</h3>'+(opts.length>1?'<div class="seg" style="margin-bottom:10px" role="group" aria-label="Map type">'+opts.map(function(o){return '<button type="button" data-dmode="'+o[0]+'">'+o[1]+'</button>'}).join('')+'</div>':'')+
       '<div id="dist-body"></div>'+mch;
     el.onclick=function(e){var b=e.target.closest('[data-dmode]');if(!b)return;ui.dmode=b.dataset.dmode;lsSet('sabirds.dmode2',ui.dmode);show(ui.dmode)};
-    el.hidden=false;var want=ui.dmode||lsGet('sabirds.dmode2','');show(want==='gbif'&&navigator.onLine===false?(hasA?'range':'prov'):want||(hasA?'range':'prov'))})})}
+    el.hidden=false;var want=ui.dmode||lsGet('sabirds.dmode2','');show(want==='gbif'&&navigator.onLine===false?D0:want||D0)})})}
 
 
 /* ---------- Plain-words summary, rarity guide and birding terms (all worked out from data the app already holds) ---------- */
