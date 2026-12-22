@@ -537,7 +537,7 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-22 13:03';
+var BUILD='2026-12-22 13:08';
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
     var b=document.createElement('button');b.id='upd';b.type='button';b.textContent='A new version of LIFER is ready. Tap to update.';b.onclick=function(){location.reload()};document.body.appendChild(b)}).catch(function(){})}
@@ -1620,8 +1620,8 @@ function gbifInto(sp,bad){
     if(touchy){var hn=document.createElement('span');hn.className='pmhint';hn.textContent='Tap the map to move it';box.appendChild(hn);var arm=function(){mp.dragging.disable();hn.hidden=false;mp.once('click',wk);mp.once('zoomstart',wk)},wk=function(){mp.off('click',wk);mp.off('zoomstart',wk);mp.dragging.enable();hn.hidden=true};mp.once('click',wk);mp.once('zoomstart',wk);
       if(window.IntersectionObserver){var io2=new IntersectionObserver(function(en){if(!document.body.contains(box)){io2.disconnect();return}if(hn.hidden&&en[en.length-1].intersectionRatio<0.35)arm()},{threshold:[0.35]});io2.observe(box)}}
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:11,attribution:'&copy; OpenStreetMap contributors'}).addTo(mp);
-    var Y=new Date().getFullYear(),YR=[[Y-4,'Last 5 years'],[Y,'This year']],lay=null;
-    function layer(from){if(lay&&mp.removeLayer)mp.removeLayer(lay);lay=L.tileLayer('https://api.gbif.org/v2/map/occurrence/density/{z}/{x}/{y}@1x.png?srs=EPSG:3857&taxonKey='+a[1]+'&year='+from+','+Y+'&bin=hex&hexPerTile=45&style=classic-noborder.poly',{maxZoom:11,opacity:.8,attribution:'Records: GBIF.org'});lay.addTo(mp)}
+    var Y=new Date().getFullYear(),YR=[[Y-4,'Last 5 years',Y],[Y-1,'Last year',Y-1],[Y,'This year',Y]],lay=null;
+    function layer(from){if(lay&&mp.removeLayer)mp.removeLayer(lay);lay=L.tileLayer('https://api.gbif.org/v2/map/occurrence/density/{z}/{x}/{y}@1x.png?srs=EPSG:3857&taxonKey='+a[1]+'&year='+from+','+((YR.filter(function(o){return o[0]===from})[0]||[0,0,Y])[2])+'&bin=hex&hexPerTile=45&style=classic-noborder.poly',{maxZoom:11,opacity:.8,attribution:'Records: GBIF.org'});lay.addTo(mp)}
     var from=+lsGet('sabirds.gyear',Y-4);if(!YR.some(function(o){return o[0]===from}))from=Y-4;layer(from);
     if(n){n.insertAdjacentHTML('beforebegin','<div class="chips" id="gyr" style="flex-wrap:wrap;margin-top:8px" role="group" aria-label="Years to show">'+YR.map(function(o){return '<button class="chip alt" type="button" data-gy="'+o[0]+'" aria-pressed="'+(o[0]===from)+'">'+o[1]+'</button>'}).join('')+'</div>');
       $('#gyr').onclick=function(e){var b=e.target.closest('[data-gy]');if(!b)return;from=+b.dataset.gy;lsSet('sabirds.gyear',from);layer(from);this.querySelectorAll('[data-gy]').forEach(function(q){q.setAttribute('aria-pressed',String(+q.dataset.gy===from))})}}
