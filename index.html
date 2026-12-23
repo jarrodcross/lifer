@@ -417,7 +417,7 @@ button.navrow{width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
         <li><b>Where it occurs</b> has up to three maps. Range is a smoothed picture of atlas records. Squares shows the exact 9 km atlas squares. Live shows recent records from GBIF and lets you pick the years.</li>
         <li>The bar chart under the map shows which months the bird is reported.</li>
         <li>Listen to its calls opens recordings of the bird. Open in Merlin takes you to photos, sounds and identification help.</li>
-        <li>My Field Guide on Home opens the Roberts app. It cannot jump to a bird, so the app copies the bird's name for you to paste into its search.</li>
+        <li>Choose your field guide app under Settings, My field guides. Its button then appears on every bird's page. Roberts cannot jump to a bird, so the app copies the bird's name for you to paste into its search.</li>
       </ul>
     </div></details>
     <details><summary>What needs a connection</summary><div class="in">
@@ -580,6 +580,8 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 .pl-cover{position:relative;border-radius:16px;overflow:hidden;margin-bottom:10px}.pl-cover svg{display:block;width:100%;height:190px}.pl-cover span{position:absolute;left:10px;bottom:10px;background:rgba(20,20,20,.7);color:#fff;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px}
 .pl-th{flex:none;width:64px;height:64px;border-radius:14px;overflow:hidden;display:block}.pl-th svg,.pl-th img{width:100%;height:100%;display:block;object-fit:cover}
 
+#sheet .form>*,#sheet .blk.place>*,#pl-list,.plprov,.plf>*{min-width:0;max-width:100%}details.plsec>summary{min-width:0}.chip.plc{max-width:100%;white-space:normal;text-align:left;flex-shrink:1}
+.pfsug{display:grid;margin-top:6px;border-radius:14px;overflow:hidden;background:var(--bg)}.pfsug button{display:grid;gap:1px;text-align:left;border:0;background:none;padding:10px 14px;cursor:pointer;color:var(--ink);font:inherit}.pfsug button+button{box-shadow:0 -1px 0 var(--line)}.pfsug b{font-weight:600}.pfsug span{font-size:12.5px;color:var(--muted)}
 .pltags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.pltags .gtag.warn{background:color-mix(in srgb,var(--accent) 22%,var(--surface));color:var(--ink)}.pltags .gtag.draft{background:none;box-shadow:inset 0 0 0 1px var(--line)}
 .plgrp{margin:20px 0 2px;font:700 12.5px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .plfb .fbstars{margin:0 0 10px}.plfb .fld{margin:0 0 10px}.plfb .fld label{display:block;font-size:13px;color:var(--muted);margin:0 0 4px}
@@ -680,7 +682,7 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-23 20:20';
+var BUILD='2026-12-23 20:33';
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -1044,7 +1046,7 @@ function renderFbar(){
   var fb=h.indexOf('</button>')+9,mg=mainGuide(),BK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4zM5 16a4 4 0 0 1 4-4h9"/></svg>';
   var gh=mg?'<a class="gbtn" data-gn="'+esc(mg.n)+'" href="'+esc(guideUrl(mg,{n:'',s:'',r7:''}))+'" title="Open '+esc(mg.n)+'">'+BK+'<span>My Field Guide</span></a>':'<button class="gbtn ghost ico" type="button" data-gopen title="Add a field guide">'+BK+'<span>Add field guide</span></button>';
   document.querySelectorAll('[data-fbar]').forEach(function(el){var k=el.closest('section').id.slice(2),t='<h2 class="vt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(VICON[k]||'')+'"/></svg>'+esc(TITLES[k]||'')+'</h2>';
-    el.innerHTML=t+(k==='logbook'&&ui.lb==='trips'?'':k==='home'?h.slice(0,fb)+gh+h.slice(fb):h)});
+    el.innerHTML=t+(k==='logbook'&&ui.lb==='trips'?'':h)});
 }
 function setF(){lsSet('sabirds.filter',F);render()}
 function savedF(){var a=lsGet('sabirds.saved',[]);return Array.isArray(a)?a.filter(function(x){return x&&x.n&&x.f}):[]}
@@ -1240,7 +1242,7 @@ function renderGuides(){
 }
 function openGuides(){
   ui.gEdit=null;
-  openSheet('guides',null,'My field guides','<div class="form"><p class="muted" style="margin:0">Your main guide gets a button next to Filter and at the top of every bird page. Other guides appear lower on the bird page.</p><div class="glist" id="g-list"></div><div class="fld" id="g-pre"><span class="lab">Quick add</span><div class="chips" id="g-pre-c" style="flex-wrap:wrap"></div></div><p class="lab" style="margin:4px 0 0">Or add your own</p>'+
+  openSheet('guides',null,'My field guides','<div class="form"><p class="muted" style="margin:0">Your main guide gets a button at the top of every bird page. Other guides appear lower on the bird page.</p><div class="glist" id="g-list"></div><div class="fld" id="g-pre"><span class="lab">Quick add</span><div class="chips" id="g-pre-c" style="flex-wrap:wrap"></div></div><p class="lab" style="margin:4px 0 0">Or add your own</p>'+
     '<div class="fld"><label for="g-name">Name</label><input id="g-name" type="text" placeholder="Roberts, Sasol, eBird"></div>'+
     '<div class="fld"><label for="g-url">Link (Android phones and everything else)</label><input id="g-url" type="url" inputmode="url" placeholder="https://"></div>'+
     '<div class="fld"><label for="g-ios">Link on iPhone, iPad and Mac (optional)</label><input id="g-ios" type="url" inputmode="url" placeholder="https://"></div>'+
@@ -1907,7 +1909,7 @@ function openPlaces(){placesLoad().then(function(P){if(!P)return;var kids={};P.p
     '<div class="plf">'+
     '<input type="text" enterkeyhint="search" autocomplete="off" id="pl-q" placeholder="Search a place by name" aria-label="Search places">'+
     '<div class="chips" style="flex-wrap:wrap;gap:6px;margin:10px 0 0" role="group" aria-label="Order">'+[['region','By region'],['need','Birds I still need'],['near','Near me']].map(function(o){return '<button class="chip" type="button" style="border-radius:99px;border:1px solid var(--line)" data-pfs="'+o[0]+'" aria-pressed="'+(PF.sort===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>'+
-    '<div id="pf-near" hidden style="margin:10px 0 0"><input id="pf-from" type="text" enterkeyhint="go" autocomplete="off" aria-label="Measure from a place" placeholder="Or measure from a town or reserve"></div>'+
+    '<div id="pf-near" hidden style="margin:10px 0 0"><input id="pf-from" type="text" enterkeyhint="search" autocomplete="off" aria-label="Measure from a town or reserve" placeholder="Measure from a town or reserve"><div id="pf-from-s" class="pfsug" hidden></div><p class="muted small" id="pf-from-n" style="margin:6px 2px 0"></p></div>'+
     '<div id="pf-birdchip" style="margin:10px 0 0"'+(PFB?'':' hidden')+'></div>'+
     '<details class="plsec" id="pf-where" style="margin-top:10px"><summary><span>Filters: <b id="pf-wl"></b></span></summary><div class="plbody">'+
       '<p class="lab" style="margin:0 0 6px">Province or country</p><div class="chips" style="flex-wrap:wrap;gap:6px">'+areas.map(function(a){return '<button class="chip" type="button" style="border-radius:99px;border:1px solid var(--line)" data-pfw="'+esc(a)+'" aria-pressed="'+(PF.where.indexOf(a)>=0)+'">'+esc(a)+'</button>'}).join('')+'</div><p class="muted small" style="margin:6px 0 12px">Pick one or more. Pick none to see everywhere.</p>'+
@@ -1935,10 +1937,18 @@ function openPlaces(){placesLoad().then(function(P){if(!P)return;var kids={};P.p
   $('#sheet').querySelector('.plf').addEventListener('click',function(e){if(e.target.closest('#pf-birdx')){PFB=null;fsum();draw();return}var b=e.target.closest('[data-pfw],[data-pfs]');if(!b)return;
     if(b.dataset.pfw){var a=b.dataset.pfw,ix=PF.where.indexOf(a);if(ix>=0)PF.where.splice(ix,1);else PF.where.push(a);b.setAttribute('aria-pressed',ix<0);plSave();fsum();draw();return}
     PF.sort=b.dataset.pfs;plSave();chips();
-    if(PF.sort==='near'&&!PFO){if(SOLO&&navigator.geolocation){$('#pl-sum').textContent='Finding where you are\u2026';navigator.geolocation.getCurrentPosition(function(pos){PFO=[pos.coords.latitude,pos.coords.longitude,''];draw()},function(){$('#pl-sum').textContent='Your location is not available. Type a place to measure from.';$('#pf-from').focus()},{timeout:12000,maximumAge:300000})}else{$('#pl-sum').textContent='Type a place to measure from.';$('#pf-from').focus()}$('#pl-list').innerHTML='';return}
+    if(PF.sort==='near'&&!PFO){if(SOLO&&navigator.geolocation){$('#pl-sum').textContent='Finding where you are\u2026';navigator.geolocation.getCurrentPosition(function(pos){PFO=[pos.coords.latitude,pos.coords.longitude,''];draw()},function(){$('#pl-sum').textContent='Your location is not available. Type a town or reserve above and pick it from the list.';$('#pf-from').focus()},{timeout:12000,maximumAge:300000})}else{$('#pl-sum').textContent='Type a town or reserve above and pick it from the list.';$('#pf-from').focus()}$('#pl-list').innerHTML='';return}
     draw()});
-  $('#pf-from').addEventListener('change',function(){var q=norm(this.value);if(!q)return;var W=P.places.filter(function(p){return p.lat!=null}),m=W.filter(function(p){return norm(p.n).indexOf(q)===0})[0]||W.filter(function(p){return norm(p.n+' '+(p.aka||'')+' '+(p.town||'')).indexOf(q)>=0})[0];
-    if(!m){toast('No place found with that name');return}PFO=[m.lat,m.lng,m.n];this.value=m.n;draw()});
+  // Near me: a town or reserve to measure from, picked from suggestions as you type
+  var NF=null;function nfIndex(){if(NF)return NF;var T={},o=[];P.places.forEach(function(p){if(p.lat==null)return;o.push({n:p.n,k:norm(p.n+' '+(p.aka||'')),lat:p.lat,lng:p.lng,s:p.prov,t:0});
+      String(p.town||'').split(/,| near | and /i).forEach(function(tn){tn=tn.trim().replace(/^(north|south|east|west|near|outside)\b.*?\bof\s+/i,'').replace(/^(between|near|outside|on the|in the)\s+/i,'').trim();if(tn.length<3||tn.length>28||/\d/.test(tn))return;var k=norm(tn)+'|'+p.prov;(T[k]=T[k]||{n:tn,k:norm(tn),la:0,ln:0,c:0,s:p.prov,t:1});T[k].la+=p.lat;T[k].ln+=p.lng;T[k].c++})});
+    var big={};[['Johannesburg','Gauteng',-26.20,28.05],['Pretoria','Gauteng',-25.75,28.19],['Cape Town','Western Cape',-33.92,18.42],['Durban','KwaZulu-Natal',-29.86,31.02],['Gqeberha (Port Elizabeth)','Eastern Cape',-33.96,25.60],['Bloemfontein','Free State',-29.12,26.21],['East London','Eastern Cape',-33.02,27.91],['Pietermaritzburg','KwaZulu-Natal',-29.60,30.38],['Mbombela (Nelspruit)','Mpumalanga',-25.47,30.97],['Polokwane','Limpopo',-23.90,29.45],['Kimberley','Northern Cape',-28.74,24.76],['Rustenburg','North West',-25.67,27.24],['Mahikeng','North West',-25.86,25.64],['Upington','Northern Cape',-28.45,21.26],['George','Western Cape',-33.96,22.46],['Knysna','Western Cape',-34.04,23.05],['Richards Bay','KwaZulu-Natal',-28.78,32.04],['St Lucia','KwaZulu-Natal',-28.38,32.41],['Hermanus','Western Cape',-34.42,19.23],['Stellenbosch','Western Cape',-33.93,18.86],['Springbok','Northern Cape',-29.66,17.89],['Makhanda (Grahamstown)','Eastern Cape',-33.31,26.53],['Mthatha','Eastern Cape',-31.59,28.78],['Wakkerstroom','Mpumalanga',-27.35,30.14],['Dullstroom','Mpumalanga',-25.42,30.10],['Hoedspruit','Limpopo',-24.35,30.97],['Phalaborwa','Limpopo',-23.94,31.14],['Tzaneen','Limpopo',-23.83,30.16],['Louis Trichardt','Limpopo',-23.04,29.90],['Musina','Limpopo',-22.34,30.04],['Skukuza','Mpumalanga',-24.99,31.59],['Hazyview','Mpumalanga',-25.04,31.13],['Harrismith','Free State',-28.27,29.13],['Clarens','Free State',-28.51,28.42],['Welkom','Free State',-27.98,26.73],['Potchefstroom','North West',-26.71,27.10],['Hartbeespoort','North West',-25.74,27.85],['Vryheid','KwaZulu-Natal',-27.77,30.79],['Underberg','KwaZulu-Natal',-29.79,29.49],['Eshowe','KwaZulu-Natal',-28.89,31.46],['Mkuze','KwaZulu-Natal',-27.62,32.03],['Port Shepstone','KwaZulu-Natal',-30.74,30.45],['Graaff-Reinet','Eastern Cape',-32.25,24.53],['Beaufort West','Western Cape',-32.35,22.58],['Oudtshoorn','Western Cape',-33.59,22.20],['Langebaan','Western Cape',-33.09,18.03],['Calvinia','Northern Cape',-31.47,19.78],['Vereeniging','Gauteng',-26.67,27.93],['Benoni','Gauteng',-26.19,28.32],['Sandton','Gauteng',-26.11,28.06]].forEach(function(t){big[norm(t[0].replace(/\s*\(.*\)/,''))+'|'+t[1]]=1;o.push({n:t[0],k:norm(t[0]),lat:t[2],lng:t[3],s:t[1],t:1})});Object.keys(T).forEach(function(k){if(big[k])return;var t=T[k];o.push({n:t.n,k:t.k,lat:t.la/t.c,lng:t.ln/t.c,s:t.s,t:1})});return NF=o}
+  function nfFind(q){q=norm(q);if(q.length<2)return [];var I=nfIndex(),a=[];I.forEach(function(x){var ix=x.k.indexOf(q);if(ix<0)return;a.push([(ix===0||x.k.indexOf(' '+q)>=0||x.k.indexOf('('+q)>=0?0:2)+(x.t?0:1),x.n.length,x])});a.sort(function(x,y){return x[0]-y[0]||x[1]-y[1]});var seen={},out=[];a.forEach(function(r){var id=norm(r[2].n)+'|'+r[2].s;if(!seen[id]&&out.length<6){seen[id]=1;out.push(r[2])}});return out}
+  function nfPick(m){PFO=[m.lat,m.lng,m.n];$('#pf-from').value=m.n;$('#pf-from-s').hidden=true;$('#pf-from-n').textContent='';draw()}
+  function nfShow(){var q=$('#pf-from').value,L=nfFind(q),bx=$('#pf-from-s');bx._l=L;bx.hidden=!L.length;bx.innerHTML=L.map(function(m,i){return '<button type="button" data-nf="'+i+'"><b>'+esc(m.n)+'</b><span>'+(m.t?'Town':'Birding place')+' \u00b7 '+esc(m.s)+'</span></button>'}).join('');$('#pf-from-n').textContent=norm(q).length>=2&&!L.length?'No town or reserve found with that name. Try the nearest bigger town.':''}
+  $('#pf-from').addEventListener('input',nfShow);
+  $('#pf-from').addEventListener('keydown',function(e){if(e.key!=='Enter')return;e.preventDefault();var L=nfFind(this.value);if(L.length){nfPick(L[0]);this.blur()}else nfShow()});
+  $('#pf-from-s').addEventListener('click',function(e){var b=e.target.closest('[data-nf]');if(b&&this._l)nfPick(this._l[+b.dataset.nf])});
   $('#pf-hab').addEventListener('change',function(){PF.hab=this.value;plSave();fsum();draw()});
   $('#pf-priv').addEventListener('change',function(){PF.nopriv=this.checked;plSave();fsum();draw()});
   $('#pl-q').addEventListener('input',draw);
@@ -2044,7 +2054,7 @@ function openSettings(){function row(h,n,b){return '<div style="padding:14px 0;b
     row('Home province','Used as the starting province when you log a sighting.','<select id="set-prov"><option value="">Not set</option>'+PROV.map(function(o){return '<option'+(o===SET.prov?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>')+
     row('Year target',t?'Your target for '+CY+' is '+t+' species.':'No target set for '+CY+'.','<button class="btn" type="button" id="set-goal">'+(t?'Change target':'Set a target')+'</button>')+
     row('Rare bird reports',k?'Your eBird key is saved on this device.':'Needs a free eBird key, entered once.','<button class="btn" type="button" data-rare>'+(k?'Open rare birds':'Add eBird key')+'</button>')+
-    row('Backup','Save or restore your records.','<a class="btn" href="#about" id="set-bk">Open backup</a>')+
+    row('My field guides',(function(){var g=mainGuide();return g?'Main guide: '+esc(g.n)+'. Its button is on every bird\u2019s page.':'Add the guide app or site you use. Its button then appears on every bird\u2019s page.'})(),'<button class="btn" type="button" data-gopen>'+(mainGuide()?'Change field guides':'Add a field guide')+'</button>')+row('Backup','Save or restore your records.','<a class="btn" href="#about" id="set-bk">Open backup</a>')+
     row(LEGALON?'About and legal':'Version',LEGALON?'Version '+esc(VER):'',LEGALON?'<button class="btn" type="button" data-legal>About, terms and privacy</button>':'<span class="muted small">'+esc(VER)+'</span>')+'<p class="muted small" style="margin:14px 0 0">Settings are saved on this device only.</p></div>');
   $('#set-prov').addEventListener('change',function(){SET.prov=this.value;lsSet('sabirds.set',SET);toast('Home province saved')});
   $('#set-goal').addEventListener('click',function(){openGoal()});$('#set-bk').addEventListener('click',function(){closeSheet()})}
