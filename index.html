@@ -531,6 +531,9 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 .band{margin:0 -18px;padding:18px;background:color-mix(in srgb,var(--olive) 38%,var(--surface));display:grid;gap:10px}
 .pic{display:grid;place-items:center;margin:-4px 0 2px;min-height:120px}
 .pic.none{min-height:0}
+.picsl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.picsl::-webkit-scrollbar{display:none}.picsl>.pic{flex:0 0 100%;scroll-snap-align:center}
+.sexsw{display:flex;justify-content:center;gap:6px;margin:2px 0 6px}.sexsw button{border:0;border-radius:99px;padding:6px 13px;font:600 13px/1 var(--body);background:color-mix(in srgb,var(--surface) 55%,transparent);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:5px}.sexsw button b{font-size:19px;line-height:.8}.sexsw button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.ainote{margin:2px 0 6px;font-size:10.5px;line-height:1.35;text-align:center;color:var(--ink);opacity:.6}
 .pic img{display:block;max-width:100%;width:auto;height:auto;max-height:250px;object-fit:contain}
 .pic.none{grid-auto-flow:column;gap:12px;justify-content:start;padding:10px 0;color:color-mix(in srgb,var(--ink) 45%,transparent);font-size:13px;font-weight:600}
 .pic .cred{font-size:11px;font-weight:600;opacity:.7;margin-top:4px;color:inherit}
@@ -684,7 +687,7 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-23 21:06';
+var BUILD='2026-12-23 22:17';
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -749,7 +752,7 @@ function lsGet(k,f){try{var v=localStorage.getItem(k);return v?JSON.parse(v):f}c
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 
 /* ---------- data ---------- */
-var SP=[],byId=new Map(),CH=[],loaded=false,RNG=null,PICS={},THUMBS={}; // PICS: species id -> illustration file, from pics.json // RNG: SABAP2 regional ranges from ranges.json, matched on the SABAP2 number
+var SP=[],byId=new Map(),CH=[],loaded=false,RNG=null,PICS={},THUMBS={},FEMPIC={}; // PICS: species id -> illustration file, from pics.json // RNG: SABAP2 regional ranges from ranges.json, matched on the SABAP2 number
 var server=new Map();            // doc id -> body, as last read from the account store
 var outbox=lsGet('sabirds.outbox',[]); // changes not yet confirmed by the store
 var col=null,mode='connecting',confirmed=false,flushing=false,slow=false,dl=null;
@@ -1352,6 +1355,9 @@ function openSheet(kind,arg,title,html,keep){
 }
 function closeSheet(){sheetKind='';sheetArg=null;$('#sheet').hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 function fact(k,v){return v?'<dt>'+k+'</dt><dd>'+v+'</dd>':''}
+// Male and female illustrations: swipe the picture or tap the symbol.
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-sex]'):null;if(!t)return;var b=$('#picsl');if(!b)return;b.scrollTo({left:+t.dataset.sex*b.clientWidth,behavior:'smooth'})});
+document.addEventListener('scroll',function(e){var b=e.target;if(!b||b.id!=='picsl')return;var i=Math.round(b.scrollLeft/Math.max(1,b.clientWidth));[].forEach.call(document.querySelectorAll('.sexsw [data-sex]'),function(x){x.setAttribute('aria-pressed',String(+x.dataset.sex===i))})},true);
 // A bird's own sightings: newest first, five at a time, with year and order choices once there are many.
 var SS={id:0,yr:'',ord:'new',n:5};
 function spSights(id){
@@ -1378,7 +1384,7 @@ function openSpecies(id,keep){
   a.forEach(function(x){if(x.trip&&trs.indexOf(x.trip)<0)trs.push(x.trip);if(x.loc&&plc.indexOf(x.loc)<0)plc.push(x.loc)});
   var mg=mainGuide(),sci=encodeURIComponent(sp.s),open=keep&&$('#sp-ref')&&$('#sp-ref').open;
   var pic=PICS[sp.id];
-  var h='<div class="band c'+sp._c+'">'+(pic?'<div class="pic"><img src="'+esc(pic)+'" alt="Illustration of '+esc(sp.n)+'"></div>':
+  var h='<div class="band c'+sp._c+'">'+(pic&&FEMPIC[sp.id]?'<div class="picsl" id="picsl"><div class="pic"><img src="'+esc(pic)+'" alt="Illustration of a male '+esc(sp.n)+'"></div><div class="pic"><img src="'+esc(FEMPIC[sp.id])+'" alt="Illustration of a female '+esc(sp.n)+'" loading="lazy"></div></div><div class="sexsw" role="group" aria-label="Male or female"><button type="button" data-sex="0" aria-pressed="true"><b aria-hidden="true">\u2642</b> Male</button><button type="button" data-sex="1" aria-pressed="false"><b aria-hidden="true">\u2640</b> Female</button></div><p class="ainote">Illustrations are AI-generated and may not be 100% accurate. For accuracy, please consult your field guide.</p>':pic?'<div class="pic"><img src="'+esc(pic)+'" alt="Illustration of '+esc(sp.n)+'"></div><p class="ainote">Illustration is AI-generated and may not be 100% accurate. For accuracy, please consult your field guide.</p>':
       '<div class="pic none"><svg viewBox="0 0 120 80" aria-hidden="true"><ellipse cx="56" cy="42" rx="25" ry="16" transform="rotate(-18 56 42)"/><circle cx="80" cy="25" r="10.5"/><path d="M89 22l13 4-13 3zM37 49L10 60l25-3zM52 56l-3 12h3l4-11zM64 55l-2 13h3l3-12z"/><rect x="16" y="67" width="88" height="4" rx="2"/></svg><span>Illustration to come</span></div>')+'<span class="sci"><i>'+esc(sp.s)+'</i>'+(sp.af?' · '+esc(sp.af):'')+(sp.zu?' · '+esc(sp.zu):'')+'</span>'+
      '<span>'+(l&&!l.hist?'<span class="b b-lifer">Lifer no. '+l.no+'</span> ':'')+badges(sp)+'</span>'+
      '<span>'+(l?(l.hist&&!l.first?'On your life list from before '+FIRST+' (details unknown)':'On your life list since '+esc(l.first?fmt(l.first):l.period))+(l.n?' · '+plural(l.n,'sighting'):'')+(l.how==='h'?' · heard only':'')+(l.pq?' · best photo: '+PQ[l.pq].toLowerCase():l.how?' · no photo yet':''):'Not on your life list yet')+'</span></div>'+
@@ -1460,7 +1466,7 @@ function openLegal(){if(!LEGALON)return;
     P('Questions, corrections and requests: '+M+'.');
   var terms=P('These terms apply from '+LEGAL.date+'. By using LIFER you agree to them. If you do not agree, please do not use the app.')+
     H('1. The app')+P('LIFER is offered free of charge by '+LEGAL.owner+'. It is provided as it is. It may change, be interrupted or be withdrawn at any time, without notice.')+
-    H('2. Accuracy')+P('Bird information, maps, rarity ratings, recent records and place notes are a general guide. They may be incomplete, out of date or wrong. Confirm identifications with a field guide and check records against the original source. Nothing in the app is professional advice.')+
+    H('2. Accuracy')+P('The bird illustrations are AI-generated and may not be 100% accurate. For identification, please consult your field guide.')+P('Bird information, maps, rarity ratings, recent records and place notes are a general guide. They may be incomplete, out of date or wrong. Confirm identifications with a field guide and check records against the original source. Nothing in the app is professional advice.')+
     H('3. Your records and backups')+P('Your records are stored in your own browser. You are responsible for keeping backups. We cannot recover records that are lost when browser data is cleared, the app is removed, or a device is lost or replaced.')+
     H('4. Birding responsibly and safely')+P('You are responsible for your own safety and conduct in the field. Access, opening hours, fees, road conditions and security change, so check before you travel. Do not enter private land without permission. Follow reserve rules and the law. Keep your distance from nests, roosts and sensitive species, and do not disturb birds to see or photograph them. You visit any place at your own risk.')+
     H('5. Other services and links')+P('The app shows information from, and links to, services run by other people, such as map, bird record and encyclopedia services, and other birding apps. Those services have their own terms and privacy policies, and we are not responsible for them. If you enter your own eBird key, your use of eBird is under eBird\u2019s terms.')+
@@ -1483,7 +1489,7 @@ function openLegal(){if(!LEGALON)return;
     H('Your rights')+P('You can delete everything the app holds by clearing this site\u2019s data in your browser or uninstalling the app. For anything you have emailed us, you may ask to see it, correct it or have it deleted by writing to '+M+'. You may also complain to the Information Regulator of South Africa.')+
     H('Changes')+P('If the app starts collecting information, for example through accounts, online backup or public contributions, this policy will be updated before that happens.');
   var src=P('LIFER draws on these sources. Each remains the property of its owner and is used under its own terms.')+
-    '<ul style="margin:0 0 8px;padding-left:20px"><li><b>Species list:</b> BirdLife South Africa Checklist of Birds, 2026 (v16.1), with additional species of Namibia, Botswana, Zimbabwe and Mozambique from SABAP2 records.</li><li><b>Where birds occur:</b> Southern African Bird Atlas Project 2 (SABAP2), FitzPatrick Institute of African Ornithology, University of Cape Town.</li><li><b>Recent records:</b> GBIF, the Global Biodiversity Information Facility, and eBird, Cornell Lab of Ornithology.</li><li><b>Bird descriptions:</b> based on Wikipedia articles, used under the Creative Commons Attribution-ShareAlike 4.0 licence. Text adapted from Wikipedia stays available under that licence.</li>'+(typeof PLACES!=='undefined'&&PLACES?'<li><b>Birding places:</b> compiled from publicly available sources, including reserve, park and tourism websites, birding organisations and published site guides, together with bird atlas data and local knowledge. Each place page lists the sources used for that place under \u201cWhere this information comes from\u201d, and says when a write-up is still a draft that has not been checked.</li>':'')+'<li><b>Maps:</b> \u00a9 OpenStreetMap contributors, under the Open Database Licence. Drawn with Leaflet.</li><li><b>Lettering:</b> Gabarito and Figtree, under the SIL Open Font Licence.</li><li><b>Illustrations:</b> original artwork made for LIFER.</li><li><b>Links to other guides and apps</b> (Roberts, Merlin, BirdNET, Xeno-canto, eBird, Google Maps) are for your convenience. Their names and marks belong to their owners.</li></ul>'+
+    '<ul style="margin:0 0 8px;padding-left:20px"><li><b>Species list:</b> BirdLife South Africa Checklist of Birds, 2026 (v16.1), with additional species of Namibia, Botswana, Zimbabwe and Mozambique from SABAP2 records.</li><li><b>Where birds occur:</b> Southern African Bird Atlas Project 2 (SABAP2), FitzPatrick Institute of African Ornithology, University of Cape Town.</li><li><b>Recent records:</b> GBIF, the Global Biodiversity Information Facility, and eBird, Cornell Lab of Ornithology.</li><li><b>Bird descriptions:</b> based on Wikipedia articles, used under the Creative Commons Attribution-ShareAlike 4.0 licence. Text adapted from Wikipedia stays available under that licence.</li><li><b>Bird photographs:</b> where a bird has no illustration yet, a photograph from Wikimedia Commons is shown. Each one names its photographer and licence beneath it, with a link to the source. Only photographs under free licences are used.</li>'+(typeof PLACES!=='undefined'&&PLACES?'<li><b>Birding places:</b> compiled from publicly available sources, including reserve, park and tourism websites, birding organisations and published site guides, together with bird atlas data and local knowledge. Each place page lists the sources used for that place under \u201cWhere this information comes from\u201d, and says when a write-up is still a draft that has not been checked.</li>':'')+'<li><b>Maps:</b> \u00a9 OpenStreetMap contributors, under the Open Database Licence. Drawn with Leaflet.</li><li><b>Lettering:</b> Gabarito and Figtree, under the SIL Open Font Licence.</li><li><b>Illustrations:</b> made for LIFER using AI image tools. They may not be 100% accurate. For accuracy, please consult your field guide.</li><li><b>Links to other guides and apps</b> (Roberts, Merlin, BirdNET, Xeno-canto, eBird, Google Maps) are for your convenience. Their names and marks belong to their owners.</li></ul>'+
     P('If you believe something in the app uses your work incorrectly, write to '+M+' and it will be corrected or removed.');
   var copy=P('\u00a9 '+new Date().getFullYear()+' lifer.africa. All rights reserved.')+P('The LIFER name, design, code, text and bird illustrations may not be copied, reused or sold without written permission. Bird names, records, maps and descriptions from the sources listed belong to those sources.');
   openSheet('legal',null,'About LIFER','<div class="form"><p class="muted small" style="margin:0 0 10px">Version '+esc(VER)+' \u00b7 Terms and privacy policy dated '+LEGAL.date+'</p>'+
@@ -1640,7 +1646,7 @@ function recIn(sp){if(!RNG||sp._r==null||!sp._r)return '';var a=[];RNG.regions.f
 function hasPin(s){return s&&s.lat!=null&&s.lng!=null}
 
 // Wikipedia photo and summary: only outside Claude, where the page may reach other sites.
-var WIKI={};try{WIKI=JSON.parse(localStorage.getItem('sabirds.wiki7')||'{}')||{}}catch(x){}
+var WIKI={};try{WIKI=JSON.parse(localStorage.getItem('sabirds.wiki8')||'{}')||{}}catch(x){}
 // One request to Wikipedia per bird: its opening text, its habitat or distribution section, a photo and the article link (text is CC BY-SA).
 function wikiCut(t,max){t=String(t||'').replace(/\s+\n/g,'\n').trim();if(t.length<=max)return t;var c=t.slice(0,max),e=Math.max(c.lastIndexOf('. '),c.lastIndexOf('.\n'));return e>max*0.4?c.slice(0,e+1):c.replace(/\s+\S*$/,'')+'…'}
 // Body length and weight, where the article states them in a recognisable way ("15–17 cm long", "weighs 30 g"). Wingspan, tail, bill and egg sizes are skipped.
@@ -1661,11 +1667,11 @@ function wikiParse(pg){var x=String(pg.extract||''),parts=x.split(/\n(==+)\s*([^
     else if(on&&body)hab+=(hab?'\n\n':'')+body;
     if(bon&&lvl<=bon)bon=0;if(!br&&!bon&&/breed|reproduc|nesting/i.test(hd)&&!/non-?breed/i.test(hd))bon=lvl;if(bon&&body&&br.length<900)br+=(br?'\n\n':'')+body}
   if(!br){var ps=x.slice(parts[0].length).split(/\n+/);for(var q=0;q<ps.length;q++)if(!/^==/.test(ps[q])&&/\b(breed(s|ing)?|nests?|nesting|clutch|eggs)\b/i.test(ps[q])&&ps[q].length>60){br=ps[q].trim();break}}
-  var sz=wikiSize(x);return {len:sz.len||'',wt:sz.wt||'',t:wikiCut(intro,1400),h:wikiCut(hab,2600),b:wikiCut(br,900),u:pg.fullurl||pg.canonicalurl||('https://en.wikipedia.org/wiki/'+encodeURIComponent(String(pg.title||'').replace(/ /g,'_'))),i:(pg.thumbnail&&pg.thumbnail.source)||''}}
+  var sz=wikiSize(x);return {len:sz.len||'',wt:sz.wt||'',t:wikiCut(intro,1400),h:wikiCut(hab,2600),b:wikiCut(br,900),u:pg.fullurl||pg.canonicalurl||('https://en.wikipedia.org/wiki/'+encodeURIComponent(String(pg.title||'').replace(/ /g,'_'))),i:(pg.thumbnail&&pg.thumbnail.source)||'',f:pg.pageimage||''}}
 function wikiGet(sp){var k=sp.s;if(WIKI[k])return Promise.resolve(WIKI[k]);
-  return fetch('https://en.wikipedia.org/w/api.php?action=query&prop=extracts%7Cpageimages%7Cinfo&explaintext=1&exsectionformat=wiki&redirects=1&pithumbsize=640&inprop=url&format=json&formatversion=2&origin=*&titles='+encodeURIComponent(k)).then(function(r){return r.ok?r.json():null}).then(function(j){
+  return fetch('https://en.wikipedia.org/w/api.php?action=query&prop=extracts%7Cpageimages%7Cinfo&explaintext=1&exsectionformat=wiki&redirects=1&piprop=thumbnail%7Cname&pithumbsize=640&inprop=url&format=json&formatversion=2&origin=*&titles='+encodeURIComponent(k)).then(function(r){return r.ok?r.json():null}).then(function(j){
     var ps=j&&j.query&&j.query.pages,pg=Array.isArray(ps)?ps[0]:ps&&ps[Object.keys(ps)[0]];if(!pg||pg.missing||pg.missing===''||!pg.extract)return null;
-    var o=wikiParse(pg);if(!o.t)return null;WIKI[k]=o;try{var ks=Object.keys(WIKI);if(ks.length>120)delete WIKI[ks[0]];localStorage.setItem('sabirds.wiki7',JSON.stringify(WIKI))}catch(x){}return o}).catch(function(){return null})}
+    var o=wikiParse(pg);if(!o.t)return null;WIKI[k]=o;try{var ks=Object.keys(WIKI);if(ks.length>120)delete WIKI[ks[0]];localStorage.setItem('sabirds.wiki8',JSON.stringify(WIKI))}catch(x){}return o}).catch(function(){return null})}
 function wikiPara(t){return esc(t).split(/\n+/).map(function(q){return '<p>'+q+'</p>'}).join('')}
 function wikiFill(id){var sp=byId.get(+id);if(!SOLO||!sp)return;wikiGet(sp).then(function(o){
   if(!o||sheetKind!=='species'||+sheetArg!==sp.id)return;var w=$('#sp-wiki'),pn=$('#sheet-body .pic.none'),link=/^https:\/\//.test(o.u);
@@ -1673,7 +1679,19 @@ function wikiFill(id){var sp=byId.get(+id);if(!SOLO||!sp)return;wikiGet(sp).then
     w.innerHTML=((o.len||o.wt)?'<p class="wsize">'+(o.len?'<span><b>Length</b> '+esc(o.len)+'</span>':'')+(o.wt?'<span><b>Weight</b> '+esc(o.wt)+'</span>':'')+'</p>':'')+
       sec('In general',gen,280)+sec('Habitat',o.h,280)+sec('Breeding',o.b,280)+
       '<div class="wfoot"><span class="muted small">Text from Wikipedia, CC BY-SA'+(link?'. <a href="'+esc(o.u)+'">Full article ↗</a>':'')+'</span></div>';w.hidden=false}
-  if(pn&&/^https:\/\/upload\.wikimedia\.org\//.test(o.i)){pn.className='pic';pn.style.gridAutoFlow='row';pn.innerHTML='<img data-fb="1" src="'+esc(o.i)+'" alt="Photo of '+esc(sp.n)+'">'+(link?'<a class="cred" href="'+esc(o.u)+'">Photo from Wikipedia. Tap for credit and licence</a>':'')}})}
+  if(pn&&/^https:\/\/upload\.wikimedia\.org\//.test(o.i)){photoCredit(o).then(function(c){
+    if(sheetKind!=='species'||+sheetArg!==sp.id)return;var pn2=$('#sheet-body .pic.none');if(!pn2)return;if(c&&c.no)return; // not free to reuse: keep the placeholder
+    var cr=c&&c.lic?'Photo: '+esc(c.by||'see source')+', '+esc(c.lic)+', via Wikimedia Commons':'Photo from Wikipedia. Tap for credit and licence',href=c&&c.url||(link?o.u:'');
+    pn2.className='pic';pn2.style.gridAutoFlow='row';pn2.innerHTML='<img data-fb="1" src="'+esc(o.i)+'" alt="Photo of '+esc(sp.n)+'">'+(href?'<a class="cred" href="'+esc(href)+'" target="_blank" rel="noopener">'+cr+' \u2197</a>':'<span class="cred">'+cr+'</span>')})}})}
+// Who took a Wikipedia photo and under which licence, from the file's own page. {no:true} means it is not free to reuse.
+function photoCredit(o){if(o.c)return Promise.resolve(o.c);if(!o.f)return Promise.resolve(null);
+  return fetch('https://en.wikipedia.org/w/api.php?action=query&prop=imageinfo&iiprop=extmetadata%7Curl&iiextmetadatafilter=Artist%7CLicenseShortName%7CNonFree%7CCopyrighted&format=json&formatversion=2&origin=*&titles='+encodeURIComponent('File:'+o.f)).then(function(r){return r.ok?r.json():null}).then(function(j){
+    var pg=j&&j.query&&j.query.pages&&j.query.pages[0],ii=pg&&pg.imageinfo&&pg.imageinfo[0],m=ii&&ii.extmetadata;if(!m)return null;
+    function val(k){return m[k]&&m[k].value!=null?String(m[k].value):''}
+    var lic=val('LicenseShortName').replace(/<[^>]*>/g,'').trim(),by=val('Artist').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&[a-z#0-9]+;/gi,' ').replace(/\s+/g,' ').trim();
+    var free=/^(cc[ -]by|cc0|cc[ -]zero|public domain|pd\b|gfdl|gnu free|attribution|fal\b|ogl|no restrictions)/i.test(lic)&&!/\b(nc|nd)\b/i.test(lic);
+    var c=val('NonFree')==='true'||(lic&&!free)?{no:true}:lic?{by:by.length>70?by.slice(0,67)+'\u2026':by,lic:lic,url:/^https:\/\//.test(ii.descriptionurl||'')?ii.descriptionurl:''}:null;
+    if(c){o.c=c;try{localStorage.setItem('sabirds.wiki8',JSON.stringify(WIKI))}catch(x){}}return c}).catch(function(){return null})}
 
 // Map of pinned sightings (Leaflet and OpenStreetMap, loaded when first opened).
 var leafP=null;
@@ -2503,7 +2521,7 @@ $('.sheet-card').addEventListener('scroll',function(){$('.sheet-h').classList.to
 // If the separate image files are missing (easy to do when uploading from a phone), use the packed copy instead.
 var packed=null;
 function getPacked(){return packed||(packed=fetch('pics-packed.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}))}
-document.addEventListener('error',function(e){var t=e.target,src=t&&t.tagName==='IMG'?t.getAttribute('src')||'':'',m=/^birds\/(\d+)(t?)\.webp$/.exec(src);
+document.addEventListener('error',function(e){var t=e.target,src=t&&t.tagName==='IMG'?t.getAttribute('src')||'':'',m=/^birds\/(\d+f?)(t?)\.webp$/.exec(src);
   if(!m){if(t&&t.dataset&&t.dataset.fb)t.style.visibility='hidden';return}
   t.dataset.fb='1';getPacked().then(function(d){var u=((m[2]?d.t:d.f)||{})[m[1]]||(d.f||{})[m[1]];if(u)t.src='data:image/webp;base64,'+u;else t.style.visibility='hidden'})},true);
 document.addEventListener('keydown',function(e){
@@ -2612,7 +2630,7 @@ window.addEventListener('hashchange',route);
 /* ---------- start ---------- */
 initStore();
 Promise.all([fetch('species.json').then(function(r){return r.json()}),fetch('changes.json').then(function(r){return r.json()}),fetch('ranges.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch('rates.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch('pics.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch('months.json').then(function(r){return r.ok?r.json():null}).then(function(j){MONTHS=j&&j.sp||null;OCC=j&&j.o||null;PENTN=j&&j.n||0;PX=j&&j.px||{}}).catch(function(){})]).then(function(r){
-  PICS=r[4]&&r[4].pics||{};THUMBS=r[4]&&r[4].thumbs||{};
+  PICS=r[4]&&r[4].pics||{};THUMBS=r[4]&&r[4].thumbs||{};FEMPIC=r[4]&&r[4].female||{};
   RATES=r[3]&&Array.isArray(r[3].regions)&&r[3].sab?r[3]:null;
   SP=r[0];CH=r[1];TOTAL=SP.length;SATOTAL=SP.filter(function(sp){return !sp.x}).length;RNG=r[2]&&Array.isArray(r[2].regions)&&r[2].sab?r[2]:null;
   var rs=$('#rng-src');if(rs&&RNG)rs.textContent='Regional ranges: '+RNG.src+', read '+fmt(RNG.date)+'. A bird counts for a region when it is on at least 1 in every 10,000 atlas cards there, and never fewer than 3.';
