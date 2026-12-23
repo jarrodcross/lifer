@@ -162,8 +162,8 @@ a{color:var(--ink)}
     <button class="btn areabtn" type="button" data-guides id="h-guides" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></i><span><b>Bird guides</b><span class="muted small" id="h-guides-s"></span></span><span aria-hidden="true">›</span></button>
     <button class="btn areabtn" type="button" data-places id="h-places" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><span><b>Birding places</b><span class="muted small" id="h-places-s"></span></span><span aria-hidden="true">›</span></button>
     <button class="btn areabtn" type="button" data-mymap id="h-map" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4L3 6.5v13.5L9 17.5l6 2.5 6-2.5V4L15 6.5 9 4zM9 4v13.5M15 6.5V20"/></svg></i><span><b>Sightings map</b><span class="muted small" id="h-map-s"></span></span><span aria-hidden="true">›</span></button>
-    <button class="btn areabtn" type="button" data-tophoto id="h-photo" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i><span><b>To photograph</b><span class="muted small" id="h-photo-s"></span></span><span aria-hidden="true">›</span></button>
   </div>
+  <div hidden><button class="btn areabtn" type="button" data-tophoto id="h-photo" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i><span><b>To photograph</b><span class="muted small" id="h-photo-s"></span></span><span aria-hidden="true">›</span></button></div>
   <div id="h-tg-wrap" hidden><div class="sec-h"><h2 id="h-tg-t">Likeliest lifers</h2><a href="#birds">Checklist</a></div><ul class="card rows" id="h-tg"></ul><p class="sum" style="margin-top:8px">Birds not on your life list, ranked by the share of SABAP2 atlas lists that include them there.</p></div>
   <div class="year">
     <div class="year-h"><b id="y-n">–</b><span id="y-l">species this year</span></div>
@@ -173,7 +173,7 @@ a{color:var(--ink)}
   </div>
   <div class="trio">
     <div class="mini"><b id="s-thr">–</b><span id="s-thr-l">threatened species seen</span></div>
-    <div class="mini"><b id="s-photo">–</b><span id="s-photo-l">photographed</span><div class="bar"><i id="b-photo"></i></div></div>
+    <button class="mini minib" type="button" data-tophoto aria-label="Photographed. Open the list of birds still to photograph"><b id="s-photo">–</b><span id="s-photo-l">photographed</span><div class="bar"><i id="b-photo"></i></div><small>Still to photograph ›</small></button>
   </div>
   <div id="h-lifers-wrap" hidden><div class="sec-h"><h2 id="h-lifers-t">Latest lifers</h2><a href="#birds">Life list</a></div><div class="lifers" id="h-lifers"></div></div>
   <div><div class="sec-h"><h2>Recent sightings</h2><a href="#logbook">Logbook</a></div><ul class="card rows" id="h-latest"></ul></div>
@@ -553,7 +553,8 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 .htiles .areabtn>span[aria-hidden]{display:none}
 .htiles .areabtn>span:first-of-type{font-size:15px}
 .htiles .areabtn>span:first-of-type{display:grid;gap:2px;min-width:0;width:100%}.htiles .areabtn{min-width:0;overflow:hidden}.htiles .areabtn b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.htiles .areabtn .small{font-size:13px;line-height:1.35;min-height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.htiles .areabtn{position:relative}.htiles .areabtn.soon{cursor:default;opacity:1;order:9;grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;padding-right:118px}.htiles .areabtn.soon .small{min-height:0}.htiles .areabtn.soon .soonb{top:50%;transform:translateY(-50%)}.htiles .areabtn.soon .ti,.htiles .areabtn.soon>span:first-of-type{opacity:.55}.htiles .soonb{position:absolute;top:14px;right:12px;font:700 10.5px/1 var(--body);font-style:normal;letter-spacing:.03em;text-transform:uppercase;padding:5px 8px;border-radius:99px;background:color-mix(in srgb,var(--accent) 20%,var(--surface));color:var(--ink)}
+.htiles .areabtn{position:relative}.htiles .areabtn.soon{cursor:default;opacity:1;order:9}.htiles .areabtn.soon.strip{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;padding-right:118px}.htiles .areabtn.soon.strip .small{min-height:0}.htiles .areabtn.soon.strip .soonb{top:50%;transform:translateY(-50%)}
+.trio .mini{align-content:start}.minib{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}.minib small{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.htiles .areabtn.soon .ti,.htiles .areabtn.soon>span:first-of-type{opacity:.55}.htiles .soonb{position:absolute;top:14px;right:12px;font:700 10.5px/1 var(--body);font-style:normal;letter-spacing:.03em;text-transform:uppercase;padding:5px 8px;border-radius:99px;background:color-mix(in srgb,var(--accent) 20%,var(--surface));color:var(--ink)}
 .htiles .ti{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--olive-deep) 16%,var(--surface))}
 .htiles .ti svg{width:20px;height:20px;fill:none;stroke:var(--olive-deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #h-bk.navrow.new{background:var(--surface);color:var(--ink);padding:10px 14px;gap:10px;box-shadow:inset 4px 0 0 var(--accent)}
@@ -683,7 +684,7 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-23 20:50';
+var BUILD='2026-12-23 21:06';
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -1867,7 +1868,8 @@ var _rh3=renderHome;renderHome=function(){_rh3();goalDraw();photoDraw();mapRow()
 /* ---------- Birding places: a guide to sites, loaded from places.json when that file exists ---------- */
 var PLACES=null,placesP=null;
 function placesLoad(){return placesP||(placesP=fetch('places.json').then(function(r){return r.ok?r.json():null}).then(function(j){PLACES=j&&Array.isArray(j.places)&&j.places.length?j:null;if(PLACES)PLACES.places.forEach(function(p){['aka','of','reg','hab','town','sum','best','fac','acc','safe','cost','web','cover','credit','upd','body'].forEach(function(k){if(p[k]==null)p[k]=''});['key','rar','photos'].forEach(function(k){if(!p[k])p[k]=[]});p.star=!!p.star;if(!p.t)p.t=p.st!=='Listed'?'h':'o';p.c=p.c||'';p.par=p.par||'';if(p.lat===undefined)p.lat=null;if(p.lng===undefined)p.lng=null;if(!p.src)p.src=p.st==='Listed'?(PLACES.stubsrc||''):''});return PLACES},function(){return null}))}
-function placeRow(){var b=$('#h-places');if(!b)return;placesLoad().then(function(P){b.hidden=false;if(!P){b.classList.add('soon');b.disabled=true;b.setAttribute('aria-disabled','true');$('#h-places-s').textContent='Hotspots to explore across southern Africa';if(!b.querySelector('.soonb')){var sb=document.createElement('em');sb.className='soonb';sb.textContent='Coming soon';b.appendChild(sb)}return}b.classList.remove('soon');b.disabled=false;$('#h-places-s').textContent=plural(P.places.filter(function(p){return p.t==='h'}).length,'hotspot')+' to explore by region'})}
+function tilesFix(){var s=document.querySelector('.htiles .soon');if(!s)return;var n=[].filter.call(document.querySelectorAll('.htiles .areabtn'),function(b){return !b.hidden&&b!==s}).length;s.classList.toggle('strip',n%2===0)}
+function placeRow(){var b=$('#h-places');if(!b)return;placesLoad().then(function(P){b.hidden=false;if(!P){b.classList.add('soon');b.disabled=true;b.setAttribute('aria-disabled','true');$('#h-places-s').textContent='Hotspots to explore across southern Africa';if(!b.querySelector('.soonb')){var sb=document.createElement('em');sb.className='soonb';sb.textContent='Coming soon';b.appendChild(sb)}tilesFix();setTimeout(tilesFix,1500);return}b.classList.remove('soon');b.disabled=false;$('#h-places-s').textContent=plural(P.places.filter(function(p){return p.t==='h'}).length,'hotspot')+' to explore by region'})}
 function spByName(n){var k=norm(n),hit=null;SP.some(function(sp){if(sp._n===k||norm(sp.n.replace(/\s*\([^)]*\)/g,''))===k){hit=sp;return true}});return hit}
 function placeBirds(pl){return pentads().then(function(PJ){if(!PJ||pl.lat==null||pl.lng==null)return null;var r=Math.floor(-pl.lat*12),c=Math.floor(pl.lng*12),k=-1;for(var i=0;i<PJ.n;i++)if(PJ.R[i]===r&&PJ.C[i]===c){k=i;break}if(k<0)return {none:true};
   var com=[],reg=[],sca=[],cl={};SP.forEach(function(sp){if(!sp.sab||!PJ.sp[sp.sab])return;var cells=pentCells(PJ,sp.sab),c2=cells?(cells[k>>2]>>((k&3)*2))&3:0;if(!c2)return;cl[sp.id]=c2;(c2===3?com:c2===2?reg:sca).push(sp)});
