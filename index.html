@@ -347,9 +347,9 @@ button.navrow{width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
     <details id="bk-box"><summary>Back up, restore and import</summary><div class="in">
       <p class="small" id="bk-last" style="font-weight:600"></p>
       <p class="muted small">A backup holds everything: dated sightings, birds ticked under Details Unknown, area ticks, trips, your year target and photo links. Restoring adds to what is here and never deletes. Export my sightings is different: it is a spreadsheet of dated sightings only.</p>
-      <div class="btns"><button class="btn primary" id="bk-share" hidden>Save backup to my cloud</button><button class="btn primary" id="bk-dl" hidden>Download backup</button><button class="btn" id="bk-copy">Copy backup</button></div>
-      <p class="muted small" id="bk-share-n" hidden>Save backup to my cloud opens your phone's share menu. Pick Drive, OneDrive, or Save to Files for iCloud, and the backup is kept off this phone.</p>
-      <div class="fld"><label for="rs-file">Restore from a backup file</label><input id="rs-file" type="file" accept=".json,.txt,application/json,text/plain"></div>
+      <div class="btns"><button class="btn primary" id="bk-dl" hidden>Download backup</button><button class="btn" id="bk-copy">Copy backup</button></div>
+      <details class="guide" id="bk-guide"><summary>How to back up, step by step</summary><div id="bk-guide-b"></div></details>
+      <div class="fld"><label for="rs-file">Restore from a backup file</label><input id="rs-file" type="file"></div>
       <div class="fld"><label for="im-file">Import sightings from a CSV file (eBird, BirdLasser or a LIFER export)</label><input id="im-file" type="file" accept=".csv,text/csv,text/plain"></div>
       <p class="err" id="io-err" hidden></p>
     </div></details>
@@ -397,8 +397,8 @@ button.navrow{width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
       <ul class="how">
         <li>On the web version your records live on that device, in that browser. Clearing the browser's data, or switching phone, loses them unless you have a backup. The copy inside Claude keeps its own separate records in your Claude account.</li>
         <li>Use Back up, restore and import above to make a backup, and keep it somewhere safe. The app reminds you when a backup is due.</li>
-        <li>After a backup, a green Backed up tick shows with the time and how many birds and sightings the file holds. LIFER can confirm it made and handed over the file. It cannot see inside your cloud, so open Drive or OneDrive once to check the file is there.</li>
-        <li>On a phone, Save backup to my cloud sends the file straight to Google Drive, OneDrive or iCloud through the share menu. On a Windows laptop, download the backup and save it in your OneDrive folder.</li>
+        <li>After a backup, a green Backed up tick shows with the time and how many birds and sightings the file holds. LIFER can confirm the file was made. It cannot see inside your cloud, so after uploading, open Drive or OneDrive once to check the file is there.</li>
+        <li>The backup screen has a step-by-step guide for putting the file in OneDrive, Google Drive or iCloud.</li>
         <li>To move to a new phone, download a backup on the old one and restore it on the new one. Restoring adds records and never deletes.</li>
       </ul>
     </div></details>
@@ -482,6 +482,7 @@ details.rarebox{background:var(--surface);border:2px solid var(--ink);padding:0 
 details.rarebox summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;list-style:none}details.rarebox summary::-webkit-details-marker{display:none}
 details.rarebox summary::after{content:'';flex:none;width:9px;height:9px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);margin:0 4px 4px 2px;transition:transform .2s}details.rarebox[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
 .rq{display:grid;gap:1px;margin-right:auto}details.rarebox summary .rarw{white-space:nowrap;flex:none}.rq strong{font-size:16px;font-weight:800}.rq small{font-size:12.5px;font-weight:500;color:var(--muted)}
+details.guide{background:var(--bg);border-radius:14px;padding:0 14px}details.guide>summary{padding:13px 0;font-weight:700;cursor:pointer;font-size:14.5px}details.guide>div{display:grid;gap:8px;padding-bottom:14px}
 details.more .in{display:grid;gap:12px;padding-bottom:14px}
 details.more .fld input,details.more .fld select,details.more .fld textarea{background:var(--surface)}
 .err{color:var(--warn);font-size:14px;font-weight:600;margin:0}
@@ -563,7 +564,7 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-23 10:01';
+var BUILD='2026-12-23 10:21';
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
     if(sessionStorage.getItem('sabirds.updno')===m[1])return;var b=document.createElement('div');b.id='upd';b.setAttribute('role','status');
@@ -697,7 +698,7 @@ function periodStats(p){
 // changes made since the last backup, and when that backup was: used to remind people whose records live only in this browser
 var since=+lsGet('sabirds.since',0)||0,lastBk=+lsGet('sabirds.lastbk',0)||0;
 function bump(n){since+=n;lsSet('sabirds.since',since)}
-function markBackup(){lastBk=Date.now();since=0;lsSet('sabirds.lastbk',lastBk);lsSet('sabirds.since',0);if(D)lsSet('sabirds.bkinfo',{t:lastBk,b:D.life.size,s:D.all.length,u:(D.ticks.get(PRIOR)||new Set()).size});renderBk()}
+function markBackup(how){lastBk=Date.now();since=0;lsSet('sabirds.lastbk',lastBk);lsSet('sabirds.since',0);if(D)lsSet('sabirds.bkinfo',{t:lastBk,b:D.life.size,s:D.all.length,u:(D.ticks.get(PRIOR)||new Set()).size,how:how||''});renderBk()}
 function renderBk(){
   var el=$('#h-bk'),last=$('#bk-last');if(!el||!last)return;
   var has=!!(D&&(D.all.length||D.life.size)),old=lastBk?Date.now()-lastBk>7*864e5:since>=5;
@@ -1894,13 +1895,16 @@ function tripReport(tid){
 
 /* ---------- backup, restore, import ---------- */
 function bulk(ops){if(!ops.length)return;outbox=outbox.concat(ops);lsSet('sabirds.outbox',outbox);bump(ops.length);derive();render();flush()}
-// A backup as a file for the phone's share menu. Some phones refuse .json there, so fall back to a .txt with the same contents (Restore reads either).
-function bkFile(){if(!navigator.share||!navigator.canShare||typeof File!=='function')return null;var txt=D?JSON.stringify(backupObj()):'{}',nm='LIFER-backup-'+today();
-  // plain text first: it is the file type phones accept most widely in the share menu
-  try{var b=new File([txt],nm+'.txt',{type:'text/plain'});if(navigator.canShare({files:[b]}))return b;var a=new File([txt],nm+'.json',{type:'application/json'});if(navigator.canShare({files:[a]}))return a}catch(e){}return null}
-function shareInit(){var ok=false;try{ok=!!(navigator.share&&navigator.canShare&&(navigator.canShare({files:[new File(['{}'],'a.json',{type:'application/json'})]})||navigator.canShare({files:[new File(['{}'],'a.txt',{type:'text/plain'})]})))}catch(e){}
-  var b=document.getElementById('bk-share'),n=document.getElementById('bk-share-n');if(b){b.hidden=!ok;if(n)n.hidden=!ok;if(ok){var d=document.getElementById('bk-dl');if(d)d.classList.remove('primary')}}}
-document.addEventListener('DOMContentLoaded',shareInit);
+// Step-by-step backup guide, worded for the device in use
+function bkGuide(){var b=document.getElementById('bk-guide-b');if(!b)return;var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+  function ol(a){return '<ol style="margin:0;padding-left:22px;line-height:1.5">'+a.map(function(x){return '<li style="margin:5px 0">'+x+'</li>'}).join('')+'</ol>'}
+  var one=['Tap <b>Download backup</b> above. A file named LIFER backup with today\u2019s date is saved '+(ios?'to the Downloads folder in the Files app':and?'to your phone\u2019s Downloads folder':'to your Downloads folder')+'.','A green <b>Backed up</b> tick appears here with the time and how many birds the file holds.'],
+   cloud=ios?['<b>iCloud:</b> open the Files app, go to Downloads, press and hold the LIFER backup file, tap Move, and choose a folder in iCloud Drive.','<b>Google Drive or OneDrive:</b> open that app, tap +, then Upload, then Browse, and pick the LIFER backup from Downloads.']
+    :and?['<b>OneDrive:</b> open the OneDrive app and go to the folder you want. Tap +, then Upload, and pick the LIFER backup from Downloads.','<b>Google Drive:</b> open the Drive app, tap + (New), then Upload, and pick the LIFER backup from Downloads.','Open the folder afterwards and check the file is there.']
+    :['<b>Windows:</b> move the file from Downloads into your OneDrive folder in File Explorer. It uploads by itself.','<b>Mac:</b> move it into iCloud Drive in Finder, or into your Google Drive or OneDrive folder if you use those.','Or sign in to your cloud in the browser and upload the file there.'],
+   back=['Get the backup file onto the device first: download it from your cloud app if it is not already there.','Under <b>Restore from a backup file</b> below, tap Choose File and pick the LIFER backup.'+(and?' If you do not see it, tap the \u2630 menu in the picker and choose Downloads.':''),'LIFER shows what the file holds, including how many birds are under Details Unknown. Tap Restore. Nothing already here is deleted.'];
+  b.innerHTML='<p class="small" style="margin:0"><b>1. Make the backup file</b></p>'+ol(one)+'<p class="small" style="margin:6px 0 0"><b>2. Put it in your cloud, so it survives a lost phone</b></p>'+ol(cloud)+'<p class="small" style="margin:6px 0 0"><b>3. To get your records back</b></p>'+ol(back)+'<p class="muted small" style="margin:6px 0 0">Do steps 1 and 2 whenever the app reminds you, and before changing phones.</p>'}
+document.addEventListener('DOMContentLoaded',bkGuide);
 function ioErr(m){var e=$('#io-err');if(e){e.textContent=m||'';e.hidden=!m}}
 function backupObj(){
   var ticks={};D.ticks.forEach(function(set,p){var a=Array.from(set);if(a.length)ticks[p]=a});
@@ -1911,7 +1915,7 @@ function backupObj(){
 }
 function restoreFrom(text){
   var o;try{o=JSON.parse(text)}catch(e){o=null}
-  if(!o||o.app!=='LIFER'||!Array.isArray(o.sightings)){ioErr('That file is not a LIFER backup. Choose the .json file made by Download backup.');return}
+  if(!o||o.app!=='LIFER'||!Array.isArray(o.sightings)){ioErr('That file is not a LIFER backup. Choose a file named LIFER backup, ending in .json or .txt.');return}
   var ops=[],ns=0,nk=0,str=function(x){return String(x==null?'':x)};
   if(o.yearTarget&&+o.yearTarget.n>0&&+o.yearTarget.y>2000)lsSet('sabirds.ytarget',{y:+o.yearTarget.y,n:Math.round(+o.yearTarget.n)});
   if(Array.isArray(o.savedFilters)&&o.savedFilters.length)lsSet('sabirds.saved',o.savedFilters.filter(function(x){return x&&typeof x.n==='string'&&x.f&&typeof x.f==='object'}).slice(0,12));
@@ -2116,10 +2120,6 @@ document.addEventListener('click',function(e){
   else if(e.target.id==='qk-start')startQuick();
   else if(e.target.id==='im-go'){var io=ui.imp||[];ui.imp=null;closeSheet();bulk(io);toast('Imported '+plural(io.length,'sighting'))}
   else if(e.target.id==='bk-copy'){if(D){copyText(JSON.stringify(backupObj()),'Backup copied. Paste it into a note or file to keep it.');markBackup()}}
-  else if(e.target.id==='bk-share'){if(!D)return;var bf=bkFile();if(!bf){toast('Sharing is not available here. Use Download backup instead.');return}
-    navigator.share({files:[bf]}).then(function(){markBackup();toast('Backup handed to the app you chose. Open that app to check the file is there.')},function(er){if(er&&er.name==='AbortError')return;
-      // the phone refused the share: fall back to a normal download so the backup is still made, and say why
-      var why=er&&er.name?' ('+er.name+')':'';if(canSave())saveFile('LIFER backup '+today()+'.json',JSON.stringify(backupObj()),'application/json',function(){markBackup();toast('Your phone would not share the file'+why+', so the backup was downloaded instead. Find it in Downloads and move it to your cloud.')},'The backup could not be shared or saved'+why+'. Use Copy backup instead.');else toast('The backup could not be shared'+why+'. Use Copy backup instead.')})}
   else if(e.target.id==='bk-dl'){
     if(!canSave()||!D)return;
     saveFile('LIFER backup '+today()+'.json',JSON.stringify(backupObj()),'application/json',function(){markBackup();toast('Backup saved. Keep the file somewhere outside this browser.')},'The file could not be saved here. Use Copy backup instead.');
