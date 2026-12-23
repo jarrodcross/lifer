@@ -28,6 +28,10 @@ a{color:var(--ink)}
 
 <style>
 /* loading screen: the launch artwork, shown until the bird list has loaded */
+#splash .spver{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));text-align:center;font:500 11px/1.2 system-ui,sans-serif;color:rgba(255,255,255,.55);z-index:3;letter-spacing:.02em}
+.nolegal .appfoot,.nolegal [data-legal]{display:none!important}
+.appfoot{margin:26px 0 6px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-size:.78rem;line-height:1.6;color:var(--muted)}
+.appfoot button{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 #splash{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:#262d08;transition:opacity .45s ease,visibility .45s}
 #splash img{flex:none;display:block;width:min(100vw,56.25vh);height:auto;aspect-ratio:720/1280;
   -webkit-mask-image:linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent),linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;
@@ -53,7 +57,7 @@ a{color:var(--ink)}
   @keyframes swdot{0%,100%{opacity:.35;transform:scale(.8)}40%{opacity:1;transform:scale(1.1)}}
 }
 </style>
-<div id="splash" role="status" aria-label="LIFER is loading"><img src="splash.jpg" alt="Lifer. Southern African Birding. Your next lifer awaits." width="720" height="1280"><div class="sw" aria-hidden="true"><img src="splash-bird.jpg" alt="" width="900" height="900" loading="lazy"><div class="st"><b>Lifer</b><span>Southern African Birding</span><i><u></u><u></u><u></u></i><em>Your next lifer awaits.</em><small>Discover &nbsp;•&nbsp; Explore &nbsp;•&nbsp; Record</small></div></div></div>
+<div id="splash" role="status" aria-label="LIFER is loading"><span class="spver" data-ver aria-hidden="true"></span><img src="splash.jpg" alt="Lifer. Southern African Birding. Your next lifer awaits." width="720" height="1280"><div class="sw" aria-hidden="true"><img src="splash-bird.jpg" alt="" width="900" height="900" loading="lazy"><div class="st"><b>Lifer</b><span>Southern African Birding</span><i><u></u><u></u><u></u></i><em>Your next lifer awaits.</em><small>Discover &nbsp;•&nbsp; Explore &nbsp;•&nbsp; Record</small></div></div></div>
 
 <style>
 .app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:112px}
@@ -171,6 +175,7 @@ a{color:var(--ink)}
   </div>
   <div id="h-lifers-wrap" hidden><div class="sec-h"><h2 id="h-lifers-t">Latest lifers</h2><a href="#birds">Life list</a></div><div class="lifers" id="h-lifers"></div></div>
   <div><div class="sec-h"><h2>Recent sightings</h2><a href="#logbook">Logbook</a></div><ul class="card rows" id="h-latest"></ul></div>
+  <div class="appfoot"><span>LIFER. Southern African Birding</span><br><span data-ver></span> · &copy; <span data-yr>2026</span> lifer.africa<br><button type="button" data-legal>About, terms and privacy</button></div>
 </section>
 
 <style>
@@ -447,8 +452,10 @@ button.navrow{width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
     </div></details>
   </div>
   <p class="sum">Species list: BirdLife South Africa Checklist 2026, v16.1 (884 species), plus 94 species of Namibia, Botswana, Zimbabwe and Mozambique taken from SABAP2 records. Report vagrants to rarities@birdlife.org.za</p>
+  <div class="btns" style="margin:14px 0 4px"><button class="btn" type="button" data-legal>About, terms of use and privacy</button></div>
   <p class="sum" id="ver"></p>
   <p class="sum" id="rng-src"></p>
+  <div class="appfoot"><span>LIFER. Southern African Birding</span><br><span data-ver></span> · &copy; <span data-yr>2026</span> lifer.africa<br><button type="button" data-legal>About, terms and privacy</button></div>
 </section>
 
 <section id="v-updates" class="view" hidden>
@@ -658,7 +665,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-23 17:14';
+var BUILD='2026-12-23 18:24';
+var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
     if(sessionStorage.getItem('sabirds.updno')===m[1])return;var b=document.createElement('div');b.id='upd';b.setAttribute('role','status');
@@ -686,7 +694,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ins
 window.addEventListener('appinstalled',function(){lsSet('sabirds.inst','1');var b=document.getElementById('inst');if(b)b.remove();instEvt=null});
 setTimeout(instOffer,9000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-lastUpd>120000){lastUpd=Date.now();checkUpdate()}});
-document.addEventListener('DOMContentLoaded',function(){var v=document.getElementById('ver');if(v)v.textContent='App version: '+BUILD});
+document.addEventListener('DOMContentLoaded',function(){var v=document.getElementById('ver');if(v)v.textContent='App version: '+verText();[].forEach.call(document.querySelectorAll('[data-ver]'),function(n){n.textContent='Version '+VER})});
 // Outside Claude, make the site installable ("Install app" / "Add to Home screen") and usable offline.
 if(SOLO){try{var mf=document.createElement('link');mf.rel='manifest';mf.href='manifest.webmanifest';document.head.appendChild(mf);
   var ai=document.createElement('link');ai.rel='apple-touch-icon';ai.href='icon-192.png';document.head.appendChild(ai);
@@ -1325,6 +1333,23 @@ function openSheet(kind,arg,title,html,keep){
 }
 function closeSheet(){sheetKind='';sheetArg=null;$('#sheet').hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 function fact(k,v){return v?'<dt>'+k+'</dt><dd>'+v+'</dd>':''}
+// A bird's own sightings: newest first, five at a time, with year and order choices once there are many.
+var SS={id:0,yr:'',ord:'new',n:5};
+function spSights(id){
+  if(SS.id!==id)SS={id:id,yr:'',ord:'new',n:5};
+  var all=(D.recs.get(id)||[]).slice().sort(function(x,y){return x.d<y.d?-1:x.d>y.d?1:0}),yrs={},ys=[];
+  all.forEach(function(x){var y=String(x.d||'').slice(0,4);if(!yrs[y]){yrs[y]=0;ys.push(y)}yrs[y]++});ys.sort().reverse();
+  if(SS.yr&&!yrs[SS.yr])SS.yr='';
+  var L=all.filter(function(x){return !SS.yr||String(x.d||'').slice(0,4)===SS.yr});if(SS.ord==='new')L.reverse();
+  var many=all.length>5,h='<p class="lab" style="margin:12px 0 4px">'+(all.length>1?'Your '+all.length+' sightings':'Your sighting')+' · tap one to edit it</p>';
+  if(many)h+='<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 6px">'+(ys.length>1?'<select id="ss-yr" aria-label="Year" style="width:auto;min-width:0;padding:8px 10px"><option value="">All years</option>'+ys.map(function(y){return '<option value="'+y+'"'+(SS.yr===y?' selected':'')+'>'+y+' ('+yrs[y]+')</option>'}).join('')+'</select>':'')+
+    '<div class="chips" style="gap:6px"><button class="chip alt" type="button" data-ssord="new" aria-pressed="'+(SS.ord==='new')+'">Newest first</button><button class="chip alt" type="button" data-ssord="old" aria-pressed="'+(SS.ord==='old')+'">Oldest first</button></div></div>';
+  h+='<ul class="rows">'+L.slice(0,SS.n).map(function(x){return sightRow(x,true,true)}).join('')+'</ul>';
+  if(L.length>SS.n)h+='<div class="btns"><button class="btn" type="button" data-ssmore>Show '+Math.min(20,L.length-SS.n)+' more</button><span class="muted small">Showing '+SS.n+' of '+L.length+'</span></div>';
+  return h}
+function spSightsDraw(){var b=$('#sp-sights');if(b)b.innerHTML=spSights(SS.id)}
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-ssord],[data-ssmore]'):null;if(!t)return;if(t.dataset.ssord){SS.ord=t.dataset.ssord;SS.n=5}else SS.n+=20;spSightsDraw()});
+document.addEventListener('change',function(e){if(e.target&&e.target.id==='ss-yr'){SS.yr=e.target.value;SS.n=5;spSightsDraw()}});
 function openSpecies(id,keep){
   var sp=byId.get(+id);if(!sp)return;
   if(keep&&document.activeElement&&document.activeElement.id==='sp-link')return; // never rebuild a field being typed in
@@ -1344,10 +1369,10 @@ function openSpecies(id,keep){
        '<dl class="facts">'+fact('Sightings',a.length?String(a.length):'None with a date')+fact('First seen',l.first?fmt(l.first):'')+fact('Last seen',l.last&&l.last!==l.first?fmt(l.last):'')+fact('Trips',esc(trs.join(', ')))+fact('Places',esc(plc.slice(0,4).join(', ')+(plc.length>4?' and '+(plc.length-4)+' more':'')))+'</dl>'
        :'<p class="muted" style="margin:0">You have not recorded this bird yet.</p>')+
      (a.some(hasPin)?'<div class="btns"><button class="btn primary" type="button" data-map="sp:'+sp.id+'">Show my '+plural(a.filter(hasPin).length,'pin')+' for this bird on a map</button></div>':a.length?'<p class="muted small" style="margin:8px 0 0">None of these sightings has a map pin yet. Add one under More details when you log or edit a sighting, and a map button appears here.</p>':'')+
-     (a.length?'<ul class="rows">'+a.map(function(s){return sightRow(s,true,true)}).join('')+'</ul>':'')+
-     (histOn?'<div class="hist"><strong>Details Unknown</strong><span class="muted small">Ticked as seen before '+FIRST+', with no date, place or trip. Add what you remember:</span>'+
+     (a.length?'<div id="sp-sights">'+spSights(sp.id)+'</div>':'')+
+     (histOn?(a.length?'<details class="plsec" id="sp-hist" style="margin-top:10px"'+(keep&&$('#sp-hist')&&$('#sp-hist').open?' open':'')+'><summary><span>Earlier tick, details unknown</span></summary><div class="plbody"><p class="muted small" style="margin:0 0 8px">This is separate from the dated '+(a.length>1?'sightings':'sighting')+' above. To change a dated sighting, tap Edit next to it. The choices below belong only to the undated tick from before '+FIRST+'.</p>':'')+'<div class="hist"><strong>Details Unknown</strong><span class="muted small">Ticked as seen before '+FIRST+', with no date, place or trip. Add what you remember:</span>'+
        '<div class="seg" style="background:var(--surface)">'+[['','Not sure'],['s','Seen'],['h','Heard only']].map(function(o){return '<button type="button" data-hh="'+o[0]+'" data-id="'+sp.id+'" aria-pressed="'+((hx.how||'')===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>'+
-       '<div class="seg" style="background:var(--surface)">'+[[0,'No photo'],[1,'Record shot'],[2,'Good'],[3,'Excellent']].map(function(o){return '<button type="button" data-hp="'+o[0]+'" data-id="'+sp.id+'" aria-pressed="'+((+hx.pq||0)===o[0])+'">'+o[1]+'</button>'}).join('')+'</div></div>':'')+
+       '<div class="seg" style="background:var(--surface)">'+[[0,'No photo'],[1,'Record shot'],[2,'Good'],[3,'Excellent']].map(function(o){return '<button type="button" data-hp="'+o[0]+'" data-id="'+sp.id+'" aria-pressed="'+((+hx.pq||0)===o[0])+'">'+o[1]+'</button>'}).join('')+'</div></div>'+(a.length?'</div></details>':''):'')+
      '<span class="lab">Seen in (tap to tick a period without logging a sighting)</span><div class="chips" style="flex-wrap:wrap">'+
      D.periods.slice().reverse().map(function(p){var r=D.per.get(p).get(sp.id),on=D.seen.get(p).has(sp.id);return '<button class="chip alt" type="button" data-tick="'+sp.id+'" data-p="'+esc(p)+'" aria-pressed="'+on+'">'+esc(pn(p))+(r?' · '+r.n:'')+'</button>'}).join('')+'</div>'+
      (l?'<span class="lab">Counts for these areas (tap to add it to an area list, no details needed)</span><div class="chips" style="flex-wrap:wrap">'+
@@ -1403,6 +1428,49 @@ function openForm(sid,spId){
   openSheet('form',null,s?'Edit sighting':'Log a sighting',h);saveLabel();pinLink();
   if(!sp)$('#f-bird').focus();
 }
+// About, terms of use, privacy, sources and copyright. Plain-language drafts; LEGAL holds the details that may change.
+var LEGAL={pub:false,owner:'the owner of lifer.africa',mail:'hello@lifer.africa',date:'23 December 2026'};
+var LEGALON=!SOLO||LEGAL.pub;if(!LEGALON)document.documentElement.classList.add('nolegal');
+function openLegal(){if(!LEGALON)return;
+  function P(t){return '<p style="margin:0 0 8px">'+t+'</p>'}
+  function H(t){return '<p style="margin:12px 0 2px"><b>'+t+'</b></p>'}
+  function dd(h,b,open){return '<details class="plsec"'+(open?' open':'')+'><summary><span>'+h+'</span></summary><div class="plbody" style="font-size:.92rem;line-height:1.55">'+b+'</div></details>'}
+  var M='<a href="mailto:'+LEGAL.mail+'">'+LEGAL.mail+'</a>';
+  var about=P('LIFER is a personal birding logbook for southern Africa: a place to keep your life list, your sightings and your photo records.')+
+    P('It is an independent project. It is not affiliated with, or endorsed by, BirdLife South Africa, Roberts Bird Guide, SABAP2, eBird, the Cornell Lab of Ornithology, GBIF, Wikipedia, OpenStreetMap, Google or any other organisation named in it.')+
+    P('Questions, corrections and requests: '+M+'.');
+  var terms=P('These terms apply from '+LEGAL.date+'. By using LIFER you agree to them. If you do not agree, please do not use the app.')+
+    H('1. The app')+P('LIFER is offered free of charge by '+LEGAL.owner+'. It is provided as it is. It may change, be interrupted or be withdrawn at any time, without notice.')+
+    H('2. Accuracy')+P('Bird information, maps, rarity ratings, recent records and place notes are a general guide. They may be incomplete, out of date or wrong. Confirm identifications with a field guide and check records against the original source. Nothing in the app is professional advice.')+
+    H('3. Your records and backups')+P('Your records are stored in your own browser. You are responsible for keeping backups. We cannot recover records that are lost when browser data is cleared, the app is removed, or a device is lost or replaced.')+
+    H('4. Birding responsibly and safely')+P('You are responsible for your own safety and conduct in the field. Access, opening hours, fees, road conditions and security change, so check before you travel. Do not enter private land without permission. Follow reserve rules and the law. Keep your distance from nests, roosts and sensitive species, and do not disturb birds to see or photograph them. You visit any place at your own risk.')+
+    H('5. Other services and links')+P('The app shows information from, and links to, services run by other people, such as map, bird record and encyclopedia services, and other birding apps. Those services have their own terms and privacy policies, and we are not responsible for them. If you enter your own eBird key, your use of eBird is under eBird\u2019s terms.')+
+    H('6. Guides and places')+P('Where bird guides, businesses or places are listed, the listing is information only. It is not a recommendation, endorsement or guarantee. Any arrangement you make with a guide or a venue is between you and them.')+
+    H('7. Feedback and contributions')+P('Anyone may suggest a correction or addition. Suggestions are reviewed by a moderator and appear in the app only once approved. We may edit, shorten or decline any suggestion.')+P('When you send a suggestion, rating or other content, you confirm that it is your own work or that you may share it, that it is not copied from a book, website or app, and that you allow us to use, edit and publish it in the app without payment. Do not send anything that is unlawful, that infringes someone else\u2019s rights, or that gives the location of a sensitive breeding site.')+
+    H('8. Ownership')+P('The LIFER name, design, code, text and bird illustrations belong to '+LEGAL.owner+' and may not be copied, reused or sold without written permission. Information from other sources belongs to those sources. See Sources and credits.')+
+    H('9. Liability')+P('To the fullest extent the law allows, '+LEGAL.owner+' is not liable for any loss, damage, injury or cost that results from using the app or relying on what it shows, including lost records. Nothing in these terms takes away a right that the law says cannot be excluded, including rights under the Consumer Protection Act where it applies.')+
+    H('10. Changes and law')+P('These terms may be updated. The date above shows the current version, and continuing to use the app means you accept it. South African law applies.');
+  var priv=P('This policy applies from '+LEGAL.date+'. It explains what happens to information when you use LIFER, in line with South Africa\u2019s Protection of Personal Information Act (POPIA).')+
+    H('Who is responsible')+P(LEGAL.owner.charAt(0).toUpperCase()+LEGAL.owner.slice(1)+'. Contact: '+M+'.')+
+    H('What we collect')+P('Through the app: nothing. LIFER has no accounts, no sign-in, no advertising and no visitor tracking or analytics. We cannot see your life list, your sightings or your locations.')+
+    H('What is stored on your device')+P(SOLO?'Your sightings, trips, photo links, notes, map pins, settings and, if you enter one, your eBird key are stored in this browser on this device. They stay there until you delete them, clear the browser\u2019s data for this site, or remove the app.':'In this copy of the app, your records are saved privately to your Claude account.')+
+    H('Location')+P('Your location is used only when you tap a button that asks for it. It is used to fill in a map pin or centre a map, and is saved only in the sighting on your device.')+
+    H('What leaves your device')+P('To show maps and bird information, your browser fetches data directly from other services. As with any website, each one receives your internet (IP) address and the item requested, and handles it under its own privacy policy:')+
+     '<ul style="margin:0 0 8px;padding-left:20px"><li>GitHub Pages hosts the app and keeps standard visit logs.</li><li>OpenStreetMap supplies map pictures, so it sees which area of the map you view.</li><li>GBIF supplies recent records for the bird you open.</li><li>eBird supplies rare bird reports for the region you choose, using your own key, if you have entered one.</li><li>Wikipedia supplies background text for the bird you open.</li><li>Google Fonts, cdnjs and jsDelivr supply the lettering and the map software.</li><li>Google Maps or another birding app opens only when you tap a link to it.</li></ul>'+
+    P('We do not sell or share personal information, and we do not send your records to any of these services.')+
+    H('If you contact us')+P('If you email us or send feedback, we receive your email address and whatever you write. We use it only to reply and to improve the app, keep it only as long as needed for that, and do not pass it on.')+
+    H('Backups and sharing')+P('Backup files and shared pictures are created on your device. Where they go is your choice.')+
+    H('Children')+P('The app is suitable for all ages and does not knowingly collect personal information from anyone, including children.')+
+    H('Your rights')+P('You can delete everything the app holds by clearing this site\u2019s data in your browser or uninstalling the app. For anything you have emailed us, you may ask to see it, correct it or have it deleted by writing to '+M+'. You may also complain to the Information Regulator of South Africa.')+
+    H('Changes')+P('If the app starts collecting information, for example through accounts, online backup or public contributions, this policy will be updated before that happens.');
+  var src=P('LIFER draws on these sources. Each remains the property of its owner and is used under its own terms.')+
+    '<ul style="margin:0 0 8px;padding-left:20px"><li><b>Species list:</b> BirdLife South Africa Checklist of Birds, 2026 (v16.1), with additional species of Namibia, Botswana, Zimbabwe and Mozambique from SABAP2 records.</li><li><b>Where birds occur:</b> Southern African Bird Atlas Project 2 (SABAP2), FitzPatrick Institute of African Ornithology, University of Cape Town.</li><li><b>Recent records:</b> GBIF, the Global Biodiversity Information Facility, and eBird, Cornell Lab of Ornithology.</li><li><b>Bird descriptions:</b> based on Wikipedia articles, used under the Creative Commons Attribution-ShareAlike 4.0 licence. Text adapted from Wikipedia stays available under that licence.</li>'+(typeof PLACES!=='undefined'&&PLACES?'<li><b>Birding places:</b> compiled from publicly available sources, including reserve, park and tourism websites, birding organisations and published site guides, together with bird atlas data and local knowledge. Each place page lists the sources used for that place under \u201cWhere this information comes from\u201d, and says when a write-up is still a draft that has not been checked.</li>':'')+'<li><b>Maps:</b> \u00a9 OpenStreetMap contributors, under the Open Database Licence. Drawn with Leaflet.</li><li><b>Lettering:</b> Gabarito and Figtree, under the SIL Open Font Licence.</li><li><b>Illustrations:</b> original artwork made for LIFER.</li><li><b>Links to other guides and apps</b> (Roberts, Merlin, BirdNET, Xeno-canto, eBird, Google Maps) are for your convenience. Their names and marks belong to their owners.</li></ul>'+
+    P('If you believe something in the app uses your work incorrectly, write to '+M+' and it will be corrected or removed.');
+  var copy=P('\u00a9 '+new Date().getFullYear()+' lifer.africa. All rights reserved.')+P('The LIFER name, design, code, text and bird illustrations may not be copied, reused or sold without written permission. Bird names, records, maps and descriptions from the sources listed belong to those sources.');
+  openSheet('legal',null,'About LIFER','<div class="form"><p class="muted small" style="margin:0 0 10px">Version '+esc(VER)+' \u00b7 Terms and privacy policy dated '+LEGAL.date+'</p>'+
+    dd('About',about,true)+dd('Terms of use',terms)+dd('Privacy policy',priv)+dd('Sources and credits',src)+dd('Copyright',copy)+'</div>')}
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-legal]'):null;if(t){e.preventDefault();openLegal()}});
+document.addEventListener('DOMContentLoaded',function(){[].forEach.call(document.querySelectorAll('[data-yr]'),function(n){n.textContent=new Date().getFullYear()})});
 // Choose a pin on a map inside the app: the marker stays in the middle and the map moves under it.
 function pinPick(){
   if($('.pinpick'))return;var inp=$('#f-pin');if(!inp)return;
@@ -1955,7 +2023,7 @@ function openSettings(){function row(h,n,b){return '<div style="padding:14px 0;b
     row('Year target',t?'Your target for '+CY+' is '+t+' species.':'No target set for '+CY+'.','<button class="btn" type="button" id="set-goal">'+(t?'Change target':'Set a target')+'</button>')+
     row('Rare bird reports',k?'Your eBird key is saved on this device.':'Needs a free eBird key, entered once.','<button class="btn" type="button" data-rare>'+(k?'Open rare birds':'Add eBird key')+'</button>')+
     row('Backup','Save or restore your records.','<a class="btn" href="#about" id="set-bk">Open backup</a>')+
-    '<p class="muted small" style="margin:14px 0 0">Settings are saved on this device only.</p></div>');
+    row(LEGALON?'About and legal':'Version',LEGALON?'Version '+esc(VER):'',LEGALON?'<button class="btn" type="button" data-legal>About, terms and privacy</button>':'<span class="muted small">'+esc(VER)+'</span>')+'<p class="muted small" style="margin:14px 0 0">Settings are saved on this device only.</p></div>');
   $('#set-prov').addEventListener('change',function(){SET.prov=this.value;lsSet('sabirds.set',SET);toast('Home province saved')});
   $('#set-goal').addEventListener('click',function(){openGoal()});$('#set-bk').addEventListener('click',function(){closeSheet()})}
 document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-settings],[data-set]'):null;if(!t)return;
