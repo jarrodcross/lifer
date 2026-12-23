@@ -548,6 +548,49 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 .conf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 1.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
 </style>
+<style id="wide">
+/* ---------- Laptop and desktop layout (the phone layout is untouched below 1000px) ---------- */
+@media (min-width:1000px){
+  .app{max-width:1320px;padding:0 28px 40px;display:grid;grid-template-columns:232px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:36px;align-items:start}
+  .top{grid-column:1/-1;padding:14px 4px;margin-bottom:22px}
+  .mark{width:46px;height:46px}.top h1{font-size:18px}.top h1 small{font-size:12.5px}
+  .ibtn{font-size:14.5px;padding:9px 18px}
+  main{grid-column:2;grid-row:2;min-width:0}
+  /* the tab bar becomes a side menu */
+  .tabs{grid-column:1;grid-row:2;position:sticky;top:98px;left:auto;bottom:auto;transform:none;width:auto;display:flex;flex-direction:column;align-items:stretch;gap:4px;background:none;box-shadow:none;border-radius:0}
+  .tabs a{display:flex;align-items:center;justify-items:start;gap:14px;padding:13px 16px;border-radius:14px;font-size:16px;font-weight:600}
+  .tabs a:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+  .tabs a[aria-current="page"]{background:var(--surface);box-shadow:0 1px 0 var(--line)}
+  .tabs svg{width:22px;height:22px}
+  .logbtn{order:-1;justify-self:stretch;display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 14px;padding:14px 16px;border-radius:16px;background:var(--accent);color:var(--on-accent);font-size:0;box-shadow:0 8px 18px color-mix(in srgb,var(--accent) 30%,transparent)}
+  .logbtn::after{content:'Log a sighting';font:800 16px/1 var(--body)}
+  .logbtn i{width:auto;height:auto;margin:0;border:0;box-shadow:none;background:none;font-size:26px;line-height:.8}
+  .logbtn:hover{filter:brightness(1.05)}
+  /* pages */
+  .view{padding:0;gap:24px}
+  .view>.sec-t,.view>h2:first-child{font-size:30px}
+  #v-about,#v-updates,#v-logbook{max-width:780px}
+  .view{max-width:700px}
+  .lifers{flex-wrap:wrap;overflow:visible}.lifer{width:calc(33.333% - 7px)}
+  .trio{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* sheets open as a panel on the right */
+  #sheet{align-items:stretch;justify-content:flex-end}
+  #sheet .sheet-card{width:min(560px,46vw);max-height:none;height:100%;border-radius:0;box-shadow:-12px 0 40px rgba(0,0,0,.25);animation:panelin .22s ease-out}
+  @keyframes panelin{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+  #toast{bottom:32px}
+  #upd,#inst{bottom:28px;left:auto;right:28px;transform:none;animation:none}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+}
+@media (min-width:1180px){
+  .view{max-width:none}
+  #v-home,#v-stats{display:block;columns:2;column-gap:28px}
+  #v-home>*,#v-stats>*{break-inside:avoid;margin:0 0 24px;width:100%}
+  #v-home>[hidden],#v-stats>[hidden]{display:none}
+  #v-home>.fbar,#v-stats>.fbar,#v-home>.navrow.new{column-span:all}
+  #b-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+}
+@media (min-width:1000px) and (prefers-reduced-motion:reduce){#sheet .sheet-card{animation:none}}
+</style>
 <div class="sheet" id="sheet" hidden><div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
   <div class="sheet-h"><h2 id="sheet-title"></h2><button class="x" id="sheet-x" type="button" aria-label="Close">×</button></div>
   <div id="sheet-body"></div>
@@ -564,7 +607,7 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-23 10:38';
+var BUILD='2026-12-23 10:48';
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
     if(sessionStorage.getItem('sabirds.updno')===m[1])return;var b=document.createElement('div');b.id='upd';b.setAttribute('role','status');
