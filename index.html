@@ -258,6 +258,14 @@ a.ftag{text-decoration:none}
 .qkbar small{color:var(--ink);opacity:.75}
 .cpbox{width:100%;min-height:240px;font:12px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:8px}
 .fld input[type=file]{padding:10px;font-size:14px}
+.pinpick{position:fixed;inset:0;z-index:400;background:var(--bg);display:flex;flex-direction:column}
+.pinpick .pp-top{display:flex;align-items:center;gap:10px;padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top))}
+.pinpick .pp-top b{flex:1;font-size:1.05rem}
+.pinpick .pp-map{flex:1;position:relative;min-height:0}
+.pinpick #ppmap{position:absolute;inset:0;z-index:0;background:var(--bg)}
+.pinpick .pp-x{position:absolute;left:50%;top:50%;width:36px;height:46px;margin:-45px 0 0 -18px;z-index:5;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.pinpick .pp-bot{padding:12px 14px;padding-bottom:calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+.pinpick .pp-bot .save{margin:0}
 .pinrow{display:flex;gap:8px}
 .pinrow input{flex:1;min-width:0}
 .pinbtn{flex:none;width:50px;border-radius:14px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center}
@@ -650,7 +658,7 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-23 16:59';
+var BUILD='2026-12-23 17:14';
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
     if(sessionStorage.getItem('sabirds.updno')===m[1])return;var b=document.createElement('div');b.id='upd';b.setAttribute('role','status');
@@ -1387,14 +1395,35 @@ function openForm(sid,spId){
    '<details class="more"'+(s?' open':'')+'><summary id="f-sum">More details (photo link, notes, map pin)</summary><div class="in">'+
      '<div class="fld"><label for="f-url">Photo link</label><input id="f-url" type="url" inputmode="url" placeholder="https://" value="'+esc(v.url||'')+'"></div>'+
      '<div class="fld"><label for="f-notes">Notes</label><textarea id="f-notes" rows="2">'+esc(v.notes||'')+'</textarea></div>'+
-     '<div class="fld"><label for="f-pin">Map pin (coordinates or a Google Maps link)</label><div class="pinrow"><input id="f-pin" type="text" inputmode="text" placeholder="-33.9431, 19.8912" value="'+(s&&s.lat!=null&&s.lng!=null?esc(s.lat+', '+s.lng):'')+'">'+(SOLO&&navigator.geolocation?'<button class="pinbtn geo" type="button" id="f-geo" aria-label="Use my current location" title="Use my current location"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg></button>':'')+'<a class="pinbtn" id="f-map" href="https://www.google.com/maps/" aria-label="Open Google Maps to find the exact spot" title="Open Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a></div>'+
-       '<span class="sci">'+(SOLO&&navigator.geolocation?'Tap the target to pin where you are standing now. For another spot, tap the map pin: Google Maps opens in a new tab. Press and hold the spot, copy the coordinates it shows, come back to this tab and paste them here.':'Tap the pin to open Google Maps. Press and hold the exact spot, copy the coordinates it shows, then come back and paste them here.')+'</span></div>'+'</div></details>'+
+     '<div class="fld"><label for="f-pin">Map pin (coordinates or a Google Maps link)</label><div class="pinrow"><input id="f-pin" type="text" inputmode="text" placeholder="-33.9431, 19.8912" value="'+(s&&s.lat!=null&&s.lng!=null?esc(s.lat+', '+s.lng):'')+'">'+(SOLO&&navigator.geolocation?'<button class="pinbtn geo" type="button" id="f-geo" aria-label="Use my current location" title="Use my current location"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg></button>':'')+(SOLO?'<button class="pinbtn" type="button" id="f-pick" aria-label="Choose the exact spot on a map" title="Choose the spot on a map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></button>':'<a class="pinbtn" id="f-map" href="https://www.google.com/maps/" aria-label="Open Google Maps to find the exact spot" title="Open Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a>')+'</div>'+
+       '<span class="sci">'+(SOLO?(navigator.geolocation?'Tap the target to pin where you are standing now. ':'')+'Tap the map pin to choose the exact spot on a map: move the map until the marker sits on the spot, then tap Use this spot. You can also paste coordinates or a Google Maps link.':'Tap the pin to open Google Maps. Press and hold the exact spot, copy the coordinates it shows, then come back and paste them here.')+'</span></div>'+'</div></details>'+
    '<p class="err" id="f-err" hidden></p>'+
    '<button class="save" type="submit" id="f-save">'+(s?'Save changes':'Save sighting')+'</button>'+
    '<div class="btns" style="justify-content:center">'+(s?'<button class="btn danger" type="button" id="f-del">Delete this sighting</button>':'<button class="btn" type="button" id="f-more">Save and log another</button>')+'</div></form>';
   openSheet('form',null,s?'Edit sighting':'Log a sighting',h);saveLabel();pinLink();
   if(!sp)$('#f-bird').focus();
 }
+// Choose a pin on a map inside the app: the marker stays in the middle and the map moves under it.
+function pinPick(){
+  if($('.pinpick'))return;var inp=$('#f-pin');if(!inp)return;
+  var cur=parsePin(inp.value),loc=$('#f-loc').value.trim(),st=cur||pinFor(loc),zoom=cur?16:13;
+  if(!st&&loc&&WHERE){var lk=loc.toLowerCase();for(var i=0;i<WHERE.length;i++){if(String(WHERE[i].n).toLowerCase()===lk&&WHERE[i].lat!=null){st={lat:WHERE[i].lat,lng:WHERE[i].lng};break}}}
+  if(!st){st={lat:-29,lng:25};zoom=5}
+  var o=document.createElement('div');o.className='pinpick';o.setAttribute('role','dialog');o.setAttribute('aria-label','Choose the spot on a map');
+  o.innerHTML='<div class="pp-top"><b>Choose the exact spot</b><button class="btn" type="button" id="pp-cancel">Cancel</button></div><div class="pp-map"><div id="ppmap"></div><svg class="pp-x" viewBox="-18 -45 36 47" aria-hidden="true"><path d="M0 0C-4-10-15-17-15-28a15 15 0 1 1 30 0C15-17 4-10 0 0z" fill="#f58220" stroke="#fff" stroke-width="2.5"/><circle cx="0" cy="-28" r="5.5" fill="#fff"/></svg></div><div class="pp-bot"><span class="muted small" id="pp-co">Loading the map</span><button class="save" type="button" id="pp-ok" disabled>Use this spot</button>'+(navigator.geolocation?'<button class="btn" type="button" id="pp-me">Go to where I am now</button>':'')+'</div>';
+  document.body.appendChild(o);var mp=null;
+  function close(){try{if(mp)mp.remove()}catch(e){}o.remove()}
+  $('#pp-cancel').onclick=close;
+  leaflet().then(function(){if(!o.isConnected)return;var L=window.L;mp=L.map($('#ppmap'),{zoomControl:true,attributionControl:true}).setView([st.lat,st.lng],zoom);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(mp);
+    function r5(v){return Math.round(v*1e5)/1e5}
+    function show(){var c=mp.getCenter();$('#pp-co').textContent='Marker is at '+r5(c.lat)+', '+r5(c.lng)+'. Move the map to shift it; pinch or use + to zoom in.'}
+    mp.on('move',show);show();$('#pp-ok').disabled=false;setTimeout(function(){mp.invalidateSize()},200);
+    $('#pp-ok').onclick=function(){var c=mp.getCenter(),f=$('#f-pin');if(f){f.value=r5(c.lat)+', '+r5(c.lng);pinLink()}close();toast('Pin set. Save the sighting to keep it.')};
+    var me=$('#pp-me');if(me)me.onclick=function(){me.disabled=true;navigator.geolocation.getCurrentPosition(function(q){me.disabled=false;if(mp&&o.isConnected)mp.setView([q.coords.latitude,q.coords.longitude],17)},function(){me.disabled=false;toast('Could not get your location. Check that location is allowed for this site.',null,true)},{enableHighAccuracy:true,timeout:15000})};
+  },function(){var c=$('#pp-co');if(c)c.textContent='The map could not load. It needs an internet connection. You can still paste coordinates into the box.'});
+}
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('#f-pick'):null;if(t){e.preventDefault();whereLoad().then(pinPick,pinPick)}});
 // the pin button opens Google Maps at the pin if there is one, else at the place typed so far
 function pinLink(){
   var a=$('#f-map');if(!a)return;var pin=parsePin($('#f-pin').value),q=pin?pin.lat+','+pin.lng:[$('#f-loc').value.trim(),$('#f-prov').value,$('#f-country').value].filter(Boolean).join(', ');
