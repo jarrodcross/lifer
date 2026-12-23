@@ -80,6 +80,7 @@ a{color:var(--ink)}
   <a class="brand" id="brand" href="#home" aria-label="LIFER. Go to Home"><img class="mark" src="bird.png" alt="" width="38" height="38">
   <h1 id="viewTitle">LIFER.<small> Southern African Birding</small></h1></a>
   <span id="sync" class="sync">Connecting</span>
+  <button class="ibtn" id="setbtn" type="button" aria-label="Settings" data-settings><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   <a class="ibtn" id="helpbtn" href="#about">Help</a>
 </header>
 <main>
@@ -153,6 +154,7 @@ a{color:var(--ink)}
   </div>
   <button class="btn areabtn" type="button" data-rare id="h-rare" hidden><span><b>Rare birds reported</b><span class="muted small" id="h-rare-s">Recent rarities from eBird</span></span><span aria-hidden="true">›</span></button>
   <button class="btn areabtn" type="button" data-areas><span><b>Area lists</b><span class="muted small" id="h-areas-s">South Africa and each province</span></span><span aria-hidden="true">›</span></button>
+  <button class="btn areabtn" type="button" data-guides id="h-guides" hidden><span><b>Find a bird guide</b><span class="muted small" id="h-guides-s"></span></span><span aria-hidden="true">›</span></button>
   <button class="btn areabtn" type="button" data-places id="h-places" hidden><span><b>Birding places</b><span class="muted small" id="h-places-s"></span></span><span aria-hidden="true">›</span></button>
   <button class="btn areabtn" type="button" data-mymap id="h-map" hidden><span><b>Map of my sightings</b><span class="muted small" id="h-map-s"></span></span><span aria-hidden="true">›</span></button>
   <button class="btn areabtn" type="button" data-tophoto id="h-photo" hidden><span><b>Still to photograph</b><span class="muted small" id="h-photo-s"></span></span><span aria-hidden="true">›</span></button>
@@ -552,6 +554,9 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 .pl-th{flex:none;width:64px;height:64px;border-radius:14px;overflow:hidden;display:block}.pl-th svg,.pl-th img{width:100%;height:100%;display:block;object-fit:cover}
 
 .plhow{margin:4px 0 14px;padding:14px;border-radius:16px;background:var(--bg);font-size:14px;line-height:1.45}.plhow>b{font-size:15px}.plhow p{margin:6px 0 0;color:var(--muted);font-size:13.5px}.plhow ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}.plhow li{display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:start}.plhow li .fq{margin-top:6px}.plhow .fq i{width:7px;height:7px}.odot{color:#c8560a;font-size:22px;line-height:.9;text-align:center}
+.fbstars{display:flex;align-items:center;gap:4px;margin:10px 0 4px}.fbstars button{border:0;background:none;font-size:30px;line-height:1;padding:2px 3px;color:#cfd0c4;cursor:pointer}.fbstars button.on{color:#f5821f}.fbstars span{margin-left:8px}
+html.bigtext body{zoom:1.13}#setbtn{padding:7px 9px}
+.gtag{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--bg);border:1px solid rgba(0,0,0,.08);font-size:12.5px;font-weight:600;line-height:1.3;vertical-align:middle}
 details.plsec{border-bottom:1px solid var(--line)}details.plsec:first-of-type{border-top:1px solid var(--line)}#pl-birds details.plsec:first-of-type,#pl-key+#pl-birds details.plsec:first-of-type{border-top:0}
 details.plsec>summary{display:flex;align-items:center;gap:10px;padding:14px 2px;cursor:pointer;list-style:none;font-weight:700;font-size:15.5px}details.plsec>summary::-webkit-details-marker{display:none}
 details.plsec>summary span{margin-right:auto}details.plsec>summary b{font-size:12.5px;font-weight:800;background:var(--bg);padding:3px 10px;border-radius:99px;color:var(--muted)}
@@ -643,7 +648,7 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-23 11:55';
+var BUILD='2026-12-23 12:36';
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
     if(sessionStorage.getItem('sabirds.updno')===m[1])return;var b=document.createElement('div');b.id='upd';b.setAttribute('role','status');
@@ -1759,6 +1764,11 @@ function placeArt(pl,h){var n=0;String(pl.slug).split('').forEach(function(c){n=
     '<path d="M'+(90+x)+' '+h*0.3+'q9-9 18 0q9-9 18 0M'+(150+x)+' '+h*0.22+'q7-7 14 0q7-7 14 0" fill="none" stroke="'+c+'" stroke-width="2.4" stroke-linecap="round"/></svg>'}
 function freqDots(c){return '<span class="fq" title="'+(c===3?'On over a quarter of lists':c===2?'On 5 to 25% of lists':'On under 5% of lists')+'"><i class="on"></i><i class="'+(c>=2?'on':'')+'"></i><i class="'+(c>=3?'on':'')+'"></i></span>'}
 function ptxt(t){return esc(t).replace(/\n+/g,'<br>')}
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-star],#fb-send'):null;if(!t)return;var box=$('#pl-fb');if(!box)return;
+  if(t.dataset.star){var n=+t.dataset.star;box.dataset.r=n;[].forEach.call(box.querySelectorAll('[data-star]'),function(b){b.classList.toggle('on',+b.dataset.star<=n)});$('#fb-rl').textContent=['','Poor','Needs work','Fair','Good','Excellent'][n];return}
+  var txt=($('#fb-txt').value||'').trim(),r=box.dataset.r||'';if(!r&&!txt){toast('Give a rating or write a suggestion first');return}
+  var nm=($('#sheet h2,#sheet h3')||{}).textContent||'',m='LIFER place feedback\nPlace: '+nm+'\nRating: '+(r?r+' out of 5':'none')+'\nAbout: '+$('#fb-sec').value+'\nSuggestion: '+txt+'\nLast visited: '+($('#fb-when').value||'').trim()+'\nSent: '+new Date().toISOString().slice(0,10)+' (build '+BUILD+')';
+  if(PLACES&&PLACES.feedback)location.href='mailto:'+PLACES.feedback+'?subject='+encodeURIComponent('LIFER feedback: '+nm)+'&body='+encodeURIComponent(m);else copyText(m,'Feedback copied. Paste it into a message.')});
 function openPlaces(){placesLoad().then(function(P){if(!P)return;var pv={};P.places.forEach(function(p){(pv[p.prov]=pv[p.prov]||[]).push(p)});
   openSheet('places',null,'Birding places','<div class="form">'+(P.preview?'<p class="termdef" style="margin:0 0 6px"><b>Private preview.</b> Drafts are shown here. This section is not on the public site.</p>':'')+Object.keys(pv).sort().map(function(k){return '<h4 style="margin:14px 0 4px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)">'+esc(k)+'</h4><ul class="rarelist">'+pv[k].map(function(p){return '<li style="justify-content:flex-start;align-items:flex-start;gap:12px"><a href="#" data-place="'+esc(p.slug)+'" class="pl-th" aria-hidden="true" tabindex="-1">'+(p.cover?'<img src="'+esc(p.cover.replace(/^\//,''))+'" alt="" loading="lazy">':placeArt(p,400))+'</a><div><b><a href="#" data-place="'+esc(p.slug)+'">'+esc(p.n)+'</a></b>'+(p.st!=='Published'?' <span class="rarw rar3">'+esc(p.st)+'</span>':'')+'<small>'+esc(p.town)+'</small><small>'+esc(p.sum)+'</small></div></li>'}).join('')+'</ul>'}).join('')+'</div>')})}
 function openPlace(slug){var pl=PLACES&&PLACES.places.filter(function(p){return p.slug===slug})[0];if(!pl)return;
@@ -1769,12 +1779,13 @@ function openPlace(slug){var pl=PLACES&&PLACES.places.filter(function(p){return 
   function birds(a,tag){return a.map(function(n){var t=Array.isArray(n)?n[1]:'';if(Array.isArray(n))n=n[0];var sp=typeof n==='string'?spByName(n):n,nm=sp?sp.n:n;return (sp?'<button class="chip alt plc" type="button" data-open="'+sp.id+'">':'<span class="chip alt plc">')+(sp&&CL&&CL[sp.id]?freqDots(CL[sp.id]):'')+esc(nm)+(tag&&t?' <em>'+esc(t)+'</em>':'')+(sp&&D&&!D.life.has(sp.id)?' <b style="color:#c8560a">\u2022</b>':'')+(sp?'</button>':'</span>')}).join('')}
   
   openSheet('place',slug,pl.n,'<div class="blk place">'+(pl.cover?'<img src="'+esc(pl.cover.replace(/^\//,''))+'" alt="'+esc(pl.n)+'" style="width:100%;border-radius:16px;display:block;margin-bottom:10px" loading="lazy">'+(pl.credit?'<p class="muted small" style="margin:-4px 0 8px">Photo: '+esc(pl.credit)+'</p>':''):'<div class="pl-cover">'+placeArt(pl,190)+'<span>Placeholder \u00b7 photo to come</span></div>')+
-    '<p class="muted small" style="margin:0 0 6px">'+esc([pl.town,pl.prov].filter(Boolean).join(' \u00b7 '))+(pl.st!=='Published'?' \u00b7 '+esc(pl.st):'')+'</p><p class="plain">'+esc(pl.sum)+'</p>'+(pl.body&&!/^Draft\./.test(pl.body)?'<p class="plain">'+ptxt(pl.body)+'</p>':'')+
+    '<p class="muted small" style="margin:0 0 6px">'+esc([pl.town,pl.prov].filter(Boolean).join(' \u00b7 '))+(pl.st!=='Published'?' \u00b7 '+esc(pl.st):'')+'</p>'+(pl.of?'<p class="small" style="margin:0 0 4px">Part of <b>'+esc(pl.of)+'</b></p>':'')+(pl.aka?'<p class="muted small" style="margin:0 0 8px">Also known as '+esc(pl.aka.split(/\s*;\s*/).join(', '))+'</p>':'')+'<p class="plain">'+esc(pl.sum)+'</p>'+(pl.body&&!/^Draft\./.test(pl.body)?'<p class="plain">'+ptxt(pl.body)+'</p>':'')+
     '<div class="plhow"><b>How to read the bird lists</b><p>Each bird has three dots showing how often birders record it <em>at this spot</em>. They come from the bird atlas (SABAP2), where volunteers list every bird they find in a 9 km square.</p><ul><li>'+freqDots(3)+'<span><b>Common.</b> On more than 1 in 4 lists. You should find it on most visits.</span></li><li>'+freqDots(2)+'<span><b>Regular.</b> On 1 in 20 to 1 in 4 lists. Likely over a few visits.</span></li><li>'+freqDots(1)+'<span><b>Scarce.</b> On fewer than 1 in 20 lists. A good find.</span></li><li><b class="odot">\u2022</b><span>An orange dot means the bird is not on your life list yet.</span></li></ul><p>The dots cover the whole 9 km square, not only the reserve, and all seasons together. A bird with no dots has not been atlased in this square.</p></div>'+
     '<div id="pl-key">'+(pl.key.length?dd('Key species',pl.key.length,'<div class="chips" style="flex-wrap:wrap">'+birds(pl.key)+'</div>'):'')+'</div>'+
     '<div id="pl-birds">'+dd('Birds recorded here','','<p class="muted small" style="margin:0">Working it out from the bird atlas…</p>')+'</div>'+
     dd('Recent rarities',pl.rar.length,pl.rar.length?'<ul class="rarelist">'+pl.rar.map(function(r){var sp=spByName(r.b);return '<li><div><b>'+(sp?'<a href="#" data-open="'+sp.id+'">'+esc(sp.n)+'</a>':esc(r.b))+'</b><small>'+esc([r.d?fmt(r.d):'',r.x].filter(Boolean).join(' \u00b7 '))+'</small></div></li>'}).join('')+'</ul>':'<p class="muted small" style="margin:0">None listed yet.</p>')+
     sec('Best time to visit',pl.best)+sec('Facilities',pl.fac)+sec('Getting there',pl.acc)+sec('Safety',pl.safe)+sec('Costs and hours',pl.cost)+(pl.src?dd('Where this information comes from','','<p class="muted small" style="margin:0">'+ptxt(pl.src)+'</p><p class="muted small" style="margin:8px 0 0">Fees and hours change. Confirm them with the reserve before a special trip.</p>'):'')+
+    '<div class="plhow" id="pl-fb" style="margin-top:16px"><b>Help improve this page</b><p>Rate it, and tell us what is wrong, missing or out of date. Nothing changes on the page until it has been checked and approved.</p><div class="fbstars" role="group" aria-label="Rating out of 5">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-star="'+n+'" aria-label="'+n+' out of 5">\u2605</button>'}).join('')+'<span class="muted small" id="fb-rl"></span></div><label class="fl" for="fb-sec">What is it about?</label><select id="fb-sec"><option>The whole page</option><option>Site condition right now (water, access, closures)</option><option>Birds and specials</option><option>Best time to visit</option><option>Facilities</option><option>Getting there</option><option>Safety</option><option>Costs and hours</option><option>Photos</option></select><label class="fl" for="fb-txt">Your correction or suggestion</label><textarea id="fb-txt" rows="3" placeholder="e.g. The lower hide burnt down in 2025. Pans were dry when I visited in March."></textarea><label class="fl" for="fb-when">When did you last visit? (optional)</label><input id="fb-when" type="text" placeholder="e.g. November 2026"><div class="btns" style="margin-top:10px"><button class="btn primary" type="button" id="fb-send">'+(PLACES.feedback?'Send for review':'Copy my feedback')+'</button></div>'+(PLACES.feedback?'':'<p style="margin-top:8px">Sending is not switched on yet in this private preview, so this copies your feedback instead.</p>')+'</div>'+
     '<div class="btns" style="margin-top:12px">'+(pl.lat!=null&&pl.lng!=null?'<a class="btn" href="https://www.google.com/maps/search/?api=1&query='+pl.lat+','+pl.lng+'" target="_blank" rel="noopener">Open in Maps \u2197</a>':'')+(/^https:\/\//.test(pl.web)?'<a class="btn" href="'+esc(pl.web)+'" target="_blank" rel="noopener">Official website \u2197</a>':'')+'<button class="btn" type="button" data-places>\u2039 Back to birding places</button></div>'+
     '<p class="muted small" style="margin:10px 0 0">'+(pl.upd?'Last checked '+esc(fmt(pl.upd))+'. ':'')+'Tap a heading to open it. An orange dot marks a bird that is not on your life list yet.</p>'+'</div>');
   placeBirds(pl).then(function(r){var b=$('#pl-birds');if(!b||sheetArg!==slug)return;if(!r||r.none){b.innerHTML='<h4>Birds recorded here</h4><p class="muted small" style="margin:0">'+(r?'No atlas lists cover this exact spot yet.':'Atlas data is not available.')+'</p>';return}
@@ -1785,6 +1796,88 @@ function openPlace(slug){var pl=PLACES&&PLACES.places.filter(function(p){return 
       (D?dd('Birds here you still need',need.length,need.length?'<div class="chips" style="flex-wrap:wrap">'+birds(need)+'</div>'+key:'<p class="muted small" style="margin:0">You have every common and regular bird recorded here.</p>'):'')})}
 document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-places],[data-place]'):null;if(!t)return;e.preventDefault();if(t.dataset.place)openPlace(t.dataset.place);else openPlaces()});
 var _rh4=renderHome;renderHome=function(){_rh4();placeRow()};
+/* ---- bird guides (optional guides.json; private until it is added to the public site) ---- */
+var GUIDES=null,guidesP=null,GPROV=['Western Cape','Eastern Cape','Northern Cape','KwaZulu-Natal','Free State','Gauteng','North West','Mpumalanga','Limpopo'];
+function guidesLoad(){return guidesP||(guidesP=fetch('guides.json').then(function(r){return r.ok?r.json():null}).then(function(j){GUIDES=j&&Array.isArray(j.guides)?j:null;return GUIDES},function(){return null}))}
+function guideRow(){var b=$('#h-guides');if(!b)return;guidesLoad().then(function(G){b.hidden=!G;if(G)$('#h-guides-s').textContent=plural(G.guides.length,'listing')+' by province'+(G.preview?' \u00b7 private preview':'')})}
+function gLink(u,t){return /^https:\/\//.test(u||'')?'<a class="btn" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+' \u2197</a>':''}
+function openGuides(){guidesLoad().then(function(G){if(!G)return;
+  var h='<div class="form">'+(G.preview?'<p class="termdef" style="margin:0 0 6px"><b>Private preview.</b> This section is not on the public site.</p>':'')+
+    '<p class="muted small" style="margin:0 0 8px">Guides and guiding businesses that advertise their services publicly. Each one links to its own page, where you will find contact details and prices. LIFER does not vet or recommend guides. Ask to see a guide\u2019s registration card before you book.</p>';
+  GPROV.forEach(function(pv){var L=G.guides.filter(function(g){return (g.prov||[]).indexOf(pv)>=0});
+    h+='<details class="plsec"'+(L.length&&pv==='Western Cape'?' open':'')+'><summary><span>'+esc(pv)+'</span><span class="cnt">'+L.length+'</span></summary><div class="plbody">'+(L.length?'<ul class="rarelist">'+L.map(function(g){return '<li style="justify-content:flex-start;align-items:flex-start;gap:12px"><a href="#" data-guide="'+esc(g.id)+'" aria-hidden="true" tabindex="-1" style="text-decoration:none">'+gAv(g,46)+'</a><span style="flex:1;min-width:0"><a href="#" data-guide="'+esc(g.id)+'" style="color:inherit;text-decoration:none"><b>'+esc(g.name)+'</b></a> <span class="gtag">'+esc(g.kind||'Guide')+'</span><span class="small" style="display:block;margin-top:3px">'+esc(g.area||(g.areas||[]).join(', '))+'</span></span><span aria-hidden="true">\u203a</span></li>'}).join('')+'</ul>':'<p class="muted small" style="margin:0">No listings yet. Use the official look-ups below.</p>')+'</div></details>'});
+  h+='<h4 style="margin:18px 0 6px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)">Official places to look</h4><ul class="rarelist">'+(G.lookups||[]).map(function(l){return '<li style="display:block"><b>'+esc(l.name)+'</b><p class="small" style="margin:4px 0 6px">'+esc(l.note||'')+'</p>'+gLink(l.url,'Open')+'</li>'}).join('')+'</ul>'+
+    (G.sample?'<p style="margin:14px 0 0"><a href="#" data-guide="sample">See a sample guide profile</a></p>':'')+'<div class="plhow" style="margin-top:16px"><b>Are you a bird guide?</b><p>Add yourself to this list. You choose what is shown, and you can ask to be removed at any time.</p><div class="btns" style="margin-top:10px"><button class="btn primary" type="button" data-gform>List yourself as a guide</button></div></div></div>';
+  openSheet('guides',null,'Find a bird guide',h)})}
+function gAv(g,z){if(/^(https:\/\/|media\/)/.test(g.photo||''))return '<img src="'+esc(g.photo)+'" alt="" style="width:'+z+'px;height:'+z+'px;border-radius:50%;object-fit:cover;display:block">';
+  var n=0,i,ini=(g.name||'?').replace(/\(.*?\)/g,'').trim().split(/\s+/).map(function(w){return w.charAt(0)}).slice(0,2).join('').toUpperCase();for(i=0;i<(g.id||'').length;i++)n=(n*31+g.id.charCodeAt(i))%360;
+  return '<span style="width:'+z+'px;height:'+z+'px;border-radius:50%;display:grid;place-items:center;background:hsl('+n+',32%,82%);color:hsl('+n+',40%,26%);font-weight:800;font-size:'+Math.round(z*.36)+'px">'+esc(ini)+'</span>'}
+function openGuide(id){guidesLoad().then(function(G){if(!G)return;var g=id==='sample'?G.sample:G.guides.filter(function(x){return x.id===id})[0];if(!g)return;
+  function sec(h,b){return b?'<h4 style="margin:16px 0 6px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)">'+h+'</h4>'+b:''}
+  function chips(a){return a&&a.length?'<div style="display:flex;flex-wrap:wrap;gap:6px">'+a.map(function(x){return '<span class="gtag">'+esc(x)+'</span>'}).join('')+'</div>':''}
+  function ul(a){return a&&a.length?'<ul style="margin:0;padding-left:18px;line-height:1.5">'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':''}
+  var tel=(g.phone||'').replace(/[^+\d]/g,''),c='';
+  if(g.phone)c+='<a class="btn primary" href="tel:'+esc(tel)+'">Call '+esc(g.phone)+'</a>';
+  if(g.email)c+='<a class="btn" href="mailto:'+esc(g.email)+'">Email '+esc(g.email)+'</a>';
+  c+=gLink(g.url,/gobirding/.test(g.url||'')?'Open guide page':'Open website');
+  openSheet('guide',id,g.name,'<div class="form">'+(g.sample?'<p class="termdef" style="margin:0 0 10px"><b>Sample profile.</b> This is not a real guide. It shows what a full profile looks like when a guide lists themselves.</p>':'')+
+    '<div style="display:flex;gap:14px;align-items:center">'+gAv(g,84)+'<div><span class="gtag">'+esc(g.kind||'Guide')+'</span><p class="muted small" style="margin:6px 0 0">'+esc([g.town,(g.prov||[]).join(', ')].filter(Boolean).join(' \u00b7 '))+'</p>'+(g.lang?'<p class="muted small" style="margin:2px 0 0">Speaks '+esc(g.lang)+'</p>':'')+'</div></div>'+
+    (g.about?'<p style="margin:14px 0 0;line-height:1.5">'+esc(g.about)+'</p>':'')+
+    sec('Contact','<div class="btns" style="flex-direction:column;align-items:stretch">'+c+'</div>'+(!g.phone&&!g.email?'<p class="muted small" style="margin:8px 0 0">Contact details are on the guide\u2019s own page.</p>':''))+
+    sec('Areas',chips(g.areas)||(g.area?'<p style="margin:0;line-height:1.5">'+esc(g.area)+'</p>':''))+sec('Specialises in',chips(g.special))+sec('Experience',g.exp?'<p style="margin:0;line-height:1.5">'+esc(g.exp)+'</p>':'')+sec('Accreditations',ul(g.accred))+
+    (g.src?'<p class="muted small" style="margin:16px 0 0">Source: '+esc(g.src)+'</p>':'')+(g.sample?'':'<p class="muted small" style="margin:10px 0 0">LIFER has not checked these details. Ask to see the guide\u2019s registration card.</p>')+
+    '<div class="btns" style="margin-top:14px"><button class="btn" type="button" data-guides>\u2039 Back to guides</button></div></div>')})}
+function openGuideForm(){var G=GUIDES||{};function f(id,l,ph,ta){return '<label class="fl" for="'+id+'">'+l+'</label>'+(ta?'<textarea id="'+id+'" rows="2" placeholder="'+ph+'"></textarea>':'<input id="'+id+'" type="text" placeholder="'+ph+'">')}
+  openSheet('gform',null,'List yourself as a guide','<div class="form"><p class="muted small" style="margin:0 0 8px">Fill this in and send it. Only what you enter here will be shown.</p>'+f('gf-n','Your name or business name','e.g. Karoo Bird Walks')+'<label class="fl" for="gf-p">Main province</label><select id="gf-p">'+GPROV.map(function(p){return '<option>'+p+'</option>'}).join('')+'</select>'+f('gf-t','Town you are based in','e.g. Hermanus')+f('gf-a','Areas you guide in','Towns, reserves or routes',1)+f('gf-s','What you specialise in','e.g. Karoo endemics, seabirds, photography, beginners',1)+f('gf-x','Your experience','Years guiding, group sizes, trip lengths',1)+f('gf-q','Accreditations and registration','e.g. FGASA birding, tourist guide registration number, first aid',1)+f('gf-l','Languages','e.g. English, Afrikaans')+f('gf-ph','Contact number to show','Leave blank to keep it private')+f('gf-e','Email address to show','Leave blank to keep it private')+f('gf-w','Website or public page','https://')+f('gf-b','About you','Two or three sentences in your own words',1)+'<p class="muted small" style="margin:8px 0 0"><b>Photo:</b> attach a photo of yourself to the same message. Use one you took or own.</p>'+
+    '<label style="display:flex;gap:10px;align-items:flex-start;margin:12px 0"><input type="checkbox" id="gf-ok" style="width:auto;margin-top:3px"><span class="small">I am this guide or may speak for this business, and I agree to these details being shown in LIFER. I can ask for them to be changed or removed.</span></label>'+
+    '<div class="btns"><button class="btn primary" type="button" id="gf-send">'+(G.register?'Send by email':'Copy my details')+'</button><button class="btn" type="button" data-guides>\u2039 Back to guides</button></div>'+(G.register?'':'<p class="muted small" style="margin:10px 0 0">Registration is not open yet. Copy your details and send them to the person who shared LIFER with you.</p>')+'</div>');
+  $('#gf-send').addEventListener('click',function(){var v=function(i){return ($('#'+i).value||'').trim()};
+    if(!v('gf-n')){toast('Add your name or business name');return}
+    if(!$('#gf-ok').checked){toast('Tick the box to agree to be listed');return}
+    var t='LIFER guide listing\nName: '+v('gf-n')+'\nProvince: '+v('gf-p')+'\nTown: '+v('gf-t')+'\nAreas: '+v('gf-a')+'\nSpecialises in: '+v('gf-s')+'\nExperience: '+v('gf-x')+'\nAccreditations: '+v('gf-q')+'\nLanguages: '+v('gf-l')+'\nPhone to show: '+v('gf-ph')+'\nEmail to show: '+v('gf-e')+'\nWebsite: '+v('gf-w')+'\nAbout: '+v('gf-b')+'\nPhoto: attached separately'+'\nConsent: I agree to these details being shown in LIFER ('+new Date().toISOString().slice(0,10)+')';
+    if(G.register)location.href='mailto:'+G.register+'?subject='+encodeURIComponent('LIFER guide listing: '+v('gf-n'))+'&body='+encodeURIComponent(t);else copyText(t,'Details copied. Paste them into a message.')})}
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-guides],[data-gform],[data-guide]'):null;if(!t)return;e.preventDefault();if(t.hasAttribute('data-gform'))openGuideForm();else if(t.dataset.guide)openGuide(t.dataset.guide);else openGuides()});
+var _rh5=renderHome;renderHome=function(){_rh5();guideRow()};
+/* ---- settings, and the display-only translator (Afrikaans screen text and bird names) ---- */
+var SET=lsGet('sabirds.set',{})||{};
+function applySet(){var r=document.documentElement;if(SET.theme==='light'||SET.theme==='dark')r.dataset.theme=SET.theme;else r.removeAttribute('data-theme');r.classList.toggle('bigtext',SET.text==='l');r.lang=SET.lang==='af'?'af':'en'}
+applySet();
+var TRX=null,trOn=false;
+function trText(v){var m=/^(\s*)([\s\S]*?)(\s*)$/.exec(v),c=m[2];if(!c||c.length>220)return v;var t=TRX.get(c);
+  if(t==null){var nums=c.match(/\d[\d.,]*/g);if(nums){t=TRX.get(c.replace(/\d[\d.,]*/g,'#'));if(t!=null){var i=0;t=t.replace(/#/g,function(){return nums[i++]||''})}}}
+  if(t==null){var ci=c.indexOf(': ');if(ci>0&&ci<40){var a1=TRX.get(c.slice(0,ci)),a2=TRX.get(c.slice(ci+2));if(a1!=null||a2!=null)t=(a1!=null?a1:c.slice(0,ci))+': '+(a2!=null?a2:c.slice(ci+2))}}
+  return t==null?v:m[1]+t+m[3]}
+function trNode(n){if(n.nodeType===3){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))return;var v=n.nodeValue,t=trText(v);if(t!==v){if(p.nodeName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',v.trim());n.nodeValue=t}return}
+  if(n.nodeType!==1||/^(SCRIPT|STYLE|TEXTAREA|SVG)$/i.test(n.nodeName))return;
+  ['placeholder','aria-label','title'].forEach(function(a){var v=n.getAttribute&&n.getAttribute(a);if(v){var t=trText(v);if(t!==v)n.setAttribute(a,t)}});
+  for(var c=n.firstChild;c;c=c.nextSibling)trNode(c)}
+function trStart(){if(trOn||!TRX||!TRX.size)return;trOn=true;trNode(document.body);
+  new MutationObserver(function(L){L.forEach(function(m){if(m.type==='characterData')trNode(m.target);else [].forEach.call(m.addedNodes,trNode)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
+function trInit(){if(TRX)return;var nm=SET.names||'en',af=SET.lang==='af';if(nm==='en'&&!af)return;TRX=new Map();
+  if(nm!=='en')SP.forEach(function(sp){if(sp.af&&sp.af!==sp.n)TRX.set(sp.n,nm==='both'?sp.af+' ('+sp.n+')':sp.af)});
+  if(af)fetch('af.json').then(function(r){return r.ok?r.json():{}}).then(function(j){Object.keys(j).forEach(function(k){if(j[k])TRX.set(k,j[k])});trStart()},trStart);else trStart()}
+function setSeg(k,opts){var cur=SET[k]||opts[0][0];return '<div class="chips" style="flex-wrap:wrap;gap:6px">'+opts.map(function(o){return '<button class="chip" type="button" style="border-radius:99px;border:1px solid var(--line)" data-set="'+k+'" data-v="'+o[0]+'" aria-pressed="'+(cur===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>'}
+function openSettings(){function row(h,n,b){return '<div style="padding:14px 0;border-bottom:1px solid var(--line)"><b>'+h+'</b>'+(n?'<p class="muted small" style="margin:2px 0 8px">'+n+'</p>':'<div style="height:8px"></div>')+b+'</div>'}
+  var t=yTarget(),k=ebKey();
+  openSheet('settings',null,'Settings','<div class="form">'+
+    row('Language','Afrikaans is new and still being checked. Help pages and bird descriptions stay in English for now.',setSeg('lang',[['en','English'],['af','Afrikaans']]))+
+    row('Bird names','',setSeg('names',[['en','English'],['af','Afrikaans'],['both','Both']]))+
+    row('Appearance','',setSeg('theme',[['auto','Match my device'],['light','Light'],['dark','Dark']]))+
+    row('Text size','',setSeg('text',[['n','Normal'],['l','Large']]))+
+    row('Home province','Used as the starting province when you log a sighting.','<select id="set-prov"><option value="">Not set</option>'+PROV.map(function(o){return '<option'+(o===SET.prov?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>')+
+    row('Year target',t?'Your target for '+CY+' is '+t+' species.':'No target set for '+CY+'.','<button class="btn" type="button" id="set-goal">'+(t?'Change target':'Set a target')+'</button>')+
+    row('Rare bird reports',k?'Your eBird key is saved on this device.':'Needs a free eBird key, entered once.','<button class="btn" type="button" data-rare>'+(k?'Open rare birds':'Add eBird key')+'</button>')+
+    row('Backup','Save or restore your records.','<a class="btn" href="#about" id="set-bk">Open backup</a>')+
+    '<p class="muted small" style="margin:14px 0 0">Settings are saved on this device only.</p></div>');
+  $('#set-prov').addEventListener('change',function(){SET.prov=this.value;lsSet('sabirds.set',SET);toast('Home province saved')});
+  $('#set-goal').addEventListener('click',function(){openGoal()});$('#set-bk').addEventListener('click',function(){closeSheet()})}
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-settings],[data-set]'):null;if(!t)return;
+  if(!t.dataset.set){e.preventDefault();openSettings();return}
+  var k=t.dataset.set,v=t.dataset.v;if((SET[k]||'')===v)return;SET[k]=v;lsSet('sabirds.set',SET);
+  if(k==='lang'||k==='names'){location.reload();return}
+  applySet();openSettings()});
+var _os5=openSheet;openSheet=function(){var r=_os5.apply(this,arguments);if(SET.prov)['#f-prov','#qk-prov'].forEach(function(q){var el=$(q);if(el&&!el.value)el.value=SET.prov});return r};
+var _rh6=renderHome;renderHome=function(){_rh6();trInit()};
 /* ---------- Atlas map: SABAP2 pentads (cells about 9 km across), drawn by the app so it works offline ---------- */
 var pentP=null;
 function pentads(){return pentP||(pentP=fetch('pentads.json').then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.grid)return null;
@@ -1813,7 +1906,7 @@ function pentShapes(j,cells,K){
   return {paths:paths,dots:dots}}
 function pentMap(box,sp,j,B,cells,smooth){
   var K=Math.cos(26*Math.PI/180),cs=getComputedStyle(document.documentElement),col=function(v){return cs.getPropertyValue(v).trim()||'#888'};
-  var COL=['','#f6cfa0','#ee9c4a','#c8560a'],surf=col('--surface'),line=col('--muted'),bg=col('--bg'),dark=matchMedia('(prefers-color-scheme:dark)').matches;
+  var COL=['','#f6cfa0','#ee9c4a','#c8560a'],surf=col('--surface'),line=col('--muted'),bg=col('--bg'),dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
   box.innerHTML='<canvas style="width:100%;height:100%;display:block;touch-action:pan-y;border-radius:14px"></canvas><span class="pmhint">Tap the map to move it</span><div class="pmz"><button type="button" data-pmz="0.6" aria-label="Zoom in">+</button><button type="button" data-pmz="1.6" aria-label="Zoom out">−</button><button type="button" data-pmr aria-label="Reset the map" style="font-size:15px">⟲</button></div>';
   var SH=null,cv=box.querySelector('canvas'),x=cv.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2),W=0,H=0,vb;
   // start on the bird's own range, with a margin, but never closer than about a province
