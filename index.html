@@ -563,7 +563,7 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-23 09:47';
+var BUILD='2026-12-23 10:01';
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
     if(sessionStorage.getItem('sabirds.updno')===m[1])return;var b=document.createElement('div');b.id='upd';b.setAttribute('role','status');
@@ -1919,12 +1919,17 @@ function restoreFrom(text){
   (o.guides||[]).forEach(function(g){if(g&&g.gid&&/^https:\/\//.test(g.u||''))ops.push({t:'g',gid:str(g.gid),v:{n:str(g.n),u:str(g.u),ios:/^https:\/\//.test(g.ios||'')?str(g.ios):'',main:!!g.main,home:false}})});
   Object.keys(o.links||{}).forEach(function(k){if(byId.has(+k)&&/^https:\/\//.test(o.links[k]||''))ops.push({t:'l',id:+k,url:str(o.links[k])})});
   Object.keys(o.hist||{}).forEach(function(k){var h=o.hist[k];if(byId.has(+k)&&h)ops.push({t:'h',id:+k,v:{how:h.how==='s'||h.how==='h'?h.how:'',pq:Math.max(0,Math.min(3,+h.pq||0)),reg:String(h.reg||'').split('|').filter(function(x){return AREAS.indexOf(x)>=0}).join('|')}})});
-  Object.keys(o.ticks||{}).forEach(function(p){if(p!==PRIOR&&!/^\d{4}$/.test(p))return;(o.ticks[p]||[]).forEach(function(id){if(byId.has(+id)){ops.push({t:'k',p:p,id:+id,on:true});nk++}})});
+  var nu=0,want=[];
+  // every name this list of undated birds has ever had, so an older backup still restores them
+  Object.keys(o.ticks||{}).forEach(function(p0){var p=(p0===PRIOR||p0===OLDPRIOR||p0==='Details Unknown'||p0==='prior'||/^(prior to|historical)/i.test(p0))?PRIOR:p0;if(p!==PRIOR&&!/^\d{4}$/.test(p))return;(o.ticks[p0]||[]).forEach(function(id){if(byId.has(+id)){ops.push({t:'k',p:p,id:+id,on:true});nk++;if(p===PRIOR){nu++;want.push(+id)}}})});
   o.sightings.forEach(function(s){if(!s||!s.sid||!byId.has(+s.sp)||!/^\d{4}-\d\d-\d\d$/.test(s.d||''))return;
     ops.push({t:'s',sid:str(s.sid),v:sightV({d:s.d,sp:+s.sp,loc:str(s.loc),n:Math.max(1,Math.floor(+s.n||1)),how:s.how==='h'?'h':'s',pq:Math.max(0,Math.min(3,+s.pq||0)),url:/^https:\/\//.test(s.url||'')?s.url:'',notes:str(s.notes),prov:str(s.prov),country:str(s.country),t:+s.t||Date.now(),lat:typeof s.lat==='number'?s.lat:null,lng:typeof s.lng==='number'?s.lng:null},str(s.tid))});ns++});
   if(!ops.length){ioErr('That backup is empty.');return}
   ioErr('');
-  askSure('This backup from '+fmt(String(o.made||'').slice(0,10))+' holds '+plural(ns,'sighting')+', '+plural(nk,'tick')+' without a sighting and '+plural((o.trips||[]).length,'trip')+'. Restoring adds them to what is here. Nothing is deleted.',function(){bulk(ops);toast('Backup restored')},'Restore this backup?','Restore');
+  askSure('This backup from '+fmt(String(o.made||'').slice(0,10))+' holds '+plural(ns,'dated sighting')+', '+plural(nu,'bird')+' under Details Unknown'+(nk-nu?', '+plural(nk-nu,'other tick'):'')+' and '+plural((o.trips||[]).length,'trip')+'. Restoring adds them to what is here. Nothing is deleted.',function(){bulk(ops);
+    // check the undated birds really arrived, and say so either way
+    var got=D.ticks.get(PRIOR)||new Set(),miss=want.filter(function(id){return !got.has(id)}).length;
+    toast(miss?'Restored, but '+plural(miss,'bird')+' under Details Unknown did not come through. Please tell the developer.':'Backup restored. Your life list is now '+plural(D.life.size,'bird')+(nu?', with '+got.size+' under Details Unknown':'')+'.',null,true)},'Restore this backup?','Restore');
 }
 function parseCSV(text){
   text=String(text||'').replace(/^﻿/,'');
