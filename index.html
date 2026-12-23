@@ -561,7 +561,7 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-23 09:25';
+var BUILD='2026-12-23 09:36';
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
     if(sessionStorage.getItem('sabirds.updno')===m[1])return;var b=document.createElement('div');b.id='upd';b.setAttribute('role','status');
@@ -1874,8 +1874,9 @@ function tripReport(tid){
 /* ---------- backup, restore, import ---------- */
 function bulk(ops){if(!ops.length)return;outbox=outbox.concat(ops);lsSet('sabirds.outbox',outbox);bump(ops.length);derive();render();flush()}
 // A backup as a file for the phone's share menu. Some phones refuse .json there, so fall back to a .txt with the same contents (Restore reads either).
-function bkFile(){if(!navigator.share||!navigator.canShare||typeof File!=='function')return null;var txt=D?JSON.stringify(backupObj()):'{}',nm='LIFER backup '+today();
-  try{var a=new File([txt],nm+'.json',{type:'application/json'});if(navigator.canShare({files:[a]}))return a;var b=new File([txt],nm+'.txt',{type:'text/plain'});if(navigator.canShare({files:[b]}))return b}catch(e){}return null}
+function bkFile(){if(!navigator.share||!navigator.canShare||typeof File!=='function')return null;var txt=D?JSON.stringify(backupObj()):'{}',nm='LIFER-backup-'+today();
+  // plain text first: it is the file type phones accept most widely in the share menu
+  try{var b=new File([txt],nm+'.txt',{type:'text/plain'});if(navigator.canShare({files:[b]}))return b;var a=new File([txt],nm+'.json',{type:'application/json'});if(navigator.canShare({files:[a]}))return a}catch(e){}return null}
 function shareInit(){var ok=false;try{ok=!!(navigator.share&&navigator.canShare&&(navigator.canShare({files:[new File(['{}'],'a.json',{type:'application/json'})]})||navigator.canShare({files:[new File(['{}'],'a.txt',{type:'text/plain'})]})))}catch(e){}
   var b=document.getElementById('bk-share'),n=document.getElementById('bk-share-n');if(b){b.hidden=!ok;if(n)n.hidden=!ok;if(ok){var d=document.getElementById('bk-dl');if(d)d.classList.remove('primary')}}}
 document.addEventListener('DOMContentLoaded',shareInit);
@@ -2090,7 +2091,9 @@ document.addEventListener('click',function(e){
   else if(e.target.id==='im-go'){var io=ui.imp||[];ui.imp=null;closeSheet();bulk(io);toast('Imported '+plural(io.length,'sighting'))}
   else if(e.target.id==='bk-copy'){if(D){copyText(JSON.stringify(backupObj()),'Backup copied. Paste it into a note or file to keep it.');markBackup()}}
   else if(e.target.id==='bk-share'){if(!D)return;var bf=bkFile();if(!bf){toast('Sharing is not available here. Use Download backup instead.');return}
-    navigator.share({files:[bf],title:'LIFER backup'}).then(function(){markBackup();toast('Backup shared. Check it arrived where you sent it.')},function(er){if(er&&er.name!=='AbortError')toast('The backup could not be shared. Use Download backup instead.')})}
+    navigator.share({files:[bf]}).then(function(){markBackup();toast('Backup shared. Check it arrived where you sent it.')},function(er){if(er&&er.name==='AbortError')return;
+      // the phone refused the share: fall back to a normal download so the backup is still made, and say why
+      var why=er&&er.name?' ('+er.name+')':'';if(canSave())saveFile('LIFER backup '+today()+'.json',JSON.stringify(backupObj()),'application/json',function(){markBackup();toast('Your phone would not share the file'+why+', so the backup was downloaded instead. Find it in Downloads and move it to your cloud.')},'The backup could not be shared or saved'+why+'. Use Copy backup instead.');else toast('The backup could not be shared'+why+'. Use Copy backup instead.')})}
   else if(e.target.id==='bk-dl'){
     if(!canSave()||!D)return;
     saveFile('LIFER backup '+today()+'.json',JSON.stringify(backupObj()),'application/json',function(){markBackup();toast('Backup saved. Keep the file somewhere outside this browser.')},'The file could not be saved here. Use Copy backup instead.');
