@@ -132,6 +132,7 @@ a{color:var(--ink)}
     <div class="hero-t"><strong id="s-life-l">birds on your life list</strong><span id="s-pct">of 978 species on the southern African list</span><span class="next" id="s-next">Loading your sightings</span><button class="next nextb" type="button" id="s-list" hidden></button></div>
     <div class="hseg" id="h-seg" role="group" aria-label="Count birds by how you recorded them"></div>
   </div>
+  <button class="btn areabtn" type="button" data-rare id="h-rare" hidden><span><b>Rare birds reported</b><span class="muted small" id="h-rare-s">Recent rarities from eBird</span></span><span aria-hidden="true">›</span></button>
   <button class="btn areabtn" type="button" data-areas><span><b>Area lists</b><span class="muted small" id="h-areas-s">South Africa and each province</span></span><span aria-hidden="true">›</span></button>
   <div id="h-tg-wrap" hidden><div class="sec-h"><h2 id="h-tg-t">Likeliest lifers</h2><a href="#birds">Checklist</a></div><ul class="card rows" id="h-tg"></ul><p class="sum" style="margin-top:8px">Birds not on your life list, ranked by the share of SABAP2 atlas lists that include them there.</p></div>
   <div class="year">
@@ -378,7 +379,8 @@ button.navrow{width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
     <details><summary>What needs a connection</summary><div class="in">
       <ul class="how">
         <li>Your lists, logging, the Range and Squares maps, the month chart and the rarity guide all work with no signal.</li>
-        <li>The Live map, the street map of your sightings, and the size, habitat and breeding text need a connection.</li>
+        <li>The Live map, the street map of your sightings, the size, habitat and breeding text, and Rare birds reported need a connection.</li>
+        <li>Rare birds reported on Home lists unusual sightings from eBird for the last 14 days and marks the ones you still need. It asks once for your own free eBird key.</li>
         <li>Those online parts, and the "where I am now" check, only work on the web version at jarrodcross.github.io/lifer. Inside Claude they are switched off.</li>
         <li>On a phone, open the web version and choose Add to Home Screen (or Install app) to use it like an app.</li>
         <li>When a newer version is ready an Update ready card appears above the tabs. Tap Update. The build date at the bottom of this page shows which version you have.</li>
@@ -502,6 +504,7 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 .mchart i{display:block;width:100%;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--accent) 55%,var(--surface))}.mchart .now i{background:var(--accent)}.mchart b{font-size:10px;font-weight:700;color:var(--muted)}.mchart .now b{color:var(--ink)}
 #dpent,#dmapl{margin-left:18px;margin-right:18px}
 #dmapl{height:360px;border-radius:14px;overflow:hidden;background:var(--bg);position:relative;z-index:0}
+.rarelist{list-style:none;margin:0;padding:0}.rarelist li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.rarelist li>div{min-width:0}.rarelist b{font-size:15.5px}.rarelist b a{color:inherit}.rarelist small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4;margin-top:2px}.rarelist .btn{flex:none;padding:8px 12px;font-size:13px}
 .pmhint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(20,20,20,.78);color:#fff;font-weight:600;font-size:13px;padding:7px 14px;border-radius:99px;white-space:nowrap;pointer-events:none;z-index:500}.pmhint[hidden]{display:none}
 .pmz{position:absolute;right:10px;top:10px;display:grid;gap:6px}.pmz button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:22px;font-weight:700;line-height:1}
 #map{position:relative}.pm-town{font:600 11px/1 inherit;color:#4a4c45;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff;width:auto!important;height:auto!important}
@@ -543,7 +546,7 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-22 13:28';
+var BUILD='2026-12-23 07:06';
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
     if(sessionStorage.getItem('sabirds.updno')===m[1])return;var b=document.createElement('div');b.id='upd';b.setAttribute('role','status');
@@ -1462,7 +1465,7 @@ function distFill(id){var sp=byId.get(+id);if(!sp||!RNG||sp._r==null)return;base
   pentads().then(function(PJ){if(!$('#sp-dist')||sheetKind!=='species'||+sheetArg!==sp.id)return;var cells=PJ&&sp.sab?pentCells(PJ,sp.sab):null,hasA=!!cells;
     function press(mode){el.querySelectorAll('[data-dmode]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.dmode===mode))})}
     function show(mode){var body=$('#dist-body');if(!body)return;if(mode==='atlas')mode='range';if(!opts.some(function(o){return o[0]===mode}))mode=D0;press(mode);
-      if(mode==='range'||mode==='cells'){var sm=mode==='range';body.innerHTML='<div id="dpent"></div><div class="dleg" style="margin-top:8px">'+(sm?'<span><i style="background:#c8560a"></i>Common</span><span><i style="background:#ee9c4a"></i>Regular</span><span><i style="background:#f6cfa0"></i>Scarce</span><span><i style="background:#ee9c4a;border-radius:50%;width:9px;height:9px"></i>Scattered records</span>':'<span><i style="background:#c8560a"></i>Over 25% of lists</span><span><i style="background:#ee9c4a"></i>5 to 25%</span><span><i style="background:#f6cfa0"></i>Under 5%</span><span><i style="background:rgba(128,128,128,.25)"></i>Surveyed, not recorded</span>')+'</div>'+
+      if(mode==='range'||mode==='cells'){var sm=mode==='range';body.innerHTML=(LUMPED[sp.sab]?'<p class="termdef" style="margin:0 0 8px"><b>This map is incomplete.</b> It leaves out records atlased as '+esc(LUMPED[sp.sab])+', which the checklist now counts as this species. The \u201cHow rare is it?\u201d guide above does include them.</p>':'')+'<div id="dpent"></div><div class="dleg" style="margin-top:8px">'+(sm?'<span><i style="background:#c8560a"></i>Common</span><span><i style="background:#ee9c4a"></i>Regular</span><span><i style="background:#f6cfa0"></i>Scarce</span><span><i style="background:#ee9c4a;border-radius:50%;width:9px;height:9px"></i>Scattered records</span>':'<span><i style="background:#c8560a"></i>Over 25% of lists</span><span><i style="background:#ee9c4a"></i>5 to 25%</span><span><i style="background:#f6cfa0"></i>Under 5%</span><span><i style="background:rgba(128,128,128,.25)"></i>Surveyed, not recorded</span>')+'</div>'+
         '<p class="muted small" style="margin:0">'+(sm?'The range is drawn by smoothing SABAP2 atlas records, so edges are approximate; switch to Squares for the exact 9 km atlas cells.':'Each square is an atlas pentad, about 9 km across, coloured by the share of SABAP2 lists there that include this bird. Blank areas have no atlas lists.')+' Swiping over the map scrolls the page. Tap the map to zoom in; after that you can drag it. Pinch or use + and − to zoom, ⟲ to reset. Data read '+esc(PJ.date||'')+'.</p>';pentMap($('#dpent'),sp,PJ,B,cells,sm)}
       else if(mode==='gbif'){body.innerHTML='<div id="dmapl"></div><p class="muted small" id="dmapl-n" style="margin:8px 0 0">Loading the live map…</p>';gbifInto(sp,function(why){why=esc(why||'no connection');if(D0==='gbif'){var b3=$('#dist-body');if(b3)b3.innerHTML='<p class="muted small" style="margin:0">The live map could not load: '+why+'. This bird has no atlas map.</p>';return}show(D0);var b2=$('#dist-body');if(b2)b2.insertAdjacentHTML('afterbegin','<p class="muted small" style="margin:0 0 8px">The live map could not load: '+why+'. Showing the atlas map instead.</p>')})}
       else body.innerHTML=prov}
@@ -1474,7 +1477,9 @@ function distFill(id){var sp=byId.get(+id);if(!sp||!RNG||sp._r==null)return;base
 
 
 /* ---------- Plain-words summary, rarity guide and birding terms (all worked out from data the app already holds) ---------- */
-var OCC=null,PENTN=0;
+var OCC=null,PENTN=0,PX={};
+// Birds the checklist has lumped: the atlas squares held here cover only one of the old species, so square counts and the atlas map are incomplete
+var LUMPED={911:'African Reed Warbler',128:'Yellow-billed Kite',627:'Grey-backed Camaroptera',480:'Barlow\u2019s Lark',4125:'Agulhas Long-billed Lark',14836:'Woolly-necked Stork under its old atlas number'};
 var TERMS={
  'Lifer':'A bird you have seen (or heard) for the first time in your life. Your life list is the count of all your lifers.',
  'Tick':'To add a bird to a list. "I ticked it" means you saw it well enough to count it.',
@@ -1498,7 +1503,7 @@ var TERMS={
 function occOf(sp){return OCC&&sp.sab&&OCC[sp.sab]!=null?+OCC[sp.sab]:null}
 function isMega(sp){var o=occOf(sp);return sp.st==='Vagrant'&&(o==null||o<=5)}
 function areaWord(sp,R){var inr,v=RATES&&RATES.regions.indexOf(R)>=0?rateOf(sp,[R]):0;
-  if(R==='South Africa')inr=!sp.x;else{var i=RNG?RNG.regions.indexOf(R):-1;inr=i>=0&&sp._r!=null&&!!(sp._r&(1<<i))}
+  if(R==='South Africa')inr=!sp.x;else{var i=RNG?RNG.regions.indexOf(R):-1;inr=i>=0&&sp._r!=null&&!!((sp._r|(PX[sp.sab]||0))&(1<<i))}
   if(!inr&&!v)return ['Not recorded',0,v];return v>=40?['Common',5,v]:v>=10?['Fairly common',4,v]:v>=1?['Uncommon',3,v]:v>=0.1?['Scarce',2,v]:['Rarity',1,v]}
 function monthSpan(mm){var mx=Math.max.apply(0,mm),on=mm.map(function(v){return v>=mx*0.2}),n=on.filter(Boolean).length;if(!mx||n===12||!n)return null;
   var st=-1;for(var i=0;i<12;i++)if(on[i]&&!on[(i+11)%12]){st=i;break}if(st<0)return null;var en=st;while(on[(en+1)%12]&&en-st<11)en++;return [st,en%12]}
@@ -1513,16 +1518,16 @@ function plainWords(sp){var a=[],o=occOf(sp),g=sp._cat,grp=sp._g||'';
   else if(sp.x)s1+=' of southern Africa that is not on the South African list';
   a.push(s1+'.');
   if(g==='Pelagic seabirds')a.push(o?'It is normally seen out at sea, so it appears on few atlas lists.':'It has no atlas records, as it is normally seen only out at sea.');
-  else if(o!=null&&PENTN){var pc=o/PENTN*100;
+  else if(o!=null&&PENTN&&!LUMPED[sp.sab]){var pc=o/PENTN*100;
     a.push(o===0?'It has no atlas records.':pc>=40?'It is widespread: birders have recorded it in about '+Math.round(pc)+'% of the atlas squares surveyed.':pc>=10?'It is fairly widespread, recorded in about '+Math.round(pc)+'% of the atlas squares surveyed.':pc>=1.5?'It lives in a limited part of the region, about '+Math.round(pc)+'% of the atlas squares surveyed.':o>20?'It is localised: recorded in only '+o+' of nearly 20,000 atlas squares.':'It is very seldom recorded: just '+plural(o,'atlas square')+' since 2007.')}
   if(RATES){var best=null;RATES.regions.forEach(function(R){if(R==='South Africa')return;var v=rateOf(sp,[R]);if(v>=1&&(!best||v>best[1]))best=[R,v]});
     if(best)a.push('Your best chance is in '+(/^(Western|Eastern|Northern) Cape|Free State$/.test(best[0])?'the ':'')+best[0]+', where it is on '+rateLabel(best[1]).replace('≈','about ')+' of birders\' lists.')}
-  var mm=sp.st==='Vagrant'?null:MONTHS&&MONTHS[sp.sab];if(mm){var sp2=monthSpan(mm);a.push(sp2?'It is a seasonal visitor, mostly here from '+MON[sp2[0]]+' to '+MON[sp2[1]]+'.':'It can be seen all year.')}
+  var mm=sp.st==='Vagrant'||LUMPED[sp.sab]?null:MONTHS&&MONTHS[sp.sab];if(mm){var sp2=monthSpan(mm);a.push(sp2?'It is a seasonal visitor, mostly here from '+MON[sp2[0]]+' to '+MON[sp2[1]]+'.':'It can be seen all year.')}
   if(isThr(sp))a.push('It is a threatened species.');
   return a.join(' ')}
 function birdTags(sp){var t=[];if(isMega(sp))t.push('Mega');if(sp.st==='Vagrant')t.push('Vagrant','Rarity');if(sp.st==='Introduced')t.push('Introduced');
   if(sp.e==='E'||sp.e==='SLE')t.push('Endemic');else if(sp.e)t.push('Near endemic');if(isThr(sp))t.push('Threatened');if(sp._cat==='Pelagic seabirds')t.push('Pelagic');
-  var mm=MONTHS&&MONTHS[sp.sab];if(mm&&!sp.st)t.push(monthSpan(mm)?'Migrant':'Resident');return t}
+  var mm=MONTHS&&MONTHS[sp.sab];if(mm&&!sp.st&&!LUMPED[sp.sab])t.push(monthSpan(mm)?'Migrant':'Resident');return t}
 function rarityHtml(sp){if(!RNG&&!RATES)return '';var CL=['rar0','rar1','rar2','rar3','rar4','rar5'],ORD=['Common','Fairly common','Uncommon','Scarce','Rarity','Not recorded'];
   function group(list){var g={};list.forEach(function(R){var w=areaWord(sp,R);(g[w[0]]=g[w[0]]||{k:w[1],a:[]}).a.push(R)});
     return ORD.filter(function(k){return g[k]}).map(function(k){return '<li><b class="'+CL[g[k].k]+'">'+k+'</b><span>'+esc(g[k].a.join(', '))+'</span></li>'}).join('')}
@@ -1544,6 +1549,43 @@ document.addEventListener('click',function(e){var t=e.target.closest?e.target.cl
   if('terms' in d)openTerms();else if(d.herepent)herePentad(d.herepent);
   else if(d.term){var o=$('#term-def');if(!o)return;var same=o.dataset.k===d.term&&!o.hidden;document.querySelectorAll('#sheet-body [data-term]').forEach(function(b){b.setAttribute('aria-expanded',String(!same&&b===t))});
     o.hidden=same;o.dataset.k=d.term;o.innerHTML='<b>'+esc(d.term)+':</b> '+esc(TERMS[d.term]||'')}});
+
+/* ---------- Rare birds reported: eBird's "notable" sightings for South Africa (web version only; needs the user's own free eBird key) ---------- */
+var RARE={t:0,list:null,err:''},RK='sabirds.ebkey',RSEEN='sabirds.rareseen';
+function ebKey(){try{return localStorage.getItem(RK)||''}catch(e){return ''}}
+function rareFetch(force){var key=ebKey();if(!key)return Promise.resolve(null);if(!force&&RARE.list&&Date.now()-RARE.t<15*60000)return Promise.resolve(RARE.list);
+  var u='https://api.ebird.org/v2/data/obs/ZA/recent/notable?detail=full&back=14';
+  function parse(r){if(r.status===403||r.status===401)throw new Error('eBird did not accept that key. Check it and paste it again.');if(!r.ok)throw new Error('eBird did not answer ('+r.status+').');return r.json()}
+  return fetch(u,{headers:{'X-eBirdApiToken':key}}).then(parse,function(){return fetch(u+'&key='+encodeURIComponent(key)).then(parse,function(){throw new Error(navigator.onLine===false?'You are offline.':'eBird could not be reached.')})})
+    .then(function(a){var by={};(a||[]).forEach(function(o){var k=o.speciesCode,d=String(o.obsDt||'');if(!by[k]||d>by[k].d)by[k]={c:k,n:o.comName,d:d,loc:o.locName||'',prov:o.subnational1Name||'',sub:o.subId||'',num:o.howMany||0,ok:!!o.obsValid,rev:!!o.obsReviewed,cnt:(by[k]?by[k].cnt:0)+1};else by[k].cnt++});
+      RARE.list=Object.keys(by).map(function(k){return by[k]}).sort(function(x,y){return x.d<y.d?1:-1});RARE.t=Date.now();RARE.err='';return RARE.list})}
+var EBMAP=null;function ebSp(code){if(!EBMAP){EBMAP={};SP.forEach(function(sp){if(sp.eb)EBMAP[sp.eb]=sp})}return EBMAP[code]||null}
+function rareNeed(o){var sp=ebSp(o.c);if(!sp)return '';if(!D.life.has(sp.id))return 'Lifer for you';var P=AREAS.indexOf(o.prov)>0?o.prov:'';if(P&&!areaSeen(P).has(sp.id))return 'New for your '+P+' list';return ''}
+function rareBadge(){var b=$('#h-rare'),s2=$('#h-rare-s');if(!b)return;b.hidden=!SOLO;if(!SOLO)return;if(!ebKey()){s2.textContent='Set up once with a free eBird key';return}
+  rareFetch().then(function(l){if(!l)return;var seen=+lsGet(RSEEN,0)||0,need=l.filter(rareNeed).length,fresh=l.filter(function(o){return Date.parse(o.d.replace(' ','T'))>seen}).length;
+    s2.textContent=l.length?plural(l.length,'rare bird')+' in the last 14 days'+(need?' · '+need+' you still need':'')+(fresh&&seen?' · '+fresh+' new':''):'Nothing unusual reported in the last 14 days'},function(e){s2.textContent=e.message})}
+function rareDay(d){var t=new Date(d.replace(' ','T')),n=new Date(),days=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);return (days<=0?'Today':days===1?'Yesterday':days+' days ago')+(d.length>10?', '+d.slice(11,16):'')}
+function openRare(){var key=ebKey();
+  var setup='<details class="more"'+(key?'':' open')+' style="margin:0 0 12px"><summary>'+(key?'eBird key':'Set up: add your eBird key')+'</summary><div style="padding-top:10px"><p class="small" style="margin:0 0 8px">This list comes from eBird. eBird asks each person to use their own free key. Get one at <a href="https://ebird.org/api/keygen" target="_blank" rel="noopener">ebird.org/api/keygen ↗</a> (you sign in to eBird and it shows a short code), then paste it here. It is kept on this device only and is not put in your backups.</p><div class="btns"><input class="inp" id="rare-key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your eBird key" value="'+esc(key)+'" style="flex:1;min-width:0"><button class="btn primary" type="button" data-rarekey>Save</button>'+(key?'<button class="btn" type="button" data-rarekey="clear">Remove</button>':'')+'</div></div></details>';
+  openSheet('rare',null,'Rare birds reported','<div class="form">'+setup+'<div id="rare-body">'+(key?'<p class="muted">Loading from eBird…</p>':'')+'</div></div>');if(key)rareDraw(false)}
+function rareDraw(force){var box=$('#rare-body');if(!box)return;var only=lsGet('sabirds.rareonly',''),prov=lsGet('sabirds.rareprov','');
+  rareFetch(force).then(function(l){box=$('#rare-body');if(!box||!l)return;lsSet(RSEEN,Date.now());
+    var provs=[];l.forEach(function(o){if(o.prov&&provs.indexOf(o.prov)<0)provs.push(o.prov)});provs.sort();if(provs.indexOf(prov)<0)prov='';
+    var a=l.filter(function(o){return (!prov||o.prov===prov)&&(!only||rareNeed(o))});
+    box.innerHTML='<div class="chips" style="flex-wrap:wrap;margin-bottom:8px" role="group" aria-label="Show"><button class="chip alt" type="button" data-rareonly="" aria-pressed="'+!only+'">All</button><button class="chip alt" type="button" data-rareonly="1" aria-pressed="'+!!only+'">Birds I need</button></div>'+
+      (provs.length>1?'<div class="chips" style="flex-wrap:wrap;margin-bottom:10px" role="group" aria-label="Province"><button class="chip alt" type="button" data-rareprov="" aria-pressed="'+!prov+'">All provinces</button>'+provs.map(function(P){return '<button class="chip alt" type="button" data-rareprov="'+esc(P)+'" aria-pressed="'+(P===prov)+'">'+esc(P)+'</button>'}).join('')+'</div>':'')+
+      (a.length?'<ul class="rarelist">'+a.map(function(o){var sp=ebSp(o.c),nd=rareNeed(o);
+        return '<li><div><b>'+(sp?'<a href="#" data-rarebird="'+sp.id+'">'+esc(sp.n)+'</a>':esc(o.n))+'</b>'+(nd?' <span class="rarw rar2">'+esc(nd)+'</span>':'')+'<small>'+esc(o.loc)+(o.prov?', '+esc(o.prov):'')+'</small><small>'+rareDay(o.d)+(o.num?' · '+o.num+' seen':'')+(o.cnt>1?' · '+o.cnt+' reports':'')+(o.rev&&o.ok?' · confirmed':' · not yet confirmed')+'</small></div>'+(o.sub?'<a class="btn" href="https://ebird.org/checklist/'+esc(o.sub)+'" target="_blank" rel="noopener" aria-label="Open the report on eBird">eBird ↗</a>':'')+'</li>'}).join('')+'</ul>':'<p class="muted">'+(l.length?'Nothing matches these choices.':'Nothing unusual has been reported in South Africa in the last 14 days.')+'</p>')+
+      '<div class="btns" style="margin-top:10px"><button class="btn" type="button" data-rarego>Refresh</button></div><p class="muted small" style="margin:8px 0 0">South Africa, last 14 days, from eBird. eBird marks a sighting as rare when it is unusual for that place or time of year. Many are not yet checked by a reviewer, so treat them as leads. Checked '+new Date(RARE.t).toTimeString().slice(0,5)+'.</p>';rareBadge()},
+    function(e){box=$('#rare-body');if(box)box.innerHTML='<p class="muted">'+esc(e.message)+'</p><div class="btns"><button class="btn" type="button" data-rarego>Try again</button></div>'})}
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-rare],[data-rarekey],[data-rareonly],[data-rareprov],[data-rarego],[data-rarebird]'):null;if(!t)return;var d=t.dataset;
+  if('rare' in d)openRare();
+  else if('rarekey' in d){var v=d.rarekey==='clear'?'':($('#rare-key').value||'').trim();if(d.rarekey!=='clear'&&!/^[a-z0-9]{8,20}$/i.test(v)){toast('That does not look like an eBird key. It is a short code of letters and numbers.');return}try{if(v)localStorage.setItem(RK,v);else localStorage.removeItem(RK)}catch(x){}RARE.list=null;openRare();rareBadge()}
+  else if('rareonly' in d){lsSet('sabirds.rareonly',d.rareonly);rareDraw(false)}
+  else if('rareprov' in d){lsSet('sabirds.rareprov',d.rareprov);rareDraw(false)}
+  else if('rarego' in d){var b=$('#rare-body');if(b)b.innerHTML='<p class="muted">Loading from eBird…</p>';rareDraw(true)}
+  else if(d.rarebird){e.preventDefault();openSpecies(+d.rarebird)}});
+var _rh2=renderHome;renderHome=function(){_rh2();rareBadge()};
 /* ---------- Atlas map: SABAP2 pentads (cells about 9 km across), drawn by the app so it works offline ---------- */
 var pentP=null;
 function pentads(){return pentP||(pentP=fetch('pentads.json').then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.grid)return null;
@@ -2050,7 +2092,7 @@ window.addEventListener('hashchange',route);
 
 /* ---------- start ---------- */
 initStore();
-Promise.all([fetch('species.json').then(function(r){return r.json()}),fetch('changes.json').then(function(r){return r.json()}),fetch('ranges.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch('rates.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch('pics.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch('months.json').then(function(r){return r.ok?r.json():null}).then(function(j){MONTHS=j&&j.sp||null;OCC=j&&j.o||null;PENTN=j&&j.n||0}).catch(function(){})]).then(function(r){
+Promise.all([fetch('species.json').then(function(r){return r.json()}),fetch('changes.json').then(function(r){return r.json()}),fetch('ranges.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch('rates.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch('pics.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch('months.json').then(function(r){return r.ok?r.json():null}).then(function(j){MONTHS=j&&j.sp||null;OCC=j&&j.o||null;PENTN=j&&j.n||0;PX=j&&j.px||{}}).catch(function(){})]).then(function(r){
   PICS=r[4]&&r[4].pics||{};THUMBS=r[4]&&r[4].thumbs||{};
   RATES=r[3]&&Array.isArray(r[3].regions)&&r[3].sab?r[3]:null;
   SP=r[0];CH=r[1];TOTAL=SP.length;SATOTAL=SP.filter(function(sp){return !sp.x}).length;RNG=r[2]&&Array.isArray(r[2].regions)&&r[2].sab?r[2]:null;
