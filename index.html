@@ -546,7 +546,7 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-23 07:06';
+var BUILD='2026-12-23 07:38';
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
     if(sessionStorage.getItem('sabirds.updno')===m[1])return;var b=document.createElement('div');b.id='upd';b.setAttribute('role','status');
@@ -1249,7 +1249,6 @@ function openForm(sid,spId){
   var tripSel='<div class="fld"><label for="f-tid">Trip or outing</label><select id="f-tid"><option value="">No trip</option>'+D.trips.map(function(t){return '<option value="'+esc(t.tid)+'"'+(t.tid===v.tid?' selected':'')+'>'+esc(t.n)+'</option>'}).join('')+'</select></div>';
   var h='<form class="form" id="f" novalidate autocomplete="off">'+
    '<div class="fld"><label for="f-bird">Which bird?</label><input id="f-bird" type="text" placeholder="Type a name in English or Afrikaans" value="'+esc(sp?sp.n:'')+'" role="combobox" aria-expanded="false" aria-controls="f-sugg" aria-autocomplete="list"><ul class="sugg" id="f-sugg" role="listbox"></ul><span class="sci" id="f-sci">'+(sp?'<i>'+esc(sp.s)+'</i>':'')+'</span>'+
-     (!sp&&recent.length?'<div class="chips" id="f-recent" style="flex-wrap:wrap">'+recent.map(function(id){return '<button class="chip alt" type="button" data-pick="'+id+'">'+esc(byId.get(id).n)+'</button>'}).join('')+'</div>':'')+
      (!s&&!sp?'<button class="linkbtn" type="button" data-ident>Heard it but not sure what it is? Identify its call</button>':'')+'</div>'+
    '<div class="two"><div class="fld"><label for="f-date">When</label><input id="f-date" type="date" value="'+esc(v.d)+'"></div><div class="fld"><label for="f-loc">Where</label><input id="f-loc" type="text" placeholder="e.g. Rietvlei" value="'+esc(v.loc||'')+'" role="combobox" aria-expanded="false" aria-controls="f-loc-sugg" aria-autocomplete="list"></div></div><ul class="sugg" id="f-loc-sugg" role="listbox"></ul>'+
    (!s&&!v.loc&&last.loc?'<div class="chips" id="f-lastloc"><button class="chip alt" type="button" data-locpick="'+esc(last.loc)+'" data-for="f-loc">Same place as last time: '+esc(last.loc)+'</button></div>':'')+
@@ -1580,7 +1579,7 @@ function rareDraw(force){var box=$('#rare-body');if(!box)return;var only=lsGet('
     function(e){box=$('#rare-body');if(box)box.innerHTML='<p class="muted">'+esc(e.message)+'</p><div class="btns"><button class="btn" type="button" data-rarego>Try again</button></div>'})}
 document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-rare],[data-rarekey],[data-rareonly],[data-rareprov],[data-rarego],[data-rarebird]'):null;if(!t)return;var d=t.dataset;
   if('rare' in d)openRare();
-  else if('rarekey' in d){var v=d.rarekey==='clear'?'':($('#rare-key').value||'').trim();if(d.rarekey!=='clear'&&!/^[a-z0-9]{8,20}$/i.test(v)){toast('That does not look like an eBird key. It is a short code of letters and numbers.');return}try{if(v)localStorage.setItem(RK,v);else localStorage.removeItem(RK)}catch(x){}RARE.list=null;openRare();rareBadge()}
+  else if('rarekey' in d){var v=d.rarekey==='clear'?'':($('#rare-key').value||'').replace(/[\s"'\u200b-\u200d\ufeff]/g,'');if(d.rarekey!=='clear'&&(v.length<4||v.length>80)){toast('Paste your eBird key into the box first.');return}try{if(v)localStorage.setItem(RK,v);else localStorage.removeItem(RK)}catch(x){}RARE.list=null;openRare();rareBadge()}
   else if('rareonly' in d){lsSet('sabirds.rareonly',d.rareonly);rareDraw(false)}
   else if('rareprov' in d){lsSet('sabirds.rareprov',d.rareprov);rareDraw(false)}
   else if('rarego' in d){var b=$('#rare-body');if(b)b.innerHTML='<p class="muted">Loading from eBird…</p>';rareDraw(true)}
