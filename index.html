@@ -153,6 +153,7 @@ a{color:var(--ink)}
   </div>
   <button class="btn areabtn" type="button" data-rare id="h-rare" hidden><span><b>Rare birds reported</b><span class="muted small" id="h-rare-s">Recent rarities from eBird</span></span><span aria-hidden="true">›</span></button>
   <button class="btn areabtn" type="button" data-areas><span><b>Area lists</b><span class="muted small" id="h-areas-s">South Africa and each province</span></span><span aria-hidden="true">›</span></button>
+  <button class="btn areabtn" type="button" data-places id="h-places" hidden><span><b>Birding places</b><span class="muted small" id="h-places-s"></span></span><span aria-hidden="true">›</span></button>
   <button class="btn areabtn" type="button" data-mymap id="h-map" hidden><span><b>Map of my sightings</b><span class="muted small" id="h-map-s"></span></span><span aria-hidden="true">›</span></button>
   <button class="btn areabtn" type="button" data-tophoto id="h-photo" hidden><span><b>Still to photograph</b><span class="muted small" id="h-photo-s"></span></span><span aria-hidden="true">›</span></button>
   <div id="h-tg-wrap" hidden><div class="sec-h"><h2 id="h-tg-t">Likeliest lifers</h2><a href="#birds">Checklist</a></div><ul class="card rows" id="h-tg"></ul><p class="sum" style="margin-top:8px">Birds not on your life list, ranked by the share of SABAP2 atlas lists that include them there.</p></div>
@@ -544,6 +545,19 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 .rarelist{list-style:none;margin:0;padding:0}.rarelist li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.rarelist li>div{min-width:0}.rarelist b{font-size:15.5px}.rarelist b a{color:inherit}.rarelist small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4;margin-top:2px}.rarelist .btn{flex:none;padding:8px 12px;font-size:13px}
 .bkok{display:inline-block;background:#2e7d32;color:#fff;font-weight:800;font-size:12.5px;padding:3px 10px;border-radius:99px;margin-right:4px}.bkdue{color:#c8560a;font-weight:700}
 .chip[disabled]{opacity:.38;cursor:not-allowed}
+.plc{font-size:13px;padding:6px 11px;display:inline-flex;align-items:center;gap:6px}.plc em{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.fq{display:inline-flex;gap:2px;flex:none}.fq i{width:6px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--ink) 18%,transparent)}.fq i.on{background:#5f7a1c}
+.fqkey{display:flex;flex-wrap:wrap;gap:4px 14px;margin:14px 0 0;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:12.5px;color:var(--muted)}.fqkey span{display:inline-flex;align-items:center;gap:6px}
+.pl-cover{position:relative;border-radius:16px;overflow:hidden;margin-bottom:10px}.pl-cover svg{display:block;width:100%;height:190px}.pl-cover span{position:absolute;left:10px;bottom:10px;background:rgba(20,20,20,.7);color:#fff;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px}
+.pl-th{flex:none;width:64px;height:64px;border-radius:14px;overflow:hidden;display:block}.pl-th svg,.pl-th img{width:100%;height:100%;display:block;object-fit:cover}
+
+.plhow{margin:4px 0 14px;padding:14px;border-radius:16px;background:var(--bg);font-size:14px;line-height:1.45}.plhow>b{font-size:15px}.plhow p{margin:6px 0 0;color:var(--muted);font-size:13.5px}.plhow ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}.plhow li{display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:start}.plhow li .fq{margin-top:6px}.plhow .fq i{width:7px;height:7px}.odot{color:#c8560a;font-size:22px;line-height:.9;text-align:center}
+details.plsec{border-bottom:1px solid var(--line)}details.plsec:first-of-type{border-top:1px solid var(--line)}#pl-birds details.plsec:first-of-type,#pl-key+#pl-birds details.plsec:first-of-type{border-top:0}
+details.plsec>summary{display:flex;align-items:center;gap:10px;padding:14px 2px;cursor:pointer;list-style:none;font-weight:700;font-size:15.5px}details.plsec>summary::-webkit-details-marker{display:none}
+details.plsec>summary span{margin-right:auto}details.plsec>summary b{font-size:12.5px;font-weight:800;background:var(--bg);padding:3px 10px;border-radius:99px;color:var(--muted)}
+details.plsec>summary::after{content:'';flex:none;width:8px;height:8px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);margin:0 4px 4px 2px;transition:transform .2s}details.plsec[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
+.place h4{margin:14px 0 6px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .pm-pin{background:none;border:0}.pm-pin svg{display:block;overflow:visible;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
 .pmhint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(20,20,20,.78);color:#fff;font-weight:600;font-size:13px;padding:7px 14px;border-radius:99px;white-space:nowrap;pointer-events:none;z-index:500}.pmhint[hidden]{display:none}
 .pmz{position:absolute;right:10px;top:10px;display:grid;gap:6px}.pmz button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:22px;font-weight:700;line-height:1}
@@ -629,7 +643,7 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-23 11:17';
+var BUILD='2026-12-23 11:55';
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
     if(sessionStorage.getItem('sabirds.updno')===m[1])return;var b=document.createElement('div');b.id='upd';b.setAttribute('role','status');
@@ -1546,10 +1560,15 @@ function leaflet(){return leafP||(leafP=new Promise(function(ok,no){if(window.L)
     var j=document.createElement('script'),me=k;j.src=SRC[k]+'.js';j.onload=function(){if(window.L){done=true;ok()}else fail()};j.onerror=fail;document.head.appendChild(j);
     setTimeout(function(){if(!window.L&&k===me)fail()},12000)}
   load()}))}
-function mapData(arg){var p=String(arg).split(':'),list=p[0]==='sp'?(D.recs.get(+p[1])||[]):p[0]==='trip'?tripStats(p[1]).list:scope().sights,g={},n=0;
+var MF={sp:'',prov:''}; // the map's own bird and province choices, used when it shows all sightings
+function mapData(arg){var p=String(arg).split(':'),list=p[0]==='sp'?(D.recs.get(+p[1])||[]):p[0]==='trip'?tripStats(p[1]).list:scope().sights,g={},n=0,opt=null;
+  if(p[0]==='all'){var os={},op={};list.forEach(function(s){if(!hasPin(s))return;var b=byId.get(s.sp);if(b)os[b.id]=b.n;if(s.prov)op[s.prov]=1});
+    opt={sp:Object.keys(os).map(function(k){return [k,os[k]]}).sort(function(a,b){return a[1]<b[1]?-1:1}),prov:Object.keys(op).sort()};
+    if(MF.sp&&!os[MF.sp])MF.sp='';if(MF.prov&&!op[MF.prov])MF.prov='';
+    list=list.filter(function(s){return (!MF.sp||String(s.sp)===String(MF.sp))&&(!MF.prov||s.prov===MF.prov)})}
   list.forEach(function(s){if(!hasPin(s))return;n++;var k=(+s.lat).toFixed(3)+','+(+s.lng).toFixed(3),o=g[k]||(g[k]={lat:+s.lat,lng:+s.lng,loc:'',sp:[],n:0,d:''});
     o.n++;if(s.loc&&!o.loc)o.loc=s.loc;if(s.d>o.d)o.d=s.d;var b=byId.get(s.sp);if(b&&o.sp.indexOf(b.n)<0)o.sp.push(b.n)});
-  return {pts:Object.keys(g).map(function(k){return g[k]}),pinned:n,total:list.length,title:p[0]==='sp'?(byId.get(+p[1])||{}).n:p[0]==='trip'?((D.trips.filter(function(t){return t.tid===p[1]})[0]||{}).n||'Trip'):'Your sightings'}}
+  return {opt:opt,pts:Object.keys(g).map(function(k){return g[k]}),pinned:n,total:list.length,title:p[0]==='sp'?(byId.get(+p[1])||{}).n:p[0]==='trip'?((D.trips.filter(function(t){return t.tid===p[1]})[0]||{}).n||'Trip'):'Your sightings'}}
 // Distribution map: each province and country shaded by how often the bird is on SABAP2 atlas lists there.
 var DCLS=[['Not recorded','var(--surface)'],['Rare: under 1% of lists','color-mix(in srgb,#f58220 22%,var(--surface))'],['Uncommon: 1 to 10%','color-mix(in srgb,#f58220 48%,var(--surface))'],['Common: 10 to 40%','color-mix(in srgb,#f58220 76%,var(--surface))'],['Very common: over 40%','#d9620a']];
 function distFill(id){var sp=byId.get(+id);if(!sp||!RNG||sp._r==null)return;basemap().then(function(B){var el=$('#sp-dist');
@@ -1719,7 +1738,53 @@ function mapRow(){var b=$('#h-map');if(!b||!D)return;var n=D.all.filter(hasPin).
 document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-mymap]'):null;if(!t||!D)return;
   if(!D.all.some(hasPin)){toast('None of your sightings has a pin yet. When you log a bird, open More details and tap Use my location, or paste coordinates.',null,true);return}
   if(!scope().sights.some(hasPin)){toast('No pinned sightings match your filter. Clear the filter to see them all.',null,true);return}openMap('all')});
+document.addEventListener('change',function(e){var id=e.target&&e.target.id;if(id!=='mf-sp'&&id!=='mf-prov')return;MF.sp=$('#mf-sp').value;MF.prov=$('#mf-prov').value;openMap('all')});
 var _rh3=renderHome;renderHome=function(){_rh3();goalDraw();photoDraw();mapRow()};
+
+/* ---------- Birding places: a guide to sites, loaded from places.json when that file exists ---------- */
+var PLACES=null,placesP=null;
+function placesLoad(){return placesP||(placesP=fetch('places.json').then(function(r){return r.ok?r.json():null}).then(function(j){PLACES=j&&Array.isArray(j.places)&&j.places.length?j:null;return PLACES},function(){return null}))}
+function placeRow(){var b=$('#h-places');if(!b)return;placesLoad().then(function(P){b.hidden=!P;if(P)$('#h-places-s').textContent=plural(P.places.length,'place')+(P.preview?' · private preview, drafts included':'')})}
+function spByName(n){var k=norm(n),hit=null;SP.some(function(sp){if(sp._n===k||norm(sp.n.replace(/\s*\([^)]*\)/g,''))===k){hit=sp;return true}});return hit}
+function placeBirds(pl){return pentads().then(function(PJ){if(!PJ||pl.lat==null||pl.lng==null)return null;var r=Math.floor(-pl.lat*12),c=Math.floor(pl.lng*12),k=-1;for(var i=0;i<PJ.n;i++)if(PJ.R[i]===r&&PJ.C[i]===c){k=i;break}if(k<0)return {none:true};
+  var com=[],reg=[],sca=[],cl={};SP.forEach(function(sp){if(!sp.sab||!PJ.sp[sp.sab])return;var cells=pentCells(PJ,sp.sab),c2=cells?(cells[k>>2]>>((k&3)*2))&3:0;if(!c2)return;cl[sp.id]=c2;(c2===3?com:c2===2?reg:sca).push(sp)});
+  // specials: birds people travel for. Endemic or near endemic, threatened, or found in only a small part of the region, and not a vagrant
+  function why(sp){var o=occOf(sp);return sp.st?'':sp.e==='E'||sp.e==='SLE'?'Endemic':isThr(sp)?'Threatened':sp.e?'Near endemic':o!=null&&PENTN&&o/PENTN<0.03?'Localised':''}
+  var spec=com.concat(reg,sca).map(function(sp){return [sp,why(sp)]}).filter(function(x){return x[1]}).sort(function(a,b){var ra={Endemic:0,Threatened:1,'Near endemic':2,Localised:3};return (cl[b[0].id]-cl[a[0].id])||(ra[a[1]]-ra[b[1]])});
+  return {com:com,reg:reg,sca:sca,cl:cl,spec:spec}})}
+// a picture to stand in until a real photo is added: a simple landscape, tinted differently for each place
+function placeArt(pl,h){var n=0;String(pl.slug).split('').forEach(function(c){n=(n*31+c.charCodeAt(0))%360});var hue=60+n%120,sky='hsl('+((hue+150)%360)+' 38% 86%)',a='hsl('+hue+' 30% 62%)',b='hsl('+hue+' 34% 48%)',c='hsl('+hue+' 38% 34%)',x=20+n%50;
+  return '<svg class="pl-art" viewBox="0 0 400 '+h+'" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder picture"><rect width="400" height="'+h+'" fill="'+sky+'"/><circle cx="'+(300-x)+'" cy="'+h*0.3+'" r="'+h*0.13+'" fill="#fff" opacity=".7"/>'+
+    '<path d="M0 '+h*0.62+'C60 '+h*0.4+' 110 '+h*0.5+' 170 '+h*0.56+'S300 '+h*0.34+' 400 '+h*0.55+'V'+h+'H0z" fill="'+a+'"/><path d="M0 '+h*0.74+'C80 '+h*0.6+' 150 '+h*0.78+' 230 '+h*0.7+'S340 '+h*0.62+' 400 '+h*0.72+'V'+h+'H0z" fill="'+b+'"/><path d="M0 '+h*0.88+'C100 '+h*0.8+' 220 '+h*0.94+' 400 '+h*0.84+'V'+h+'H0z" fill="'+c+'"/>'+
+    '<path d="M'+(90+x)+' '+h*0.3+'q9-9 18 0q9-9 18 0M'+(150+x)+' '+h*0.22+'q7-7 14 0q7-7 14 0" fill="none" stroke="'+c+'" stroke-width="2.4" stroke-linecap="round"/></svg>'}
+function freqDots(c){return '<span class="fq" title="'+(c===3?'On over a quarter of lists':c===2?'On 5 to 25% of lists':'On under 5% of lists')+'"><i class="on"></i><i class="'+(c>=2?'on':'')+'"></i><i class="'+(c>=3?'on':'')+'"></i></span>'}
+function ptxt(t){return esc(t).replace(/\n+/g,'<br>')}
+function openPlaces(){placesLoad().then(function(P){if(!P)return;var pv={};P.places.forEach(function(p){(pv[p.prov]=pv[p.prov]||[]).push(p)});
+  openSheet('places',null,'Birding places','<div class="form">'+(P.preview?'<p class="termdef" style="margin:0 0 6px"><b>Private preview.</b> Drafts are shown here. This section is not on the public site.</p>':'')+Object.keys(pv).sort().map(function(k){return '<h4 style="margin:14px 0 4px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)">'+esc(k)+'</h4><ul class="rarelist">'+pv[k].map(function(p){return '<li style="justify-content:flex-start;align-items:flex-start;gap:12px"><a href="#" data-place="'+esc(p.slug)+'" class="pl-th" aria-hidden="true" tabindex="-1">'+(p.cover?'<img src="'+esc(p.cover.replace(/^\//,''))+'" alt="" loading="lazy">':placeArt(p,400))+'</a><div><b><a href="#" data-place="'+esc(p.slug)+'">'+esc(p.n)+'</a></b>'+(p.st!=='Published'?' <span class="rarw rar3">'+esc(p.st)+'</span>':'')+'<small>'+esc(p.town)+'</small><small>'+esc(p.sum)+'</small></div></li>'}).join('')+'</ul>'}).join('')+'</div>')})}
+function openPlace(slug){var pl=PLACES&&PLACES.places.filter(function(p){return p.slug===slug})[0];if(!pl)return;
+  // every section is a row that opens on tap, so the page starts as a short list of headings
+  function dd(h,n,html){return html?'<details class="plsec"><summary><span>'+h+'</span>'+(n!==''&&n!=null?'<b>'+n+'</b>':'')+'</summary><div>'+html+'</div></details>':''}
+  function sec(h,t){return t?dd(h,'','<p class="plain" style="margin:0">'+ptxt(t)+'</p>'):dd(h,'','<p class="muted small" style="margin:0">Not filled in yet.</p>')}
+  var CL=null;
+  function birds(a,tag){return a.map(function(n){var t=Array.isArray(n)?n[1]:'';if(Array.isArray(n))n=n[0];var sp=typeof n==='string'?spByName(n):n,nm=sp?sp.n:n;return (sp?'<button class="chip alt plc" type="button" data-open="'+sp.id+'">':'<span class="chip alt plc">')+(sp&&CL&&CL[sp.id]?freqDots(CL[sp.id]):'')+esc(nm)+(tag&&t?' <em>'+esc(t)+'</em>':'')+(sp&&D&&!D.life.has(sp.id)?' <b style="color:#c8560a">\u2022</b>':'')+(sp?'</button>':'</span>')}).join('')}
+  
+  openSheet('place',slug,pl.n,'<div class="blk place">'+(pl.cover?'<img src="'+esc(pl.cover.replace(/^\//,''))+'" alt="'+esc(pl.n)+'" style="width:100%;border-radius:16px;display:block;margin-bottom:10px" loading="lazy">'+(pl.credit?'<p class="muted small" style="margin:-4px 0 8px">Photo: '+esc(pl.credit)+'</p>':''):'<div class="pl-cover">'+placeArt(pl,190)+'<span>Placeholder \u00b7 photo to come</span></div>')+
+    '<p class="muted small" style="margin:0 0 6px">'+esc([pl.town,pl.prov].filter(Boolean).join(' \u00b7 '))+(pl.st!=='Published'?' \u00b7 '+esc(pl.st):'')+'</p><p class="plain">'+esc(pl.sum)+'</p>'+(pl.body&&!/^Draft\./.test(pl.body)?'<p class="plain">'+ptxt(pl.body)+'</p>':'')+
+    '<div class="plhow"><b>How to read the bird lists</b><p>Each bird has three dots showing how often birders record it <em>at this spot</em>. They come from the bird atlas (SABAP2), where volunteers list every bird they find in a 9 km square.</p><ul><li>'+freqDots(3)+'<span><b>Common.</b> On more than 1 in 4 lists. You should find it on most visits.</span></li><li>'+freqDots(2)+'<span><b>Regular.</b> On 1 in 20 to 1 in 4 lists. Likely over a few visits.</span></li><li>'+freqDots(1)+'<span><b>Scarce.</b> On fewer than 1 in 20 lists. A good find.</span></li><li><b class="odot">\u2022</b><span>An orange dot means the bird is not on your life list yet.</span></li></ul><p>The dots cover the whole 9 km square, not only the reserve, and all seasons together. A bird with no dots has not been atlased in this square.</p></div>'+
+    '<div id="pl-key">'+(pl.key.length?dd('Key species',pl.key.length,'<div class="chips" style="flex-wrap:wrap">'+birds(pl.key)+'</div>'):'')+'</div>'+
+    '<div id="pl-birds">'+dd('Birds recorded here','','<p class="muted small" style="margin:0">Working it out from the bird atlas…</p>')+'</div>'+
+    dd('Recent rarities',pl.rar.length,pl.rar.length?'<ul class="rarelist">'+pl.rar.map(function(r){var sp=spByName(r.b);return '<li><div><b>'+(sp?'<a href="#" data-open="'+sp.id+'">'+esc(sp.n)+'</a>':esc(r.b))+'</b><small>'+esc([r.d?fmt(r.d):'',r.x].filter(Boolean).join(' \u00b7 '))+'</small></div></li>'}).join('')+'</ul>':'<p class="muted small" style="margin:0">None listed yet.</p>')+
+    sec('Best time to visit',pl.best)+sec('Facilities',pl.fac)+sec('Getting there',pl.acc)+sec('Safety',pl.safe)+sec('Costs and hours',pl.cost)+(pl.src?dd('Where this information comes from','','<p class="muted small" style="margin:0">'+ptxt(pl.src)+'</p><p class="muted small" style="margin:8px 0 0">Fees and hours change. Confirm them with the reserve before a special trip.</p>'):'')+
+    '<div class="btns" style="margin-top:12px">'+(pl.lat!=null&&pl.lng!=null?'<a class="btn" href="https://www.google.com/maps/search/?api=1&query='+pl.lat+','+pl.lng+'" target="_blank" rel="noopener">Open in Maps \u2197</a>':'')+(/^https:\/\//.test(pl.web)?'<a class="btn" href="'+esc(pl.web)+'" target="_blank" rel="noopener">Official website \u2197</a>':'')+'<button class="btn" type="button" data-places>\u2039 Back to birding places</button></div>'+
+    '<p class="muted small" style="margin:10px 0 0">'+(pl.upd?'Last checked '+esc(fmt(pl.upd))+'. ':'')+'Tap a heading to open it. An orange dot marks a bird that is not on your life list yet.</p>'+'</div>');
+  placeBirds(pl).then(function(r){var b=$('#pl-birds');if(!b||sheetArg!==slug)return;if(!r||r.none){b.innerHTML='<h4>Birds recorded here</h4><p class="muted small" style="margin:0">'+(r?'No atlas lists cover this exact spot yet.':'Atlas data is not available.')+'</p>';return}
+    CL=r.cl;var kb=$('#pl-key');if(kb&&pl.key.length){var wasK=kb.querySelector('details')&&kb.querySelector('details').open;kb.innerHTML=dd('Key species',pl.key.length,'<div class="chips" style="flex-wrap:wrap">'+birds(pl.key)+'</div>');if(wasK)kb.querySelector('details').open=true}
+    var need=r.com.concat(r.reg).filter(function(sp){return D&&!D.life.has(sp.id)}),key='';
+    b.innerHTML=dd('Specials',r.spec.length,r.spec.length?'<p class="muted small" style="margin:0 0 8px">Endemic, threatened or localised birds recorded here.</p><div class="chips" style="flex-wrap:wrap">'+birds(r.spec,true)+'</div>'+key:'')+
+      dd('Most often recorded',r.com.length+r.reg.length,'<p class="muted small" style="margin:0 0 8px">'+r.com.length+' common and '+r.reg.length+' regular species on atlas lists for this 9 km square.</p><div class="chips" style="flex-wrap:wrap">'+birds(r.com.concat(r.reg))+'</div>'+key)+
+      (D?dd('Birds here you still need',need.length,need.length?'<div class="chips" style="flex-wrap:wrap">'+birds(need)+'</div>'+key:'<p class="muted small" style="margin:0">You have every common and regular bird recorded here.</p>'):'')})}
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-places],[data-place]'):null;if(!t)return;e.preventDefault();if(t.dataset.place)openPlace(t.dataset.place);else openPlaces()});
+var _rh4=renderHome;renderHome=function(){_rh4();placeRow()};
 /* ---------- Atlas map: SABAP2 pentads (cells about 9 km across), drawn by the app so it works offline ---------- */
 var pentP=null;
 function pentads(){return pentP||(pentP=fetch('pentads.json').then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.grid)return null;
@@ -1848,7 +1913,7 @@ function plainMap(el,m,B){
   function show(o){var b=$('#map-info');if(!b)return;b.hidden=false;b.innerHTML='<strong>'+esc(o.loc||'Pinned place')+'</strong><span class="muted small">'+plural(o.sp.length,'species')+' · '+plural(o.n,'sighting')+' · last '+esc(fmt(o.d))+'</span><span class="small">'+esc(o.sp.slice(0,12).join(', '))+(o.sp.length>12?' and '+(o.sp.length-12)+' more':'')+'</span><a class="btn" style="justify-self:start" href="https://www.google.com/maps/search/?api=1&query='+o.lat+','+o.lng+'">Open in Google Maps ↗</a>'}
   fit();draw();if(m.pts.length===1)show(m.pts[0])}
 function openMap(arg){var m=mapData(arg);
-  openSheet('map',arg,'Map: '+m.title,'<div class="form"><div id="map"></div><div id="map-info" class="card" style="display:grid;gap:4px;padding:12px 14px" hidden></div><p class="muted small" id="map-note" style="margin:0">'+plural(m.pinned,'sighting')+' at '+plural(m.pts.length,'place')+(m.total>m.pinned?'. '+(m.total-m.pinned)+' more without a map pin '+(m.total-m.pinned===1?'is':'are')+' not shown':'')+'.</p></div>');
+  openSheet('map',arg,'Map: '+m.title,'<div class="form">'+(m.opt&&(m.opt.sp.length>1||m.opt.prov.length>1)?'<div class="two"><div class="fld"><label for="mf-sp">Bird</label><select id="mf-sp"><option value="">All birds</option>'+m.opt.sp.map(function(o){return '<option value="'+o[0]+'"'+(String(MF.sp)===String(o[0])?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select></div><div class="fld"><label for="mf-prov">Province</label><select id="mf-prov"><option value="">All provinces</option>'+m.opt.prov.map(function(o){return '<option'+(MF.prov===o?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select></div></div>':'')+'<div id="map"></div><div id="map-info" class="card" style="display:grid;gap:4px;padding:12px 14px" hidden></div><p class="muted small" id="map-note" style="margin:0">'+plural(m.pinned,'sighting')+' at '+plural(m.pts.length,'place')+(m.total>m.pinned?'. '+(m.total-m.pinned)+' more without a map pin '+(m.total-m.pinned===1?'is':'are')+' not shown':'')+'.</p></div>');
   $('#map-info').hidden=true;
   function plain(){basemap().then(function(B){var el=$('#map');if(!el||sheetKind!=='map')return;plainMap(el,m,B);var n=$('#map-note');if(n)n.textContent+=' Simple map shown while offline. Tap a pin to see the birds logged there; the number on a pin is how many species.'})}
   if(!SOLO||navigator.onLine===false&&!window.L&&!('serviceWorker' in navigator&&navigator.serviceWorker.controller)){plain();return}
