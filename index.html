@@ -153,6 +153,7 @@ a{color:var(--ink)}
   </div>
   <button class="btn areabtn" type="button" data-rare id="h-rare" hidden><span><b>Rare birds reported</b><span class="muted small" id="h-rare-s">Recent rarities from eBird</span></span><span aria-hidden="true">›</span></button>
   <button class="btn areabtn" type="button" data-areas><span><b>Area lists</b><span class="muted small" id="h-areas-s">South Africa and each province</span></span><span aria-hidden="true">›</span></button>
+  <button class="btn areabtn" type="button" data-mymap id="h-map" hidden><span><b>Map of my sightings</b><span class="muted small" id="h-map-s"></span></span><span aria-hidden="true">›</span></button>
   <button class="btn areabtn" type="button" data-tophoto id="h-photo" hidden><span><b>Still to photograph</b><span class="muted small" id="h-photo-s"></span></span><span aria-hidden="true">›</span></button>
   <div id="h-tg-wrap" hidden><div class="sec-h"><h2 id="h-tg-t">Likeliest lifers</h2><a href="#birds">Checklist</a></div><ul class="card rows" id="h-tg"></ul><p class="sum" style="margin-top:8px">Birds not on your life list, ranked by the share of SABAP2 atlas lists that include them there.</p></div>
   <div class="year">
@@ -384,6 +385,7 @@ button.navrow{width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
       <ul class="how">
         <li>Area lists on Home show your total for South Africa, each province and each neighbouring country.</li>
         <li>Still to photograph on Home lists the birds you have seen but have no good photo of yet.</li>
+        <li>Map of my sightings on Home shows a pin for every sighting you saved a location with. Tap a pin to see which birds you logged there. It follows your filter, so you can map one trip, one year or one province.</li>
         <li>Tap Set a target under this year's count to give yourself a number to aim for. The bar shows how far along you are.</li>
         <li>Old ticks with no place do not count for any area until you say where. Open Area lists and use the tick mode to add them in bulk.</li>
         <li>Filter narrows every screen: by region, dates, month, trip, place, bird type (such as raptors or seabirds), photo quality and seen or heard.</li>
@@ -542,6 +544,7 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 .rarelist{list-style:none;margin:0;padding:0}.rarelist li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.rarelist li>div{min-width:0}.rarelist b{font-size:15.5px}.rarelist b a{color:inherit}.rarelist small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4;margin-top:2px}.rarelist .btn{flex:none;padding:8px 12px;font-size:13px}
 .bkok{display:inline-block;background:#2e7d32;color:#fff;font-weight:800;font-size:12.5px;padding:3px 10px;border-radius:99px;margin-right:4px}.bkdue{color:#c8560a;font-weight:700}
 .chip[disabled]{opacity:.38;cursor:not-allowed}
+.pm-pin{background:none;border:0}.pm-pin svg{display:block;overflow:visible;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
 .pmhint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(20,20,20,.78);color:#fff;font-weight:600;font-size:13px;padding:7px 14px;border-radius:99px;white-space:nowrap;pointer-events:none;z-index:500}.pmhint[hidden]{display:none}
 .pmz{position:absolute;right:10px;top:10px;display:grid;gap:6px}.pmz button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:22px;font-weight:700;line-height:1}
 #map{position:relative}.pm-town{font:600 11px/1 inherit;color:#4a4c45;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff;width:auto!important;height:auto!important}
@@ -626,7 +629,7 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-23 11:07';
+var BUILD='2026-12-23 11:17';
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
     if(sessionStorage.getItem('sabirds.updno')===m[1])return;var b=document.createElement('div');b.id='upd';b.setAttribute('role','status');
@@ -1711,7 +1714,12 @@ function openPhoto(){var a=photoNeed();function grp(t,l){return l.length?'<h4 st
 document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-ygoal],[data-ygsave],[data-tophoto],[data-insthow]'):null;if(!t)return;var d=t.dataset;if('insthow' in d){instHow();return}
   if('tophoto' in d)openPhoto();else if('ygoal' in d)openGoal();
   else if('ygsave' in d){var v=d.ygsave==='clear'?0:Math.round(+($('#yg-n').value||0));if(d.ygsave!=='clear'&&!(v>=1&&v<=978)){toast('Enter a number between 1 and 978.');return}if(v)lsSet('sabirds.ytarget',{y:CY,n:v});else try{localStorage.removeItem('sabirds.ytarget')}catch(x){}closeSheet();goalDraw()}});
-var _rh3=renderHome;renderHome=function(){_rh3();goalDraw();photoDraw()};
+function mapRow(){var b=$('#h-map');if(!b||!D)return;var n=D.all.filter(hasPin).length,pl={};D.all.forEach(function(x){if(hasPin(x))pl[(+x.lat).toFixed(3)+','+(+x.lng).toFixed(3)]=1});var np=Object.keys(pl).length;
+  b.hidden=!D.all.length;$('#h-map-s').textContent=n?plural(n,'pinned sighting')+' at '+plural(np,'place'):'No pins yet. Add one under More details when you log a sighting.'}
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-mymap]'):null;if(!t||!D)return;
+  if(!D.all.some(hasPin)){toast('None of your sightings has a pin yet. When you log a bird, open More details and tap Use my location, or paste coordinates.',null,true);return}
+  if(!scope().sights.some(hasPin)){toast('No pinned sightings match your filter. Clear the filter to see them all.',null,true);return}openMap('all')});
+var _rh3=renderHome;renderHome=function(){_rh3();goalDraw();photoDraw();mapRow()};
 /* ---------- Atlas map: SABAP2 pentads (cells about 9 km across), drawn by the app so it works offline ---------- */
 var pentP=null;
 function pentads(){return pentP||(pentP=fetch('pentads.json').then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.grid)return null;
@@ -1809,18 +1817,22 @@ function plainMap(el,m,B){
   var K=Math.cos(28*Math.PI/180),X=function(lng){return lng*K},Y=function(lat){return -lat};
   function path(rs){return rs.map(function(r){return 'M'+r.map(function(q){return X(q[0]).toFixed(2)+' '+Y(q[1]).toFixed(2)}).join('L')+'Z'}).join('')}
   var xs=m.pts.map(function(o){return X(o.lng)}),ys=m.pts.map(function(o){return Y(o.lat)}),vb;
-  if(xs.length){var x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys),w=Math.max(x1-x0,y1-y0,1.2)*1.5;vb=[(x0+x1)/2-w/2,(y0+y1)/2-w/2,w,w]}else vb=[X(11),Y(-15),X(41)-X(11),21];
-  el.innerHTML='<svg id="pm" role="img" aria-label="Map of your pinned sightings" style="width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;display:block;background:color-mix(in srgb,#7fa9c9 22%,var(--bg))"><g id="pm-b">'+
-    (B?B.n.map(function(c){return '<path d="'+path(c.r)+'" fill="color-mix(in srgb,var(--ink) 6%,var(--bg))" stroke="var(--line)"/>'}).join('')+
-       B.c.map(function(c){return '<path d="'+path(c.r)+'" fill="var(--surface)" stroke="var(--muted)"/>'}).join('')+
-       B.p.map(function(c){return '<path d="'+path(c.r)+'" fill="none" stroke="var(--muted)" stroke-dasharray="3 3" opacity=".6"/>'}).join(''):'')+'</g><g id="pm-t"></g><g id="pm-d"></g></svg>'+
+  if(xs.length){var x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys),w=Math.max((x1-x0)*1.6,(y1-y0)*1.6,4.2);vb=[(x0+x1)/2-w/2,(y0+y1)/2-w/2,w,w]}else vb=[X(11),Y(-15),X(41)-X(11),21];
+  el.innerHTML='<svg id="pm" role="img" aria-label="Map of your pinned sightings" style="width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;display:block;background:linear-gradient(160deg,#cfe0ea,#b9d0de)"><defs><filter id="pm-sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0.04" stdDeviation="0.05" flood-color="#2b3a2a" flood-opacity=".28"/></filter></defs><g id="pm-b">'+
+    (B?'<g filter="url(#pm-sh)">'+B.n.map(function(c){return '<path d="'+path(c.r)+'" fill="#e4e3d3" stroke="#b9b8a4" stroke-linejoin="round"/>'}).join('')+
+       B.c.map(function(c){return '<path d="'+path(c.r)+'" fill="'+(c.n==='South Africa'?'#eef0dc':'#e7e8d3')+'" stroke="#8d9370" stroke-linejoin="round"/>'}).join('')+'</g>'+
+       B.p.map(function(c){return '<path data-thin="1" d="'+path(c.r)+'" fill="none" stroke="#a9ae8c" stroke-dasharray="0.06 0.06" stroke-linejoin="round" opacity=".9"/>'}).join(''):'')+'</g><g id="pm-t"></g><g id="pm-d"></g></svg>'+
     '<div class="pmz"><button type="button" data-pmz="0.6" aria-label="Zoom in">+</button><button type="button" data-pmz="1.6" aria-label="Zoom out">−</button></div>';
   var svg=el.querySelector('svg'),sel=-1;
   function draw(){svg.setAttribute('viewBox',vb.join(' '));var u=vb[2]/el.clientWidth||0.01; // u: map units per screen pixel
-    svg.querySelectorAll('#pm-b path').forEach(function(q){q.setAttribute('stroke-width',u*1.1)});
-    $('#pm-t').innerHTML=B?B.t.filter(function(t){return vb[2]<9||t[3]||vb[2]<16&&/Cape Town|Durban|Johannesburg|Gqeberha|Bloemfontein|Beira|Bulawayo|Walvis|Maun|Kimberley|Polokwane/.test(t[0])}).map(function(t){return '<circle cx="'+X(t[2])+'" cy="'+Y(t[1])+'" r="'+u*2.2+'" fill="var(--muted)"/><text x="'+(X(t[2])+u*5)+'" y="'+(Y(t[1])+u*4)+'" font-size="'+u*11+'" fill="var(--muted)" font-weight="600">'+esc(t[0])+'</text>'}).join('')+
-      (vb[2]>7?B.c.map(function(c){var r=c.r.slice().sort(function(a,b){return b.length-a.length})[0],cx=0,cy=0;r.forEach(function(q){cx+=X(q[0]);cy+=Y(q[1])});return c.n==='South Africa'||c.n==='Lesotho'||c.n==='Eswatini'?'':'<text x="'+cx/r.length+'" y="'+cy/r.length+'" font-size="'+u*12+'" text-anchor="middle" fill="var(--muted)" opacity=".7" font-weight="800" letter-spacing="'+u+'">'+esc(c.n.toUpperCase())+'</text>'}).join(''):''):'';
-    $('#pm-d').innerHTML=m.pts.map(function(o,i){return '<circle data-pmi="'+i+'" cx="'+X(o.lng)+'" cy="'+Y(o.lat)+'" r="'+u*Math.min(16,7+Math.sqrt(o.sp.length)*2)*(i===sel?1.25:1)+'" fill="#f58220" stroke="'+(i===sel?'#fff':'#151614')+'" stroke-width="'+u*2+'" style="cursor:pointer"/>'}).join('')}
+    svg.querySelectorAll('#pm-b path').forEach(function(q){var th=q.getAttribute('data-thin');q.setAttribute('stroke-width',u*(th?0.9:1.3));if(th)q.setAttribute('stroke-dasharray',(u*4)+' '+(u*4))});
+    $('#pm-t').innerHTML=B?B.t.filter(function(t){return vb[2]<9||t[3]||vb[2]<16&&/Cape Town|Durban|Johannesburg|Gqeberha|Bloemfontein|Beira|Bulawayo|Walvis|Maun|Kimberley|Polokwane/.test(t[0])}).map(function(t){return '<circle cx="'+X(t[2])+'" cy="'+Y(t[1])+'" r="'+u*2.4+'" fill="#5d6349" stroke="#fff" stroke-width="'+u*1+'"/><text x="'+(X(t[2])+u*6)+'" y="'+(Y(t[1])+u*4)+'" font-size="'+u*11.5+'" fill="#4a4f3a" font-weight="600" stroke="#f4f5e6" stroke-width="'+u*3+'" paint-order="stroke" stroke-linejoin="round">'+esc(t[0])+'</text>'}).join('')+
+      (vb[2]>7?B.c.map(function(c){var r=c.r.slice().sort(function(a,b){return b.length-a.length})[0],cx=0,cy=0;r.forEach(function(q){cx+=X(q[0]);cy+=Y(q[1])});return c.n==='South Africa'||c.n==='Lesotho'||c.n==='Eswatini'?'':'<text x="'+cx/r.length+'" y="'+cy/r.length+'" font-size="'+u*12+'" text-anchor="middle" fill="#7c8262" opacity=".85" font-weight="800" letter-spacing="'+u*1.5+'">'+esc(c.n.toUpperCase())+'</text>'}).join(''):''):'';
+    var order=m.pts.map(function(o,i){return i}).sort(function(a,b){return a===sel?1:b===sel?-1:m.pts[b].lat-m.pts[a].lat}); // southern pins on top, the chosen one last
+    $('#pm-d').innerHTML=order.map(function(i){var o=m.pts[i],k=u*(i===sel?1.28:1),n=o.sp.length;
+      return '<g transform="translate('+X(o.lng)+' '+Y(o.lat)+') scale('+k+')" style="cursor:pointer"><ellipse cx="0" cy="0.5" rx="6" ry="2.2" fill="#000" opacity=".22"/>'+
+        '<path data-pmi="'+i+'" d="M0 0C-3.5-9-13-14.5-13-24a13 13 0 1 1 26 0C13-14.5 3.5-9 0 0z" fill="'+(i===sel?'#151614':'#f58220')+'" stroke="#fff" stroke-width="2"/>'+
+        (n>1?'<text data-pmi="'+i+'" x="0" y="-19.5" text-anchor="middle" font-size="12" font-weight="800" fill="'+(i===sel?'#fff':'#151614')+'">'+(n>99?'99+':n)+'</text>':'<circle data-pmi="'+i+'" cx="0" cy="-24" r="4.6" fill="#fff"/>')+'</g>'}).join('')}
   function zoom(f,cx,cy){var w=Math.min(60,Math.max(0.05,vb[2]*f));f=w/vb[2];cx=cx==null?vb[0]+vb[2]/2:cx;cy=cy==null?vb[1]+vb[3]/2:cy;vb=[cx-(cx-vb[0])*f,cy-(cy-vb[1])*f,vb[2]*f,vb[3]*f];draw()}
   function fit(){var r=el.clientHeight/el.clientWidth||1,c=vb[1]+vb[3]/2;vb[3]=vb[2]*r;vb[1]=c-vb[3]/2}
   var P={},d0=0;function pt(e){var r=svg.getBoundingClientRect();return [vb[0]+(e.clientX-r.left)/r.width*vb[2],vb[1]+(e.clientY-r.top)/r.height*vb[3]]}
@@ -1838,14 +1850,14 @@ function plainMap(el,m,B){
 function openMap(arg){var m=mapData(arg);
   openSheet('map',arg,'Map: '+m.title,'<div class="form"><div id="map"></div><div id="map-info" class="card" style="display:grid;gap:4px;padding:12px 14px" hidden></div><p class="muted small" id="map-note" style="margin:0">'+plural(m.pinned,'sighting')+' at '+plural(m.pts.length,'place')+(m.total>m.pinned?'. '+(m.total-m.pinned)+' more without a map pin '+(m.total-m.pinned===1?'is':'are')+' not shown':'')+'.</p></div>');
   $('#map-info').hidden=true;
-  function plain(){basemap().then(function(B){var el=$('#map');if(!el||sheetKind!=='map')return;plainMap(el,m,B);var n=$('#map-note');if(n)n.textContent+=' Offline map: outlines only. Tap a dot for details.'})}
+  function plain(){basemap().then(function(B){var el=$('#map');if(!el||sheetKind!=='map')return;plainMap(el,m,B);var n=$('#map-note');if(n)n.textContent+=' Simple map shown while offline. Tap a pin to see the birds logged there; the number on a pin is how many species.'})}
   if(!SOLO||navigator.onLine===false&&!window.L&&!('serviceWorker' in navigator&&navigator.serviceWorker.controller)){plain();return}
   leaflet().then(function(){var el=$('#map');if(!el||sheetKind!=='map')return;var L=window.L,mp=L.map(el,{zoomControl:true,attributionControl:true}),lined=false;
     function outlines(){if(lined)return;lined=true;basemap().then(function(B){if(!B)return;var st={color:'#6a6c64',weight:1.2,fill:false,interactive:false};
       B.c.concat(B.p).forEach(function(c){c.r.forEach(function(r){L.polyline(r.map(function(q){return [q[1],q[0]]}),st).addTo(mp)})});
       B.t.forEach(function(t){L.marker([t[1],t[2]],{interactive:false,icon:L.divIcon({className:'pm-town',html:esc(t[0]),iconSize:null})}).addTo(mp)})})}
     var tl=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'});tl.on('tileerror',outlines);tl.addTo(mp);if(navigator.onLine===false)outlines();
-    var b=[];m.pts.forEach(function(o){b.push([o.lat,o.lng]);L.circleMarker([o.lat,o.lng],{radius:Math.min(16,7+Math.sqrt(o.sp.length)*2),color:'#151614',weight:2,fillColor:'#f58220',fillOpacity:.9}).addTo(mp)
+    var b=[];m.pts.forEach(function(o){b.push([o.lat,o.lng]);L.marker([o.lat,o.lng],{icon:L.divIcon({className:'pm-pin',iconSize:[30,38],iconAnchor:[15,37],popupAnchor:[0,-34],html:'<svg viewBox="-15 -38 30 40" width="30" height="40" aria-hidden="true"><ellipse cx="0" cy="0.5" rx="6" ry="2.2" fill="#000" opacity=".22"/><path d="M0 0C-3.5-9-13-14.5-13-24a13 13 0 1 1 26 0C13-14.5 3.5-9 0 0z" fill="#f58220" stroke="#fff" stroke-width="2"/>'+(o.sp.length>1?'<text x="0" y="-19.5" text-anchor="middle" font-size="12" font-weight="800" fill="#151614">'+(o.sp.length>99?'99+':o.sp.length)+'</text>':'<circle cx="0" cy="-24" r="4.6" fill="#fff"/>')+'</svg>'}),title:o.loc||'Pinned place'}).addTo(mp)
       .bindPopup('<b>'+esc(o.loc||'Pinned place')+'</b><br>'+plural(o.sp.length,'species')+' · '+plural(o.n,'sighting')+' · last '+esc(fmt(o.d))+'<br>'+esc(o.sp.slice(0,8).join(', '))+(o.sp.length>8?' and '+(o.sp.length-8)+' more':''))});
     if(b.length>1)mp.fitBounds(b,{padding:[30,30],maxZoom:13});else mp.setView(b[0]||[-29,25],b.length?12:5);setTimeout(function(){mp.invalidateSize()},250)},plain)}
 
