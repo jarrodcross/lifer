@@ -264,8 +264,8 @@ a.ftag{text-decoration:none}
 .sortrow{display:flex;align-items:center;gap:10px;padding-left:4px}
 .sortrow .seg{flex:1}
 .sortrow .lab{font-size:13px;font-weight:600;color:var(--muted)}
-.qkstart{display:grid;gap:2px;width:100%;text-align:left;border:0;border-radius:16px;padding:13px 16px;background:var(--surface);color:var(--ink);cursor:pointer}
-.qkstart small,.qkbar small{display:block;color:var(--muted);font-size:13px}
+.qkstart{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-radius:16px;padding:13px 16px;background:var(--surface);color:var(--ink);cursor:pointer}
+.qkstart small,.qkbar small{display:block;color:var(--muted);font-size:13px;line-height:1.4}.qkstart>span{display:grid;gap:3px}.qkstart>b{font-size:22px;color:var(--muted);font-weight:400}#qk[hidden]{display:none}
 .qkbar{display:flex;align-items:center;gap:12px;border-radius:16px;padding:13px 16px;background:color-mix(in srgb,var(--accent) 24%,var(--surface))}
 .qkbar>div{flex:1;min-width:0;display:grid;gap:2px}
 .qkbar small{color:var(--ink);opacity:.75}
@@ -571,7 +571,11 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 .arow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .arow b{font-weight:700}.arow .n{font-variant-numeric:tabular-nums;font-weight:700}.arow .bar{grid-column:1/-1;height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden}.arow .bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
 .arow.sub b{font-weight:600;padding-left:12px}
-#am-bar{margin:0 0 10px}#am-bar .btn{width:100%;text-align:left}#am-bar.on .btn{background:var(--accent);color:var(--on-accent);border-color:transparent;font-weight:700}
+#am-bar{margin:0 0 10px}.amcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 12px;align-items:start;padding:14px;border-radius:16px;background:var(--surface)}.amcard>span{display:grid;gap:3px}.amcard small{color:var(--muted);font-size:13px;line-height:1.4}.amcard .btn{grid-column:1/-1;width:100%;justify-content:center}
+.amcard.on{grid-template-columns:minmax(0,1fr) auto;align-items:center;background:color-mix(in srgb,var(--accent) 18%,var(--surface));box-shadow:inset 0 0 0 2px var(--accent)}.amcard.on .btn{grid-column:auto;width:auto}.amcard.on small{color:var(--ink)}
+.amfloat{position:fixed;z-index:7;left:50%;transform:translateX(-50%);bottom:calc(104px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.28);white-space:nowrap;max-width:calc(100vw - 32px)}.amfloat span{overflow:hidden;text-overflow:ellipsis}.amfloat button{border:0;border-radius:99px;padding:8px 16px;background:var(--accent);color:var(--on-accent);font:700 14px/1 var(--body);cursor:pointer}
+@media (min-width:900px){.amfloat{bottom:24px}}
+.qki{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--olive-deep) 16%,var(--surface))}.qki svg{width:20px;height:20px;fill:none;stroke:var(--olive-deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .svf{display:inline-flex;align-items:center}.svf .chip{border-top-right-radius:0;border-bottom-right-radius:0}.svx{height:100%;min-height:36px;padding:0 10px;border:1px solid var(--line);border-left:0;border-radius:0 999px 999px 0;background:var(--surface);color:var(--muted);font-size:16px;cursor:pointer}
 .dmap{display:block;width:100%;max-width:420px;margin:2px auto 8px;background:color-mix(in srgb,#7fa9c9 18%,var(--bg));border-radius:14px}
 .dleg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;font-weight:600;margin-bottom:8px}.dleg span{display:inline-flex;align-items:center;gap:6px}.dleg i{width:14px;height:14px;border-radius:4px;border:1px solid var(--muted);display:inline-block}
@@ -693,7 +697,7 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-23 22:35';
+var BUILD='2026-12-24 06:46';
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -1607,11 +1611,12 @@ function openAreas(){var loose=histLoose();
     '<p class="muted small" style="margin:0">Birds you have seen in each area: sightings logged there, plus birds you have ticked for the area. Tap an area to open its checklist. All '+plural(D.life.size,'bird')+' on your life list count overall.</p>'+
     (loose.length?'<div class="card" style="display:grid;gap:8px;padding:12px 14px"><span><b>'+plural(loose.length,'historical bird')+'</b> on your life list '+(loose.length===1?'is':'are')+' not counted for South Africa yet, because historical ticks have no place.</span><button class="save" type="button" data-areabulk>Count '+(loose.length===1?'it':'all '+loose.length)+' for South Africa</button><span class="muted small">Only do this if you saw them in South Africa. You can untick any bird on its page.</span></div>':'')+
     '<div>'+row('South Africa')+AREAS.slice(1,10).map(function(R){return row(R,true)}).join('')+AREAS.slice(10).map(function(R){return row(R)}).join('')+'</div>'+
-    '<p class="muted small" style="margin:0">To fill a province list quickly: tap the province, then choose "Tick birds I have seen in…" at the top of its checklist. Totals are the birds recorded in each area by SABAP2.</p></div>',sheetKind==='areas')}
+    '<p class="muted small" style="margin:0">To fill a province list quickly: tap the province, then choose "Start ticking" at the top of its checklist. Totals are the birds recorded in each area by SABAP2.</p></div>',sheetKind==='areas')}
 function amBar(){var el=$('#am-bar');if(!el){el=document.createElement('div');el.id='am-bar';var bs=$('#b-sum');if(!bs)return;bs.parentNode.insertBefore(el,bs.nextSibling)}
   var R=F.regions.length===1&&AREAS.indexOf(F.regions[0])>=0&&!F.from&&!F.to&&!F.mon&&!F.trip&&!F.loc?F.regions[0]:null;if(AM&&AM!==R)AM=null;
   el.hidden=!R||!!QK;el.className=AM?'on':'';if(!R)return;
-  el.innerHTML='<button class="btn" type="button" data-amode>'+(AM?'Ticking birds seen in '+esc(R)+'. Tap a circle to tick or untick. Tap here when done.':'Tick birds I have seen in '+esc(R)+' (no dates needed)')+'</button>'}
+  el.innerHTML=AM?'<div class="amcard on"><span><strong>Ticking is on for '+esc(R)+'</strong><small>Tap the circle beside each bird you have seen there. Tap again to untick.</small></span><button class="btn" type="button" data-amode>Done</button></div><div class="amfloat" role="status"><span>Ticking for '+esc(R)+'</span><button type="button" data-amode>Done</button></div>':
+    '<div class="amcard"><i class="qki" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span><strong>Fill in your '+esc(R)+' list</strong><small>Seen birds here before but never logged them? Switch ticking on, then tap the circle beside each one. No dates needed.</small></span><button class="btn primary" type="button" data-amode>Start ticking</button></div>'}
 var _renderBirds=renderBirds;renderBirds=function(){_renderBirds();amBar()};
 var _renderHome=renderHome;renderHome=function(){_renderHome();var e=$('#h-areas-s');if(e&&D){var hl=histLoose().length;e.textContent=hl?hl+' not in any area yet, tap to fix':areaSeen('South Africa').size+' of '+SATOTAL+' in South Africa, by province';e.style.color=hl?'var(--accent-ink,var(--accent))':'';e.style.fontWeight=hl?'700':''}};
 document.addEventListener('click',function(e){var c=e.target.closest?e.target.closest('#b-rows [data-tick]'):null;if(!c||!AM||!D)return;
@@ -2291,7 +2296,8 @@ var QK=lsGet('sabirds.quick',null);if(!QK||typeof QK.map!=='object'||!QK.d)QK=nu
 function quickSeen(){var m=new Map(),have=new Set(D.all.map(function(s){return s.sid}));Object.keys(QK.map).forEach(function(id){if(have.has(QK.map[id]))m.set(+id,{first:QK.d,q:false,pq:0,how:'s'})});return m}
 function renderQuick(n){
   var el=$('#qk');if(!el)return;
-  if(!QK){el.innerHTML='<button class="qkstart" type="button" data-qkopen><strong>Start a quick list</strong><small>Set the date and place once, then tap birds to log them</small></button>';return}
+  el.hidden=!QK&&fActive(); // with a filter on, the Checklist is showing an area or a period, so the outing shortcut steps aside
+  if(!QK){el.innerHTML='<button class="qkstart" type="button" data-qkopen><i class="qki" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg></i><span><strong>Out birding? Start a quick list</strong><small>The fast way to log an outing. Set the date and place once, then tap each bird as you see it. Every tap is saved as a sighting.</small></span><b aria-hidden="true">›</b></button>';return}
   var t=QK.tid&&D.trips.filter(function(x){return x.tid===QK.tid})[0];
   el.innerHTML='<div class="qkbar"><div><strong>Quick list · '+plural(n,'bird')+'</strong><small>'+esc([nice(QK.d),QK.loc,t?t.n:''].filter(Boolean).join(' · '))+'</small><small>Tap a circle to log a bird. Tap it again to remove it.</small></div><button class="btn primary" type="button" data-qkdone>Done</button></div>';
 }
