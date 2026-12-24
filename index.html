@@ -718,8 +718,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-24 18:21';
-var NEWS='New: import a Roberts 2 life list.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-24 18:51';
+var NEWS='Fix: new bird illustrations now show straight away.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -2881,8 +2881,9 @@ window.addEventListener('hashchange',route);
 
 /* ---------- start ---------- */
 initStore();
-Promise.all([fetch('species.json').then(function(r){return r.json()}),fetch('changes.json').then(function(r){return r.json()}),fetch('ranges.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch('rates.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch('pics.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch('months.json').then(function(r){return r.ok?r.json():null}).then(function(j){MONTHS=j&&j.sp||null;OCC=j&&j.o||null;PENTN=j&&j.n||0;PX=j&&j.px||{}}).catch(function(){})]).then(function(r){
+Promise.all([fetch('species.json').then(function(r){return r.json()}),fetch('changes.json').then(function(r){return r.json()}),fetch('ranges.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch('rates.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch('pics.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch('months.json').then(function(r){return r.ok?r.json():null}).then(function(j){MONTHS=j&&j.sp||null;OCC=j&&j.o||null;PENTN=j&&j.n||0;PX=j&&j.px||{}}).catch(function(){})]).then(function(r){
   PICS=r[4]&&r[4].pics||{};THUMBS=r[4]&&r[4].thumbs||{};FEMPIC=r[4]&&r[4].female||{};
+  if(SOLO&&r[4]&&r[4].v)[PICS,THUMBS,FEMPIC].forEach(function(m){Object.keys(m).forEach(function(k){m[k]+='?v='+r[4].v})}); // a replaced picture keeps its file name, so the list's version number is added to make browsers fetch it afresh
   RATES=r[3]&&Array.isArray(r[3].regions)&&r[3].sab?r[3]:null;
   SP=r[0];CH=r[1];TOTAL=SP.length;SATOTAL=SP.filter(function(sp){return !sp.x}).length;RNG=r[2]&&Array.isArray(r[2].regions)&&r[2].sab?r[2]:null;
   var rs=$('#rng-src');if(rs&&RNG)rs.textContent='Regional ranges: '+RNG.src+', read '+fmt(RNG.date)+'. A bird counts for a region when it is on at least 1 in every 10,000 atlas cards there, and never fewer than 3.';
