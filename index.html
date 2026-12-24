@@ -347,6 +347,7 @@ td.z{color:var(--muted);opacity:.6}
   </div>
   <div><div class="sec-h"><h2>Year by year</h2></div><div class="card scroll"><table id="h-period"></table></div></div>
   <div><div class="sec-h"><h2>Provinces</h2><button class="linkbtn" type="button" data-areas>Area lists</button></div><div class="card prov" id="h-prov"></div></div>
+  <div id="h-xreg-wrap" hidden><div class="sec-h"><h2>Other countries and areas</h2></div><div class="card prov" id="h-xreg"></div></div>
   <div id="h-trips-wrap" hidden><div class="sec-h"><h2>Trips and outings</h2></div><div class="card scroll"><table id="h-trips"></table></div></div>
 </section>
 
@@ -700,7 +701,7 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-24 08:07';
+var BUILD='2026-12-24 09:05';
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -1170,9 +1171,12 @@ function renderStats(){
   });
   RL.forEach(function(p){var o=pv[p];o.tot=o.sp.size;var plain=!F.from&&!F.to&&!F.mon&&!F.trip&&!F.loc&&!F.cat&&!F.nocat,inF=!F.regions.length||F.regions.indexOf(p)>=0||(F.regions.indexOf('South Africa')>=0&&SAPROV.indexOf(p)>=0);if((!sc.active||(plain&&inF))&&typeof areaSeen==='function'){try{o.tot=Math.max(o.tot,areaSeen(p).size)}catch(x){}}o.tk=o.tot-o.sp.size});
   var been=RL.filter(function(p){return pv[p].rec||pv[p].tot}).sort(function(a,b){return pv[b].tot-pv[a].tot}),mx=been.length?Math.max(pv[been[0]].tot,1):1,rest=PROV.filter(function(p){return !pv[p].rec&&!pv[p].tot});
-  $('#h-prov').innerHTML=(been.length?been.map(function(p){var o=pv[p];
-    return '<div class="pv"><strong>'+esc(p)+'</strong><b>'+o.tot+'</b><span class="pt"><i style="width:'+Math.max(4,o.tot/mx*100)+'%"></i></span><small>'+plural(o.rec,'sighting')+' logged'+(o.tk?' · '+o.tk+' ticked without a date':'')+' · '+o.yr.size+' species in '+CY+'</small></div>'}).join(''):'<p class="rest">'+(sc.active?'No sightings with a province match your filter.':'Add a province when you log a sighting to see your totals per province.')+'</p>')+
-    (been.length&&rest.length&&!sc.active?'<p class="rest">Not birded yet: '+rest.map(esc).join(', ')+'</p>':'');
+  var P9=PROV.slice(0,9),pvRow=function(p){var o=pv[p];
+    return '<div class="pv"><strong>'+esc(p)+'</strong><b>'+o.tot+'</b><span class="pt"><i style="width:'+Math.max(4,o.tot/mx*100)+'%"></i></span><small>'+plural(o.rec,'sighting')+' logged'+(o.tk?' · '+o.tk+' ticked without a date':'')+' · '+o.yr.size+' species in '+CY+'</small></div>'},
+    beenP=been.filter(function(p){return P9.indexOf(p)>=0}),beenX=been.filter(function(p){return P9.indexOf(p)<0}),restP=rest.filter(function(p){return P9.indexOf(p)>=0});
+  $('#h-prov').innerHTML=(beenP.length?beenP.map(pvRow).join(''):'<p class="rest">'+(sc.active?'No sightings in a South African province match your filter.':'Add a province when you log a sighting to see your totals per province.')+'</p>')+
+    (beenP.length&&restP.length&&!sc.active?'<p class="rest">Not birded yet: '+restP.map(esc).join(', ')+'</p>':'');
+  $('#h-xreg-wrap').hidden=!beenX.length;$('#h-xreg').innerHTML=beenX.map(pvRow).join('');
   var tk=Object.keys(trips).sort(function(a,b){return trips[a].b<trips[b].b?1:-1});
   $('#h-trips-wrap').hidden=!tk.length;
   $('#h-trips').innerHTML='<tr><th>Trip</th><th>Species</th><th>Dates</th></tr>'+tk.map(function(k){var t=trips[k];
