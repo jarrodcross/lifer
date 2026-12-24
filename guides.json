@@ -34,8 +34,12 @@
 ],
 "area": "Based in Cape Town. Day trips on the Cape Peninsula, Kogelberg and West Coast National Park; two-day loops to the Tankwa Karoo and Overberg.",
 "url": "https://birdingafrica.com/",
-"src": "Own website and GoBirding listing",
-"id": "birding-africa"
+"src": "Listed on birdingafrica.com. Contact details copied from that page on 24 December 2026 and not checked with the business.",
+"id": "birding-africa",
+"phones": [
+"0832560491"
+],
+"email": "birdingafricaoffice@gmail.com"
 },
 {
 "name": "Cape Town Pelagics",
@@ -45,8 +49,10 @@
 ],
 "area": "Pelagic seabird trips from Simon's Town, beyond Cape Point.",
 "url": "https://www.capetownpelagics.com/",
-"src": "Own website and GoBirding listing",
-"id": "cape-town-pelagics"
+"src": "Listed on capetownpelagics.com. Contact details copied from that page on 24 December 2026 and not checked with the business.",
+"id": "cape-town-pelagics",
+"wa": "0640928463",
+"email": "capetownpelagicsoffice@gmail.com"
 },
 {
 "name": "Birding Ecotours",
@@ -59,8 +65,9 @@
 ],
 "area": "Private day tours from Cape Town, the Garden Route, Johannesburg and Pretoria, Durban and Gqeberha. Cape pelagic trips.",
 "url": "https://www.birdingecotours.com/birding-tours-day-tours/south-africa/",
-"src": "Own website",
-"id": "birding-ecotours"
+"src": "Listed on birdingecotours.com. Contact details copied from that page on 24 December 2026 and not checked with the business.",
+"id": "birding-ecotours",
+"email": "info@birdingecotours.com"
 },
 {
 "name": "Zest for Birds",
@@ -70,8 +77,9 @@
 ],
 "area": "Pelagic trips, bird guiding and tours in and around Cape Town.",
 "url": "https://www.zestforbirds.co.za/",
-"src": "Own website",
-"id": "zest-for-birds"
+"src": "Listed on zestforbirds.co.za. Older listing: check that the business is still active. Contact details copied from that page on 24 December 2026 and not checked with the business.",
+"id": "zest-for-birds",
+"email": "trevor@zestforbirds.co.za"
 },
 {
 "name": "Birdwatcher",
@@ -81,19 +89,12 @@
 ],
 "area": "Garden Route and Klein Karoo: guided morning, afternoon and full-day birding walks, and longer tours.",
 "url": "https://www.birdwatcher.co.za/",
-"src": "Own website and GoBirding listing",
-"id": "birdwatcher"
-},
-{
-"name": "John (Johnny) van Rooyen",
-"kind": "Accredited bird guide",
-"prov": [
-"Western Cape"
+"src": "Listed on birdwatcher.co.za. Contact details copied from that page on 24 December 2026 and not checked with the business.",
+"id": "birdwatcher",
+"phones": [
+"0825558122"
 ],
-"area": "West Coast: Lambert's Bay, Velddrif, Elands Bay, Papendorp and Clanwilliam.",
-"url": "https://gobirding.birdlife.org.za/johnny-van-rooyen/",
-"src": "His GoBirding page, which has his contact details",
-"id": "john-johnny-van-rooyen"
+"email": "ben@birdwatcher.co.za"
 },
 {
 "name": "Sonwabile Daza",
@@ -103,8 +104,12 @@
 ],
 "area": "Gqeberha, the Wild Coast, the southern Drakensberg and Hogsback.",
 "url": "https://gobirding.birdlife.org.za/sonwabile-daza/",
-"src": "His GoBirding page, which has his contact details",
-"id": "sonwabile-daza"
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "sonwabile-daza",
+"phones": [
+"076 784 3730"
+],
+"email": "sonwabiledaza119@gmail.com"
 },
 {
 "name": "Johnny van Rooyen",
