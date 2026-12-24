@@ -72,7 +72,7 @@ a{color:var(--ink)}
 .mark{flex:none;width:38px;height:38px;display:block;object-fit:contain}
 .top h1{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;font-weight:900;letter-spacing:.09em;line-height:1}
 .top h1 small{display:block;font:500 11px/1.3 var(--body);letter-spacing:.01em;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis}
-.sync{flex:none;display:flex;align-items:center;font-size:0;padding:6px}
+.sync{flex:none;display:flex;align-items:center;font-size:0;padding:6px}.sync[hidden]{display:none}
 .sync::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--olive-deep)}
 .sync.warn::before{background:var(--accent)}
 .ibtn{flex:none;font-size:13px;font-weight:600;text-decoration:none;padding:7px 12px;border-radius:99px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
@@ -188,17 +188,17 @@ a{color:var(--ink)}
 
 <style>
 .rows{list-style:none;margin:0;padding:4px 0}
-.row{display:flex;align-items:center;gap:2px;padding:0 14px 0 8px;content-visibility:auto;contain-intrinsic-size:auto 64px}
+.row{display:flex;align-items:center;gap:2px;padding:0 14px 0 8px;content-visibility:auto;contain-intrinsic-size:auto 70px}
 .row+.row .row-main,.row+.row .meta{box-shadow:0 -1px 0 var(--line)}
-.av{flex:none;width:52px;height:56px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+.av{flex:none;width:46px;height:50px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
 span.av{cursor:default}.th[data-open],span.av[data-open]{cursor:pointer}
 .av i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 16px/1 var(--display);font-style:normal;border:2px solid var(--line);color:var(--muted)}
 .av.on i{background:var(--c);border-color:var(--c);color:var(--on-c,#fff)}
-.th{flex:none;width:44px;height:44px;object-fit:contain;margin:0 4px 0 2px}
+.th{flex:none;width:40px;height:40px;object-fit:contain;margin:0 3px 0 0}
 .th.none{opacity:.22;background:center/34px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80' fill='%23808278'%3E%3Cellipse cx='56' cy='42' rx='25' ry='16' transform='rotate(-18 56 42)'/%3E%3Ccircle cx='80' cy='25' r='10.5'/%3E%3Cpath d='M89 22l13 4-13 3zM37 49L10 60l25-3z'/%3E%3Crect x='16' y='67' width='88' height='4' rx='2'/%3E%3C/svg%3E")}
-.row-main{flex:1;min-width:0;align-self:stretch;display:grid;align-content:center;gap:1px;text-align:left;background:none;border:0;padding:10px 6px;cursor:pointer}
+.row-main{flex:1;min-width:0;align-self:stretch;display:grid;align-content:center;gap:1px;text-align:left;background:none;border:0;padding:12px 6px;cursor:pointer}.sci .b{margin-left:6px;font-style:normal;vertical-align:1px}.nm{line-height:1.25}
 .row-main>*{min-width:0}.row-main .st .b{white-space:normal;line-height:1.3;max-width:100%}.amcard small b{color:var(--ink);font-weight:700}
-.nm{font-weight:600;overflow-wrap:anywhere}
+.nm{font-weight:600;overflow-wrap:anywhere}.row .nm{font-size:15.5px}.row .sci{font-size:12.5px}
 .nm .b{margin-left:6px;vertical-align:1px}
 .sci{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 .b{display:inline-block;font-size:10.5px;font-weight:700;line-height:1;padding:3px 6px;border-radius:6px;background:color-mix(in srgb,var(--bc,var(--muted)) 15%,var(--surface));color:var(--bc,var(--muted));white-space:nowrap}
@@ -206,7 +206,7 @@ span.av{cursor:default}.th[data-open],span.av[data-open]{cursor:pointer}
 .st{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
 .hist{display:grid;gap:8px;background:var(--bg);border-radius:16px;padding:14px}
 .b-none{background:none;box-shadow:inset 0 0 0 1px var(--line)}
-.meta{flex:none;align-self:stretch;display:grid;align-content:center;justify-items:end;gap:3px;padding-left:6px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.meta{flex:none;align-self:stretch;display:grid;align-content:center;justify-items:end;gap:3px;padding-left:4px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .meta b{font:700 14px var(--display);color:var(--ink)}
 .day{display:flex;justify-content:space-between;padding:16px 4px 8px;font:700 15px var(--display)}
 .day:first-child{padding-top:0}
@@ -222,7 +222,7 @@ span.av{cursor:default}.th[data-open],span.av[data-open]{cursor:pointer}
 .seg button{border:0;background:none;border-radius:10px;padding:8px 4px;font-size:14px;font-weight:600;cursor:pointer;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 @media (max-width:400px){.seg button{font-size:13px;padding:8px 2px}}
-.sum{font-size:13.5px;color:var(--muted);margin:0;padding:0 4px}
+.sum{font-size:13.5px;color:var(--muted);margin:0;padding:0 4px}.qm{border:0;width:20px;height:20px;border-radius:50%;background:var(--line);color:var(--ink);font:700 12px/20px var(--display);padding:0;margin-left:4px;cursor:pointer;vertical-align:1px}
 .fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .fbtn{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;border:0;background:var(--surface);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
 .fbtn.on{background:var(--ink);color:var(--bg)}
@@ -263,11 +263,11 @@ a.ftag{text-decoration:none}
 .gitem small{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .callbtn{display:flex;align-items:center;justify-content:center;gap:9px;padding:13px;border-radius:16px;background:var(--bg);color:var(--ink);font:700 15px var(--display);text-decoration:none}
 .callbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.sortrow{display:grid;gap:6px;padding-left:0}.sortrow .lab{padding-left:4px}#b-sort.seg{grid-auto-flow:row;grid-template-columns:auto auto auto auto}#b-sort.seg>*{white-space:nowrap;padding-left:8px;padding-right:8px}
+.sortrow{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;padding-left:0}.sortrow .lab{padding-left:4px}#b-sort.seg{grid-auto-flow:row;grid-template-columns:auto auto auto auto}#b-sort.seg>*{white-space:nowrap;padding-left:8px;padding-right:8px}
 .sortrow .seg{flex:1}
 .sortrow .lab{font-size:13px;font-weight:600;color:var(--muted)}
-.qkstart{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-radius:16px;padding:13px 16px;background:var(--surface);color:var(--ink);cursor:pointer}
-.qkstart small,.qkbar small{display:block;color:var(--muted);font-size:13px;line-height:1.4}.qkstart>span{display:grid;gap:3px}.qkstart>b{font-size:22px;color:var(--muted);font-weight:400}#qk[hidden]{display:none}
+.qkstart{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-radius:16px;padding:13px 14px;background:var(--surface);color:var(--ink);cursor:pointer}
+.qkstart small,.qkbar small{display:block;color:var(--muted);font-size:13px;line-height:1.4}.qkstart>span{display:grid;gap:1px}.qkstart small{font-size:12.5px;line-height:1.3}.qkstart .qki{width:30px;height:30px;border-radius:9px}.qkstart .qki svg{width:17px;height:17px}.qkstart>b{font-size:22px;color:var(--muted);font-weight:400}#qk[hidden]{display:none}
 .qkbar{display:flex;align-items:center;gap:12px;border-radius:16px;padding:13px 16px;background:color-mix(in srgb,var(--accent) 24%,var(--surface))}
 .qkbar>div{flex:1;min-width:0;display:grid;gap:2px}
 .qkbar small{color:var(--ink);opacity:.75}
@@ -700,7 +700,7 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-24 07:22';
+var BUILD='2026-12-24 08:07';
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -891,7 +891,7 @@ function renderSync(){
   else if(mode==='connecting'){t=slow?'Still connecting':'Connecting';warn=true;l=slow?'Your saved sightings cannot be reached yet. Anything you log now is kept on this device and saved when the connection returns.':'Loading your saved sightings.'}
   else if(outbox.length){t='Saving '+outbox.length;warn=true;l=outbox.length+' change(s) waiting to be saved to your account. They are kept on this device until then.'}
   else{t='Saved';l='Your sightings and ticks are saved privately to your Claude account, so they follow you to any device where you open this app.'}
-  el.textContent=t;el.title=t;el.classList.toggle('warn',warn);if(long)long.textContent=l;
+  el.textContent=t;el.title=t;el.classList.toggle('warn',warn);el.hidden=mode==='local';if(long)long.textContent=l;
   renderBk();
 }
 function initStore(){
@@ -929,7 +929,7 @@ function birdRow(sp,on,tickAttr,meta,st){
   var av=tickAttr?'<button class="av'+(on?' on':'')+'" type="button" '+tickAttr+' aria-pressed="'+!!on+'" aria-label="'+esc((on?'Seen: ':'Mark as seen: ')+sp.n)+'"><i>'+(on?'✓':'+')+'</i></button>'
                  :'<span class="av'+(on?' on':'')+'" aria-hidden="true"><i>'+(on?'✓':esc(sp._g.charAt(0)))+'</i></span>';
   var th=THUMBS[sp.id]||PICS[sp.id];
-  return '<li class="row c'+sp._c+'">'+av+(th?'<img class="th" src="'+esc(th)+'" alt="" width="44" height="44" loading="lazy" data-open="'+sp.id+'">':'<span class="th none" aria-hidden="true" data-open="'+sp.id+'"></span>')+'<button class="row-main" type="button" data-open="'+sp.id+'"><span class="nm">'+esc(sp.n)+badges(sp)+'</span><span class="sci"><i>'+esc(sp.s)+'</i></span>'+(st?'<span class="st">'+st+'</span>':'')+'</button><span class="meta">'+(meta||'')+'</span></li>';
+  return '<li class="row c'+sp._c+'">'+av+(th?'<img class="th" src="'+esc(th)+'" alt="" width="44" height="44" loading="lazy" data-open="'+sp.id+'">':'<span class="th none" aria-hidden="true" data-open="'+sp.id+'"></span>')+'<button class="row-main" type="button" data-open="'+sp.id+'"><span class="nm">'+esc(sp.n)+'</span><span class="sci"><i>'+esc(sp.s)+'</i>'+badges(sp)+'</span>'+(st?'<span class="st">'+st+'</span>':'')+'</button><span class="meta">'+(meta||'')+'</span></li>';
 }
 // a lifer label shows only when the lifer was made inside the selected date range
 function inRange(d){return (!F.from||d>=F.from)&&(!F.to||d<=F.to)}
@@ -958,6 +958,7 @@ function sightRow(s,showDate,inBird){
   var b=(D.liferSid.has(s.sid)&&inRange(s.d)?'<span class="b b-lifer">Lifer</span>':'')+(s.how==='h'?'<span class="b b-thr">Heard</span>':'')+(s.pq?'<span class="b b-photo">'+PQ[s.pq]+'</span>':'');
   return '<li class="row c'+(sp?sp._c:5)+'"><span class="av on" aria-hidden="true"'+(sp&&!inBird?' data-open="'+sp.id+'"':'')+'><i>'+esc(sp?sp._g.charAt(0):'?')+'</i></span><button class="row-main" type="button" '+(sp&&!inBird?'data-open="'+sp.id+'"':'data-edit="'+esc(s.sid)+'"')+'><span class="nm">'+esc(sp?sp.n:'Bird not on the list')+'</span><span class="sci">'+(bits.join(' · ')||'No place noted')+'</span></button><span class="meta">'+(showDate?'<span>'+nice(s.d)+'</span>':'')+b+'<button class="linkbtn" type="button" data-edit="'+esc(s.sid)+'">Edit</button></span></li>';
 }
+document.addEventListener('click',function(e){var q=e.target.closest&&e.target.closest('[data-pctq]');if(q)toast(q.getAttribute('data-pctq'))});
 function toast(msg,undo,big){
   var t=$('#toast'),b=$('button',t);$('span',t).textContent=msg;t.className=big?'big':'';b.hidden=!undo;b.onclick=undo?function(){t.hidden=true;undo()}:null;
   t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){t.hidden=true},undo?5200:3200);
@@ -1167,9 +1168,10 @@ function renderStats(){
     if(o){o.rec++;if(byId.has(s.sp)){o.sp.add(s.sp);if(periodOf(s.d)===YP)o.yr.add(s.sp)}}
     if(s.trip){var t=trips[s.trip]||(trips[s.trip]={sp:new Set(),rec:0,a:s.d,b:s.d});t.rec++;if(byId.has(s.sp))t.sp.add(s.sp);if(s.d<t.a)t.a=s.d;if(s.d>t.b)t.b=s.d}
   });
-  var been=RL.filter(function(p){return pv[p].rec}).sort(function(a,b){return pv[b].sp.size-pv[a].sp.size}),mx=been.length?Math.max(pv[been[0]].sp.size,1):1,rest=PROV.filter(function(p){return !pv[p].rec});
+  RL.forEach(function(p){var o=pv[p];o.tot=o.sp.size;var plain=!F.from&&!F.to&&!F.mon&&!F.trip&&!F.loc&&!F.cat&&!F.nocat,inF=!F.regions.length||F.regions.indexOf(p)>=0||(F.regions.indexOf('South Africa')>=0&&SAPROV.indexOf(p)>=0);if((!sc.active||(plain&&inF))&&typeof areaSeen==='function'){try{o.tot=Math.max(o.tot,areaSeen(p).size)}catch(x){}}o.tk=o.tot-o.sp.size});
+  var been=RL.filter(function(p){return pv[p].rec||pv[p].tot}).sort(function(a,b){return pv[b].tot-pv[a].tot}),mx=been.length?Math.max(pv[been[0]].tot,1):1,rest=PROV.filter(function(p){return !pv[p].rec&&!pv[p].tot});
   $('#h-prov').innerHTML=(been.length?been.map(function(p){var o=pv[p];
-    return '<div class="pv"><strong>'+esc(p)+'</strong><b>'+o.sp.size+'</b><span class="pt"><i style="width:'+Math.max(4,o.sp.size/mx*100)+'%"></i></span><small>'+plural(o.rec,'sighting')+' · '+o.yr.size+' species in '+CY+'</small></div>'}).join(''):'<p class="rest">'+(sc.active?'No sightings with a province match your filter.':'Add a province when you log a sighting to see your totals per province.')+'</p>')+
+    return '<div class="pv"><strong>'+esc(p)+'</strong><b>'+o.tot+'</b><span class="pt"><i style="width:'+Math.max(4,o.tot/mx*100)+'%"></i></span><small>'+plural(o.rec,'sighting')+' logged'+(o.tk?' · '+o.tk+' ticked without a date':'')+' · '+o.yr.size+' species in '+CY+'</small></div>'}).join(''):'<p class="rest">'+(sc.active?'No sightings with a province match your filter.':'Add a province when you log a sighting to see your totals per province.')+'</p>')+
     (been.length&&rest.length&&!sc.active?'<p class="rest">Not birded yet: '+rest.map(esc).join(', ')+'</p>':'');
   var tk=Object.keys(trips).sort(function(a,b){return trips[a].b<trips[b].b?1:-1});
   $('#h-trips-wrap').hidden=!tk.length;
@@ -1289,11 +1291,11 @@ function renderBirds(){
   pool.forEach(function(sp){inPool.add(sp.id);if(seen.has(sp.id))nSeen++});
   renderQuick(nSeen);
   pressRow($('#b-show'),QK?[['all','All '+pool.length],['seen','On this list '+nSeen],['unseen','Not yet '+(pool.length-nSeen)]]:[['all','All '+pool.length],['seen','Seen '+nSeen],['unseen','Not seen '+(pool.length-nSeen)]],ui.show,'data-show');
-  $('#b-sum').textContent=[QK?'':sc.active?nSeen+' of '+pool.length+' seen in your filter.':nSeen+' of '+pool.length+' on your life list.',
-    tp?'Circles tick for '+tp+'.':'',
-    rm!=null?rangeNote(rm)+'.':RNG&&F.regions.length?'No SABAP2 list for '+F.regions.filter(function(r){return r!=='South Africa'&&RNG.regions.indexOf(r)<0}).join(', ')+', so all birds are shown.':'',
-    (!byLifer&&!byCommon&&ui.sort==='grp')?'Grouped by type of bird.':'',(byCommon&&!crrAll)?'Commonest first.':'',byLifer?'Birds you have not seen first, likeliest at the top.':'',
-    crrAll?'Commonest first, by how often each bird is recorded '+(rr.length===1?'in '+rr[0]:'where it is commonest')+'. Choose an area in Filter to rank for that area.':rr.length?'% = share of atlas lists'+(anyReg?' where commonest.':'.'):''].filter(Boolean).join(' ');
+  var pctq=crrAll?'Ranked by how often each bird is recorded '+(rr.length===1?'in '+rr[0]:'where it is commonest')+'. Choose an area in Filter to rank for that area.':rr.length?'The % is the share of bird atlas lists that include the bird'+(anyReg?', in the region where it is commonest.':' in your chosen area.'):'';
+  $('#b-sum').innerHTML=[QK?'':esc(sc.active?nSeen+' of '+pool.length+' seen in your filter':nSeen+' of '+pool.length+' on your life list'),
+    tp?esc('Circles tick for '+tp):'',
+    rm!=null?esc(rangeNote(rm)):RNG&&F.regions.length?esc('No SABAP2 list for '+F.regions.filter(function(r){return r!=='South Africa'&&RNG.regions.indexOf(r)<0}).join(', ')+', so all birds are shown'):'',
+    (!byLifer&&!byCommon&&ui.sort==='grp')?'By type of bird':'',byCommon?'Commonest first':'',byLifer?'Likeliest lifers first':''].filter(Boolean).join(' \u00b7 ')+(pctq?' <button class="qm" type="button" data-pctq="'+esc(pctq)+'" aria-label="What the percentage means">?</button>':'');
   var first={};if(bySight)for(var i=sc.sights.length-1;i>=0;i--){var x=sc.sights[i];if(!first[x.sp])first[x.sp]=x.d}
   var list=searchSp(ui.q).filter(function(sp){if(!inPool.has(sp.id))return false;var on=seen.has(sp.id);return ui.show==='all'||(ui.show==='seen')===on});
   function srt(id){var l=D.life.get(id);return bySight?(first[id]||''):l?l.sort:''}
@@ -1627,7 +1629,12 @@ function amBar(){var el=$('#am-bar');if(!el){el=document.createElement('div');el
   el.hidden=!R||!!QK;el.className=AM?'on':'';if(!R)return;
   el.innerHTML=AM?'<div class="amcard on"><span><strong>Ticking is on for '+esc(R)+'</strong><small>Tap the <b>+</b> beside each bird you have seen there. Tap a tick to undo it. Tap <b>Done</b> when you finish.</small></span><button class="btn" type="button" data-amode>Done</button></div><div class="amfloat" role="status"><span>Ticking for '+esc(R)+'</span><button type="button" data-amode>Done</button></div>':
     '<div class="amcard"><i class="qki" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span><strong>Quick fill your '+esc(R)+' list</strong><small>Seen birds here before but never logged them? Tap <b>Start ticking</b>, then tap the <b>+</b> beside each bird you have seen. No dates needed. Tap <b>Done</b> when you finish.</small></span><button class="btn primary" type="button" data-amode>Start ticking</button></div>'}
-var _renderBirds=renderBirds;renderBirds=function(){_renderBirds();amBar()};
+var KEEP=null;
+document.addEventListener('click',function(e){var c=e.target.closest?e.target.closest('#b-rows [data-tick]'):null;if(!c)return;var li=c.closest('li.row');if(!li)return;
+  var pv=li.previousElementSibling;while(pv&&!(pv.matches&&pv.matches('li.row')))pv=pv.previousElementSibling;var a=pv||li,k=a.querySelector('[data-tick]');
+  KEEP=k?{id:k.getAttribute('data-tick'),top:a.getBoundingClientRect().top,t:Date.now()}:null},true);
+function keepPlace(){var k=KEEP;if(!k||Date.now()-k.t>2500)return;var n=document.querySelector('#b-rows [data-tick="'+k.id+'"]');n=n&&n.closest('li.row');if(!n)return;var d=n.getBoundingClientRect().top-k.top;if(Math.abs(d)>1)window.scrollBy(0,d)}
+var _renderBirds=renderBirds;renderBirds=function(){_renderBirds();amBar();if(KEEP){keepPlace();var n=0;(function again(){if(n++<12)requestAnimationFrame(function(){keepPlace();again()})})()}};
 var _renderHome=renderHome;renderHome=function(){_renderHome();var e=$('#h-areas-s');if(e&&D){var hl=histLoose().length;e.textContent=hl?hl+' not in any area yet, tap to fix':areaSeen('South Africa').size+' of '+SATOTAL+' in South Africa, by province';e.style.color=hl?'var(--accent-ink,var(--accent))':'';e.style.fontWeight=hl?'700':''}};
 document.addEventListener('click',function(e){var c=e.target.closest?e.target.closest('#b-rows [data-tick]'):null;if(!c||!AM||!D)return;
   e.preventDefault();e.stopImmediatePropagation();var id=+c.getAttribute('data-tick'),ex=regOf(id).indexOf(AM)>=0;
@@ -2298,7 +2305,7 @@ function shareBird(id){var sp=byId.get(+id),l=sp&&D.life.get(sp.id);if(!l)return
 document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-map],[data-sharesp],[data-tripshare]'):null;if(!t||!D)return;var d=t.dataset;
   if(d.map)openMap(d.map);else if(d.sharesp)shareBird(d.sharesp);else if(d.tripshare){var tr=D.trips.filter(function(q){return q.tid===d.tripshare})[0];shareText(tr?tr.n:'Trip report',tripReport(d.tripshare))}});
 function rateOf(sp,rr){if(!sp._q)return 0;var m=0;rr.forEach(function(r){var q=parseInt(sp._q.charAt(RATES.regions.indexOf(r)),36)||0,v=q?0.01*Math.pow(10,(q-1)*4/34):0;if(v>m)m=v});return m}
-function rateLabel(v){return v>=99?'over 85%':v>=10?'≈'+Math.round(v)+'%':v>=1?'≈'+(Math.round(v*10)/10)+'%':v>0?'under 1%':''} // rates are stored on a coarse scale, so they are approximate
+function rateLabel(v){return v>=99?'85%+':v>=10?'≈'+Math.round(v)+'%':v>=1?'≈'+(Math.round(v*10)/10)+'%':v>0?'<1%':''} // rates are stored on a coarse scale, so they are approximate
 function rateMeta(sp,rr){var v=rr.length?rateOf(sp,rr):0;return v?'<b>'+rateLabel(v)+'</b><span>'+(inSeason(sp)?'of lists':'away now')+'</span>':''}
 
 /* ---------- quick list: set date and place once, then tap birds ---------- */
@@ -2307,7 +2314,7 @@ function quickSeen(){var m=new Map(),have=new Set(D.all.map(function(s){return s
 function renderQuick(n){
   var el=$('#qk');if(!el)return;
   el.hidden=!QK&&fActive(); // with a filter on, the Checklist is showing an area or a period, so the outing shortcut steps aside
-  if(!QK){el.innerHTML='<button class="qkstart" type="button" data-qkopen><i class="qki" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg></i><span><strong>Out birding? Start a quick list</strong><small>The fast way to log an outing. Set the date and place once, then tap each bird as you see it. Every tap is saved as a sighting.</small></span><b aria-hidden="true">›</b></button>';return}
+  if(!QK){el.innerHTML='<button class="qkstart" type="button" data-qkopen><i class="qki" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg></i><span><strong>Start a quick list</strong><small>For an outing: set the date and place once, then tap each bird you see.</small></span><b aria-hidden="true">›</b></button>';return}
   var t=QK.tid&&D.trips.filter(function(x){return x.tid===QK.tid})[0];
   el.innerHTML='<div class="qkbar"><div><strong>Quick list · '+plural(n,'bird')+'</strong><small>'+esc([nice(QK.d),QK.loc,t?t.n:''].filter(Boolean).join(' · '))+'</small><small>Tap a circle to log a bird. Tap it again to remove it.</small></div><button class="btn primary" type="button" data-qkdone>Done</button></div>';
 }
