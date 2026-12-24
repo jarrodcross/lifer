@@ -164,7 +164,7 @@ a{color:var(--ink)}
   </div>
   <div class="htiles">
     <button class="btn areabtn" type="button" data-rare id="h-rare" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg></i><span><b>Rare birds</b><span class="muted small" id="h-rare-s">Recent rarities reported on eBird</span></span><span aria-hidden="true">›</span></button>
-    <button class="btn areabtn" type="button" data-areas><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></i><span><b>Area lists</b><span class="muted small" id="h-areas-s">South Africa and each province</span></span><span aria-hidden="true">›</span></button>
+    <button class="btn areabtn" type="button" data-areas><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></i><span><b>My Area Lists</b><span class="muted small" id="h-areas-s">South Africa and each province</span></span><span aria-hidden="true">›</span></button>
     <button class="btn areabtn" type="button" data-guides id="h-guides" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></i><span><b>Bird guides</b><span class="muted small" id="h-guides-s"></span></span><span aria-hidden="true">›</span></button>
     <button class="btn areabtn" type="button" data-places id="h-places" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><span><b>Birding places</b><span class="muted small" id="h-places-s"></span></span><span aria-hidden="true">›</span></button>
     <button class="btn areabtn" type="button" data-mymap id="h-map" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4L3 6.5v13.5L9 17.5l6 2.5 6-2.5V4L15 6.5 9 4zM9 4v13.5M15 6.5V20"/></svg></i><span><b>Sightings map</b><span class="muted small" id="h-map-s"></span></span><span aria-hidden="true">›</span></button>
@@ -346,7 +346,7 @@ td.z{color:var(--muted);opacity:.6}
     <div class="tile"><b id="t-pct">–</b><span>of the southern African list seen</span></div>
   </div>
   <div><div class="sec-h"><h2>Year by year</h2></div><div class="card scroll"><table id="h-period"></table></div></div>
-  <div><div class="sec-h"><h2>Provinces</h2><button class="linkbtn" type="button" data-areas>Area lists</button></div><div class="card prov" id="h-prov"></div></div>
+  <div><div class="sec-h"><h2>Provinces</h2><button class="linkbtn" type="button" data-areas>My Area Lists</button></div><div class="card prov" id="h-prov"></div></div>
   <div id="h-xreg-wrap" hidden><div class="sec-h"><h2>Other countries and areas</h2></div><div class="card prov" id="h-xreg"></div></div>
   <div id="h-trips-wrap" hidden><div class="sec-h"><h2>Trips and outings</h2></div><div class="card scroll"><table id="h-trips"></table></div></div>
 </section>
@@ -410,11 +410,11 @@ button.navrow{width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
     </div></details>
     <details><summary>Lists, areas and filters</summary><div class="in">
       <ul class="how">
-        <li>Area lists on Home show your total for South Africa, each province and each neighbouring country.</li>
+        <li>My Area Lists on Home shows your total for South Africa, each province and each neighbouring country.</li>
         <li>Still to photograph on Home lists the birds you have seen but have no good photo of yet.</li>
         <li>Map of my sightings on Home shows a pin for every sighting you saved a location with. Tap a pin to see which birds you logged there. It follows your filter, so you can map one trip, one year or one province.</li>
         <li>Tap Set a target under this year's count to give yourself a number to aim for. The bar shows how far along you are.</li>
-        <li>Old ticks with no place do not count for any area until you say where. Open Area lists and use the tick mode to add them in bulk.</li>
+        <li>Old ticks with no place do not count for any area until you say where. Open My Area Lists and use the tick mode to add them in bulk.</li>
         <li>Filter narrows every screen: by region, dates, month, trip, place, bird type (such as raptors or seabirds), photo quality and seen or heard.</li>
         <li>Pick a region in Filter to see which birds occur there and how often atlasers record them.</li>
       </ul>
@@ -701,7 +701,7 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-24 09:05';
+var BUILD='2026-12-24 09:12';
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -1619,13 +1619,13 @@ function setReg(id,R,on){var h=D.hist[id]||{},a=regOf(id).filter(function(x){ret
 function loggedIn(id,R){return (D.recs.get(id)||[]).some(function(x){return inReg(x,R)})}
 function areaSeen(R){var set=new Set();D.all.forEach(function(x){if(byId.has(x.sp)&&inReg(x,R))set.add(x.sp)});Object.keys(D.hist).forEach(function(k){if(byId.has(+k)&&D.life.has(+k)&&regHit(regOf(+k),R))set.add(+k)});return set}
 function areaTotal(R){if(R==='South Africa')return SATOTAL;var i=RNG?RNG.regions.indexOf(R):-1,n=0;if(i<0)return 0;SP.forEach(function(sp){if(sp._r!=null&&(sp._r&(1<<i)))n++});return n}
-function histLoose(){var a=[];(D.ticks.get(PRIOR)||new Set()).forEach(function(id){var sp=byId.get(id);if(sp&&!sp.x&&!regHit(regOf(id),'South Africa')&&!loggedIn(id,'South Africa'))a.push(id)});return a}
+function histLoose(){var a=[];(D.ticks.get(PRIOR)||new Set()).forEach(function(id){var sp=byId.get(id);if(sp&&!sp.x&&!regOf(id).length&&!(D.recs.get(id)||[]).some(function(x){return x.prov||x.country}))a.push(id)});return a.sort(function(x,y){return byId.get(x).n<byId.get(y).n?-1:1})} // on the life list with no area at all: not ticked for any area and no sighting with a place
 function openAreas(){var loose=histLoose();
   function row(R,sub){var n=areaSeen(R).size,t=areaTotal(R),pc=t?Math.min(100,Math.round(n/t*1000)/10):0;
     return '<button class="arow'+(sub?' sub':'')+'" type="button" data-areago="'+esc(R)+'"><b>'+esc(R)+'</b><span class="n">'+n+(t?' <span class="muted small">of '+t+(n?' · '+pc+'%':'')+'</span>':'')+'</span><span class="bar"><i style="width:'+pc+'%"></i></span></button>'}
-  openSheet('areas',null,'Area lists','<div class="form">'+
+  openSheet('areas',null,'My Area Lists','<div class="form">'+
     '<p class="muted small" style="margin:0">Birds you have seen in each area: sightings logged there, plus birds you have ticked for the area. Tap an area to open its checklist. All '+plural(D.life.size,'bird')+' on your life list count overall.</p>'+
-    (loose.length?'<div class="card" style="display:grid;gap:8px;padding:12px 14px"><span><b>'+plural(loose.length,'historical bird')+'</b> on your life list '+(loose.length===1?'is':'are')+' not counted for South Africa yet, because historical ticks have no place.</span><button class="save" type="button" data-areabulk>Count '+(loose.length===1?'it':'all '+loose.length)+' for South Africa</button><span class="muted small">Only do this if you saw them in South Africa. You can untick any bird on its page.</span></div>':'')+
+    (loose.length?'<div class="card" style="display:grid;gap:10px;padding:12px 14px"><span><b>'+plural(loose.length,'bird')+'</b> on your life list '+(loose.length===1?'has':'have')+' no area yet, so '+(loose.length===1?'it is':'they are')+' not on any area list. Tap '+(loose.length===1?'it':'a bird')+' to open its page and choose where you saw it.</span><div class="chips" style="flex-wrap:wrap;max-height:176px;overflow-y:auto">'+loose.map(function(id){return '<button class="chip alt" type="button" data-open="'+id+'">'+esc(byId.get(id).n)+' ›</button>'}).join('')+'</div>'+(loose.length>=5?'<button class="btn" type="button" data-areabulk>I saw all '+loose.length+' in South Africa</button><span class="muted small">Only use this if every one of them was in South Africa. You can change any bird on its page.</span>':'')+'</div>':'')+
     '<div>'+row('South Africa')+AREAS.slice(1,10).map(function(R){return row(R,true)}).join('')+AREAS.slice(10).map(function(R){return row(R)}).join('')+'</div>'+
     '<p class="muted small" style="margin:0">To fill a province list quickly: tap the province, then tap "Start ticking" under Quick fill at the top of its checklist. Totals are the birds recorded in each area by SABAP2.</p></div>',sheetKind==='areas')}
 function amBar(){var el=$('#am-bar');if(!el){el=document.createElement('div');el.id='am-bar';var bs=$('#b-sum');if(!bs)return;bs.parentNode.insertBefore(el,bs.nextSibling)}
@@ -1639,7 +1639,7 @@ document.addEventListener('click',function(e){var c=e.target.closest?e.target.cl
   KEEP=k?{id:k.getAttribute('data-tick'),top:a.getBoundingClientRect().top,t:Date.now()}:null},true);
 function keepPlace(){var k=KEEP;if(!k||Date.now()-k.t>2500)return;var n=document.querySelector('#b-rows [data-tick="'+k.id+'"]');n=n&&n.closest('li.row');if(!n)return;var d=n.getBoundingClientRect().top-k.top;if(Math.abs(d)>1)window.scrollBy(0,d)}
 var _renderBirds=renderBirds;renderBirds=function(){_renderBirds();amBar();if(KEEP){keepPlace();var n=0;(function again(){if(n++<12)requestAnimationFrame(function(){keepPlace();again()})})()}};
-var _renderHome=renderHome;renderHome=function(){_renderHome();var e=$('#h-areas-s');if(e&&D){var hl=histLoose().length;e.textContent=hl?hl+' not in any area yet, tap to fix':areaSeen('South Africa').size+' of '+SATOTAL+' in South Africa, by province';e.style.color=hl?'var(--accent-ink,var(--accent))':'';e.style.fontWeight=hl?'700':''}};
+var _renderHome=renderHome;renderHome=function(){_renderHome();var e=$('#h-areas-s');if(e&&D){var hl=histLoose().length;e.textContent=hl?plural(hl,'bird')+' with no area yet':areaSeen('South Africa').size+' of '+SATOTAL+' in South Africa, by province';e.style.color=hl?'var(--accent-ink,var(--accent))':'';e.style.fontWeight=hl?'700':''}};
 document.addEventListener('click',function(e){var c=e.target.closest?e.target.closest('#b-rows [data-tick]'):null;if(!c||!AM||!D)return;
   e.preventDefault();e.stopImmediatePropagation();var id=+c.getAttribute('data-tick'),ex=regOf(id).indexOf(AM)>=0;
   if(loggedIn(id,AM)){toast('You have a sighting logged there, so it already counts');return}
