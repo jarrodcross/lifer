@@ -402,7 +402,7 @@ button.navrow{width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
       <div class="btns"><button class="btn primary" id="bk-dl" hidden>Download backup</button><button class="btn" id="bk-copy">Copy backup</button></div>
       <details class="guide" id="bk-guide"><summary>How to back up, step by step</summary><div id="bk-guide-b"></div></details>
       <div class="fld"><label for="rs-file">Restore from a backup file</label><input id="rs-file" type="file"></div>
-      <div class="fld"><label for="im-file">Import sightings from a CSV file (eBird, BirdLasser or a LIFER export)</label><input id="im-file" type="file" accept=".csv,text/csv,text/plain"></div>
+      <div class="fld"><label for="im-file">Import sightings from a CSV file (Roberts, eBird, BirdLasser or a LIFER export)</label><input id="im-file" type="file" accept=".csv,text/csv,text/plain"></div>
       <p class="err" id="io-err" hidden></p>
     </div></details>
     <details><summary>Getting started</summary><div class="in">
@@ -718,7 +718,7 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-24 16:27';
+var BUILD='2026-12-24 18:08';
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -2649,26 +2649,31 @@ var EBPROV={'za wc':'Western Cape','za ec':'Eastern Cape','za nc':'Northern Cape
 var EBCOUNTRY={za:'South Africa',ls:'Lesotho',sz:'Eswatini',swaziland:'Eswatini',na:'Namibia',bw:'Botswana',zw:'Zimbabwe',mz:'Mozambique'};
 function importCSV(text){
   var rows=parseCSV(text);if(rows.length<2){ioErr('That file has no rows to import.');return}
-  var H=rows[0].map(norm);
-  function col(){for(var i=0;i<arguments.length;i++){var k=H.indexOf(arguments[i]);if(k>=0)return k}return -1}
+  var H=rows[0].map(norm),HS=H.map(function(h){return h.replace(/[ _]/g,'')});
+  function col(){var i,k;for(i=0;i<arguments.length;i++){k=H.indexOf(arguments[i]);if(k>=0)return k}for(i=0;i<arguments.length;i++){k=HS.indexOf(arguments[i].replace(/ /g,''));if(k>=0)return k}return -1} // second pass: headings written as one word, as Roberts does (BirdName, SightingDate)
   var c={date:col('date','observation date','sighting date','date observed','date seen','start date'),y:col('year'),m:col('month'),dd:col('day'),
-    name:col('common name','species','species name','english name','primary name','species primary name','bird','name'),sci:col('scientific name','latin name','scientific','species tertiary name','tertiary name'),
+    name:col('common name','species','species name','english name','primary name','species primary name','bird name','bird','name'),sci:col('scientific name','latin name','scientific','species tertiary name','tertiary name'),
     sab:col('sabap2','sabap2 number','sabap2 no','spp','species number','adu number','adu'),loc:col('location','place','locality','site','location name'),n:col('count','number','quantity','individuals'),
     prov:col('state province','province','state','region'),country:col('country','country region'),lat:col('latitude','lat'),lng:col('longitude','lng','lon','long'),
-    notes:col('notes','observation details','species comments','comments','remarks','note'),trip:col('trip outing','trip','trip name','card name'),how:col('seen or heard'),pq:col('photo quality'),url:col('photo link')};
-  if(c.name<0&&c.sci<0&&c.sab<0){ioErr('No bird name column was found. The file needs a column called Common name, Species or Scientific name.');return}
+    notes:col('notes','observation details','species comments','comments','remarks','note'),trip:col('trip outing','trip','trip name','card name'),list:col('list name'),rid:col('bird id'),how:col('seen or heard'),pq:col('photo quality'),url:col('photo link')};
+  if(c.name<0&&c.sci<0&&c.sab<0&&c.rid<0){ioErr('No bird name column was found. The file needs a column called Common name, Species or Scientific name.');return}
   if(c.date<0&&(c.y<0||c.m<0||c.dd<0)){ioErr('No date column was found. The file needs a column called Date.');return}
   var bySci={},byName={},bySab={};SP.forEach(function(sp){bySci[norm(sp.s)]=sp;byName[sp._n]=sp;byName[norm(sp.c)]=sp;if(sp.fn)byName[norm(sp.fn)]=byName[norm(sp.fn)]||sp;if(sp.sab)bySab[sp.sab]=sp});
+  function alts(n){var m=String(n||'').match(/^(.*?)\s*\((.+?)\)\s*(.*)$/);if(!m)return [];var a=m[1].trim(),b=m[2].trim(),c=m[3].trim();return c?[a+' '+c,b+' '+c]:[a,a.split(' ').slice(0,-1).concat(b).join(' ')]} // 'Great (White-breasted) Cormorant' -> Great Cormorant, White-breasted Cormorant; 'Protea Canary (Seedeater)' -> Protea Canary, Protea Seedeater
+  SP.forEach(function(sp){alts(sp.n).forEach(function(v){var k=norm(v);if(k&&!byName[k])byName[k]=sp})});
+  var AKA={'african hoopoe':334,'striated heron':321,'green backed heron':321,'lesser sand plover':545,'yellow throated bush sparrow':511};Object.keys(AKA).forEach(function(k){if(!byName[k]&&byId.has(AKA[k]))byName[k]=byId.get(AKA[k])});
+  var ROB2={355:368,82:86,372:390}; // Roberts 2 app rows that export with a number but no name, because the bird was merged: Yellow-billed Kite -> Black Kite, Green-backed -> Bleating Camaroptera, Agulhas -> Cape Long-billed Lark
+  function findName(nm){var k=norm(nm),hit=byName[k]||byName[norm(nm.replace(/\s*\(.*?\)\s*/g,' '))]||null;if(!hit)alts(nm).some(function(v){hit=byName[norm(v)]||null;return hit});return hit}
   var have={};D.all.forEach(function(s){have[s.sp+'|'+s.d+'|'+String(s.loc||'').toLowerCase()]=1});
   var tripByName={};D.trips.forEach(function(t){tripByName[t.n.toLowerCase()]=t.tid});
   var ops=[],dup=0,bad=0,miss={},stamp=Date.now();
   function g(r,k){var v=k>=0&&r[k]!=null?String(r[k]).trim():'';return /^'[=+\-@]/.test(v)?v.slice(1):v}
   rows.slice(1).forEach(function(r,i){
-    var nm=g(r,c.name),sc=g(r,c.sci),sp=(sc&&(bySci[norm(sc)]||bySci[norm(sc).split(' ').slice(0,2).join(' ')]))||(nm&&(byName[norm(nm)]||byName[norm(nm.replace(/\s*\(.*?\)\s*/g,' '))]))||(g(r,c.sab)&&bySab[g(r,c.sab)])||null;
+    var nm=g(r,c.name),sc=g(r,c.sci),sp=(sc&&(bySci[norm(sc)]||bySci[norm(sc).split(' ').slice(0,2).join(' ')]))||(nm&&findName(nm))||(g(r,c.sab)&&bySab[g(r,c.sab)])||(!nm&&!sc&&c.list>=0&&c.rid>=0&&byId.get(ROB2[g(r,c.rid)]))||null;
     if(!sp){var k=nm||sc||'(no name)';miss[k]=(miss[k]||0)+1;return}
     var d=c.date>=0?parseDate(g(r,c.date)):'';if(!d&&c.y>=0)d=parseDate(g(r,c.y)+'-'+g(r,c.m)+'-'+g(r,c.dd));
     if(!d||d>today()){bad++;return}
-    var loc=g(r,c.loc),key=sp.id+'|'+d+'|'+loc.toLowerCase();if(have[key]){dup++;return}have[key]=1;
+    var loc=g(r,c.loc);if(/^southern africa$/i.test(loc))loc='';var key=sp.id+'|'+d+'|'+loc.toLowerCase();if(have[key]){dup++;return}have[key]=1;
     var pv=g(r,c.prov),prov=EBPROV[norm(pv)]||PROV.filter(function(p){return p.toLowerCase()===pv.toLowerCase()})[0]||'';
     var cv=g(r,c.country),country=EBCOUNTRY[cv.toLowerCase()]||COUNTRY.filter(function(p){return p.toLowerCase()===cv.toLowerCase()})[0]||(SAPROV.indexOf(prov)>=0?'South Africa':'')||EBCOUNTRY[(pv.match(/^([A-Za-z]{2})-/)||['',''])[1].toLowerCase()]||'';
     var known=LOCS.filter(function(l){return l[0].toLowerCase()===loc.toLowerCase()})[0],pc=known&&LCODE[known[1]];if(pc&&!prov&&!country){prov=pc[0];country=pc[1]}
@@ -2676,13 +2681,17 @@ function importCSV(text){
     var pq=PQ.indexOf(g(r,c.pq));var url=g(r,c.url);
     ops.push({t:'s',sid:'i'+stamp.toString(36)+i.toString(36),v:{d:d,sp:sp.id,loc:loc,n:Math.max(1,parseInt(g(r,c.n),10)||1),how:/heard/i.test(g(r,c.how))?'h':'s',pq:pq>0?pq:0,q:pq>=2,url:/^https:\/\/\S+$/.test(url)?url:'',notes:g(r,c.notes),prov:prov,country:country,trip:'',tid:tripByName[g(r,c.trip).toLowerCase()]||'',t:stamp+i,lat:okPin?Math.round(la*1e5)/1e5:null,lng:okPin?Math.round(ln*1e5)/1e5:null}});
   });
+  var grp={},big=[],nb=0;ops.forEach(function(o){var v=o.v,k=v.d+'|'+(v.lat!=null?v.lat.toFixed(3)+','+v.lng.toFixed(3):'')+'|'+v.loc.toLowerCase();(grp[k]=grp[k]||[]).push(o)});
+  Object.keys(grp).forEach(function(k){if(grp[k].length>=50){big.push([grp[k][0].v.d,grp[k].length]);nb+=grp[k].length;grp[k].forEach(function(o){o.bk=1})}});big.sort(function(a,b){return b[1]-a[1]});
+  var unkOn=c.list>=0||nb>=ops.length*0.6; // a list typed in at one sitting (a Roberts life list, or most of the file) starts ticked; a long day's checklist does not
   var mk=Object.keys(miss).sort(function(a,b){return miss[b]-miss[a]}),mn=mk.reduce(function(a,k){return a+miss[k]},0);
   ui.imp=ops;ioErr('');
   openSheet('import',null,'Import sightings','<div class="form"><dl class="facts"><dt>Rows in the file</dt><dd>'+(rows.length-1)+'</dd><dt>Ready to import</dt><dd>'+ops.length+'</dd>'+
     (dup?'<dt>Already in your logbook</dt><dd>'+dup+'</dd>':'')+(bad?'<dt>No usable date</dt><dd>'+bad+'</dd>':'')+(mn?'<dt>Bird not matched</dt><dd>'+mn+'</dd>':'')+'</dl>'+
     (mk.length?'<p class="muted small" style="margin:0">Not matched to the checklist: '+esc(mk.slice(0,12).map(function(k){return k+(miss[k]>1?' ×'+miss[k]:'')}).join(', '))+(mk.length>12?' and '+(mk.length-12)+' more':'')+'. These rows are skipped.</p>':'')+
+    (nb?'<div style="border:1px solid var(--line,#d9d4c5);border-radius:12px;padding:12px;margin:2px 0"><p style="margin:0 0 8px"><b>'+nb+' of these birds share a day and a place</b> ('+esc(big.slice(0,3).map(function(b){return b[1]+' on '+fmt(b[0])}).join(', '))+(big.length>3?' and more':'')+').</p><p class="muted small" style="margin:0 0 10px">If you saw them all that day, leave the box clear. If that is the day you typed in an older list, tick it: the birds go on your life list under Details Unknown, with no date or map pin, and the rest of the file comes in as dated sightings.</p><label style="display:flex;gap:10px;align-items:flex-start;margin:0;font-weight:600"><input type="checkbox" id="im-unk" style="width:auto;margin-top:3px"'+(unkOn?' checked':'')+'>Add these '+nb+' as Details Unknown</label></div>':'')+
     (ops.length>1500?'<p class="muted small" style="margin:0">A file this size takes a few minutes to finish saving. Keep the app open until the dot at the top turns green.</p>':'')+
-    (ops.length?'<button class="save" type="button" id="im-go">Import '+plural(ops.length,'sighting')+'</button>':'<p class="err">Nothing new to import from this file.</p>')+'</div>');
+    (ops.length?'<button class="save" type="button" id="im-go">Import '+plural(ops.length,'bird')+'</button>':'<p class="err">Nothing new to import from this file.</p>')+'</div>');
 }
 function readFile(input,fn){var f=input.files&&input.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){input.value='';fn(String(rd.result||''))};rd.onerror=function(){input.value='';ioErr('That file could not be read.')};rd.readAsText(f)}
 
@@ -2808,7 +2817,9 @@ document.addEventListener('click',function(e){
     saveFile('Lifer sightings.csv','﻿'+csvRows(','),'text/csv',function(){toast('CSV saved')},'The file could not be saved here. Use Copy rows instead.');
   }
   else if(e.target.id==='qk-start')startQuick();
-  else if(e.target.id==='im-go'){var io=ui.imp||[];ui.imp=null;closeSheet();bulk(io);toast('Imported '+plural(io.length,'sighting'))}
+  else if(e.target.id==='im-go'){var io=ui.imp||[],unk=!!($('#im-unk')&&$('#im-unk').checked),out=[],nu=0,ns=0,got={};ui.imp=null;
+    io.forEach(function(o){var b=o.bk;delete o.bk;if(b&&unk){var id=o.v.sp;if(!got[id]&&!D.life.has(id)){got[id]=1;out.push({t:'k',p:PRIOR,id:id,on:true});nu++}}else{out.push(o);ns++}});
+    closeSheet();bulk(out);toast(nu?'Imported '+(ns?plural(ns,'sighting')+' and ':'')+plural(nu,'bird')+' under Details Unknown':ns?'Imported '+plural(ns,'sighting'):'Those birds are already on your life list')}
   else if(e.target.id==='bk-copy'){if(D){copyText(JSON.stringify(backupObj()),'Backup copied. Paste it into a note or file to keep it.');markBackup()}}
   else if(e.target.id==='bk-dl'){
     if(!canSave()||!D)return;
