@@ -701,7 +701,7 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-24 09:56';
+var BUILD='2026-12-24 10:12';
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -2127,6 +2127,17 @@ var _rh5=renderHome;renderHome=function(){_rh5();guideRow()};
 var SET=lsGet('sabirds.set',{})||{};
 function applySet(){var r=document.documentElement;if(SET.theme==='light'||SET.theme==='dark')r.dataset.theme=SET.theme;else r.removeAttribute('data-theme');r.classList.toggle('bigtext',SET.text==='l');r.lang=SET.lang==='af'?'af':'en'}
 applySet();
+/* ---------- Home sections the person can switch off (Settings, Home screen) ---------- */
+var HSEC=[['rare','Rare Bird Alerts','#h-rare',1],['areas','My Area Lists','#v-home .areabtn[data-areas]'],['guides','Find a Guide','#h-guides',1],['places','Birding places','#h-places',1],['map','My Sightings Map','#h-map'],['likely','Likeliest lifers','#h-tg-wrap'],['year','This year, with your target','#v-home .year'],['thr','Threatened species','#v-home [data-lst="thr:seen"]'],['ph','Photographed','#v-home [data-lst="ph:seen"]'],['lifers','Latest lifers','#h-lifers-wrap'],['recent','Recent sightings','#h-latest']];
+function hsecApply(){var hid=SET.hide||{},css='';HSEC.forEach(function(o){var el=document.querySelector(o[2]);if(!el)return;if(o[0]==='recent')el=el.parentNode;el.setAttribute('data-hsec',o[0]);if(hid[o[0]])css+='#v-home [data-hsec="'+o[0]+'"]{display:none!important}'});
+  if(hid.thr&&hid.ph)css+='#v-home .trio{display:none}';else if(hid.thr||hid.ph)css+='#v-home .trio{grid-template-columns:minmax(0,1fr)}';
+  if(HSEC.slice(0,5).every(function(o){var el=document.querySelector(o[2]);return hid[o[0]]||!el||el.hidden}))css+='#v-home .htiles{display:none}';
+  var st=document.getElementById('hsec-css');if(!st){st=document.createElement('style');st.id='hsec-css';document.head.appendChild(st)}st.textContent=css}
+function hsecRow(){var hid=SET.hide||{};return '<details class="more"><summary>Choose what shows on Home</summary><div class="in" style="gap:2px">'+HSEC.filter(function(o){var el=document.querySelector(o[2]);return el&&!(o[3]&&el.hidden)}).map(function(o){return '<label style="display:flex;align-items:center;gap:12px;padding:9px 0;font-weight:600;font-size:14.5px;cursor:pointer"><input type="checkbox" data-hsec-t="'+o[0]+'"'+(hid[o[0]]?'':' checked')+' style="width:22px;height:22px;flex:none;accent-color:var(--olive-deep)"><span>'+esc(o[1])+'</span></label>'}).join('')+'<button class="linkbtn" type="button" data-hsec-all style="margin-top:6px">Show everything</button></div></details>'}
+document.addEventListener('change',function(e){var t=e.target;if(!t||!t.getAttribute||!t.getAttribute('data-hsec-t'))return;var h=SET.hide||(SET.hide={});if(t.checked)delete h[t.getAttribute('data-hsec-t')];else h[t.getAttribute('data-hsec-t')]=1;lsSet('sabirds.set',SET);hsecApply()});
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-hsec-all]'):null;if(!t)return;SET.hide={};lsSet('sabirds.set',SET);hsecApply();[].forEach.call(document.querySelectorAll('[data-hsec-t]'),function(c){c.checked=true});toast('Home shows everything again')});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hsecApply);else hsecApply();
+var _rhHs=renderHome;renderHome=function(){_rhHs();hsecApply();setTimeout(hsecApply,1500)};
 var TRX=null,trOn=false;
 function trText(v){var m=/^(\s*)([\s\S]*?)(\s*)$/.exec(v),c=m[2];if(!c||c.length>220)return v;var t=TRX.get(c);
   if(t==null){var nums=c.match(/\d[\d.,]*/g);if(nums){t=TRX.get(c.replace(/\d[\d.,]*/g,'#'));if(t!=null){var i=0;t=t.replace(/#/g,function(){return nums[i++]||''})}}}
@@ -2150,6 +2161,7 @@ function openSettings(){function row(h,n,b){return '<div style="padding:14px 0;b
     row('Appearance','',setSeg('theme',[['auto','Match my device'],['light','Light'],['dark','Dark']]))+
     row('Text size','',setSeg('text',[['n','Normal'],['l','Large']]))+
     row('Home province','Used as the starting province when you log a sighting.','<select id="set-prov"><option value="">Not set</option>'+PROV.map(function(o){return '<option'+(o===SET.prov?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>')+
+    row('Home screen','Your life list total always shows. Switch the other parts on or off.',hsecRow())+
     row('Year target',t?'Your target for '+CY+' is '+t+' species.':'No target set for '+CY+'.','<button class="btn" type="button" id="set-goal">'+(t?'Change target':'Set a target')+'</button>')+
     row('Rare bird reports',k?'Your eBird key is saved on this device.':'Needs a free eBird key, entered once.','<button class="btn" type="button" data-rare>'+(k?'Open rare birds':'Add eBird key')+'</button>')+
     row('My field guides',(function(){var g=mainGuide();return g?'Main guide: '+esc(g.n)+'. Its button is on every bird\u2019s page.':'Add the guide app or site you use. Its button then appears on every bird\u2019s page.'})(),'<button class="btn" type="button" data-gopen>'+(mainGuide()?'Change field guides':'Add a field guide')+'</button>')+row('Backup','Save or restore your records.','<a class="btn" href="#about" id="set-bk">Open backup</a>')+
