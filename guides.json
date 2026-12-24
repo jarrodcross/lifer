@@ -1,0 +1,1685 @@
+{
+"preview": false,
+"updated": "2026-12-24",
+"register": "jarrod.cross@graspdigital.io",
+"lookups": [
+{
+"name": "BirdLife South Africa: GoBirding guide map",
+"note": "Accredited and community bird guides shown on a map, with each guide's own page.",
+"url": "https://gobirding.birdlife.org.za/"
+},
+{
+"name": "BirdLife South Africa: community bird guides",
+"note": "Guides trained by BirdLife South Africa, mostly in the north-east of the country.",
+"url": "https://www.birdlife.org.za/go-birding/community-bird-guides/"
+},
+{
+"name": "BirdLife South Africa: recommended tour operators",
+"note": "Tour companies that use qualified, licensed bird guides.",
+"url": "https://www.birdlife.org.za/go-birding/bird-friendly-tour-operators/"
+},
+{
+"name": "Western Cape tourist guide office",
+"note": "Check that a guide is registered, or search the provincial guide database.",
+"url": "https://www.westerncape.gov.za/service/registration-tourist-guide",
+"prov": "Western Cape"
+}
+],
+"guides": [
+{
+"name": "Birding Africa",
+"kind": "Tour company",
+"prov": [
+"Western Cape"
+],
+"area": "Based in Cape Town. Day trips on the Cape Peninsula, Kogelberg and West Coast National Park; two-day loops to the Tankwa Karoo and Overberg.",
+"url": "https://birdingafrica.com/",
+"src": "Own website and GoBirding listing",
+"id": "birding-africa"
+},
+{
+"name": "Cape Town Pelagics",
+"kind": "Seabird boat trips",
+"prov": [
+"Western Cape"
+],
+"area": "Pelagic seabird trips from Simon's Town, beyond Cape Point.",
+"url": "https://www.capetownpelagics.com/",
+"src": "Own website and GoBirding listing",
+"id": "cape-town-pelagics"
+},
+{
+"name": "Birding Ecotours",
+"kind": "Tour company",
+"prov": [
+"Western Cape",
+"Gauteng",
+"KwaZulu-Natal",
+"Eastern Cape"
+],
+"area": "Private day tours from Cape Town, the Garden Route, Johannesburg and Pretoria, Durban and Gqeberha. Cape pelagic trips.",
+"url": "https://www.birdingecotours.com/birding-tours-day-tours/south-africa/",
+"src": "Own website",
+"id": "birding-ecotours"
+},
+{
+"name": "Zest for Birds",
+"kind": "Seabird boat trips and guiding",
+"prov": [
+"Western Cape"
+],
+"area": "Pelagic trips, bird guiding and tours in and around Cape Town.",
+"url": "https://www.zestforbirds.co.za/",
+"src": "Own website",
+"id": "zest-for-birds"
+},
+{
+"name": "Birdwatcher",
+"kind": "Tour company",
+"prov": [
+"Western Cape"
+],
+"area": "Garden Route and Klein Karoo: guided morning, afternoon and full-day birding walks, and longer tours.",
+"url": "https://www.birdwatcher.co.za/",
+"src": "Own website and GoBirding listing",
+"id": "birdwatcher"
+},
+{
+"name": "John (Johnny) van Rooyen",
+"kind": "Accredited bird guide",
+"prov": [
+"Western Cape"
+],
+"area": "West Coast: Lambert's Bay, Velddrif, Elands Bay, Papendorp and Clanwilliam.",
+"url": "https://gobirding.birdlife.org.za/johnny-van-rooyen/",
+"src": "His GoBirding page, which has his contact details",
+"id": "john-johnny-van-rooyen"
+},
+{
+"name": "Sonwabile Daza",
+"kind": "Community bird guide",
+"prov": [
+"Eastern Cape"
+],
+"area": "Gqeberha, the Wild Coast, the southern Drakensberg and Hogsback.",
+"url": "https://gobirding.birdlife.org.za/sonwabile-daza/",
+"src": "His GoBirding page, which has his contact details",
+"id": "sonwabile-daza"
+},
+{
+"name": "Johnny van Rooyen",
+"kind": "Bird guide",
+"prov": [
+"Western Cape"
+],
+"area": "Lambert's Bay, Velddrif, Elands Bay, Papendorp, Clanwilliam.",
+"url": "https://gobirding.birdlife.org.za/johnny-van-rooyen/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "johnny-van-rooyen",
+"phones": [
+"0712700754"
+],
+"email": "johnvanrooyen001@gmail.com"
+},
+{
+"name": "Jacques Giliomee",
+"kind": "Bird guide",
+"prov": [
+"KwaZulu-Natal",
+"Northern Cape",
+"Western Cape"
+],
+"area": "Cape Town, West Coast, Tankwa Karoo, Garden Route, Springbok, Pofadder, Augrabies, Mokala, St Lucia.",
+"url": "https://lgbsa.co.za/bird-guiding-tours-itineraries/",
+"src": "Listed on lgbsa.co.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "jacques-giliomee",
+"phones": [
+"0746995545",
+"0735465124"
+],
+"email": "letsgobirdingsa@gmail.com"
+},
+{
+"name": "Darrin Baxter",
+"kind": "Bird guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cape Town.",
+"url": "https://www.birdsandbirdingsa.com/bird-guides",
+"src": "Listed on birdsandbirdingsa.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "darrin-baxter",
+"phones": [
+"0828985963"
+],
+"email": "darrinbaxter@gmail.com"
+},
+{
+"name": "Japie Claassen",
+"kind": "Bird guide",
+"prov": [
+"Western Cape"
+],
+"area": "Beaufort West, Karoo.",
+"url": "https://openafrica.org/participant/karoo-birding-safaris/",
+"src": "Listed on openafrica.org. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "japie-claassen",
+"phones": [
+"0837247916",
+"0234142980"
+],
+"email": "karoobirding@beaufortwest.net"
+},
+{
+"name": "Ralie Claassen",
+"kind": "Bird guide",
+"prov": [
+"Western Cape"
+],
+"area": "Beaufort West, Karoo. Booked through Karoo Birding Safaris.",
+"url": "https://karoobirdingsafaris.com/about-us/",
+"src": "Listed on karoobirdingsafaris.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "ralie-claassen",
+"email": "info@karoobirdingsafaris.com",
+"booking": "Karoo Birding Safaris"
+},
+{
+"name": "Gita Claassen",
+"kind": "Bird guide",
+"prov": [
+"Western Cape"
+],
+"area": "Beaufort West, Karoo. Booked through Karoo Birding Safaris.",
+"url": "https://karoobirdingsafaris.com/about-us/",
+"src": "Listed on karoobirdingsafaris.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "gita-claassen",
+"email": "info@karoobirdingsafaris.com",
+"booking": "Karoo Birding Safaris"
+},
+{
+"name": "Ross Soller",
+"kind": "Bird guide",
+"prov": [
+"Western Cape"
+],
+"area": "Swellendam, Overberg.",
+"url": "https://www.swellendamtwitching.co.za/about/",
+"src": "Listed on swellendamtwitching.co.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "ross-soller",
+"phones": [
+"0603678880"
+],
+"email": "ross.panda.rs@gmail.com"
+},
+{
+"name": "Tim Carr",
+"kind": "Bird guide",
+"prov": [
+"Western Cape"
+],
+"area": "Greater Knysna, Garden Route.",
+"url": "https://www.visitknysna.co.za/experiences/tours/birding-in-the-greater-knysna-area/",
+"src": "Listed on visitknysna.co.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "tim-carr",
+"phones": [
+"0716834133"
+],
+"email": "reflectionsreserve@gmail.com"
+},
+{
+"name": "Christiaan Viljoen",
+"kind": "Bird guide",
+"prov": [
+"Western Cape"
+],
+"area": "Greater Knysna, Garden Route.",
+"url": "https://www.visitknysna.co.za/experiences/tours/birding-in-the-greater-knysna-area/",
+"src": "Listed on visitknysna.co.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "christiaan-viljoen",
+"phones": [
+"0837039482"
+],
+"email": "christiaan.viljoen.25@gmail.com"
+},
+{
+"name": "Rudi Minnie",
+"kind": "Bird guide",
+"prov": [
+"Western Cape"
+],
+"area": "Greater Knysna, Garden Route.",
+"url": "https://www.visitknysna.co.za/experiences/tours/birding-in-the-greater-knysna-area/",
+"src": "Listed on visitknysna.co.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "rudi-minnie",
+"phones": [
+"0728370242"
+],
+"email": "rudi.minnie@gmail.com"
+},
+{
+"name": "Colin Wylie",
+"kind": "Bird guide",
+"prov": [
+"Western Cape"
+],
+"area": "Greater Knysna, Garden Route.",
+"url": "https://www.visitknysna.co.za/experiences/tours/birding-in-the-greater-knysna-area/",
+"src": "Listed on visitknysna.co.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "colin-wylie",
+"phones": [
+"0825755970"
+],
+"email": "cawyliersa@gmail.com"
+},
+{
+"name": "Steve Peck",
+"kind": "Bird guide",
+"prov": [
+"Western Cape"
+],
+"area": "Napier, Overberg.",
+"url": "https://napiertourism.co.za/tours/",
+"src": "Listed on napiertourism.co.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "steve-peck",
+"wa": "0818173223",
+"email": "napierbirding@gmail.com"
+},
+{
+"name": "Rory Allardice",
+"kind": "Bird guide",
+"prov": [
+"Western Cape"
+],
+"area": "Nuwejaars Wetland Special Management Area, Agulhas Plain.",
+"url": "https://www.raenvironmental.co.za/guided-tours/bird-guiding",
+"src": "Listed on raenvironmental.co.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "rory-allardice",
+"phones": [
+"0829299904"
+],
+"email": "info@raenvironmental.co.za"
+},
+{
+"name": "Dave de Beer",
+"kind": "Bird guide",
+"prov": [
+"Western Cape"
+],
+"area": "Hermanus, Overberg.",
+"url": "https://hermanuswhalesandwalks.com/birding/",
+"src": "Listed on hermanuswhalesandwalks.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "dave-de-beer",
+"phones": [
+"0828977175"
+],
+"email": "info@hermanuswhalesandwalks.com"
+},
+{
+"name": "Matthew Zylstra",
+"kind": "Bird guide",
+"prov": [
+"Western Cape"
+],
+"area": "Kwendalo, Plettenberg Bay. Booked through Kwendalo reception.",
+"url": "https://kwendalo.com/kwendalo-birding/",
+"src": "Listed on kwendalo.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "matthew-zylstra",
+"phones": [
+"0440040366"
+],
+"email": "hello@kwendalo.co.za",
+"booking": "Kwendalo reception"
+},
+{
+"name": "Ian Pletzer",
+"kind": "Bird guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cairnbrogie, Plettenberg Bay.",
+"url": "https://gobirding.birdlife.org.za/greater-plettenberg-bay-cairnbrogie/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "ian-pletzer",
+"phones": [
+"0833575267"
+],
+"email": "pletzer.ian@gmail.com"
+},
+{
+"name": "Herman Kielblock",
+"kind": "Bird guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cape Town, Western Cape.",
+"url": "https://hermansbirdingtours.co.za/about/",
+"src": "Listed on hermansbirdingtours.co.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "herman-kielblock",
+"phones": [
+"0721592172"
+],
+"email": "herman@hermansbirdingtours.co.za"
+},
+{
+"name": "Ben Fouché",
+"kind": "Bird guide",
+"prov": [
+"Eastern Cape",
+"KwaZulu-Natal",
+"Mpumalanga",
+"Western Cape"
+],
+"area": "Garden Route, Klein Karoo, Eastern Cape, KwaZulu-Natal, Mpumalanga.",
+"url": "https://gobirding.birdlife.org.za/birdwatcher/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "ben-fouche",
+"phones": [
+"0825558122"
+],
+"email": "ben@birdwatcher.co.za"
+},
+{
+"name": "Dominic Rollinson",
+"kind": "Bird guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cape Town.",
+"url": "https://www.10000birds.com/bird-guides-of-the-world-dominic-rollinson-cape-town-south-africa.htm",
+"src": "Listed on 10000birds.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "dominic-rollinson",
+"email": "dominic@birdingecotours.com"
+},
+{
+"name": "Alfie Curling",
+"kind": "Bird guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cape Town, national tours.",
+"url": "https://www.10000birds.com/bird-guides-of-the-world-alfie-curling-south-africa.htm",
+"src": "Listed on 10000birds.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "alfie-curling",
+"wa": "0781984159",
+"email": "alfie.curling@yahoo.com"
+},
+{
+"name": "Brian Vanderwalt",
+"kind": "Bird guide",
+"prov": [
+"Northern Cape",
+"Western Cape"
+],
+"area": "Western Cape, Northern Cape.",
+"url": "https://brians-birding.co.za/about/",
+"src": "Listed on brians-birding.co.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "brian-vanderwalt",
+"phones": [
+"0829999333"
+]
+},
+{
+"name": "Callan Cohen",
+"kind": "Bird guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cape Town. Booked through Birding Africa.",
+"url": "https://birdingafrica.com/blog/personnel/callan-cohen/",
+"src": "Listed on birdingafrica.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "callan-cohen",
+"phones": [
+"0832560491"
+],
+"email": "birdingafricaoffice@gmail.com",
+"booking": "Birding Africa"
+},
+{
+"name": "Zoe Lunau",
+"kind": "Bird guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cape Town. Booked through Birding Africa.",
+"url": "https://birdingafrica.com/about-us/",
+"src": "Listed on birdingafrica.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "zoe-lunau",
+"phones": [
+"0832560491"
+],
+"email": "birdingafricaoffice@gmail.com",
+"booking": "Birding Africa"
+},
+{
+"name": "Robbie Millar",
+"kind": "Bird guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cape Town. Booked through Birding Africa.",
+"url": "https://birdingafrica.com/about-us/",
+"src": "Listed on birdingafrica.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "robbie-millar",
+"phones": [
+"0832560491"
+],
+"email": "birdingafricaoffice@gmail.com",
+"booking": "Birding Africa"
+},
+{
+"name": "Jessleena Suri",
+"kind": "Bird guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cape Town. Booked through Birding Africa.",
+"url": "https://birdingafrica.com/about-us/",
+"src": "Listed on birdingafrica.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "jessleena-suri",
+"phones": [
+"0832560491"
+],
+"email": "birdingafricaoffice@gmail.com",
+"booking": "Birding Africa"
+},
+{
+"name": "Trevor Hardaker",
+"kind": "Seabird trip guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cape Town pelagic trips. Older listing: check that this guide is still active.",
+"url": "https://www.zestforbirds.co.za/about.html",
+"src": "Listed on zestforbirds.co.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "trevor-hardaker",
+"email": "trevor@zestforbirds.co.za"
+},
+{
+"name": "John Graham",
+"kind": "Seabird trip guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cape Town pelagic trips. Older listing: check that this guide is still active.",
+"url": "https://www.zestforbirds.co.za/about.html",
+"src": "Listed on zestforbirds.co.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "john-graham",
+"email": "john@zestforbirds.co.za"
+},
+{
+"name": "Peter Ryan",
+"kind": "Seabird trip guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cape Town pelagic trips. Booked through Zest for Birds. Older listing: check that this guide is still active.",
+"url": "https://www.zestforbirds.co.za/about.html",
+"src": "Listed on zestforbirds.co.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "peter-ryan",
+"email": "trevor@zestforbirds.co.za",
+"booking": "Zest for Birds, older listing"
+},
+{
+"name": "Rob Leslie",
+"kind": "Seabird trip guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cape Peninsula pelagic trips. Booked through Zest for Birds. Older listing: check that this guide is still active.",
+"url": "https://www.zestforbirds.co.za/about.html",
+"src": "Listed on zestforbirds.co.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "rob-leslie",
+"email": "trevor@zestforbirds.co.za",
+"booking": "Zest for Birds, older listing"
+},
+{
+"name": "Alvin Cope",
+"kind": "Seabird trip guide",
+"prov": [
+"Northern Cape",
+"Western Cape"
+],
+"area": "South-western Cape, Northern Cape, pelagic trips. Booked through Zest for Birds. Older listing: check that this guide is still active.",
+"url": "https://www.zestforbirds.co.za/about.html",
+"src": "Listed on zestforbirds.co.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "alvin-cope",
+"email": "trevor@zestforbirds.co.za",
+"booking": "Zest for Birds, older listing"
+},
+{
+"name": "Dalton Gibbs",
+"kind": "Seabird trip guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cape Town pelagic trips. Booked through Cape Town Pelagics.",
+"url": "https://capetownpelagics.com/about-us-2/",
+"src": "Listed on capetownpelagics.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "dalton-gibbs",
+"wa": "0640928463",
+"email": "capetownpelagicsoffice@gmail.com",
+"booking": "Cape Town Pelagics"
+},
+{
+"name": "Vince Ward",
+"kind": "Seabird trip guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cape Town pelagic trips, national tours. Booked through Cape Town Pelagics.",
+"url": "https://capetownpelagics.com/about-us-2/",
+"src": "Listed on capetownpelagics.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "vince-ward",
+"wa": "0640928463",
+"email": "capetownpelagicsoffice@gmail.com",
+"booking": "Cape Town Pelagics"
+},
+{
+"name": "David Swanepoel",
+"kind": "Seabird trip guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cape Town pelagic trips, national tours. Booked through Cape Town Pelagics.",
+"url": "https://capetownpelagics.com/about-us-2/",
+"src": "Listed on capetownpelagics.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "david-swanepoel",
+"wa": "0640928463",
+"email": "capetownpelagicsoffice@gmail.com",
+"booking": "Cape Town Pelagics"
+},
+{
+"name": "Mayur Prag",
+"kind": "Seabird trip guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cape Town pelagic trips. Booked through Cape Town Pelagics.",
+"url": "https://capetownpelagics.com/about-us-2/",
+"src": "Listed on capetownpelagics.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "mayur-prag",
+"wa": "0640928463",
+"email": "capetownpelagicsoffice@gmail.com",
+"booking": "Cape Town Pelagics"
+},
+{
+"name": "Vanessa Stephen",
+"kind": "Seabird trip guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cape Town pelagic trips. Booked through Cape Town Pelagics.",
+"url": "https://capetownpelagics.com/about-us-2/",
+"src": "Listed on capetownpelagics.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "vanessa-stephen",
+"wa": "0640928463",
+"email": "capetownpelagicsoffice@gmail.com",
+"booking": "Cape Town Pelagics"
+},
+{
+"name": "Garret Skead",
+"kind": "Seabird trip guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cape Town pelagic trips. Booked through Cape Town Pelagics.",
+"url": "https://capetownpelagics.com/about-us-2/",
+"src": "Listed on capetownpelagics.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "garret-skead",
+"wa": "0640928463",
+"email": "capetownpelagicsoffice@gmail.com",
+"booking": "Cape Town Pelagics"
+},
+{
+"name": "Joel Radue",
+"kind": "Seabird trip guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cape Town pelagic trips, national tours. Booked through Cape Town Pelagics.",
+"url": "https://capetownpelagics.com/about-us-2/",
+"src": "Listed on capetownpelagics.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "joel-radue",
+"wa": "0640928463",
+"email": "capetownpelagicsoffice@gmail.com",
+"booking": "Cape Town Pelagics"
+},
+{
+"name": "Luke Goddard",
+"kind": "Seabird trip guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cape Town pelagic trips, national tours. Booked through Cape Town Pelagics.",
+"url": "https://capetownpelagics.com/about-us-2/",
+"src": "Listed on capetownpelagics.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "luke-goddard",
+"wa": "0640928463",
+"email": "capetownpelagicsoffice@gmail.com",
+"booking": "Cape Town Pelagics"
+},
+{
+"name": "Gabriel Jamie",
+"kind": "Seabird trip guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cape Town pelagic trips. Booked through Cape Town Pelagics.",
+"url": "https://capetownpelagics.com/about-us-2/",
+"src": "Listed on capetownpelagics.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "gabriel-jamie",
+"wa": "0640928463",
+"email": "capetownpelagicsoffice@gmail.com",
+"booking": "Cape Town Pelagics"
+},
+{
+"name": "Nick Fordyce",
+"kind": "Seabird trip guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cape Town pelagic trips, national tours. Booked through Cape Town Pelagics.",
+"url": "https://capetownpelagics.com/about-us-2/",
+"src": "Listed on capetownpelagics.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "nick-fordyce",
+"wa": "0640928463",
+"email": "capetownpelagicsoffice@gmail.com",
+"booking": "Cape Town Pelagics"
+},
+{
+"name": "Cameron Blair",
+"kind": "Seabird trip guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cape Town pelagic trips, national tours. Booked through Cape Town Pelagics.",
+"url": "https://capetownpelagics.com/about-us-2/",
+"src": "Listed on capetownpelagics.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "cameron-blair",
+"wa": "0640928463",
+"email": "capetownpelagicsoffice@gmail.com",
+"booking": "Cape Town Pelagics"
+},
+{
+"name": "Rob Cooper",
+"kind": "Seabird trip guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cape Town pelagic trips. Booked through Cape Town Pelagics.",
+"url": "https://capetownpelagics.com/about-us-2/",
+"src": "Listed on capetownpelagics.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "rob-cooper",
+"wa": "0640928463",
+"email": "capetownpelagicsoffice@gmail.com",
+"booking": "Cape Town Pelagics"
+},
+{
+"name": "Cliff Dorse",
+"kind": "Seabird trip guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cape Town pelagic trips. Booked through Cape Town Pelagics.",
+"url": "https://capetownpelagics.com/about-us-2/",
+"src": "Listed on capetownpelagics.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "cliff-dorse",
+"wa": "0640928463",
+"email": "capetownpelagicsoffice@gmail.com",
+"booking": "Cape Town Pelagics"
+},
+{
+"name": "Seth Musker",
+"kind": "Seabird trip guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cape Town pelagic trips, national tours. Booked through Cape Town Pelagics.",
+"url": "https://capetownpelagics.com/about-us-2/",
+"src": "Listed on capetownpelagics.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "seth-musker",
+"wa": "0640928463",
+"email": "capetownpelagicsoffice@gmail.com",
+"booking": "Cape Town Pelagics"
+},
+{
+"name": "Andrew de Blocq",
+"kind": "Seabird trip guide",
+"prov": [
+"Western Cape"
+],
+"area": "Cape Town pelagic trips. Booked through Cape Town Pelagics.",
+"url": "https://capetownpelagics.com/about-us-2/",
+"src": "Listed on capetownpelagics.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "andrew-de-blocq",
+"wa": "0640928463",
+"email": "capetownpelagicsoffice@gmail.com",
+"booking": "Cape Town Pelagics"
+},
+{
+"name": "Cliff Hopkins",
+"kind": "Bird guide",
+"prov": [
+"Eastern Cape"
+],
+"area": "Eastern Cape.",
+"url": "https://www.birdlife-ec.co.za/bird-guides-eastern-cape",
+"src": "Listed on birdlife-ec.co.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "cliff-hopkins",
+"phones": [
+"0827843242"
+],
+"email": "cliffhopkins20@gmail.com"
+},
+{
+"name": "Barry Kurten",
+"kind": "Bird guide",
+"prov": [
+"Eastern Cape",
+"Western Cape"
+],
+"area": "Transkei, Eastern Cape Karoo, southern Drakensberg, Western Cape. Registered general tour guide offering birding tours.",
+"url": "https://www.birdlife-ec.co.za/bird-guides-eastern-cape",
+"src": "Listed on birdlife-ec.co.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "barry-kurten",
+"phones": [
+"0847793448"
+],
+"email": "barrykurten@telkomsa.net"
+},
+{
+"name": "Tim Cockcroft",
+"kind": "Bird guide",
+"prov": [
+"Eastern Cape"
+],
+"area": "Kariega River, Bushmans River, Port Alfred, Kenton-on-Sea.",
+"url": "https://gobirding.birdlife.org.za/kariega-and-bushmans-river-port-alfred-and-kenton-on-sea/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "tim-cockcroft",
+"phones": [
+"0723140069"
+],
+"email": "timwcroft@gmail.com"
+},
+{
+"name": "Kate Carstens",
+"kind": "Bird guide",
+"prov": [
+"Eastern Cape"
+],
+"area": "Hogsback, Amathole forests. Booked through Hogsback Information Centre.",
+"url": "https://gobirding.birdlife.org.za/amathole-mountains-route-amathole-forest-complex/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "kate-carstens",
+"phones": [
+"0459621245"
+],
+"booking": "Hogsback Information Centre"
+},
+{
+"name": "Cassie Carstens",
+"kind": "Bird guide",
+"prov": [
+"Eastern Cape"
+],
+"area": "Hogsback, Amathole forests. Booked through Hogsback Information Centre.",
+"url": "https://gobirding.birdlife.org.za/amathole-mountains-route-amathole-forest-complex/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "cassie-carstens",
+"phones": [
+"0459621245"
+],
+"booking": "Hogsback Information Centre"
+},
+{
+"name": "Sakhamuzi Mhlongo",
+"kind": "Bird guide",
+"prov": [
+"KwaZulu-Natal"
+],
+"area": "Dlinza Forest, Richards Bay Harbour, Mlalazi, Nkandla, Amatigulu, Ongoye.",
+"url": "https://gobirding.birdlife.org.za/sakhamuzi-mhlongo/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "sakhamuzi-mhlongo",
+"phones": [
+"0834362252"
+],
+"email": "sakhamuzimhlongo@yahoo.com"
+},
+{
+"name": "Themba Mthembu",
+"kind": "Bird guide",
+"prov": [
+"KwaZulu-Natal"
+],
+"area": "St Lucia, iSimangaliso Wetland Park, Hluhluwe-iMfolozi, Nibela Peninsula, False Bay, Mkuze, Ndumo, Tembe Elephant Park.",
+"url": "https://gobirding.birdlife.org.za/themba-mthembu/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "themba-mthembu",
+"phones": [
+"0714133243"
+],
+"email": "thembabirdingtour@gmail.com",
+"email2": "stluciabirdsnbirding@gmail.com"
+},
+{
+"name": "Stuart McLean",
+"kind": "Bird guide",
+"prov": [
+"KwaZulu-Natal"
+],
+"area": "Himeville, Sani Pass, southern Drakensberg, mistbelt grasslands and forests.",
+"url": "https://gobirding.birdlife.org.za/birds-beyond/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "stuart-mclean",
+"phones": [
+"0827426981"
+],
+"email": "info@birdsandbeyond.co.za"
+},
+{
+"name": "Mabuyi Zungu",
+"kind": "Bird guide",
+"prov": [
+"KwaZulu-Natal"
+],
+"area": "Mtunzini, Umlalazi Nature Reserve, Eshowe, Dlinza Forest.",
+"url": "https://gobirding.birdlife.org.za/mabuyi-zungu/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "mabuyi-zungu",
+"phones": [
+"0828120979",
+"0617211844"
+]
+},
+{
+"name": "Jotham Maduna",
+"kind": "Bird guide",
+"prov": [
+"KwaZulu-Natal"
+],
+"area": "Dlinza Forest, Ntumeni, Ongoye, Amatigulu, Nkandla.",
+"url": "https://gobirding.birdlife.org.za/jotham-maduna/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "jotham-maduna",
+"phones": [
+"0712252704"
+],
+"email": "jothammaduna@yahoo.com"
+},
+{
+"name": "Sabelo Mdlalose",
+"kind": "Bird guide",
+"prov": [
+"KwaZulu-Natal"
+],
+"area": "Richards Bay, Hluhluwe-iMfolozi, iSimangaliso Wetland Park.",
+"url": "https://gobirding.birdlife.org.za/sabelo-mdlalose/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "sabelo-mdlalose",
+"phones": [
+"0735024170",
+"0714741138"
+],
+"email": "sabelomdlalose578@gmail.com"
+},
+{
+"name": "Wilfred Mchunu",
+"kind": "Bird guide",
+"prov": [
+"KwaZulu-Natal",
+"Mpumalanga"
+],
+"area": "Hluhluwe-iMfolozi, St Lucia, Wakkerstroom, Kruger National Park.",
+"url": "https://gobirding.birdlife.org.za/wilfred-mchunu/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "wilfred-mchunu",
+"phones": [
+"0798689229",
+"0739290702",
+"0735967802"
+],
+"email": "wilfredmchunu@gmail.com"
+},
+{
+"name": "Bheki \"Shakes\" Mbonambi",
+"kind": "Bird guide",
+"prov": [
+"KwaZulu-Natal"
+],
+"area": "Lake Sibaya, Sodwana Bay, iSimangaliso, Mkuze Game Reserve, Muzi Pans, Ophansi Fig Forest, Ndumo, Kosi Bay.",
+"url": "https://gobirding.birdlife.org.za/bheki-mbonambi/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "bheki-mbonambi",
+"phones": [
+"0720359752"
+],
+"wa": "0823603560"
+},
+{
+"name": "Mpendulo Innocent Mzindle",
+"kind": "Bird guide",
+"prov": [
+"KwaZulu-Natal"
+],
+"area": "Umtamvuna Nature Reserve, Oribi Gorge.",
+"url": "https://gobirding.birdlife.org.za/south-coast-weza-ngele-forest/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "mpendulo-innocent-mzindle",
+"phones": [
+"0738930241"
+]
+},
+{
+"name": "Patrick Thabethe",
+"kind": "Bird guide",
+"prov": [
+"KwaZulu-Natal"
+],
+"area": "Hluhluwe.",
+"url": "https://www.birdsandbirdingsa.com/bird-guides",
+"src": "Listed on birdsandbirdingsa.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "patrick-thabethe",
+"phones": [
+"0712485609"
+]
+},
+{
+"name": "Junior Gabela",
+"kind": "Bird guide",
+"prov": [
+"KwaZulu-Natal"
+],
+"area": "Zululand, Ongoye, Mlalazi, Amatikulu, Dlinza Forest.",
+"url": "https://zululandbirdingwithjuniorgabela.co.za/about",
+"src": "Listed on zululandbirdingwithjuniorgabela.co.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "junior-gabela",
+"phones": [
+"0826673704"
+],
+"email": "juniorgabela@yahoo.com"
+},
+{
+"name": "Paul Garner",
+"kind": "Bird guide",
+"prov": [
+"KwaZulu-Natal",
+"Mpumalanga"
+],
+"area": "KwaZulu-Natal reserves, Battlefields, Kruger National Park. General guide with a special interest in birding.",
+"url": "https://www.dundeekzn.co.za/battlefield%20tour%20guides.html",
+"src": "Listed on dundeekzn.co.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "paul-garner",
+"phones": [
+"0824723912",
+"0342121931"
+],
+"email": "garner@xsinet.co.za"
+},
+{
+"name": "Steven Segang",
+"kind": "Bird guide",
+"prov": [
+"Free State",
+"KwaZulu-Natal"
+],
+"area": "Ingula Nature Reserve, eastern Free State, Ladysmith and surrounds.",
+"url": "https://birdlife.org.za/the-ingula-partnership/",
+"src": "Listed on birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "steven-segang",
+"email": "steven.segang@birdlife.org.za"
+},
+{
+"name": "Bonginkosi Ndaba",
+"kind": "Bird guide",
+"prov": [
+"Free State",
+"KwaZulu-Natal"
+],
+"area": "Ingula Nature Reserve, Van Reenen, surrounding grasslands, wetlands and forests.",
+"url": "https://birdlife.org.za/the-ingula-partnership/",
+"src": "Listed on birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "bonginkosi-ndaba",
+"email": "steven.segang@birdlife.org.za",
+"booking": "Via Steven Segang or Ingula booking form"
+},
+{
+"name": "David Letsoalo",
+"kind": "Bird guide",
+"prov": [
+"Limpopo",
+"Mpumalanga"
+],
+"area": "Magoebaskloof, Woodbush Forest, Tzaneen, Polokwane, northern Kruger, greater Limpopo.",
+"url": "https://gobirding.birdlife.org.za/david-letsoalo/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "david-letsoalo",
+"phones": [
+"0835684678"
+],
+"email": "dpaletsoalo@gmail.com"
+},
+{
+"name": "Paul Nkhumane",
+"kind": "Bird guide",
+"prov": [
+"Limpopo"
+],
+"area": "Waterberg, Nylsvley Nature Reserve, wider Limpopo.",
+"url": "https://gobirding.birdlife.org.za/paul-nkhumane/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "paul-nkhumane",
+"phones": [
+"0843549710"
+],
+"email": "mdunkhumane@gmail.com"
+},
+{
+"name": "Samson Mulaudzi",
+"kind": "Bird guide",
+"prov": [
+"Limpopo",
+"Mpumalanga"
+],
+"area": "Soutpansberg, Thohoyandou, Venda, Magoebaskloof, northern Kruger.",
+"url": "https://gobirding.birdlife.org.za/soutpansberg-thohoyandou-national-botanical-gardens/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "samson-mulaudzi",
+"phones": [
+"0836629960"
+],
+"email": "samson@birdingsoutpansberg-venda.co.za"
+},
+{
+"name": "Idah Lesufi",
+"kind": "Bird guide",
+"prov": [
+"Limpopo"
+],
+"area": "Phalaborwa, Sefapane Lodge, Phalaborwa Nursery Dam.",
+"url": "https://gobirding.birdlife.org.za/phalaborwa-ba-phalaborwa-nursery-dam/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "idah-lesufi",
+"phones": [
+"0720882617"
+]
+},
+{
+"name": "Morris Ngwenyama",
+"kind": "Bird guide",
+"prov": [
+"Limpopo"
+],
+"area": "Lulekani, Phalaborwa.",
+"url": "https://gobirding.birdlife.org.za/phalaborwa-silonque-road/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "morris-ngwenyama",
+"phones": [
+"0724995823"
+]
+},
+{
+"name": "Christopher Nethonzhe",
+"kind": "Bird guide",
+"prov": [
+"Limpopo",
+"Mpumalanga"
+],
+"area": "Northern Kruger National Park.",
+"url": "https://gobirding.birdlife.org.za/north-east-venda-makuya-nature-reserve/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "christopher-nethonzhe",
+"phones": [
+"0763029383"
+],
+"email": "chrisneth@vodamail.co.za"
+},
+{
+"name": "Khotso Snymes",
+"kind": "Bird guide",
+"prov": [
+"Limpopo",
+"Mpumalanga"
+],
+"area": "Northern Kruger National Park.",
+"url": "https://gobirding.birdlife.org.za/north-east-venda-makuya-nature-reserve/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "khotso-snymes",
+"phones": [
+"0783658102"
+],
+"email": "snymesk@gmail.com"
+},
+{
+"name": "Lungile Mteyane",
+"kind": "Bird guide",
+"prov": [
+"Limpopo",
+"Mpumalanga"
+],
+"area": "Northern Kruger National Park.",
+"url": "https://gobirding.birdlife.org.za/north-east-venda-makuya-nature-reserve/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "lungile-mteyane",
+"phones": [
+"0763760435"
+],
+"email": "mthiyanel87@gmail.com"
+},
+{
+"name": "Joe Grosel",
+"kind": "Bird guide",
+"prov": [
+"Limpopo"
+],
+"area": "Polokwane, Limpopo Birding Route.",
+"url": "https://www.birdsandbirdingsa.com/bird-guides",
+"src": "Listed on birdsandbirdingsa.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "joe-grosel",
+"phones": [
+"0824155250"
+]
+},
+{
+"name": "David Nkosi",
+"kind": "Bird guide",
+"prov": [
+"Mpumalanga"
+],
+"area": "Wakkerstroom and surrounding grasslands.",
+"url": "https://gobirding.birdlife.org.za/david-nkosi/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "david-nkosi",
+"phones": [
+"0839223733"
+],
+"email": "mbongeni-nkosi@hotmail.com"
+},
+{
+"name": "Lucky Ngwenya",
+"kind": "Bird guide",
+"prov": [
+"Mpumalanga"
+],
+"area": "Wakkerstroom and surrounds. Booked through BirdLife South Africa.",
+"url": "https://gobirding.birdlife.org.za/lucky-ngwenya/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "lucky-ngwenya",
+"phones": [
+"0717181566"
+],
+"email": "thandulwazi.ndaba@birdlife.org.za",
+"booking": "BirdLife South Africa"
+},
+{
+"name": "Sifiso Magagula",
+"kind": "Bird guide",
+"prov": [
+"Mpumalanga"
+],
+"area": "Wakkerstroom.",
+"url": "https://wakkerstroom.co.za/bird-guides/",
+"src": "Listed on wakkerstroom.co.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "sifiso-magagula",
+"phones": [
+"0722782822"
+]
+},
+{
+"name": "Norman Mncube",
+"kind": "Bird guide",
+"prov": [
+"Mpumalanga"
+],
+"area": "Wakkerstroom.",
+"url": "https://wakkerstroom.co.za/bird-guides/",
+"src": "Listed on wakkerstroom.co.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "norman-mncube",
+"phones": [
+"0825841542"
+]
+},
+{
+"name": "Thabelo Sekome",
+"kind": "Bird guide",
+"prov": [
+"Mpumalanga"
+],
+"area": "Mariepskop Nature Reserve.",
+"url": "https://gobirding.birdlife.org.za/mariepskop-nature-reserve/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "thabelo-sekome",
+"phones": [
+"0849552975"
+]
+},
+{
+"name": "Aretha Strydom",
+"kind": "Bird guide",
+"prov": [
+"Mpumalanga"
+],
+"area": "Chrissiesmeer, Lake Chrissie, surrounding pans. Seasonal waterbird tours.",
+"url": "https://gobirding.birdlife.org.za/inyoni-birding-route-chrissiesmeer-lake-chrissie-pans-bird-area/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "aretha-strydom",
+"phones": [
+"0828213081"
+]
+},
+{
+"name": "Mario Paul",
+"kind": "Bird guide",
+"prov": [
+"Limpopo",
+"Mpumalanga"
+],
+"area": "Kruger National Park and surrounds. Booked through Wild Photo Africa.",
+"url": "https://gobirding.birdlife.org.za/wild-photo-africa-safaris/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "mario-paul",
+"phones": [
+"0824486444"
+],
+"email": "info@wildphotoafrica.com",
+"booking": "Wild Photo Africa"
+},
+{
+"name": "Andrew Wagner",
+"kind": "Bird guide",
+"prov": [
+"Limpopo",
+"Mpumalanga"
+],
+"area": "Kruger National Park.",
+"url": "https://gobirding.birdlife.org.za/safaria/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "andrew-wagner",
+"phones": [
+"0835567249"
+],
+"email": "andrew@safaria.co.za"
+},
+{
+"name": "Brett Horley",
+"kind": "Bird guide",
+"prov": [
+"Limpopo",
+"Mpumalanga"
+],
+"area": "Greater Kruger, national birding tours. Booked through BHS Safari Company.",
+"url": "https://gobirding.birdlife.org.za/bhs-safari-company/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "brett-horley",
+"phones": [
+"0723085464"
+],
+"email": "hello@bhs-safari.co",
+"booking": "BHS Safari Company"
+},
+{
+"name": "Marc Cronje",
+"kind": "Bird guide",
+"prov": [
+"Limpopo",
+"Mpumalanga"
+],
+"area": "Mbombela, Nelspruit, Kruger National Park, national tours. Booked through Nature Travel Birding.",
+"url": "https://www.10000birds.com/bird-guides-of-the-world-marc-cronje-east-and-southern-africa.htm",
+"src": "Listed on 10000birds.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "marc-cronje",
+"email": "info@naturetravelbirding.com",
+"booking": "Nature Travel Birding"
+},
+{
+"name": "Wesley Moolman",
+"kind": "Bird guide",
+"prov": [
+"Limpopo",
+"Mpumalanga"
+],
+"area": "Kruger National Park. Booked through PK Safaris. Private birding day trips.",
+"url": "https://www.pksafaris.com/birding-with-wesley-moolman",
+"src": "Listed on pksafaris.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "wesley-moolman",
+"email": "bookings@pksafaris.com",
+"booking": "PK Safaris"
+},
+{
+"name": "Raymond Rampolokeng",
+"kind": "Bird guide",
+"prov": [
+"Gauteng"
+],
+"area": "Soweto, Johannesburg, national tours.",
+"url": "https://gobirding.birdlife.org.za/raymond-rampolokeng/",
+"src": "Listed on gobirding.birdlife.org.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "raymond-rampolokeng",
+"phones": [
+"0729473311"
+],
+"email": "bayofgracetours@gmail.com"
+},
+{
+"name": "Etienne Marais",
+"kind": "Bird guide",
+"prov": [
+"Gauteng"
+],
+"area": "Johannesburg, Pretoria, surrounding birding destinations.",
+"url": "https://www.etiennebirding.com/daytrips",
+"src": "Listed on etiennebirding.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "etienne-marais",
+"email": "etimar70@gmail.com"
+},
+{
+"name": "Niall Perrins",
+"kind": "Bird guide",
+"prov": [
+"Gauteng",
+"North West"
+],
+"area": "Johannesburg, Pretoria, Borakalalo, Marievale, Suikerbosrand, Mkhombo. Booked through Bustards Birding Tours.",
+"url": "https://bustardsbirding.co.za/the-bustards-team/",
+"src": "Listed on bustardsbirding.co.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "niall-perrins",
+"email": "niall@bustardsbirding.co.za",
+"booking": "Bustards Birding Tours"
+},
+{
+"name": "Tristan Spurway",
+"kind": "Bird guide",
+"prov": [
+"Gauteng",
+"North West"
+],
+"area": "Johannesburg, Pretoria, Borakalalo, Marievale, Suikerbosrand, Mkhombo. Booked through Bustards Birding Tours.",
+"url": "https://bustardsbirding.co.za/the-bustards-team/",
+"src": "Listed on bustardsbirding.co.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "tristan-spurway",
+"email": "info@bustardsbirding.co.za",
+"booking": "Bustards Birding Tours, confirm individual availability"
+},
+{
+"name": "Janice Isom",
+"kind": "Bird guide",
+"prov": [
+"Gauteng",
+"North West"
+],
+"area": "Johannesburg, Pretoria, Borakalalo, Marievale, Suikerbosrand, Mkhombo. Booked through Bustards Birding Tours.",
+"url": "https://bustardsbirding.co.za/the-bustards-team/",
+"src": "Listed on bustardsbirding.co.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "janice-isom",
+"email": "janice@bustardsbirding.co.za",
+"booking": "Bustards Birding Tours, confirm individual availability"
+},
+{
+"name": "David Chadwick",
+"kind": "Bird guide",
+"prov": [
+"Gauteng",
+"North West"
+],
+"area": "Johannesburg, Pretoria, Borakalalo, Marievale, Suikerbosrand, Mkhombo. Booked through Bustards Birding Tours.",
+"url": "https://bustardsbirding.co.za/the-bustards-team/",
+"src": "Listed on bustardsbirding.co.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "david-chadwick",
+"email": "info@bustardsbirding.co.za",
+"booking": "Bustards Birding Tours, confirm individual availability"
+},
+{
+"name": "Sarel van der Westhuizen",
+"kind": "Bird guide",
+"prov": [
+"North West"
+],
+"area": "Finfoot Lake Reserve, Vaalkop Dam, Greater Pilanesberg. Booked through Dream Resorts.",
+"url": "https://dreamresorts.co.za/the-bird-whisperer-of-finfoot/",
+"src": "Listed on dreamresorts.co.za. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "sarel-van-der-westhuizen",
+"email": "reservations@dreamresorts.co.za",
+"booking": "Dream Resorts"
+},
+{
+"name": "Anton Schultz",
+"kind": "Bird guide",
+"prov": [
+"Gauteng",
+"Northern Cape",
+"Western Cape"
+],
+"area": "Cape Town, West Coast, Namaqualand, Bushmanland, Karoo, Pretoria, Johannesburg. Booked through Birding Ecotours.",
+"url": "https://www.birdingecotours.com/trip-report/northern-cape-south-africa-bird-photography-2026/",
+"src": "Listed on birdingecotours.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "anton-schultz",
+"email": "info@birdingecotours.com",
+"booking": "Birding Ecotours"
+},
+{
+"name": "Dylan Vasapolli",
+"kind": "Bird guide",
+"prov": [
+"Northern Cape",
+"Western Cape"
+],
+"area": "Cape Town, Namaqualand, Augrabies, Kalahari. Booked through Birding Ecotours.",
+"url": "https://www.birdingecotours.com/trip-report/cape-namaqualand-kalahari/",
+"src": "Listed on birdingecotours.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "dylan-vasapolli",
+"email": "info@birdingecotours.com",
+"booking": "Birding Ecotours"
+},
+{
+"name": "Zach Simpson",
+"kind": "Bird guide",
+"prov": [
+"Northern Cape",
+"Western Cape"
+],
+"area": "Cape Town, Namaqualand, Augrabies, Kalahari. Booked through Birding Ecotours.",
+"url": "https://www.birdingecotours.com/trip-report/cape-namaqualand-kalahari/",
+"src": "Listed on birdingecotours.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "zach-simpson",
+"email": "info@birdingecotours.com",
+"booking": "Birding Ecotours"
+},
+{
+"name": "Daniel Engelbrecht",
+"kind": "Bird guide",
+"prov": [
+"KwaZulu-Natal",
+"Mpumalanga"
+],
+"area": "KwaZulu-Natal South Coast, Sani Pass, Zululand, Kruger National Park, Wakkerstroom. Booked through Birding Ecotours.",
+"url": "https://www.birdingecotours.com/trip-report/subtropical-south-africa-trip-report-2026/",
+"src": "Listed on birdingecotours.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "daniel-engelbrecht",
+"email": "info@birdingecotours.com",
+"booking": "Birding Ecotours"
+},
+{
+"name": "Jason Boyce",
+"kind": "Bird guide",
+"prov": [
+"Mpumalanga",
+"Western Cape"
+],
+"area": "Cape and Kruger tours.",
+"url": "https://www.jbbirding.com/",
+"src": "Listed on jbbirding.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "jason-boyce",
+"phones": [
+"0825852252"
+],
+"email": "jason@jbbirding.com"
+},
+{
+"name": "René Rossouw",
+"kind": "Bird guide",
+"prov": [
+"Mpumalanga",
+"Western Cape"
+],
+"area": "Western Cape, north-eastern South Africa, Kruger National Park. Booked through Nature Travel Birding.",
+"url": "https://www.10000birds.com/bird-guides-of-the-world-rene-rossouw-south-africa.htm",
+"src": "Listed on 10000birds.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "rene-rossouw",
+"email": "info@naturetravelbirding.com",
+"booking": "Nature Travel Birding"
+},
+{
+"name": "Campbell Fleming",
+"kind": "Bird guide",
+"prov": [
+"Western Cape"
+],
+"area": "South Africa, national tours. Booked through Birding Africa.",
+"url": "https://birdingafrica.com/about-us/",
+"src": "Listed on birdingafrica.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "campbell-fleming",
+"phones": [
+"0832560491"
+],
+"email": "birdingafricaoffice@gmail.com",
+"booking": "Birding Africa"
+},
+{
+"name": "Ryan Tyrer",
+"kind": "Bird guide",
+"prov": [
+"KwaZulu-Natal",
+"Mpumalanga"
+],
+"area": "Eastern South Africa birding circuit. Booked through Rockjumper Birding Tours. Leads scheduled group tours.",
+"url": "https://tours.rockjumperbirding.com/tour-info/south-africa-eastern-small-group-v-2026/49834",
+"src": "Listed on tours.rockjumperbirding.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "ryan-tyrer",
+"phones": [
+"0727044177"
+],
+"email": "info@rockjumper.com",
+"booking": "Rockjumper Birding Tours"
+},
+{
+"name": "Wade Lee",
+"kind": "Bird guide",
+"prov": [
+"KwaZulu-Natal",
+"Mpumalanga"
+],
+"area": "Eastern South Africa birding circuit. Booked through Rockjumper Birding Tours. Leads scheduled group tours.",
+"url": "https://tours.rockjumperbirding.com/tour-info/south-africa-eastern-small-group-v-2026/49834",
+"src": "Listed on tours.rockjumperbirding.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "wade-lee",
+"phones": [
+"0727044177"
+],
+"email": "info@rockjumper.com",
+"booking": "Rockjumper Birding Tours"
+},
+{
+"name": "Paul Josop",
+"kind": "Bird guide",
+"prov": [
+"KwaZulu-Natal",
+"Mpumalanga"
+],
+"area": "Eastern South Africa birding circuit. Booked through Rockjumper Birding Tours. Leads scheduled group tours.",
+"url": "https://tours.rockjumperbirding.com/tour-info/south-africa-eastern-small-group-v-2026/49834",
+"src": "Listed on tours.rockjumperbirding.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "paul-josop",
+"phones": [
+"0727044177"
+],
+"email": "info@rockjumper.com",
+"booking": "Rockjumper Birding Tours"
+},
+{
+"name": "Jan Pienaar",
+"kind": "Bird guide",
+"prov": [
+"KwaZulu-Natal",
+"Mpumalanga"
+],
+"area": "Eastern South Africa birding circuit. Booked through Rockjumper Birding Tours. Leads scheduled group tours.",
+"url": "https://tours.rockjumperbirding.com/tour-info/south-africa-eastern-small-group-v-2026/49834",
+"src": "Listed on tours.rockjumperbirding.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "jan-pienaar",
+"phones": [
+"0727044177"
+],
+"email": "info@rockjumper.com",
+"booking": "Rockjumper Birding Tours"
+},
+{
+"name": "Julian Parsons",
+"kind": "Bird guide",
+"prov": [
+"KwaZulu-Natal",
+"Mpumalanga"
+],
+"area": "Eastern South Africa birding circuit. Booked through Rockjumper Birding Tours. Leads scheduled group tours.",
+"url": "https://tours.rockjumperbirding.com/tour-info/south-africa-eastern-small-group-v-2026/49834",
+"src": "Listed on tours.rockjumperbirding.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "julian-parsons",
+"phones": [
+"0727044177"
+],
+"email": "info@rockjumper.com",
+"booking": "Rockjumper Birding Tours"
+},
+{
+"name": "Josh Olszewski",
+"kind": "Bird guide",
+"prov": [
+"KwaZulu-Natal",
+"Mpumalanga"
+],
+"area": "Eastern South Africa birding circuit. Booked through Rockjumper Birding Tours. Leads scheduled group tours.",
+"url": "https://tours.rockjumperbirding.com/tour-info/south-africa-eastern-small-group-v-2026/49834",
+"src": "Listed on tours.rockjumperbirding.com. Contact details copied from that page on 24 December 2026 and not checked with the guide.",
+"id": "josh-olszewski",
+"phones": [
+"0727044177"
+],
+"email": "info@rockjumper.com",
+"booking": "Rockjumper Birding Tours"
+}
+],
+"sample": {
+"id": "sample",
+"sample": true,
+"name": "Thandi Example",
+"kind": "Accredited bird guide",
+"prov": [
+"Western Cape"
+],
+"town": "Based in Hermanus",
+"about": "A short introduction in the guide's own words: who they are, how they guide and what a day out with them is like. Two or three sentences is enough.",
+"areas": [
+"Overberg wheatlands",
+"Kogelberg and Rooi-Els",
+"De Hoop Nature Reserve",
+"Agulhas Plain"
+],
+"special": [
+"Cape endemics",
+"Larks and pipits",
+"Bird photography",
+"Beginners and families"
+],
+"exp": "12 years guiding. Over 700 species seen in southern Africa. Leads half-day, full-day and multi-day trips for up to six people.",
+"accred": [
+"FGASA Regional Birding guide",
+"Registered tourist guide, Western Cape (number shown here)",
+"First aid level 1, valid to 2027"
+],
+"lang": "English, Afrikaans, isiXhosa",
+"phone": "+27 00 000 0000",
+"email": "name@example.com",
+"url": "https://example.com/",
+"photo": ""
+}
+}
