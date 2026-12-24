@@ -718,12 +718,14 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-24 18:08';
+var BUILD='2026-12-24 18:21';
+var NEWS='New: import a Roberts 2 life list.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
     if(sessionStorage.getItem('sabirds.updno')===m[1])return;var b=document.createElement('div');b.id='upd';b.setAttribute('role','status');
-    b.innerHTML='<img src="bird.png" alt=""><span><strong>Update ready</strong><small>A newer version of LIFER is available.</small></span><button class="go" type="button">Update</button><button class="no" type="button" aria-label="Not now">×</button>';
+    b.innerHTML='<img src="bird.png" alt=""><span><strong>Update ready</strong><small id="upd-new">A newer version of LIFER is available.</small></span><button class="go" type="button">Update</button><button class="no" type="button" aria-label="Not now">×</button>';
+    var nw=/var NEWS='([^']{4,140})'/.exec(t);if(nw)b.querySelector('#upd-new').textContent=nw[1]; // what the new version brings, read from the new page itself
     var ib=document.getElementById('inst');if(ib)ib.remove();
     b.querySelector('.go').onclick=function(){this.textContent='Updating…';location.reload()};b.querySelector('.no').onclick=function(){try{sessionStorage.setItem('sabirds.updno',m[1])}catch(x){}b.remove()};document.body.appendChild(b)}).catch(function(){})}
 setTimeout(checkUpdate,4000);var lastUpd=Date.now();
