@@ -706,7 +706,7 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-24 10:24';
+var BUILD='2026-12-24 10:30';
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -2551,7 +2551,7 @@ document.addEventListener('click',function(e){
   var d=t.dataset;
   if(d.locpick){var li=document.getElementById(d['for']);if(li){li.value=d.locpick;locSuggest(li);li.dispatchEvent(new Event('change',{bubbles:true}))}return}
   if(d.hq){ui.hq=d.hq;F.how='';F.photo='';setF();return}
-  if(d.sort){ui.sort=d.sort;lsSet('sabirds.sort',d.sort);renderBirds();return}
+  if(d.sort){if(d.sort==='lifer'&&ui.sort!=='lifer'&&ui.show==='all'&&!QK&&!(typeof AM!=='undefined'&&AM)){ui.show='unseen';ui.autoShow=true}else if(d.sort!=='lifer'&&ui.autoShow&&ui.show==='unseen'){ui.show='all';ui.autoShow=false}ui.sort=d.sort;lsSet('sabirds.sort',d.sort);renderBirds();return} // Likely lifer is about birds still to see, so it opens on Not seen; leaving it puts All back unless the person chose a tab themselves
   if('ident' in d){openIdent();return}
   if('qkopen' in d){openQuick();return}
   if(d.tripquick){openQuick(d.tripquick);return}
@@ -2589,7 +2589,7 @@ document.addEventListener('click',function(e){
   else if(d.log)openForm(null,+d.log);
   else if(d.pick)pick(d.pick);
   else if(d.step){var c=$('#f-count');c.value=Math.max(1,(Math.floor(+c.value)||1)+(+d.step))}
-  else if(d.show){ui.show=d.show;renderBirds()}
+  else if(d.show){ui.show=d.show;ui.autoShow=false;renderBirds()}
   else if(d.tick){
     if(QK&&!d.p&&ui.view==='birds'&&!sheetKind){quickTick(+d.tick);return}
     var id=+d.tick,p=d.p||tickPeriod(),sp=byId.get(id);
