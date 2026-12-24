@@ -261,7 +261,7 @@ a.ftag{text-decoration:none}
 .gitem small{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .callbtn{display:flex;align-items:center;justify-content:center;gap:9px;padding:13px;border-radius:16px;background:var(--bg);color:var(--ink);font:700 15px var(--display);text-decoration:none}
 .callbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.sortrow{display:flex;align-items:center;gap:10px;padding-left:4px}
+.sortrow{display:grid;gap:6px;padding-left:0}.sortrow .lab{padding-left:4px}#b-sort.seg{grid-auto-flow:row;grid-template-columns:auto auto auto auto}#b-sort.seg>*{white-space:nowrap;padding-left:8px;padding-right:8px}
 .sortrow .seg{flex:1}
 .sortrow .lab{font-size:13px;font-weight:600;color:var(--muted)}
 .qkstart{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-radius:16px;padding:13px 16px;background:var(--surface);color:var(--ink);cursor:pointer}
@@ -575,6 +575,7 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 .amcard.on{grid-template-columns:minmax(0,1fr) auto;align-items:center;background:color-mix(in srgb,var(--accent) 18%,var(--surface));box-shadow:inset 0 0 0 2px var(--accent)}.amcard.on .btn{grid-column:auto;width:auto}.amcard.on small{color:var(--ink)}
 .amfloat{position:fixed;z-index:7;left:50%;transform:translateX(-50%);bottom:calc(104px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.28);white-space:nowrap;max-width:calc(100vw - 32px)}.amfloat span{overflow:hidden;text-overflow:ellipsis}.amfloat button{border:0;border-radius:99px;padding:8px 16px;background:var(--accent);color:var(--on-accent);font:700 14px/1 var(--body);cursor:pointer}
 @media (min-width:900px){.amfloat{bottom:24px}}
+.tyhd{display:flex;align-items:center;gap:8px;padding:14px 16px 6px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);list-style:none}.tyhd b{font-weight:700}.tyhd span{font-size:11.5px;font-weight:700;background:var(--bg);padding:2px 8px;border-radius:99px;letter-spacing:0}
 .qki{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--olive-deep) 16%,var(--surface))}.qki svg{width:20px;height:20px;fill:none;stroke:var(--olive-deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .svf{display:inline-flex;align-items:center}.svf .chip{border-top-right-radius:0;border-bottom-right-radius:0}.svx{height:100%;min-height:36px;padding:0 10px;border:1px solid var(--line);border-left:0;border-radius:0 999px 999px 0;background:var(--surface);color:var(--muted);font-size:16px;cursor:pointer}
 .dmap{display:block;width:100%;max-width:420px;margin:2px auto 8px;background:color-mix(in srgb,#7fa9c9 18%,var(--bg));border-radius:14px}
@@ -697,7 +698,7 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-24 06:46';
+var BUILD='2026-12-24 07:12';
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -1279,28 +1280,35 @@ function searchSp(q){
   return out.map(function(sp){return [rank(sp),sp]}).sort(function(a,b){return a[0]-b[0]||a[1].id-b[1].id}).map(function(x){return x[1]});
 }
 function renderBirds(){
-  var sc=scope(),seen=QK?quickSeen():sc.seen,bySight=QK?false:sc.bySight,tp=QK?'':sc.tp,rm=regMask(),rr=rateRegions(),byLifer=ui.sort==='lifer'&&!!RATES,pool=SP.filter(function(sp){return spOk(sp)&&(rm==null||ranged(sp,rm)||seen.has(sp.id))}),inPool=new Set(),nSeen=0,q=norm(ui.q);
+  var sc=scope(),seen=QK?quickSeen():sc.seen,bySight=QK?false:sc.bySight,tp=QK?'':sc.tp,rm=regMask(),rr=rateRegions(),byLifer=ui.sort==='lifer'&&!!RATES,byCommon=ui.sort==='common'&&!!RATES,pool=SP.filter(function(sp){return spOk(sp)&&(rm==null||ranged(sp,rm)||seen.has(sp.id))}),inPool=new Set(),nSeen=0,q=norm(ui.q);
   var anyReg=!rr.length&&byLifer;if(anyReg)rr=RATES.regions; // no region chosen: rank on the best rate in any region
-  pressRow($('#b-sort'),[['az','A to Z'],['grp','By group'],['lifer','Likeliest lifer']],byLifer?'lifer':ui.sort==='grp'?'grp':'az','data-sort');
+  var crrAll=byCommon&&!rr.length;if(crrAll)rr=(SET&&SET.prov&&RATES.regions.indexOf(SET.prov)>=0)?[SET.prov]:RATES.regions.slice(); // Most common with no area chosen: the home province, or wherever each bird is commonest
+  pressRow($('#b-sort'),[['az','A to Z'],['grp','Type'],['common','Common'],['lifer','Likely lifer']],byLifer?'lifer':byCommon?'common':ui.sort==='grp'?'grp':'az','data-sort');
   pool.forEach(function(sp){inPool.add(sp.id);if(seen.has(sp.id))nSeen++});
   renderQuick(nSeen);
   pressRow($('#b-show'),QK?[['all','All '+pool.length],['seen','On this list '+nSeen],['unseen','Not yet '+(pool.length-nSeen)]]:[['all','All '+pool.length],['seen','Seen '+nSeen],['unseen','Not seen '+(pool.length-nSeen)]],ui.show,'data-show');
   $('#b-sum').textContent=[QK?'':sc.active?nSeen+' of '+pool.length+' seen in your filter.':nSeen+' of '+pool.length+' on your life list.',
     tp?'Circles tick for '+tp+'.':'',
     rm!=null?rangeNote(rm)+'.':RNG&&F.regions.length?'No SABAP2 list for '+F.regions.filter(function(r){return r!=='South Africa'&&RNG.regions.indexOf(r)<0}).join(', ')+', so all birds are shown.':'',
-    rr.length?'% = share of atlas lists'+(anyReg?' where commonest.':'.'):''].filter(Boolean).join(' ');
+    (!byLifer&&!byCommon&&ui.sort==='grp')?'Grouped by type of bird.':'',(byCommon&&!crrAll)?'Commonest first.':'',byLifer?'Birds you have not seen first, likeliest at the top.':'',
+    crrAll?'Commonest first, by how often each bird is recorded '+(rr.length===1?'in '+rr[0]:'where it is commonest')+'. Choose an area in Filter to rank for that area.':rr.length?'% = share of atlas lists'+(anyReg?' where commonest.':'.'):''].filter(Boolean).join(' ');
   var first={};if(bySight)for(var i=sc.sights.length-1;i>=0;i--){var x=sc.sights[i];if(!first[x.sp])first[x.sp]=x.d}
   var list=searchSp(ui.q).filter(function(sp){if(!inPool.has(sp.id))return false;var on=seen.has(sp.id);return ui.show==='all'||(ui.show==='seen')===on});
   function srt(id){var l=D.life.get(id);return bySight?(first[id]||''):l?l.sort:''}
   if(ui.show==='seen'&&!q)list=list.slice().sort(function(a,b){var x=srt(a.id),y=srt(b.id);return x<y?1:x>y?-1:b.id-a.id});
-  if(!byLifer&&ui.sort!=='grp')list=list.slice().sort(function(a,b){return a.n.replace(/^\([^)]*\)\s*/,'').localeCompare(b.n.replace(/^\([^)]*\)\s*/,''))}); // A to Z by the name as shown; 'By group' keeps buzzards with buzzards
+  if(byCommon){var ck=new Map();list.forEach(function(sp,i){ck.set(sp.id,[-rateOf(sp,rr),i])});list=list.slice().sort(function(a,b){var x=ck.get(a.id),y=ck.get(b.id);return x[0]-y[0]||x[1]-y[1]})}
+  if(!byLifer&&!byCommon&&ui.sort!=='grp')list=list.slice().sort(function(a,b){return a.n.replace(/^\([^)]*\)\s*/,'').localeCompare(b.n.replace(/^\([^)]*\)\s*/,''))}); // A to Z by the name as shown; 'By group' keeps buzzards with buzzards
   if(byLifer){var rk=new Map();list.forEach(function(sp,i){rk.set(sp.id,[D.life.has(sp.id)?1:0,-rateOf(sp,rr)*(inSeason(sp)?1:0.001),i])});
     list=list.slice().sort(function(a,b){var x=rk.get(a.id),y=rk.get(b.id);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]})}
-  $('#b-rows').innerHTML=list.length?list.map(function(sp){var on=seen.has(sp.id),l=D.life.get(sp.id),meta='';
+  var byType=!byLifer&&!byCommon&&ui.sort==='grp',tyN={},tyPrev='';function tyOf(sp){var w=sp.n.replace(/\s*\([^)]*\)/g,'').trim().split(' ');return w[w.length-1]}
+  if(byType){var tyRun=-1,tyLast=null;list.forEach(function(sp,i){var k=tyOf(sp).toLowerCase();if(k!==tyLast){tyLast=k;tyRun=i;tyN[i]=0}tyN[tyRun]++;sp._tr=tyRun})}
+  $('#b-rows').innerHTML=list.length?list.map(function(sp){var on=seen.has(sp.id),hd='';
+    if(byType){var ty=tyOf(sp),tk=ty.toLowerCase();if(tk!==tyPrev){tyPrev=tk;hd='<li class="tyhd" role="presentation"><b>'+esc(ty.charAt(0).toUpperCase()+ty.slice(1))+'</b><span>'+tyN[sp._tr]+'</span></li>'}}
+    var on=seen.has(sp.id),l=D.life.get(sp.id),meta='';
     if(on){var d=bySight?first[sp.id]:(l&&l.first);
       meta=(liferIn(l)?'<span class="b b-lifer">Lifer no. '+l.no+'</span>':l&&l.hist?'<span>Historical</span>':'')+'<span>'+(d?fmt(d):bySight?'Ticked':'')+'</span>'}
     else meta=rateMeta(sp,rr);
-    return birdRow(sp,on,'data-tick="'+sp.id+'"',meta,on?statusPills(seen.get(sp.id)):(!QK&&bySight&&l?'<span class="b b-none">On your life list, not logged here</span>':''))}).join(''):'<li class="empty">'+(q?'No birds match that search'+(rm!=null?' among the birds recorded in '+F.regions.join(', ')+'.':sc.active?' within your filter.':'.'):ui.show==='seen'?(QK?'Nothing on this quick list yet. Choose All and tap a circle.':'Nothing seen here yet. Choose All and tap a circle to add birds.'):'No birds to show for this filter.')+'</li>';
+    return hd+birdRow(sp,on,'data-tick="'+sp.id+'"',meta,on?statusPills(seen.get(sp.id)):(!QK&&bySight&&l?'<span class="b b-none">On your life list, not logged here</span>':''))}).join(''):'<li class="empty">'+(q?'No birds match that search'+(rm!=null?' among the birds recorded in '+F.regions.join(', ')+'.':sc.active?' within your filter.':'.'):ui.show==='seen'?(QK?'Nothing on this quick list yet. Choose All and tap a circle.':'Nothing seen here yet. Choose All and tap a circle to add birds.'):'No birds to show for this filter.')+'</li>';
 }
 function openAdd(id){
   var sp=byId.get(id);if(!sp)return;
