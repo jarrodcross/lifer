@@ -335,6 +335,7 @@ td.z{color:var(--muted);opacity:.6}
 .pv .pt{grid-column:1/-1;height:8px;border-radius:9px;background:var(--bg);overflow:hidden}
 .pv .pt i{display:block;height:100%;background:var(--olive);border-radius:9px}
 .pv small{grid-column:1/-1;color:var(--muted);font-size:12.5px}
+.pvb{border:0;background:none;font:inherit;color:inherit;text-align:left;width:100%;padding:6px 0;margin:-6px 0;cursor:pointer}.pvb b span{color:var(--muted);font-weight:400;margin-left:2px}.pvb:active{opacity:.6}
 .rest{font-size:13px;color:var(--muted);margin:0}
 </style>
 <section id="v-stats" class="view" hidden>
@@ -528,6 +529,10 @@ button.navrow{width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
 .toggle:has(input:focus-visible){outline:3px solid var(--accent)}
 details.more{background:var(--bg);border-radius:14px;padding:0 14px}
 details.more summary{padding:13px 0;font-weight:600;cursor:pointer;font-size:14px}
+details.more>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}details.more>summary::-webkit-details-marker{display:none}details.more>summary::after{content:"";flex:none;width:16px;height:16px;background:center/16px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23808278' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");transition:transform .2s}details.more[open]>summary::after{transform:rotate(180deg)}
+select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23808278' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important;background-size:16px!important;padding-right:42px!important;text-overflow:ellipsis}
+#set-prov{width:100%;padding:12px 14px;border-radius:14px;border:2px solid transparent;background-color:var(--bg);font:inherit;font-weight:600;color:var(--ink)}#set-prov:focus{border-color:var(--ink);outline:0}
+.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.two>*{min-width:0}.fld input[type=date]{min-width:0;max-width:100%}
 details.rarebox{background:var(--surface);border:2px solid var(--ink);padding:0 14px}
 details.rarebox summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;list-style:none}details.rarebox summary::-webkit-details-marker{display:none}
 details.rarebox summary::after{content:'';flex:none;width:9px;height:9px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);margin:0 4px 4px 2px;transition:transform .2s}details.rarebox[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
@@ -701,7 +706,7 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-24 10:12';
+var BUILD='2026-12-24 10:24';
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -1172,7 +1177,7 @@ function renderStats(){
   RL.forEach(function(p){var o=pv[p];o.tot=o.sp.size;var plain=!F.from&&!F.to&&!F.mon&&!F.trip&&!F.loc&&!F.cat&&!F.nocat,inF=!F.regions.length||F.regions.indexOf(p)>=0||(F.regions.indexOf('South Africa')>=0&&SAPROV.indexOf(p)>=0);if((!sc.active||(plain&&inF))&&typeof areaSeen==='function'){try{o.tot=Math.max(o.tot,areaSeen(p).size)}catch(x){}}o.tk=o.tot-o.sp.size});
   var been=RL.filter(function(p){return pv[p].rec||pv[p].tot}).sort(function(a,b){return pv[b].tot-pv[a].tot}),mx=been.length?Math.max(pv[been[0]].tot,1):1,rest=PROV.filter(function(p){return !pv[p].rec&&!pv[p].tot});
   var P9=PROV.slice(0,9),pvRow=function(p){var o=pv[p];
-    return '<div class="pv"><strong>'+esc(p)+'</strong><b>'+o.tot+'</b><span class="pt"><i style="width:'+Math.max(4,o.tot/mx*100)+'%"></i></span><small>'+plural(o.rec,'sighting')+' logged'+(o.tk?' · '+o.tk+' ticked without a date':'')+' · '+o.yr.size+' species in '+CY+'</small></div>'},
+    return '<button class="pv pvb" type="button" data-areaseen="'+esc(p)+'" aria-label="'+esc(p)+': '+o.tot+' species. See the birds"><strong>'+esc(p)+'</strong><b>'+o.tot+' <span aria-hidden="true">›</span></b><span class="pt"><i style="width:'+Math.max(4,o.tot/mx*100)+'%"></i></span><small>'+plural(o.rec,'sighting')+' logged'+(o.tk?' · '+o.tk+' ticked without a date':'')+' · '+o.yr.size+' species in '+CY+'</small></button>'},
     beenP=been.filter(function(p){return P9.indexOf(p)>=0}),beenX=been.filter(function(p){return P9.indexOf(p)<0}),restP=rest.filter(function(p){return P9.indexOf(p)>=0});
   $('#h-prov').innerHTML=(beenP.length?beenP.map(pvRow).join(''):'<p class="rest">'+(sc.active?'No sightings in a South African province match your filter.':'Add a province when you log a sighting to see your totals per province.')+'</p>')+
     (beenP.length&&restP.length&&!sc.active?'<p class="rest">Not birded yet: '+restP.map(esc).join(', ')+'</p>':'');
@@ -1644,7 +1649,7 @@ document.addEventListener('click',function(e){var c=e.target.closest?e.target.cl
   e.preventDefault();e.stopImmediatePropagation();var id=+c.getAttribute('data-tick'),ex=regOf(id).indexOf(AM)>=0;
   if(loggedIn(id,AM)){toast('You have a sighting logged there, so it already counts');return}
   var ops=[setReg(id,AM,!ex)];if(!ex&&!D.life.has(id))ops.push({t:'k',p:PRIOR,id:id,on:true});bulk(ops)},true);
-document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-areas],[data-areago],[data-areabulk],[data-amode],[data-area],[data-fq],[data-fm],[data-fcat],[data-fnocat],[data-fsv],[data-fsvx],[data-fsvadd]'):null;if(!t||!D)return;var d=t.dataset;
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-areas],[data-areago],[data-areaseen],[data-areabulk],[data-amode],[data-area],[data-fq],[data-fm],[data-fcat],[data-fnocat],[data-fsv],[data-fsvx],[data-fsvadd]'):null;if(!t||!D)return;var d=t.dataset;
   if('areas' in d)openAreas();
   else if('fcat' in d||'fnocat' in d){var ck='fcat' in d?'cat':'nocat',ov=ck==='cat'?'nocat':'cat',cv=d.fcat||d.fnocat,ca=catList(ck),ci=ca.indexOf(cv);if(ci>=0)ca.splice(ci,1);else ca.push(cv);F[ck]=ca.join('|');F[ov]=catList(ov).filter(function(x){return x!==cv}).join('|');setF()}
   else if('fq' in d){var on=F.from===d.fq&&F.to===today();F.from=on?'':d.fq;F.to=on?'':today();setF()}
@@ -1652,6 +1657,7 @@ document.addEventListener('click',function(e){var t=e.target.closest?e.target.cl
   else if('fsv' in d){var x=savedF()[+d.fsv];if(x){F=Object.assign({},F0,x.f,{regions:(x.f.regions||[]).slice()});setF();toast('Filter: '+x.n)}}
   else if('fsvx' in d){var l=savedF();l.splice(+d.fsvx,1);lsSet('sabirds.saved',l);openFilter(true)}
   else if('fsvadd' in d){var inp=$('#fsv-n'),nm=(inp.value||'').trim();if(!nm){inp.focus();return}var l2=savedF().filter(function(q){return q.n!==nm});l2.push({n:nm,f:JSON.parse(JSON.stringify(F))});lsSet('sabirds.saved',l2.slice(-12));openFilter(true);toast('Saved filter: '+nm)}
+  else if(d.areaseen){F=Object.assign({},F0,{regions:[d.areaseen]});ui.show='seen';ui.q='';setF();location.hash='birds';window.scrollTo(0,0)}
   else if(d.areago){F.regions=[d.areago];F.from='';F.to='';F.mon='';F.trip='';F.loc='';closeSheet();setF();location.hash='birds'}
   else if('areabulk' in d){var ids=histLoose();bulk(ids.map(function(id){return setReg(id,'South Africa',true)}));openAreas();toast(plural(ids.length,'bird')+' now count for South Africa')}
   else if('amode' in d){AM=AM?null:F.regions[0];ui.show='all';renderBirds()}
@@ -2163,7 +2169,7 @@ function openSettings(){function row(h,n,b){return '<div style="padding:14px 0;b
     row('Home province','Used as the starting province when you log a sighting.','<select id="set-prov"><option value="">Not set</option>'+PROV.map(function(o){return '<option'+(o===SET.prov?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>')+
     row('Home screen','Your life list total always shows. Switch the other parts on or off.',hsecRow())+
     row('Year target',t?'Your target for '+CY+' is '+t+' species.':'No target set for '+CY+'.','<button class="btn" type="button" id="set-goal">'+(t?'Change target':'Set a target')+'</button>')+
-    row('Rare bird reports',k?'Your eBird key is saved on this device.':'Needs a free eBird key, entered once.','<button class="btn" type="button" data-rare>'+(k?'Open rare birds':'Add eBird key')+'</button>')+
+    row('Rare Bird Alerts',k?'Your eBird key is saved on this device.':'Needs a free eBird key, entered once.','<button class="btn" type="button" data-rare>'+(k?'Open Rare Bird Alerts':'Add eBird key')+'</button>')+
     row('My field guides',(function(){var g=mainGuide();return g?'Main guide: '+esc(g.n)+'. Its button is on every bird\u2019s page.':'Add the guide app or site you use. Its button then appears on every bird\u2019s page.'})(),'<button class="btn" type="button" data-gopen>'+(mainGuide()?'Change field guides':'Add a field guide')+'</button>')+row('Backup','Save or restore your records.','<a class="btn" href="#about" id="set-bk">Open backup</a>')+
     row(LEGALON?'About and legal':'Version',LEGALON?'Version '+esc(VER):'',LEGALON?'<button class="btn" type="button" data-legal>About, terms and privacy</button>':'<span class="muted small">'+esc(VER)+'</span>')+'<p class="muted small" style="margin:14px 0 0">Settings are saved on this device only.</p></div>');
   $('#set-prov').addEventListener('change',function(){SET.prov=this.value;lsSet('sabirds.set',SET);toast('Home province saved')});
