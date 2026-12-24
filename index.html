@@ -163,11 +163,11 @@ a{color:var(--ink)}
     <div class="hseg" id="h-seg" role="group" aria-label="Count birds by how you recorded them"></div>
   </div>
   <div class="htiles">
-    <button class="btn areabtn" type="button" data-rare id="h-rare" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg></i><span><b>Rare birds</b><span class="muted small" id="h-rare-s">Recent rarities reported on eBird</span></span><span aria-hidden="true">›</span></button>
+    <button class="btn areabtn" type="button" data-rare id="h-rare" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg></i><span><b>Rare Bird Alerts</b><span class="muted small" id="h-rare-s">Recent rarities reported on eBird</span></span><span aria-hidden="true">›</span></button>
     <button class="btn areabtn" type="button" data-areas><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></i><span><b>My Area Lists</b><span class="muted small" id="h-areas-s">South Africa and each province</span></span><span aria-hidden="true">›</span></button>
-    <button class="btn areabtn" type="button" data-guides id="h-guides" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></i><span><b>Bird guides</b><span class="muted small" id="h-guides-s"></span></span><span aria-hidden="true">›</span></button>
+    <button class="btn areabtn" type="button" data-guides id="h-guides" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></i><span><b>Find a Guide</b><span class="muted small" id="h-guides-s"></span></span><span aria-hidden="true">›</span></button>
     <button class="btn areabtn" type="button" data-places id="h-places" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><span><b>Birding places</b><span class="muted small" id="h-places-s"></span></span><span aria-hidden="true">›</span></button>
-    <button class="btn areabtn" type="button" data-mymap id="h-map" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4L3 6.5v13.5L9 17.5l6 2.5 6-2.5V4L15 6.5 9 4zM9 4v13.5M15 6.5V20"/></svg></i><span><b>Sightings map</b><span class="muted small" id="h-map-s"></span></span><span aria-hidden="true">›</span></button>
+    <button class="btn areabtn" type="button" data-mymap id="h-map" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4L3 6.5v13.5L9 17.5l6 2.5 6-2.5V4L15 6.5 9 4zM9 4v13.5M15 6.5V20"/></svg></i><span><b>My Sightings Map</b><span class="muted small" id="h-map-s"></span></span><span aria-hidden="true">›</span></button>
   </div>
   <div hidden><button class="btn areabtn" type="button" data-tophoto id="h-photo" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i><span><b>To photograph</b><span class="muted small" id="h-photo-s"></span></span><span aria-hidden="true">›</span></button></div>
   <div id="h-tg-wrap" hidden><div class="sec-h"><h2 id="h-tg-t">Likeliest lifers</h2><a href="#birds">Checklist</a></div><ul class="card rows" id="h-tg"></ul><p class="sum" style="margin-top:8px">Birds not on your life list, ranked by the share of SABAP2 atlas lists that include them there.</p></div>
@@ -178,8 +178,8 @@ a{color:var(--ink)}
     <p class="cap" id="y-cap">New birds for the year, by the month you first logged them</p>
   </div>
   <div class="trio">
-    <div class="mini"><b id="s-thr">–</b><span id="s-thr-l">threatened species seen</span></div>
-    <button class="mini minib" type="button" data-tophoto aria-label="Photographed. Open the list of birds still to photograph"><b id="s-photo">–</b><span id="s-photo-l">photographed</span><div class="bar"><i id="b-photo"></i></div><small>Still to photograph ›</small></button>
+    <button class="mini minib" type="button" data-lst="thr:seen" aria-label="Threatened species. Open the lists of those seen and still to see"><b id="s-thr">–</b><span id="s-thr-l">threatened species seen</span><small>Seen and still to see ›</small></button>
+    <button class="mini minib" type="button" data-lst="ph:seen" aria-label="Photographed. Open the lists of birds photographed and still to photograph"><b id="s-photo">–</b><span id="s-photo-l">photographed</span><div class="bar"><i id="b-photo"></i></div><small>Photographed and still to do ›</small></button>
   </div>
   <div id="h-lifers-wrap" hidden><div class="sec-h"><h2 id="h-lifers-t">Latest lifers</h2><a href="#birds">Life list</a></div><div class="lifers" id="h-lifers"></div></div>
   <div><div class="sec-h"><h2>Recent sightings</h2><a href="#logbook">Logbook</a></div><ul class="card rows" id="h-latest"></ul></div>
@@ -432,8 +432,8 @@ button.navrow{width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
     <details><summary>What needs a connection</summary><div class="in">
       <ul class="how">
         <li>Your lists, logging, the Range and Squares maps, the month chart and the rarity guide all work with no signal.</li>
-        <li>The Live map, the street map of your sightings, the size, habitat and breeding text, and Rare birds reported need a connection.</li>
-        <li>Rare birds reported on Home lists unusual sightings from eBird for the last 14 days and marks the ones you still need. It asks once for your own free eBird key.</li>
+        <li>The Live map, the street map of your sightings, the size, habitat and breeding text, and Rare Bird Alerts need a connection.</li>
+        <li>Rare Bird Alerts on Home lists unusual sightings from eBird for the last 14 days and marks the ones you still need. It asks once for your own free eBird key.</li>
         <li>Those online parts, and the "where I am now" check, only work on the web version at lifer.africa. Inside Claude they are switched off.</li>
         <li>You can install LIFER: on a phone it goes on your home screen, and on a computer it gets its own window and a shortcut. <button class="linkbtn" type="button" data-insthow>Show me the steps</button></li>
         <li><b>If location is blocked on Android:</b> press and hold the LIFER icon, tap the ⓘ, then Site settings, then Location, and choose Allow. In Chrome, tap the icon at the left of the address bar, then Permissions, then Location.</li>
@@ -563,7 +563,7 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 .htiles .areabtn{background:var(--surface);flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:9px;padding:14px;border-radius:18px;height:100%;margin:0}
 .htiles .areabtn[hidden]{display:none}
 .htiles .areabtn>span[aria-hidden]{display:none}
-.htiles .areabtn>span:first-of-type{font-size:15px}
+.htiles .areabtn>span:first-of-type{font-size:15px}@media (max-width:420px){.htiles .areabtn{padding:14px 12px}.htiles .areabtn b{font-size:14px;letter-spacing:-.01em}}@media (max-width:340px){.htiles .areabtn b{font-size:12.5px}}
 .htiles .areabtn>span:first-of-type{display:grid;gap:2px;min-width:0;width:100%}.htiles .areabtn{min-width:0;overflow:hidden}.htiles .areabtn b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.htiles .areabtn .small{font-size:13px;line-height:1.35;min-height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .htiles .areabtn{position:relative}.htiles .areabtn.soon{cursor:default;opacity:1;order:9}.htiles .areabtn.soon.strip{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;padding-right:118px}.htiles .areabtn.soon.strip .small{min-height:0}.htiles .areabtn.soon.strip .soonb{top:50%;transform:translateY(-50%)}
 .trio .mini{align-content:start}.minib{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}.minib small{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.htiles .areabtn.soon .ti,.htiles .areabtn.soon>span:first-of-type{opacity:.55}.htiles .soonb{position:absolute;top:22px;right:12px;font:700 9px/1 var(--body);font-style:normal;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;padding:4px 7px;border-radius:99px;background:color-mix(in srgb,var(--accent) 20%,var(--surface));color:var(--ink)}
@@ -701,7 +701,7 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-24 09:12';
+var BUILD='2026-12-24 09:56';
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -994,7 +994,7 @@ var CATS=[['Pelagic seabirds','Albatross|Petrel|Shearwater|Prion|Fulmar|Jaeger|S
 CATS.forEach(function(c){c[1].split('|').forEach(function(g){if(g)CATMAP[g]=c[0]})});
 function catOf(sp){if(sp.n==='African Penguin'||sp.n==='Cape Gannet')return 'Waders, gulls and terns';return CATMAP[sp._g]||'Other land birds'}
 function catList(k){return F[k]?F[k].split('|'):[]}
-var PQ=['','Record shot','Good photo','Excellent photo'],FPH=[['yes','Has a photo'],['good','Good or excellent photo'],['exc','Excellent photo'],['rec','Record shot only'],['no','No photo yet'],['better','Still to photograph (none or record shot)']];
+var PQ=['','Record shot','Keeper','Cracker'],FPH=[['yes','Has a photo'],['good','Keeper or cracker'],['exc','Cracker'],['rec','Record shot only'],['no','No photo yet'],['better','Still to photograph (none or record shot)']];
 var F=Object.assign({},F0,lsGet('sabirds.filter',{}));if(!Array.isArray(F.regions))F.regions=[];
 function typeOk(sp,t){
   if(t==='mig')return isMig(sp);if(t==='mignow')return isMig(sp)&&inSeason(sp);
@@ -1423,7 +1423,7 @@ function openSpecies(id,keep){
      (a.length?'<div id="sp-sights">'+spSights(sp.id)+'</div>':'')+
      (histOn?(a.length?'<details class="plsec" id="sp-hist" style="margin-top:10px"'+(keep&&$('#sp-hist')&&$('#sp-hist').open?' open':'')+'><summary><span>Earlier tick, details unknown</span></summary><div class="plbody"><p class="muted small" style="margin:0 0 8px">This is separate from the dated '+(a.length>1?'sightings':'sighting')+' above. To change a dated sighting, tap Edit next to it. The choices below belong only to the undated tick from before '+FIRST+'.</p>':'')+'<div class="hist"><strong>Details Unknown</strong><span class="muted small">Ticked as seen before '+FIRST+', with no date, place or trip. Add what you remember:</span>'+
        '<div class="seg" style="background:var(--surface)">'+[['','Not sure'],['s','Seen'],['h','Heard only']].map(function(o){return '<button type="button" data-hh="'+o[0]+'" data-id="'+sp.id+'" aria-pressed="'+((hx.how||'')===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>'+
-       '<div class="seg" style="background:var(--surface)">'+[[0,'No photo'],[1,'Record shot'],[2,'Good'],[3,'Excellent']].map(function(o){return '<button type="button" data-hp="'+o[0]+'" data-id="'+sp.id+'" aria-pressed="'+((+hx.pq||0)===o[0])+'">'+o[1]+'</button>'}).join('')+'</div></div>'+(a.length?'</div></details>':''):'')+
+       '<div class="seg" style="background:var(--surface)">'+[[0,'No photo'],[1,'Record shot'],[2,'Keeper'],[3,'Cracker']].map(function(o){return '<button type="button" data-hp="'+o[0]+'" data-id="'+sp.id+'" aria-pressed="'+((+hx.pq||0)===o[0])+'">'+o[1]+'</button>'}).join('')+'</div></div>'+(a.length?'</div></details>':''):'')+
      '<span class="lab">Seen in (tap to tick a period without logging a sighting)</span><div class="chips" style="flex-wrap:wrap">'+
      D.periods.slice().reverse().map(function(p){var r=D.per.get(p).get(sp.id),on=D.seen.get(p).has(sp.id);return '<button class="chip alt" type="button" data-tick="'+sp.id+'" data-p="'+esc(p)+'" aria-pressed="'+on+'">'+esc(pn(p))+(r?' · '+r.n:'')+'</button>'}).join('')+'</div>'+
      (l?'<span class="lab">Counts for these areas (tap to add it to an area list, no details needed)</span><div class="chips" style="flex-wrap:wrap">'+
@@ -1466,7 +1466,7 @@ function openForm(sid,spId){
    (D.trips.length?tripSel:'<input type="hidden" id="f-tid" value="">')+
    '<div class="quick"><div class="step"><button type="button" data-step="-1" aria-label="One fewer">−</button><input id="f-count" type="number" inputmode="numeric" min="1" value="'+esc(v.n||1)+'" aria-label="How many"><button type="button" data-step="1" aria-label="One more">+</button></div>'+
      '<div class="seg" style="flex:1;background:var(--bg)" id="f-how">'+[['s','Seen'],['h','Heard only']].map(function(o){return '<button type="button" data-how="'+o[0]+'" aria-pressed="'+(form.how===o[0])+'">'+o[1]+'</button>'}).join('')+'</div></div>'+
-   '<div class="fld"><span class="lab">Photo</span><div class="seg" style="background:var(--bg)" id="f-pq">'+[[0,'None'],[1,'Record shot'],[2,'Good'],[3,'Excellent']].map(function(o){return '<button type="button" data-pq="'+o[0]+'" aria-pressed="'+(form.pq===o[0])+'">'+o[1]+'</button>'}).join('')+'</div></div>'+
+   '<div class="fld"><span class="lab">Photo</span><div class="seg" style="background:var(--bg)" id="f-pq">'+[[0,'None'],[1,'Record shot'],[2,'Keeper'],[3,'Cracker']].map(function(o){return '<button type="button" data-pq="'+o[0]+'" aria-pressed="'+(form.pq===o[0])+'">'+o[1]+'</button>'}).join('')+'</div></div>'+
    '<div class="two"><div class="fld"><label for="f-prov">Province</label><select id="f-prov">'+opts(PROV,v.prov)+'</select></div><div class="fld"><label for="f-country">Country</label><select id="f-country">'+opts(COUNTRY,v.country)+'</select></div></div>'+
    '<details class="more"'+(s?' open':'')+'><summary id="f-sum">More details (photo link, notes, map pin)</summary><div class="in">'+
      '<div class="fld"><label for="f-url">Photo link</label><input id="f-url" type="url" inputmode="url" placeholder="https://" value="'+esc(v.url||'')+'"></div>'+
@@ -1767,7 +1767,7 @@ function mapData(arg){var p=String(arg).split(':'),list=p[0]==='sp'?(D.recs.get(
     list=list.filter(function(s){return (!MF.sp||String(s.sp)===String(MF.sp))&&(!MF.prov||s.prov===MF.prov)})}
   list.forEach(function(s){if(!hasPin(s))return;n++;var k=(+s.lat).toFixed(3)+','+(+s.lng).toFixed(3),o=g[k]||(g[k]={lat:+s.lat,lng:+s.lng,loc:'',sp:[],n:0,d:''});
     o.n++;if(s.loc&&!o.loc)o.loc=s.loc;if(s.d>o.d)o.d=s.d;var b=byId.get(s.sp);if(b&&o.sp.indexOf(b.n)<0)o.sp.push(b.n)});
-  return {opt:opt,pts:Object.keys(g).map(function(k){return g[k]}),pinned:n,total:list.length,title:p[0]==='sp'?(byId.get(+p[1])||{}).n:p[0]==='trip'?((D.trips.filter(function(t){return t.tid===p[1]})[0]||{}).n||'Trip'):'Your sightings'}}
+  return {opt:opt,pts:Object.keys(g).map(function(k){return g[k]}),pinned:n,total:list.length,title:p[0]==='sp'?(byId.get(+p[1])||{}).n:p[0]==='trip'?((D.trips.filter(function(t){return t.tid===p[1]})[0]||{}).n||'Trip'):'My Sightings Map'}}
 // Distribution map: each province and country shaded by how often the bird is on SABAP2 atlas lists there.
 var DCLS=[['Not recorded','var(--surface)'],['Rare: under 1% of lists','color-mix(in srgb,#f58220 22%,var(--surface))'],['Uncommon: 1 to 10%','color-mix(in srgb,#f58220 48%,var(--surface))'],['Common: 10 to 40%','color-mix(in srgb,#f58220 76%,var(--surface))'],['Very common: over 40%','#d9620a']];
 function distFill(id){var sp=byId.get(+id);if(!sp||!RNG||sp._r==null)return;basemap().then(function(B){var el=$('#sp-dist');
@@ -1823,7 +1823,9 @@ var TERMS={
  'Atlas (SABAP2)':'The Southern African Bird Atlas Project 2, running since 2007. Volunteers submit bird lists for pentads, and together those lists show where each bird occurs.',
  'Reporting rate':'The share of atlas lists for an area that include a bird. A bird on 30 of 100 lists has a reporting rate of 30%. It is a rough guide to how easy the bird is to find.',
  'Heard only':'A bird identified by its call without being seen. Some birders count these on their lists and some do not.',
- 'Record shot':'A poor photo that is still good enough to prove what the bird was.'};
+ 'Record shot':'A poor photo that is still good enough to prove what the bird was.',
+ 'Keeper':'A photo worth keeping: sharp, well lit and clearly showing the bird.',
+ 'Cracker':'Birders\' word for something outstanding. Here, one of your best photos of the bird.'};
 function occOf(sp){return OCC&&sp.sab&&OCC[sp.sab]!=null?+OCC[sp.sab]:null}
 function isMega(sp){var o=occOf(sp);return sp.st==='Vagrant'&&(o==null||o<=5)}
 function areaWord(sp,R){var inr,v=RATES&&RATES.regions.indexOf(R)>=0?rateOf(sp,[R]):0;
@@ -1880,7 +1882,7 @@ document.addEventListener('click',function(e){var t=e.target.closest?e.target.cl
   else if(d.term){var o=$('#term-def');if(!o)return;var same=o.dataset.k===d.term&&!o.hidden;document.querySelectorAll('#sheet-body [data-term]').forEach(function(b){b.setAttribute('aria-expanded',String(!same&&b===t))});
     o.hidden=same;o.dataset.k=d.term;o.innerHTML='<b>'+esc(d.term)+':</b> '+esc(TERMS[d.term]||'')}});
 
-/* ---------- Rare birds reported: eBird's "notable" sightings for South Africa (web version only; needs the user's own free eBird key) ---------- */
+/* ---------- Rare Bird Alerts: eBird's "notable" sightings for South Africa (web version only; needs the user's own free eBird key) ---------- */
 var RARE={t:0,list:null,err:''},RK='sabirds.ebkey',RSEEN='sabirds.rareseen';
 function ebKey(){try{return localStorage.getItem(RK)||''}catch(e){return ''}}
 function rareFetch(force){var key=ebKey();if(!key)return Promise.resolve(null);if(!force&&RARE.list&&Date.now()-RARE.t<15*60000)return Promise.resolve(RARE.list);
@@ -1897,7 +1899,7 @@ function rareBadge(){var b=$('#h-rare'),s2=$('#h-rare-s');if(!b)return;b.hidden=
 function rareDay(d){var t=new Date(d.replace(' ','T')),n=new Date(),days=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);return (days<=0?'Today':days===1?'Yesterday':days+' days ago')+(d.length>10?', '+d.slice(11,16):'')}
 function openRare(){var key=ebKey();
   var setup='<details class="more"'+(key?'':' open')+' style="margin:0 0 12px"><summary>'+(key?'eBird key':'Set up: add your eBird key')+'</summary><div style="padding-top:10px"><p class="small" style="margin:0 0 8px">This list comes from eBird. eBird asks each person to use their own free key. Get one at <a href="https://ebird.org/api/keygen" target="_blank" rel="noopener">ebird.org/api/keygen ↗</a> (you sign in to eBird and it shows a short code), then paste it here. It is kept on this device only and is not put in your backups.</p><div class="btns"><input class="inp" id="rare-key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your eBird key" value="'+esc(key)+'" style="flex:1;min-width:0"><button class="btn primary" type="button" data-rarekey>Save</button>'+(key?'<button class="btn" type="button" data-rarekey="clear">Remove</button>':'')+'</div></div></details>';
-  openSheet('rare',null,'Rare birds reported','<div class="form">'+setup+'<div id="rare-body">'+(key?'<p class="muted">Loading from eBird…</p>':'')+'</div></div>');if(key)rareDraw(false)}
+  openSheet('rare',null,'Rare Bird Alerts','<div class="form">'+setup+'<div id="rare-body">'+(key?'<p class="muted">Loading from eBird…</p>':'')+'</div></div>');if(key)rareDraw(false)}
 function rareDraw(force){var box=$('#rare-body');if(!box)return;var only=lsGet('sabirds.rareonly',''),prov=lsGet('sabirds.rareprov','');
   rareFetch(force).then(function(l){box=$('#rare-body');if(!box||!l)return;lsSet(RSEEN,Date.now());
     var provs=[];l.forEach(function(o){if(o.prov&&provs.indexOf(o.prov)<0)provs.push(o.prov)});provs.sort();if(provs.indexOf(prov)<0)prov='';
@@ -1926,9 +1928,26 @@ function openGoal(){var t=yTarget(),last=(D.seen.get(String(CY-1))||new Set()).s
   openSheet('goal',null,'Target for '+CY,'<div class="form"><p style="margin:0 0 10px">How many species would you like to see in '+CY+'?'+(last?' You saw '+last+' in '+(CY-1)+'.':'')+'</p><div class="btns"><input id="yg-n" type="number" inputmode="numeric" min="1" max="978" value="'+(t||'')+'" placeholder="e.g. 300" style="flex:1;min-width:0"><button class="btn primary" type="button" data-ygsave>Save</button>'+(t?'<button class="btn" type="button" data-ygsave="clear">Remove</button>':'')+'</div></div>')}
 function photoNeed(){var a=[];D.life.forEach(function(l,id){var sp=byId.get(id);if(sp&&(l.pq||0)<2)a.push([sp,l.pq||0,l.how])});a.sort(function(x,y){return x[0].n<y[0].n?-1:1});return a}
 function photoDraw(){var b=$('#h-photo');if(!b||!D)return;var a=photoNeed(),none=a.filter(function(x){return !x[1]}).length;b.hidden=!D.life.size;
-  $('#h-photo-s').textContent=a.length?plural(a.length,'bird')+' still without a good photo':'Every bird on your list has a good photo'}
+  $('#h-photo-s').textContent=a.length?plural(a.length,'bird')+' still without a keeper':'Every bird on your list has a keeper'}
 function openPhoto(){var a=photoNeed();function grp(t,l){return l.length?'<h4 style="margin:14px 0 4px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)">'+t+' · '+l.length+'</h4><ul class="rarelist">'+l.map(function(x){return '<li><div><b><a href="#" data-rarebird="'+x[0].id+'">'+esc(x[0].n)+'</a></b>'+(x[2]==='h'?'<small>Heard only so far</small>':'')+'</div></li>'}).join('')+'</ul>':''}
-  openSheet('tophoto',null,'Still to photograph','<div class="form"><p class="muted small" style="margin:0">Birds on your life list without a good or excellent photo. Tap one to open it.</p>'+(a.length?grp('Record shot only',a.filter(function(x){return x[1]===1}))+grp('No photo yet',a.filter(function(x){return !x[1]})):'<p>Every bird on your list has a good photo.</p>')+'</div>')}
+  openSheet('tophoto',null,'Still to photograph','<div class="form"><p class="muted small" style="margin:0">Birds on your life list without a keeper or a cracker. Tap one to open it.</p>'+(a.length?grp('Record shot only',a.filter(function(x){return x[1]===1}))+grp('No photo yet',a.filter(function(x){return !x[1]})):'<p>Every bird on your list has a keeper.</p>')+'</div>')}
+/* ---------- Home stat lists: threatened and photographed, each as done / still to do ---------- */
+function openLst(kind,tab){if(!D)return;var isT=kind==='thr',done=[],todo=[],nm=function(x,y){return x[0].n<y[0].n?-1:1};
+  function li(sp,sub,extra){return '<li><div><b><a href="#" data-rarebird="'+sp.id+'">'+esc(sp.n)+'</a></b>'+(sub?'<small>'+sub+'</small>':'')+'</div>'+(extra||'')+'</li>'}
+  function grp(t,l,f){return l.length?'<h4 style="margin:14px 0 4px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)">'+t+' · '+l.length+'</h4><ul class="rarelist">'+l.map(f).join('')+'</ul>':''}
+  var body,t1,t2,title,intro;
+  if(isT){SP.forEach(function(sp){if(!isThr(sp))return;var w=worst(sp);(D.life.has(sp.id)?done:todo).push([sp,w])});done.sort(nm);todo.sort(nm);
+    var L=tab==='todo'?todo:done,row=function(x){var sp=x[0];return li(sp,[sp.st==='Vagrant'?'Vagrant':'',sp.e?END[sp.e]||'':''].filter(Boolean).join(' · '))};
+    title='Threatened species';t1='Seen '+done.length;t2='Still to see '+todo.length;intro='Birds listed as Critically Endangered, Endangered or Vulnerable, regionally or globally. Tap one to open it.';
+    body=L.length?['CR','EN','VU'].map(function(k){return grp(RD[k],L.filter(function(x){return x[1]===k}),row)}).join(''):'<p>'+(tab==='todo'?'You have seen every threatened species on the list.':'No threatened species on your life list yet.')+'</p>'}
+  else{D.life.forEach(function(l,id){var sp=byId.get(id);if(!sp)return;((l.pq||0)>0?done:todo).push([sp,l.pq||0,l.how])});done.sort(nm);todo.sort(nm);
+    var lk=function(sp){var u=D.links[sp.id]||'';return /^https:\/\//.test(u)?'<a class="btn" href="'+esc(u)+'" target="_blank" rel="noopener" style="flex:none;padding:6px 12px;font-size:13px">Photos ↗</a>':''},nl=done.filter(function(x){return lk(x[0])}).length;
+    title='Photographed';t1='Photographed '+done.length;t2='Still to do '+todo.length;
+    intro=tab==='todo'?'Birds on your life list with no photo yet. Tap one to open it.':'Birds on your life list with a photo, by the quality you gave it. '+(nl?'"Photos" opens the link you saved for that bird.':'To reach your pictures from here, open a bird and save a link to its photos; a "Photos" button then appears beside it.');
+    body=tab==='todo'?(todo.length?grp('No photo yet',todo,function(x){return li(x[0],x[2]==='h'?'Heard only so far':'')}):'<p>Every bird on your life list has a photo.</p>'):
+      (done.length?[[3,'Cracker'],[2,'Keeper'],[1,'Record shot only']].map(function(q){return grp(q[1],done.filter(function(x){return x[1]===q[0]}),function(x){return li(x[0],'',lk(x[0]))})}).join(''):'<p>No photographed birds yet. Set a photo quality when you log a sighting.</p>')}
+  openSheet('lst',null,title,'<div class="form"><div class="seg" role="group" style="background:var(--bg)" aria-label="'+title+'"><button type="button" data-lst="'+kind+':seen" aria-pressed="'+(tab!=='todo')+'">'+t1+'</button><button type="button" data-lst="'+kind+':todo" aria-pressed="'+(tab==='todo')+'">'+t2+'</button></div><p class="muted small" style="margin:0">'+intro+'</p>'+body+'</div>',sheetKind==='lst')}
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-lst]'):null;if(!t)return;var a=t.getAttribute('data-lst').split(':');openLst(a[0],a[1])});
 document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-ygoal],[data-ygsave],[data-tophoto],[data-insthow]'):null;if(!t)return;var d=t.dataset;if('insthow' in d){instHow();return}
   if('tophoto' in d)openPhoto();else if('ygoal' in d)openGoal();
   else if('ygsave' in d){var v=d.ygsave==='clear'?0:Math.round(+($('#yg-n').value||0));if(d.ygsave!=='clear'&&!(v>=1&&v<=978)){toast('Enter a number between 1 and 978.');return}if(v)lsSet('sabirds.ytarget',{y:CY,n:v});else try{localStorage.removeItem('sabirds.ytarget')}catch(x){}closeSheet();goalDraw()}});
@@ -2065,7 +2084,7 @@ var _rh4=renderHome;renderHome=function(){_rh4();placeRow()};
 /* ---- bird guides (optional guides.json; private until it is added to the public site) ---- */
 var GUIDES=null,guidesP=null,GPROV=['Western Cape','Eastern Cape','Northern Cape','KwaZulu-Natal','Free State','Gauteng','North West','Mpumalanga','Limpopo'];
 function guidesLoad(){return guidesP||(guidesP=fetch('guides.json').then(function(r){return r.ok?r.json():null}).then(function(j){GUIDES=j&&Array.isArray(j.guides)?j:null;return GUIDES},function(){return null}))}
-function guideRow(){var b=$('#h-guides');if(!b)return;guidesLoad().then(function(G){b.hidden=!G;if(G)$('#h-guides-s').textContent=plural(G.guides.length,'listing')+' so far, sorted by province'})}
+function guideRow(){var b=$('#h-guides');if(!b)return;guidesLoad().then(function(G){b.hidden=!G;if(G)$('#h-guides-s').textContent=plural(G.guides.length,'local bird guide')+', by province'})}
 function gLink(u,t){return /^https:\/\//.test(u||'')?'<a class="btn" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+' \u2197</a>':''}
 function openGuides(){guidesLoad().then(function(G){if(!G)return;
   var h='<div class="form">'+(G.preview?'<p class="termdef" style="margin:0 0 6px"><b>Private preview.</b> This section is not on the public site.</p>':'')+
@@ -2074,7 +2093,7 @@ function openGuides(){guidesLoad().then(function(G){if(!G)return;
     h+='<details class="plsec"'+(L.length&&pv==='Western Cape'?' open':'')+'><summary><span>'+esc(pv)+'</span><span class="cnt">'+L.length+'</span></summary><div class="plbody">'+(L.length?'<ul class="rarelist">'+L.map(function(g){return '<li style="justify-content:flex-start;align-items:flex-start;gap:12px"><a href="#" data-guide="'+esc(g.id)+'" aria-hidden="true" tabindex="-1" style="text-decoration:none">'+gAv(g,46)+'</a><span style="flex:1;min-width:0"><a href="#" data-guide="'+esc(g.id)+'" style="color:inherit;text-decoration:none"><b>'+esc(g.name)+'</b></a> <span class="gtag">'+esc(g.kind||'Guide')+'</span><span class="small" style="display:block;margin-top:3px">'+esc(g.area||(g.areas||[]).join(', '))+'</span></span><span aria-hidden="true">\u203a</span></li>'}).join('')+'</ul>':'<p class="muted small" style="margin:0">No listings yet. Use the official look-ups below.</p>')+'</div></details>'});
   h+='<h4 style="margin:18px 0 6px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)">Official places to look</h4><ul class="rarelist">'+(G.lookups||[]).map(function(l){return '<li style="display:block"><b>'+esc(l.name)+'</b><p class="small" style="margin:4px 0 6px">'+esc(l.note||'')+'</p>'+gLink(l.url,'Open')+'</li>'}).join('')+'</ul>'+
     (G.sample?'<p style="margin:14px 0 0"><a href="#" data-guide="sample">See a sample guide profile</a></p>':'')+'<div class="plhow" style="margin-top:16px"><b>Are you a bird guide?</b><p>Add yourself to this list. You choose what is shown, and you can ask to be removed at any time.</p><div class="btns" style="margin-top:10px"><button class="btn primary" type="button" data-gform>List yourself as a guide</button></div></div></div>';
-  openSheet('guides',null,'Find a bird guide',h)})}
+  openSheet('guides',null,'Find a Guide',h)})}
 function gAv(g,z){if(/^(https:\/\/|media\/)/.test(g.photo||''))return '<img src="'+esc(g.photo)+'" alt="" style="width:'+z+'px;height:'+z+'px;border-radius:50%;object-fit:cover;display:block">';
   var n=0,i,ini=(g.name||'?').replace(/\(.*?\)/g,'').trim().split(/\s+/).map(function(w){return w.charAt(0)}).slice(0,2).join('').toUpperCase();for(i=0;i<(g.id||'').length;i++)n=(n*31+g.id.charCodeAt(i))%360;
   return '<span style="width:'+z+'px;height:'+z+'px;border-radius:50%;display:grid;place-items:center;background:hsl('+n+',32%,82%);color:hsl('+n+',40%,26%);font-weight:800;font-size:'+Math.round(z*.36)+'px">'+esc(ini)+'</span>'}
