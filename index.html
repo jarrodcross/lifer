@@ -164,6 +164,7 @@ a{color:var(--ink)}
   </div>
   <div class="htiles">
     <button class="btn areabtn" type="button" data-rare id="h-rare" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg></i><span><b>Rare Bird Alerts</b><span class="muted small" id="h-rare-s">Recent rarities reported on eBird</span></span><span aria-hidden="true">›</span></button>
+    <button class="btn areabtn" type="button" data-near id="h-near" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg></i><span><b>Birds Around Me</b><span class="muted small">What is recorded where you are now</span></span><span aria-hidden="true">›</span></button>
     <button class="btn areabtn" type="button" data-areas><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></i><span><b>My Area Lists</b><span class="muted small" id="h-areas-s">South Africa and each province</span></span><span aria-hidden="true">›</span></button>
     <button class="btn areabtn" type="button" data-guides id="h-guides" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></i><span><b>Find a Guide</b><span class="muted small" id="h-guides-s"></span></span><span aria-hidden="true">›</span></button>
     <button class="btn areabtn" type="button" data-places id="h-places" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><span><b>Birding places</b><span class="muted small" id="h-places-s"></span></span><span aria-hidden="true">›</span></button>
@@ -266,6 +267,7 @@ a.ftag{text-decoration:none}
 .sortrow{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;padding-left:0}.sortrow .lab{padding-left:4px}#b-sort.seg{grid-auto-flow:row;grid-template-columns:auto auto auto auto}#b-sort.seg>*{white-space:nowrap;padding-left:8px;padding-right:8px}
 .sortrow .seg{flex:1}
 .sortrow .lab{font-size:13px;font-weight:600;color:var(--muted)}
+.pmcard{display:grid;gap:8px;background:var(--surface);border-radius:16px;padding:12px 14px}.pmcard .pmh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.pmcard .pmh strong{font:700 17px var(--display)}.pmcard small{color:var(--muted);font-size:12.5px;line-height:1.4}.pmcard .seg{background:var(--bg)}.pmcard .btn{justify-self:start}#pm-bar[hidden]{display:none}
 .qkstart{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-radius:16px;padding:13px 14px;background:var(--surface);color:var(--ink);cursor:pointer}
 .qkstart small,.qkbar small{display:block;color:var(--muted);font-size:13px;line-height:1.4}.qkstart>span{display:grid;gap:1px}.qkstart small{font-size:12.5px;line-height:1.3}.qkstart .qki{width:30px;height:30px;border-radius:9px}.qkstart .qki svg{width:17px;height:17px}.qkstart>b{font-size:22px;color:var(--muted);font-weight:400}#qk[hidden]{display:none}
 .qkbar{display:flex;align-items:center;gap:12px;border-radius:16px;padding:13px 16px;background:color-mix(in srgb,var(--accent) 24%,var(--surface))}
@@ -411,6 +413,7 @@ button.navrow{width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
     </div></details>
     <details><summary>Lists, areas and filters</summary><div class="in">
       <ul class="how">
+        <li>Birds Around Me on Home lists the birds recorded on bird atlas lists for the pentad you are standing in, with your possible lifers. It needs your location and works on lifer.africa only.</li>
         <li>My Area Lists on Home shows your total for South Africa, each province and each neighbouring country.</li>
         <li>Still to photograph on Home lists the birds you have seen but have no good photo of yet.</li>
         <li>Map of my sightings on Home shows a pin for every sighting you saved a location with. Tap a pin to see which birds you logged there. It follows your filter, so you can map one trip, one year or one province.</li>
@@ -706,7 +709,7 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-24 10:30';
+var BUILD='2026-12-24 11:16';
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -1293,35 +1296,37 @@ function searchSp(q){
   return out.map(function(sp){return [rank(sp),sp]}).sort(function(a,b){return a[0]-b[0]||a[1].id-b[1].id}).map(function(x){return x[1]});
 }
 function renderBirds(){
-  var sc=scope(),seen=QK?quickSeen():sc.seen,bySight=QK?false:sc.bySight,tp=QK?'':sc.tp,rm=regMask(),rr=rateRegions(),byLifer=ui.sort==='lifer'&&!!RATES,byCommon=ui.sort==='common'&&!!RATES,pool=SP.filter(function(sp){return spOk(sp)&&(rm==null||ranged(sp,rm)||seen.has(sp.id))}),inPool=new Set(),nSeen=0,q=norm(ui.q);
-  var anyReg=!rr.length&&byLifer;if(anyReg)rr=RATES.regions; // no region chosen: rank on the best rate in any region
-  var crrAll=byCommon&&!rr.length;if(crrAll)rr=(SET&&SET.prov&&RATES.regions.indexOf(SET.prov)>=0)?[SET.prov]:RATES.regions.slice(); // Most common with no area chosen: the home province, or wherever each bird is commonest
+  var sc=scope(),seen=QK?quickSeen():sc.seen,bySight=QK?false:sc.bySight,tp=QK?'':sc.tp,rm=regMask(),rr=rateRegions(),byLifer=ui.sort==='lifer'&&!!RATES,byCommon=ui.sort==='common'&&!!RATES,PMo=(typeof PM!=='undefined'&&PM&&!QK)?PM:null,pool=SP.filter(function(sp){return PMo?PMo.cls.has(sp.id):spOk(sp)&&(rm==null||ranged(sp,rm)||seen.has(sp.id))}),inPool=new Set(),nSeen=0,q=norm(ui.q);
+  var rateX=function(sp){return PMo?PMo.cls.get(sp.id)||0:rateOf(sp,rr)};if(PMo){byLifer=ui.sort==='lifer';byCommon=ui.sort==='common';rm=null}
+  var anyReg=!PMo&&!rr.length&&byLifer;if(anyReg)rr=RATES.regions; // no region chosen: rank on the best rate in any region
+  var crrAll=!PMo&&byCommon&&!rr.length;if(crrAll)rr=(SET&&SET.prov&&RATES.regions.indexOf(SET.prov)>=0)?[SET.prov]:RATES.regions.slice(); // Most common with no area chosen: the home province, or wherever each bird is commonest
   pressRow($('#b-sort'),[['az','A to Z'],['grp','Type'],['common','Common'],['lifer','Likely lifer']],byLifer?'lifer':byCommon?'common':ui.sort==='grp'?'grp':'az','data-sort');
   pool.forEach(function(sp){inPool.add(sp.id);if(seen.has(sp.id))nSeen++});
   renderQuick(nSeen);
   pressRow($('#b-show'),QK?[['all','All '+pool.length],['seen','On this list '+nSeen],['unseen','Not yet '+(pool.length-nSeen)]]:[['all','All '+pool.length],['seen','Seen '+nSeen],['unseen','Not seen '+(pool.length-nSeen)]],ui.show,'data-show');
-  var pctq=crrAll?'Ranked by how often each bird is recorded '+(rr.length===1?'in '+rr[0]:'where it is commonest')+'. Choose an area in Filter to rank for that area.':rr.length?'The % is the share of bird atlas lists that include the bird'+(anyReg?', in the region where it is commonest.':' in your chosen area.'):'';
-  $('#b-sum').innerHTML=[QK?'':esc(sc.active?nSeen+' of '+pool.length+' seen in your filter':nSeen+' of '+pool.length+' on your life list'),
+  var pctq=PMo?'Common: on more than a quarter of the bird atlas lists for the square. Uncommon: on 5 to 25%. Rare: on fewer than 1 list in 20.':crrAll?'Ranked by how often each bird is recorded '+(rr.length===1?'in '+rr[0]:'where it is commonest')+'. Choose an area in Filter to rank for that area.':rr.length?'The % is the share of bird atlas lists that include the bird'+(anyReg?', in the region where it is commonest.':' in your chosen area.'):'';
+  $('#b-sum').innerHTML=[QK?'':esc(PMo?plural(pool.length,'bird')+' recorded here, '+nSeen+' on your life list':sc.active?nSeen+' of '+pool.length+' seen in your filter':nSeen+' of '+pool.length+' on your life list'),
     tp?esc('Circles tick for '+tp):'',
     rm!=null?esc(rangeNote(rm)):RNG&&F.regions.length?esc('No SABAP2 list for '+F.regions.filter(function(r){return r!=='South Africa'&&RNG.regions.indexOf(r)<0}).join(', ')+', so all birds are shown'):'',
-    (!byLifer&&!byCommon&&ui.sort==='grp')?'By type of bird':'',byCommon?'Commonest first':'',byLifer?'Likeliest lifers first':''].filter(Boolean).join(' \u00b7 ')+(pctq?' <button class="qm" type="button" data-pctq="'+esc(pctq)+'" aria-label="What the percentage means">?</button>':'');
+    (!byLifer&&!byCommon&&ui.sort==='grp')?'By type of bird':'',byCommon?'Commonest first':'',byLifer?'Likeliest lifers first':''].filter(Boolean).join(' \u00b7 ')+(pctq?' <button class="qm" type="button" data-pctq="'+esc(pctq)+'" aria-label="'+(PMo?'What Common, Uncommon and Rare mean':'What the percentage means')+'">?</button>':'');
   var first={};if(bySight)for(var i=sc.sights.length-1;i>=0;i--){var x=sc.sights[i];if(!first[x.sp])first[x.sp]=x.d}
   var list=searchSp(ui.q).filter(function(sp){if(!inPool.has(sp.id))return false;var on=seen.has(sp.id);return ui.show==='all'||(ui.show==='seen')===on});
   function srt(id){var l=D.life.get(id);return bySight?(first[id]||''):l?l.sort:''}
   if(ui.show==='seen'&&!q)list=list.slice().sort(function(a,b){var x=srt(a.id),y=srt(b.id);return x<y?1:x>y?-1:b.id-a.id});
-  if(byCommon){var ck=new Map();list.forEach(function(sp,i){ck.set(sp.id,[-rateOf(sp,rr),i])});list=list.slice().sort(function(a,b){var x=ck.get(a.id),y=ck.get(b.id);return x[0]-y[0]||x[1]-y[1]})}
+  if(byCommon){var ck=new Map();list.forEach(function(sp,i){ck.set(sp.id,[-rateX(sp),i])});list=list.slice().sort(function(a,b){var x=ck.get(a.id),y=ck.get(b.id);return x[0]-y[0]||x[1]-y[1]})}
   if(!byLifer&&!byCommon&&ui.sort!=='grp')list=list.slice().sort(function(a,b){return a.n.replace(/^\([^)]*\)\s*/,'').localeCompare(b.n.replace(/^\([^)]*\)\s*/,''))}); // A to Z by the name as shown; 'By group' keeps buzzards with buzzards
-  if(byLifer){var rk=new Map();list.forEach(function(sp,i){rk.set(sp.id,[D.life.has(sp.id)?1:0,-rateOf(sp,rr)*(inSeason(sp)?1:0.001),i])});
+  if(byLifer){var rk=new Map();list.forEach(function(sp,i){rk.set(sp.id,[D.life.has(sp.id)?1:0,PMo?-rateX(sp):-rateOf(sp,rr)*(inSeason(sp)?1:0.001),i])});
     list=list.slice().sort(function(a,b){var x=rk.get(a.id),y=rk.get(b.id);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]})}
   var byType=!byLifer&&!byCommon&&ui.sort==='grp',tyN={},tyPrev='';function tyOf(sp){var w=sp.n.replace(/\s*\([^)]*\)/g,'').trim().split(' ');return w[w.length-1]}
   if(byType){var tyRun=-1,tyLast=null;list.forEach(function(sp,i){var k=tyOf(sp).toLowerCase();if(k!==tyLast){tyLast=k;tyRun=i;tyN[i]=0}tyN[tyRun]++;sp._tr=tyRun})}
   $('#b-rows').innerHTML=list.length?list.map(function(sp){var on=seen.has(sp.id),hd='';
     if(byType){var ty=tyOf(sp),tk=ty.toLowerCase();if(tk!==tyPrev){tyPrev=tk;hd='<li class="tyhd" role="presentation"><b>'+esc(ty.charAt(0).toUpperCase()+ty.slice(1))+'</b><span>'+tyN[sp._tr]+'</span></li>'}}
     var on=seen.has(sp.id),l=D.life.get(sp.id),meta='';
-    if(on){var d=bySight?first[sp.id]:(l&&l.first);
+    if(PMo){var pc=PMo.cls.get(sp.id);meta='<b>'+['','Rare','Uncommon','Common'][pc]+'</b><span>here</span>'}
+    else if(on){var d=bySight?first[sp.id]:(l&&l.first);
       meta=(liferIn(l)?'<span class="b b-lifer">Lifer no. '+l.no+'</span>':l&&l.hist?'<span>Historical</span>':'')+'<span>'+(d?fmt(d):bySight?'Ticked':'')+'</span>'}
     else meta=rateMeta(sp,rr);
-    return hd+birdRow(sp,on,'data-tick="'+sp.id+'"',meta,on?statusPills(seen.get(sp.id)):(!QK&&bySight&&l?'<span class="b b-none">On your life list, not logged here</span>':''))}).join(''):'<li class="empty">'+(q?'No birds match that search'+(rm!=null?' among the birds recorded in '+F.regions.join(', ')+'.':sc.active?' within your filter.':'.'):ui.show==='seen'?(QK?'Nothing on this quick list yet. Choose All and tap a circle.':'Nothing seen here yet. Choose All and tap a circle to add birds.'):'No birds to show for this filter.')+'</li>';
+    return hd+birdRow(sp,on,'data-tick="'+sp.id+'"',meta,on?statusPills(seen.get(sp.id)):(!QK&&bySight&&l?'<span class="b b-none">On your life list, not logged here</span>':''))}).join(''):'<li class="empty">'+(q?'No birds match that search'+(rm!=null?' among the birds recorded in '+F.regions.join(', ')+'.':sc.active?' within your filter.':'.'):ui.show==='seen'?(QK?'Nothing on this quick list yet. Choose All and tap a circle.':'Nothing seen here yet. Choose All and tap a circle to add birds.'):PMo?'No birds have been recorded on an atlas list for this square yet.':'No birds to show for this filter.')+'</li>';
 }
 function openAdd(id){
   var sp=byId.get(id);if(!sp)return;
@@ -1457,6 +1462,7 @@ function openForm(sid,spId){
   var v=s||{d:today(),loc:'',prov:'',country:'South Africa',trip:'',tid:'',n:1};
   if(!s){var viaTrip=!!ui.logTrip,dt=viaTrip?D.trips.filter(function(x){return x.tid===ui.logTrip})[0]:defaultTrip(v.d);ui.logTrip=null;
     if(dt){v.tid=dt.tid;v.trip=dt.n;if(viaTrip&&!(activeTrip()&&activeTrip().tid===dt.tid)&&dt.from&&(v.d<dt.from||v.d>(dt.to||dt.from)))v.d=dt.from;if(dt.loc){v.loc=dt.loc;v.prov=dt.prov;v.country=dt.country||v.country}}}
+  if(!s&&typeof PM!=='undefined'&&PM&&PM.lat!=null){if(!v.loc)v.loc=PM.loc||'';if(PM.prov){v.prov=PM.prov;v.country=PM.country||'South Africa'}else if(PM.country){v.prov='';v.country=PM.country}form.lat=PM.lat;form.lng=PM.lng} // logging from Birds Around Me: the place, area and pin come from where the person is standing
   form.tripTouched=!!s;
   var sp=byId.get(form.sp),locs={},trips={},recent=[];LOCS.forEach(function(l){locs[l[0]]=1});
   D.all.forEach(function(x){if(x.loc)locs[x.loc]=1;if(recent.length<6&&recent.indexOf(x.sp)<0&&byId.has(x.sp))recent.push(x.sp)});
@@ -1476,7 +1482,7 @@ function openForm(sid,spId){
    '<details class="more"'+(s?' open':'')+'><summary id="f-sum">More details (photo link, notes, map pin)</summary><div class="in">'+
      '<div class="fld"><label for="f-url">Photo link</label><input id="f-url" type="url" inputmode="url" placeholder="https://" value="'+esc(v.url||'')+'"></div>'+
      '<div class="fld"><label for="f-notes">Notes</label><textarea id="f-notes" rows="2">'+esc(v.notes||'')+'</textarea></div>'+
-     '<div class="fld"><label for="f-pin">Map pin (coordinates or a Google Maps link)</label><div class="pinrow"><input id="f-pin" type="text" inputmode="text" placeholder="-33.9431, 19.8912" value="'+(s&&s.lat!=null&&s.lng!=null?esc(s.lat+', '+s.lng):'')+'">'+(SOLO&&navigator.geolocation?'<button class="pinbtn geo" type="button" id="f-geo" aria-label="Use my current location" title="Use my current location"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg></button>':'')+(SOLO?'<button class="pinbtn" type="button" id="f-pick" aria-label="Choose the exact spot on a map" title="Choose the spot on a map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></button>':'<a class="pinbtn" id="f-map" href="https://www.google.com/maps/" aria-label="Open Google Maps to find the exact spot" title="Open Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a>')+'</div>'+
+     '<div class="fld"><label for="f-pin">Map pin (coordinates or a Google Maps link)</label><div class="pinrow"><input id="f-pin" type="text" inputmode="text" placeholder="-33.9431, 19.8912" value="'+(form.lat!=null&&form.lng!=null?esc(form.lat+', '+form.lng):'')+'">'+(SOLO&&navigator.geolocation?'<button class="pinbtn geo" type="button" id="f-geo" aria-label="Use my current location" title="Use my current location"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg></button>':'')+(SOLO?'<button class="pinbtn" type="button" id="f-pick" aria-label="Choose the exact spot on a map" title="Choose the spot on a map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></button>':'<a class="pinbtn" id="f-map" href="https://www.google.com/maps/" aria-label="Open Google Maps to find the exact spot" title="Open Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a>')+'</div>'+
        '<span class="sci">'+(SOLO?(navigator.geolocation?'Tap the target to pin where you are standing now. ':'')+'Tap the map pin to choose the exact spot on a map: move the map until the marker sits on the spot, then tap Use this spot. You can also paste coordinates or a Google Maps link.':'Tap the pin to open Google Maps. Press and hold the exact spot, copy the coordinates it shows, then come back and paste them here.')+'</span></div>'+'</div></details>'+
    '<p class="err" id="f-err" hidden></p>'+
    '<button class="save" type="submit" id="f-save">'+(s?'Save changes':'Save sighting')+'</button>'+
@@ -1510,7 +1516,7 @@ function openLegal(){if(!LEGALON)return;
     H('Who is responsible')+P(LEGAL.owner.charAt(0).toUpperCase()+LEGAL.owner.slice(1)+'. Contact: '+M+'.')+
     H('What we collect')+P('Through the app: nothing. LIFER has no accounts, no sign-in, no advertising and no visitor tracking or analytics. We cannot see your life list, your sightings or your locations.')+
     H('What is stored on your device')+P(SOLO?'Your sightings, trips, photo links, notes, map pins, settings and, if you enter one, your eBird key are stored in this browser on this device. They stay there until you delete them, clear the browser\u2019s data for this site, or remove the app.':'In this copy of the app, your records are saved privately to your Claude account.')+
-    H('Location')+P('Your location is used only when you tap a button that asks for it. It is used to fill in a map pin or centre a map, and is saved only in the sighting on your device.')+
+    H('Location')+P('Your location is used only when you tap a button that asks for it. It is used to fill in a map pin or centre a map, and is saved only in the sighting on your device. Birds Around Me uses it on your device to pick your square on the bird atlas grid; that position is not saved or sent anywhere.')+
     H('What leaves your device')+P('To show maps and bird information, your browser fetches data directly from other services. As with any website, each one receives your internet (IP) address and the item requested, and handles it under its own privacy policy:')+
      '<ul style="margin:0 0 8px;padding-left:20px"><li>GitHub Pages hosts the app and keeps standard visit logs.</li><li>OpenStreetMap supplies map pictures, so it sees which area of the map you view.</li><li>GBIF supplies recent records for the bird you open.</li><li>eBird supplies rare bird reports for the region you choose, using your own key, if you have entered one.</li><li>Wikipedia supplies background text and, where there is no illustration, a photograph for the bird you open. iNaturalist may supply the photograph instead.</li><li>Google Fonts, cdnjs and jsDelivr supply the lettering and the map software.</li><li>Google Maps or another birding app opens only when you tap a link to it.</li></ul>'+
     P('We do not sell or share personal information, and we do not send your records to any of these services.')+
@@ -1643,7 +1649,43 @@ document.addEventListener('click',function(e){var c=e.target.closest?e.target.cl
   var pv=li.previousElementSibling;while(pv&&!(pv.matches&&pv.matches('li.row')))pv=pv.previousElementSibling;var a=pv||li,k=a.querySelector('[data-tick]');
   KEEP=k?{id:k.getAttribute('data-tick'),top:a.getBoundingClientRect().top,t:Date.now()}:null},true);
 function keepPlace(){var k=KEEP;if(!k||Date.now()-k.t>2500)return;var n=document.querySelector('#b-rows [data-tick="'+k.id+'"]');n=n&&n.closest('li.row');if(!n)return;var d=n.getBoundingClientRect().top-k.top;if(Math.abs(d)>1)window.scrollBy(0,d)}
-var _renderBirds=renderBirds;renderBirds=function(){_renderBirds();amBar();if(KEEP){keepPlace();var n=0;(function again(){if(n++<12)requestAnimationFrame(function(){keepPlace();again()})})()}};
+/* ---------- Birds Around Me: the birds on bird atlas lists for the pentad the person is standing in ---------- */
+var PM=null,PMsort='',PMF=null;
+function pmBuild(PJ,r,c,wide){if(!PJ.ix){PJ.ix=new Map();for(var i=0;i<PJ.n;i++)PJ.ix.set(PJ.R[i]*100000+PJ.C[i],i)}
+  var ks=[],d=wide?1:0;for(var a=-d;a<=d;a++)for(var b=-d;b<=d;b++){var k=PJ.ix.get((r+a)*100000+(c+b));if(k!=null)ks.push(k)}
+  var cls=new Map();if(ks.length)SP.forEach(function(sp){if(!sp.sab)return;var cells=pentCells(PJ,sp.sab);if(!cells)return;var m=0;for(var i=0;i<ks.length;i++){var v=(cells[ks[i]>>2]>>((ks[i]&3)*2))&3;if(v>m)m=v}if(m)cls.set(sp.id,m)});
+  var p2=function(n){return ('0'+n).slice(-2)};
+  return {r:r,c:c,wide:!!wide,cls:cls,sq:ks.length,own:PJ.ix.has(r*100000+c),code:p2(Math.floor(r/12))+p2(r%12*5)+'_'+p2(Math.floor(c/12))+p2(c%12*5)}}
+function pmStart(){if(!(SOLO&&navigator.geolocation)){toast('Your location is only available on lifer.africa');return}
+  openSheet('near',null,'Birds Around Me','<div class="form"><p id="near-out" style="margin:0">Finding where you are\u2026</p><p class="muted small" style="margin:0">Your position is used on this device only, to pick the square on the bird atlas grid. It is not saved or sent anywhere.</p></div>');
+  navigator.geolocation.getCurrentPosition(function(pos){pentads().then(function(PJ){var o=$('#near-out'),la=pos.coords.latitude,lo=pos.coords.longitude;if(sheetKind!=='near')return;
+    if(!PJ){if(o)o.textContent='The bird atlas data could not be loaded. Check your connection and try again.';return}
+    if(la>0||lo<0){if(o)o.textContent='You are outside the area the southern African bird atlas covers.';return}
+    var r=Math.floor(-la*12),c=Math.floor(lo*12),m=pmBuild(PJ,r,c,false);
+    if(!m.own){var w=pmBuild(PJ,r,c,true);if(!w.sq){if(o)o.textContent='No bird atlas lists exist for your square or the ones around it, so there is nothing to show here yet.';return}m=w;m.auto=true}
+    m.lat=Math.round(la*1e5)/1e5;m.lng=Math.round(lo*1e5)/1e5;m.loc='Pentad '+m.code;PMF=JSON.parse(JSON.stringify(F));
+    Promise.all([basemap(),whereLoad()]).then(function(a){if(PM!==m)return;var B=a[0],W=a[1],pip=function(rings){var inside=false;rings.forEach(function(g){for(var i=0,j=g.length-1;i<g.length;j=i++){var xi=g[i][0],yi=g[i][1],xj=g[j][0],yj=g[j][1];if((yi>la)!==(yj>la)&&lo<(xj-xi)*(la-yi)/(yj-yi)+xi)inside=!inside}});return inside};
+      if(B){(B.p||[]).some(function(o){if(pip(o.r)){m.prov=o.n;m.country='South Africa';return true}});if(!m.prov)(B.c||[]).some(function(o){if(o.n!=='South Africa'&&pip(o.r)){m.country=o.n;return true}})
+        if(!m.prov&&!m.country){var bn=null,bdd=0.35,near=function(list,isP){(list||[]).forEach(function(o){if(!isP&&o.n==='South Africa')return;o.r.forEach(function(g){g.forEach(function(q){var d=Math.hypot(q[0]-lo,q[1]-la);if(d<bdd){bdd=d;bn=[o.n,isP]}})})})};near(B.p,true);near(B.c,false);if(bn){if(bn[1]){m.prov=bn[0];m.country='South Africa'}else m.country=bn[0]}}} // the outlines are simplified, so a headland or island can fall just outside: take the nearest one
+      if(W){var best=null,bd=5;W.forEach(function(w){if(w.lat==null)return;var d=Math.hypot((w.lat-la)*111,(w.lng-lo)*111*Math.cos(la*Math.PI/180));if(d<bd){bd=d;best=w}});if(best){m.loc=best.n;if(!m.prov&&best.prov){m.prov=best.prov;m.country=best.c||'South Africa'}}}
+      if(ui.view==='birds')pmBar()});
+    PM=m;PMsort=ui.sort;F=Object.assign({},F0);ui.show='all';ui.autoShow=false;ui.q='';ui.sort='common';closeSheet();if(ui.view!=='birds')location.hash='birds';else render();window.scrollTo(0,0)})},
+   function(er){var o=$('#near-out');if(o)o.innerHTML=locHelp(er&&er.code===1)},{enableHighAccuracy:false,timeout:15000,maximumAge:120000})}
+function pmEnd(){if(!PM)return;PM=null;if(PMF){F=Object.assign({},F0,PMF);PMF=null}if(PMsort)ui.sort=PMsort;ui.show='all';ui.autoShow=false;render()}
+function pmBar(){var el=$('#pm-bar');if(!el){var q=$('#qk');if(!q)return;el=document.createElement('div');el.id='pm-bar';q.parentNode.insertBefore(el,q)}
+  if(PM&&F.regions.length)PM=null;el.hidden=!PM||!!QK;if(!PM||QK){el.innerHTML='';return} // a quick list uses the full checklist, so the card steps aside until the list is finished
+  var n=PM.cls.size,thin=n<60;
+  el.innerHTML='<div class="pmcard"><div class="pmh"><strong>Birds Around Me</strong><button class="linkbtn" type="button" data-pmend>Close</button></div>'+
+    '<div class="seg" role="group" aria-label="How wide to look"><button type="button" data-pmwide="0" aria-pressed="'+!PM.wide+'">This pentad</button><button type="button" data-pmwide="1" aria-pressed="'+PM.wide+'">Wider area</button></div>'+
+    '<small>'+(PM.auto&&PM.wide?'No atlas lists exist for your own pentad, so this shows the ones around it. ':'')+(PM.wide?plural(n,'bird')+' recorded in '+(PM.own?'pentad '+PM.code+' and the '+(PM.sq-1)+' around it':plural(PM.sq,'nearby pentad'))+', about 27 km across.':plural(n,'bird')+' recorded in pentad '+PM.code+', a square about 9 km across on the bird atlas grid.')+(thin&&!PM.wide?' Few atlas visits here, so try Wider area.':'')+' Seldom-visited squares show fewer birds than are really there.</small>'+(PM.prov||PM.country?'<small>Sightings you log from here are filed under <b>'+esc(PM.prov||PM.country)+'</b> with a pin at your position.</small>':'')+
+    (QK?'':'<button class="linkbtn" type="button" data-pmquick>Start a quick list here \u203a</button>')+'</div>';
+  if(!QK){var qk=$('#qk');if(qk)qk.hidden=true}}
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-near],[data-pmend],[data-pmwide],[data-pmquick]'):null;if(!t||!D)return;var d=t.dataset;
+  if('near' in d)pmStart();else if('pmend' in d)pmEnd();
+  else if(d.pmwide!=null&&PM){var w=d.pmwide==='1';if(w===PM.wide)return;pentads().then(function(PJ){if(!PJ||!PM)return;var m=pmBuild(PJ,PM.r,PM.c,w);if(!w&&!m.own){toast('No atlas lists exist for your own pentad');return}PM=m;renderBirds()})}
+  else if('pmquick' in d){openQuick();var l=$('#qk-loc');if(l&&!l.value)l.value=PM.loc||('Pentad '+PM.code);var sv=function(q,v){var el=$(q);if(!el||!v)return;for(var i=0;i<el.options.length;i++)if((el.options[i].getAttribute('value')||el.options[i].text)===v){el.selectedIndex=i;return}};if(PM.prov||PM.country){sv('#qk-country',PM.country||'South Africa');sv('#qk-prov',PM.prov||'')}PMQ={lat:PM.lat,lng:PM.lng}}});
+var PMQ=null;
+var _renderBirds=renderBirds;renderBirds=function(){_renderBirds();pmBar();amBar();if(KEEP){keepPlace();var n=0;(function again(){if(n++<12)requestAnimationFrame(function(){keepPlace();again()})})()}};
 var _renderHome=renderHome;renderHome=function(){_renderHome();var e=$('#h-areas-s');if(e&&D){var hl=histLoose().length;e.textContent=hl?plural(hl,'bird')+' with no area yet':areaSeen('South Africa').size+' of '+SATOTAL+' in South Africa, by province';e.style.color=hl?'var(--accent-ink,var(--accent))':'';e.style.fontWeight=hl?'700':''}};
 document.addEventListener('click',function(e){var c=e.target.closest?e.target.closest('#b-rows [data-tick]'):null;if(!c||!AM||!D)return;
   e.preventDefault();e.stopImmediatePropagation();var id=+c.getAttribute('data-tick'),ex=regOf(id).indexOf(AM)>=0;
@@ -1968,7 +2010,8 @@ var _rh3=renderHome;renderHome=function(){_rh3();goalDraw();photoDraw();mapRow()
 /* ---------- Birding places: a guide to sites, loaded from places.json when that file exists ---------- */
 var PLACES=null,placesP=null;
 function placesLoad(){return placesP||(placesP=fetch('places.json').then(function(r){return r.ok?r.json():null}).then(function(j){PLACES=j&&Array.isArray(j.places)&&j.places.length?j:null;if(PLACES)PLACES.places.forEach(function(p){['aka','of','reg','hab','town','sum','best','fac','acc','safe','cost','web','cover','credit','upd','body'].forEach(function(k){if(p[k]==null)p[k]=''});['key','rar','photos'].forEach(function(k){if(!p[k])p[k]=[]});p.star=!!p.star;if(!p.t)p.t=p.st!=='Listed'?'h':'o';p.c=p.c||'';p.par=p.par||'';if(p.lat===undefined)p.lat=null;if(p.lng===undefined)p.lng=null;if(!p.src)p.src=p.st==='Listed'?(PLACES.stubsrc||''):''});return PLACES},function(){return null}))}
-function tilesFix(){var s=document.querySelector('.htiles .soon');if(!s)return;var n=[].filter.call(document.querySelectorAll('.htiles .areabtn'),function(b){return !b.hidden&&b!==s}).length;s.classList.toggle('strip',n%2===0)}
+function nearTile(){var b=$('#h-near');if(b)b.hidden=!(SOLO&&navigator.geolocation)}
+function tilesFix(){nearTile();var s=document.querySelector('.htiles .soon');if(!s)return;var n=[].filter.call(document.querySelectorAll('.htiles .areabtn'),function(b){return !b.hidden&&b!==s}).length;s.classList.toggle('strip',n%2===0)}
 function placeRow(){var b=$('#h-places');if(!b)return;placesLoad().then(function(P){b.hidden=false;if(!P){b.classList.add('soon');b.disabled=true;b.setAttribute('aria-disabled','true');$('#h-places-s').textContent='Hotspots across southern Africa';if(!b.querySelector('.soonb')){var sb=document.createElement('em');sb.className='soonb';sb.textContent='Coming soon';b.appendChild(sb)}tilesFix();setTimeout(tilesFix,1500);return}b.classList.remove('soon');b.disabled=false;$('#h-places-s').textContent=plural(P.places.filter(function(p){return p.t==='h'}).length,'hotspot')+' to explore by region'})}
 function spByName(n){var k=norm(n),hit=null;SP.some(function(sp){if(sp._n===k||norm(sp.n.replace(/\s*\([^)]*\)/g,''))===k){hit=sp;return true}});return hit}
 function placeBirds(pl){return pentads().then(function(PJ){if(!PJ||pl.lat==null||pl.lng==null)return null;var r=Math.floor(-pl.lat*12),c=Math.floor(pl.lng*12),k=-1;for(var i=0;i<PJ.n;i++)if(PJ.R[i]===r&&PJ.C[i]===c){k=i;break}if(k<0)return {none:true};
@@ -2134,16 +2177,16 @@ var SET=lsGet('sabirds.set',{})||{};
 function applySet(){var r=document.documentElement;if(SET.theme==='light'||SET.theme==='dark')r.dataset.theme=SET.theme;else r.removeAttribute('data-theme');r.classList.toggle('bigtext',SET.text==='l');r.lang=SET.lang==='af'?'af':'en'}
 applySet();
 /* ---------- Home sections the person can switch off (Settings, Home screen) ---------- */
-var HSEC=[['rare','Rare Bird Alerts','#h-rare',1],['areas','My Area Lists','#v-home .areabtn[data-areas]'],['guides','Find a Guide','#h-guides',1],['places','Birding places','#h-places',1],['map','My Sightings Map','#h-map'],['likely','Likeliest lifers','#h-tg-wrap'],['year','This year, with your target','#v-home .year'],['thr','Threatened species','#v-home [data-lst="thr:seen"]'],['ph','Photographed','#v-home [data-lst="ph:seen"]'],['lifers','Latest lifers','#h-lifers-wrap'],['recent','Recent sightings','#h-latest']];
+var HSEC=[['rare','Rare Bird Alerts','#h-rare',1],['near','Birds Around Me','#h-near',1],['areas','My Area Lists','#v-home .areabtn[data-areas]'],['guides','Find a Guide','#h-guides',1],['places','Birding places','#h-places',1],['map','My Sightings Map','#h-map'],['likely','Likeliest lifers','#h-tg-wrap'],['year','This year, with your target','#v-home .year'],['thr','Threatened species','#v-home [data-lst="thr:seen"]'],['ph','Photographed','#v-home [data-lst="ph:seen"]'],['lifers','Latest lifers','#h-lifers-wrap'],['recent','Recent sightings','#h-latest']];
 function hsecApply(){var hid=SET.hide||{},css='';HSEC.forEach(function(o){var el=document.querySelector(o[2]);if(!el)return;if(o[0]==='recent')el=el.parentNode;el.setAttribute('data-hsec',o[0]);if(hid[o[0]])css+='#v-home [data-hsec="'+o[0]+'"]{display:none!important}'});
   if(hid.thr&&hid.ph)css+='#v-home .trio{display:none}';else if(hid.thr||hid.ph)css+='#v-home .trio{grid-template-columns:minmax(0,1fr)}';
-  if(HSEC.slice(0,5).every(function(o){var el=document.querySelector(o[2]);return hid[o[0]]||!el||el.hidden}))css+='#v-home .htiles{display:none}';
+  if(HSEC.slice(0,6).every(function(o){var el=document.querySelector(o[2]);return hid[o[0]]||!el||el.hidden}))css+='#v-home .htiles{display:none}';
   var st=document.getElementById('hsec-css');if(!st){st=document.createElement('style');st.id='hsec-css';document.head.appendChild(st)}st.textContent=css}
 function hsecRow(){var hid=SET.hide||{};return '<details class="more"><summary>Choose what shows on Home</summary><div class="in" style="gap:2px">'+HSEC.filter(function(o){var el=document.querySelector(o[2]);return el&&!(o[3]&&el.hidden)}).map(function(o){return '<label style="display:flex;align-items:center;gap:12px;padding:9px 0;font-weight:600;font-size:14.5px;cursor:pointer"><input type="checkbox" data-hsec-t="'+o[0]+'"'+(hid[o[0]]?'':' checked')+' style="width:22px;height:22px;flex:none;accent-color:var(--olive-deep)"><span>'+esc(o[1])+'</span></label>'}).join('')+'<button class="linkbtn" type="button" data-hsec-all style="margin-top:6px">Show everything</button></div></details>'}
 document.addEventListener('change',function(e){var t=e.target;if(!t||!t.getAttribute||!t.getAttribute('data-hsec-t'))return;var h=SET.hide||(SET.hide={});if(t.checked)delete h[t.getAttribute('data-hsec-t')];else h[t.getAttribute('data-hsec-t')]=1;lsSet('sabirds.set',SET);hsecApply()});
 document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-hsec-all]'):null;if(!t)return;SET.hide={};lsSet('sabirds.set',SET);hsecApply();[].forEach.call(document.querySelectorAll('[data-hsec-t]'),function(c){c.checked=true});toast('Home shows everything again')});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hsecApply);else hsecApply();
-var _rhHs=renderHome;renderHome=function(){_rhHs();hsecApply();setTimeout(hsecApply,1500)};
+var _rhHs=renderHome;renderHome=function(){_rhHs();if(typeof nearTile==='function'){nearTile();if(typeof tilesFix==='function')tilesFix()}hsecApply();setTimeout(hsecApply,1500)};
 var TRX=null,trOn=false;
 function trText(v){var m=/^(\s*)([\s\S]*?)(\s*)$/.exec(v),c=m[2];if(!c||c.length>220)return v;var t=TRX.get(c);
   if(t==null){var nums=c.match(/\d[\d.,]*/g);if(nums){t=TRX.get(c.replace(/\d[\d.,]*/g,'#'));if(t!=null){var i=0;t=t.replace(/#/g,function(){return nums[i++]||''})}}}
@@ -2380,7 +2423,7 @@ function startQuick(){
   if(tid==='__new'){made=$('#qk-tname').value.trim();
     if(!made){er.textContent='Give the new trip a name.';er.hidden=false;$('#qk-tname').focus();return}
     tid='t'+Date.now().toString(36);queue({t:'tr',tid:tid,v:{n:made,type:$('#qk-ttype').value,from:d,to:d,loc:loc,prov:prov,country:country,notes:'',t:Date.now()}})}
-  QK={d:d,loc:loc,prov:prov,country:country,tid:tid,map:{}};
+  QK={d:d,loc:loc,prov:prov,country:country,tid:tid,map:{}};if(typeof PMQ!=='undefined'&&PMQ&&typeof PM!=='undefined'&&PM){QK.lat=PMQ.lat;QK.lng=PMQ.lng}PMQ=null;
   lsSet('sabirds.quick',QK);lsSet('sabirds.last',{loc:QK.loc,prov:QK.prov,country:QK.country});
   closeSheet();ui.show='all';if(ui.view!=='birds')location.hash='birds';else render();
   toast(made?'Created '+made+'. Tap the circle next to each bird.':'Quick list started. Tap the circle next to each bird.');
@@ -2389,7 +2432,7 @@ function quickTick(id){
   var sp=byId.get(id);if(!sp)return;
   var have=QK.map[id]&&D.all.some(function(s){return s.sid===QK.map[id]});
   if(have){var old=QK.map[id];delete QK.map[id];lsSet('sabirds.quick',QK);queue({t:'s',sid:old,v:null});toast('Removed '+sp.n+' from this list');return}
-  var sid=Date.now().toString(36)+Math.random().toString(36).slice(2,8),was=D.life.has(id),pin=QK.loc?pinFor(QK.loc):null;
+  var sid=Date.now().toString(36)+Math.random().toString(36).slice(2,8),was=D.life.has(id),pin=QK.lat!=null&&QK.lng!=null?{lat:QK.lat,lng:QK.lng}:QK.loc?pinFor(QK.loc):null;
   QK.map[id]=sid;lsSet('sabirds.quick',QK);
   queue({t:'s',sid:sid,v:{d:QK.d,sp:id,loc:QK.loc,n:1,how:'s',pq:0,q:false,url:'',notes:'',prov:QK.prov,country:QK.country,trip:'',tid:QK.tid,t:Date.now(),lat:pin?pin.lat:null,lng:pin?pin.lng:null}});
   var l=D.life.get(id);
