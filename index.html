@@ -197,6 +197,7 @@ span.av{cursor:default}.th[data-open],span.av[data-open]{cursor:pointer}
 .th{flex:none;width:44px;height:44px;object-fit:contain;margin:0 4px 0 2px}
 .th.none{opacity:.22;background:center/34px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80' fill='%23808278'%3E%3Cellipse cx='56' cy='42' rx='25' ry='16' transform='rotate(-18 56 42)'/%3E%3Ccircle cx='80' cy='25' r='10.5'/%3E%3Cpath d='M89 22l13 4-13 3zM37 49L10 60l25-3z'/%3E%3Crect x='16' y='67' width='88' height='4' rx='2'/%3E%3C/svg%3E")}
 .row-main{flex:1;min-width:0;align-self:stretch;display:grid;align-content:center;gap:1px;text-align:left;background:none;border:0;padding:10px 6px;cursor:pointer}
+.row-main>*{min-width:0}.row-main .st .b{white-space:normal;line-height:1.3;max-width:100%}.amcard small b{color:var(--ink);font-weight:700}
 .nm{font-weight:600;overflow-wrap:anywhere}
 .nm .b{margin-left:6px;vertical-align:1px}
 .sci{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
@@ -233,6 +234,7 @@ span.av{cursor:default}.th[data-open],span.av[data-open]{cursor:pointer}
 .vt{display:flex;align-items:center;gap:9px;font:700 21px/1.15 var(--display);color:color-mix(in srgb,var(--ink) 70%,var(--bg));margin-right:auto}
 .vt svg{flex:none;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lbv{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.tripwrap{position:relative}.tripwrap .trip{padding-right:58px}.tripedit{position:absolute;top:12px;right:12px;z-index:1;width:38px;height:38px;border:0;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer}.tripedit svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .trip{display:grid;gap:8px;width:100%;border:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer;padding:16px 18px}
 .trip strong{font:700 18px/1.2 var(--display)}
 .trip small{color:var(--muted);font-size:13.5px}
@@ -698,7 +700,7 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-24 07:12';
+var BUILD='2026-12-24 07:22';
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -1185,8 +1187,8 @@ function tripFor(d){return D.trips.filter(function(t){return t.from&&d>=t.from&&
 function renderTrips(){
   var act=activeTrip();
   $('#trip-list').innerHTML=D.trips.length?D.trips.map(function(t){var st=tripStats(t.tid);
-    return '<button class="card trip" type="button" data-tripopen="'+esc(t.tid)+'"><span><strong>'+esc(t.n)+'</strong> '+(t.type?'<span class="b b-e">'+esc(t.type)+'</span>':'')+(act&&act.tid===t.tid?' <span class="b b-lifer">Logging here</span>':'')+'</span><small>'+esc([tripDates(t),t.loc||t.prov||t.country].filter(Boolean).join(' · '))+'</small>'+
-      '<span class="nums"><span><b>'+st.sp.size+'</b>species</span><span><b>'+st.rec+'</b>sightings</span><span><b>'+st.lif+'</b>lifers</span></span></button>'}).join('')
+    return '<div class="tripwrap"><button class="tripedit" type="button" data-tripedit="'+esc(t.tid)+'" aria-label="Edit trip '+esc(t.n)+'" title="Edit trip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></button><button class="card trip" type="button" data-tripopen="'+esc(t.tid)+'"><span><strong>'+esc(t.n)+'</strong> '+(t.type?'<span class="b b-e">'+esc(t.type)+'</span>':'')+(act&&act.tid===t.tid?' <span class="b b-lifer">Logging here</span>':'')+'</span><small>'+esc([tripDates(t),t.loc||t.prov||t.country].filter(Boolean).join(' · '))+'</small>'+
+      '<span class="nums"><span><b>'+st.sp.size+'</b>species</span><span><b>'+st.rec+'</b>sightings</span><span><b>'+st.lif+'</b>lifers</span></span></button></div>'}).join('')
     :'<div class="card empty">No trips yet. Create one for a day out, a weekend away or a holiday. Sightings you log on its dates are added to it automatically.</div>';
 }
 function openTrip(tid){
@@ -1619,12 +1621,12 @@ function openAreas(){var loose=histLoose();
     '<p class="muted small" style="margin:0">Birds you have seen in each area: sightings logged there, plus birds you have ticked for the area. Tap an area to open its checklist. All '+plural(D.life.size,'bird')+' on your life list count overall.</p>'+
     (loose.length?'<div class="card" style="display:grid;gap:8px;padding:12px 14px"><span><b>'+plural(loose.length,'historical bird')+'</b> on your life list '+(loose.length===1?'is':'are')+' not counted for South Africa yet, because historical ticks have no place.</span><button class="save" type="button" data-areabulk>Count '+(loose.length===1?'it':'all '+loose.length)+' for South Africa</button><span class="muted small">Only do this if you saw them in South Africa. You can untick any bird on its page.</span></div>':'')+
     '<div>'+row('South Africa')+AREAS.slice(1,10).map(function(R){return row(R,true)}).join('')+AREAS.slice(10).map(function(R){return row(R)}).join('')+'</div>'+
-    '<p class="muted small" style="margin:0">To fill a province list quickly: tap the province, then choose "Start ticking" at the top of its checklist. Totals are the birds recorded in each area by SABAP2.</p></div>',sheetKind==='areas')}
+    '<p class="muted small" style="margin:0">To fill a province list quickly: tap the province, then tap "Start ticking" under Quick fill at the top of its checklist. Totals are the birds recorded in each area by SABAP2.</p></div>',sheetKind==='areas')}
 function amBar(){var el=$('#am-bar');if(!el){el=document.createElement('div');el.id='am-bar';var bs=$('#b-sum');if(!bs)return;bs.parentNode.insertBefore(el,bs.nextSibling)}
   var R=F.regions.length===1&&AREAS.indexOf(F.regions[0])>=0&&!F.from&&!F.to&&!F.mon&&!F.trip&&!F.loc?F.regions[0]:null;if(AM&&AM!==R)AM=null;
   el.hidden=!R||!!QK;el.className=AM?'on':'';if(!R)return;
-  el.innerHTML=AM?'<div class="amcard on"><span><strong>Ticking is on for '+esc(R)+'</strong><small>Tap the circle beside each bird you have seen there. Tap again to untick.</small></span><button class="btn" type="button" data-amode>Done</button></div><div class="amfloat" role="status"><span>Ticking for '+esc(R)+'</span><button type="button" data-amode>Done</button></div>':
-    '<div class="amcard"><i class="qki" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span><strong>Fill in your '+esc(R)+' list</strong><small>Seen birds here before but never logged them? Switch ticking on, then tap the circle beside each one. No dates needed.</small></span><button class="btn primary" type="button" data-amode>Start ticking</button></div>'}
+  el.innerHTML=AM?'<div class="amcard on"><span><strong>Ticking is on for '+esc(R)+'</strong><small>Tap the <b>+</b> beside each bird you have seen there. Tap a tick to undo it. Tap <b>Done</b> when you finish.</small></span><button class="btn" type="button" data-amode>Done</button></div><div class="amfloat" role="status"><span>Ticking for '+esc(R)+'</span><button type="button" data-amode>Done</button></div>':
+    '<div class="amcard"><i class="qki" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span><strong>Quick fill your '+esc(R)+' list</strong><small>Seen birds here before but never logged them? Tap <b>Start ticking</b>, then tap the <b>+</b> beside each bird you have seen. No dates needed. Tap <b>Done</b> when you finish.</small></span><button class="btn primary" type="button" data-amode>Start ticking</button></div>'}
 var _renderBirds=renderBirds;renderBirds=function(){_renderBirds();amBar()};
 var _renderHome=renderHome;renderHome=function(){_renderHome();var e=$('#h-areas-s');if(e&&D){var hl=histLoose().length;e.textContent=hl?hl+' not in any area yet, tap to fix':areaSeen('South Africa').size+' of '+SATOTAL+' in South Africa, by province';e.style.color=hl?'var(--accent-ink,var(--accent))':'';e.style.fontWeight=hl?'700':''}};
 document.addEventListener('click',function(e){var c=e.target.closest?e.target.closest('#b-rows [data-tick]'):null;if(!c||!AM||!D)return;
