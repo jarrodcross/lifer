@@ -215,6 +215,9 @@ span.av{cursor:default}.th[data-open],span.av[data-open]{cursor:pointer}
 .tools{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .search{width:100%;padding:13px 16px;border-radius:16px;border:2px solid transparent;background:var(--surface)}
 .search:focus{border-color:var(--ink);outline:0}
+.sbw{position:relative}.sbw svg{position:absolute;left:16px;top:50%;width:21px;height:21px;margin-top:-10.5px;fill:none;stroke:var(--ink);stroke-width:2.1;stroke-linecap:round;opacity:.7;pointer-events:none}
+.sbw .search{padding:15px 16px 15px 48px;border:1.5px solid color-mix(in srgb,var(--ink) 26%,transparent);border-radius:99px;box-shadow:inset 0 1px 2px rgba(0,0,0,.04)}.sbw .search:focus{border-color:var(--ink)}.sbw .search::placeholder{color:var(--ink);opacity:.62}
+.sbh{margin:6px 4px 0 18px;font-size:12px;opacity:.6}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 .chip{flex:none;padding:8px 14px;border-radius:99px;border:0;background:var(--surface);font-size:14px;font-weight:600;cursor:pointer;color:var(--ink)}
 .chip.alt{background:var(--bg)}
@@ -296,7 +299,7 @@ a.ftag{text-decoration:none}
   <div class="fbar" data-fbar></div>
   <div class="tools">
     <div id="qk"></div>
-    <input class="search" id="q-birds" type="search" placeholder="Search any name" aria-label="Search birds by English, Afrikaans, isiZulu or scientific name">
+    <div class="sbw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input class="search" id="q-birds" type="search" placeholder="Search 978 birds" aria-label="Search birds by English, Afrikaans, isiZulu or scientific name"></div><p class="sbh">English, Afrikaans, isiZulu or scientific name</p>
     <div class="seg" id="b-show"></div>
     <div class="sortrow"><span class="lab" id="b-sort-l">Sort</span><div class="seg" id="b-sort" role="group" aria-labelledby="b-sort-l"></div></div>
     <p class="sum" id="b-sum"></p>
@@ -718,8 +721,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-24 18:51';
-var NEWS='Fix: new bird illustrations now show straight away.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-25 11:42';
+var NEWS='New: a clearer search box on the Checklist.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -2882,6 +2885,7 @@ window.addEventListener('hashchange',route);
 /* ---------- start ---------- */
 initStore();
 Promise.all([fetch('species.json').then(function(r){return r.json()}),fetch('changes.json').then(function(r){return r.json()}),fetch('ranges.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch('rates.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch('pics.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch('months.json').then(function(r){return r.ok?r.json():null}).then(function(j){MONTHS=j&&j.sp||null;OCC=j&&j.o||null;PENTN=j&&j.n||0;PX=j&&j.px||{}}).catch(function(){})]).then(function(r){
+  try{$('#q-birds').placeholder='Search '+(r[0]&&r[0].length||978)+' birds'}catch(x){}
   PICS=r[4]&&r[4].pics||{};THUMBS=r[4]&&r[4].thumbs||{};FEMPIC=r[4]&&r[4].female||{};
   if(SOLO&&r[4]&&r[4].v)[PICS,THUMBS,FEMPIC].forEach(function(m){Object.keys(m).forEach(function(k){m[k]+='?v='+r[4].v})}); // a replaced picture keeps its file name, so the list's version number is added to make browsers fetch it afresh
   RATES=r[3]&&Array.isArray(r[3].regions)&&r[3].sab?r[3]:null;
