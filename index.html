@@ -774,8 +774,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-25 19:13';
-var NEWS='New plates: four crakes, and updated Cape Weaver and Sombre Greenbul.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-25 19:40';
+var NEWS='Thumbnails now show the whole bird, legs and all.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -807,7 +807,7 @@ function tutShow(){if(document.getElementById('tut'))return;var wide=window.inne
   document.body.appendChild(o);document.body.style.overflow='hidden';o.querySelector('.tskip').focus();var pl=v.play();if(pl&&pl.catch)pl.catch(function(){v.controls=true})}
 function tutStandalone(){try{return (window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: minimal-ui)').matches||matchMedia('(display-mode: fullscreen)').matches))||navigator.standalone===true}catch(e){return false}}
 function tutOffer(){if(!SOLO||lsGet('sabirds.tut','')==='1'||navigator.onLine===false||document.getElementById('upd'))return;if(tutStandalone()||window.__tutTest)tutShow()}
-/* tour held back until its video is hosted */
+
 document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('tut-open');if(b){b.hidden=true}});
 function instOffer(){if(!SOLO||(location.protocol!=='https:'&&!window.__instTest)||isInstalled()||document.getElementById('upd')||document.getElementById('inst'))return;
   var no=+lsGet('sabirds.instno',0)||0;if(no&&Date.now()-no<30*864e5)return;if(!$('#sheet').hidden)return;
