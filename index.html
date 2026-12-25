@@ -218,6 +218,7 @@ span.av{cursor:default}.th[data-open],span.av[data-open]{cursor:pointer}
 .sbw{position:relative}.sbw svg{position:absolute;left:16px;top:50%;width:21px;height:21px;margin-top:-10.5px;fill:none;stroke:var(--ink);stroke-width:2.1;stroke-linecap:round;opacity:.7;pointer-events:none}
 .sbw .search{padding:15px 16px 15px 48px;border:1.5px solid color-mix(in srgb,var(--ink) 26%,transparent);border-radius:99px;box-shadow:inset 0 1px 2px rgba(0,0,0,.04)}.sbw .search:focus{border-color:var(--ink)}.sbw .search::placeholder{color:var(--ink);opacity:.62}
 .sbh{margin:6px 4px 0 18px;font-size:12px;opacity:.6}
+#v-birds.searching #qk,#v-birds.searching #am-bar,#v-birds.searching .sbh{display:none!important}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 .chip{flex:none;padding:8px 14px;border-radius:99px;border:0;background:var(--surface);font-size:14px;font-weight:600;cursor:pointer;color:var(--ink)}
 .chip.alt{background:var(--bg)}
@@ -721,8 +722,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-25 11:42';
-var NEWS='New: a clearer search box on the Checklist.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-25 12:04';
+var NEWS='New: search results now show straight under the search box.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -1325,6 +1326,7 @@ function renderBirds(){
     (!byLifer&&!byCommon&&ui.sort==='grp')?'By type of bird':'',byCommon?'Commonest first':'',byLifer?'Likeliest lifers first':''].filter(Boolean).join(' \u00b7 ')+(pctq?' <button class="qm" type="button" data-pctq="'+esc(pctq)+'" aria-label="'+(PMo?'What Common, Uncommon and Rare mean':'What the percentage means')+'">?</button>':'');
   var first={};if(bySight)for(var i=sc.sights.length-1;i>=0;i--){var x=sc.sights[i];if(!first[x.sp])first[x.sp]=x.d}
   var list=searchSp(ui.q).filter(function(sp){if(!inPool.has(sp.id))return false;var on=seen.has(sp.id);return ui.show==='all'||(ui.show==='seen')===on});
+  var sq=QK?'':norm(ui.q);$('#v-birds').classList.toggle('searching',!!sq);if(sq)$('#b-sum').textContent=plural(list.length,'bird')+(list.length===1?' matches':' match')+' \u201c'+ui.q.trim()+'\u201d'+(ui.show==='seen'?' among those you have seen':ui.show==='unseen'?' among those not seen':sc.active?' in your filter':''); // while searching, the cards step aside and the line counts the matches
   function srt(id){var l=D.life.get(id);return bySight?(first[id]||''):l?l.sort:''}
   if(ui.show==='seen'&&!q)list=list.slice().sort(function(a,b){var x=srt(a.id),y=srt(b.id);return x<y?1:x>y?-1:b.id-a.id});
   if(byCommon){var ck=new Map();list.forEach(function(sp,i){ck.set(sp.id,[-rateX(sp),i])});list=list.slice().sort(function(a,b){var x=ck.get(a.id),y=ck.get(b.id);return x[0]-y[0]||x[1]-y[1]})}
