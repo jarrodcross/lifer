@@ -219,7 +219,10 @@ span.av{cursor:default}.th[data-open],span.av[data-open]{cursor:pointer}
 .sbw .search{padding:15px 16px 15px 48px;border:1.5px solid color-mix(in srgb,var(--ink) 26%,transparent);border-radius:99px;box-shadow:inset 0 1px 2px rgba(0,0,0,.04)}.sbw .search:focus{border-color:var(--ink)}.sbw .search::placeholder{color:var(--ink);opacity:.62}
 .sbh{margin:6px 4px 0 18px;font-size:12px;opacity:.6}
 #v-birds.searching #qk,#v-birds.searching #am-bar,#v-birds.searching .sbh{display:none!important}
-.view.searching .tools{display:contents}#v-birds.searching .tools>*:not(:last-child){margin-bottom:-12px}
+.view.searching .tools{display:contents}
+/* Checklist: the search box stays under the header while the list scrolls, searching or not */
+#v-birds .tools{display:contents}#v-birds .tools>*:not(:last-child){margin-bottom:-12px}
+#v-birds .sbw{position:sticky;top:calc(var(--sbtop,0px) + 8px);z-index:4}#v-birds .sbw::before{content:'';position:absolute;left:-8px;right:-8px;top:-9px;bottom:-8px;background:var(--bg);z-index:-1}#v-birds.searching .tools>*:not(:last-child){margin-bottom:-12px}
 .view.searching .sbw{position:sticky;top:calc(var(--sbtop,0px) + 8px);z-index:4}.view.searching .sbw::before{content:'';position:absolute;left:-8px;right:-8px;top:-9px;bottom:-8px;background:var(--bg);z-index:-1}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 .chip{flex:none;padding:8px 14px;border-radius:99px;border:0;background:var(--surface);font-size:14px;font-weight:600;cursor:pointer;color:var(--ink)}
@@ -777,8 +780,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-26 12:40';
-var NEWS='Wagtails: all seven now have plates, five of them new today.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-26 12:47';
+var NEWS='Checklist: the search box now stays at the top while you scroll.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -1392,6 +1395,8 @@ var APPLE=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent||'');
 function guideUrl(g,sp){return (APPLE&&/^https:\/\//.test(g.ios)?g.ios:g.u).replace(/\{name\}/g,encodeURIComponent(sp.n)).replace(/\{sci\}/g,encodeURIComponent(sp.s)).replace(/\{roberts\}/g,encodeURIComponent(sp.r7||''))}
 function sbAnchor(v){var w=document.querySelector((v||'#v-birds')+' .sbw'),t=document.querySelector('.top');if(!w)return;var h=0;if(t&&getComputedStyle(t).position==='sticky'){var tr=t.getBoundingClientRect();if(tr.top<=1)h=tr.height}
   document.documentElement.style.setProperty('--sbtop',h+'px');var d=w.getBoundingClientRect().top-h-8;if(d>1)window.scrollBy(0,d)} // first keystroke: bring the search box up under the header, where it then stays while the results scroll
+function sbTopSet(){var t=document.querySelector('.top'),h=0;if(t&&getComputedStyle(t).position==='sticky')h=t.getBoundingClientRect().height;document.documentElement.style.setProperty('--sbtop',h+'px')} // height of the sticky header, so the Checklist search box can sit just under it
+window.addEventListener('resize',sbTopSet);window.addEventListener('load',sbTopSet);setTimeout(sbTopSet,0);
 function searchSp(q){
   var qn=norm(q);if(!qn)return SP;var t=qn.split(' ');
   var out=SP.filter(function(sp){return t.every(function(x){return sp._h.indexOf(x)>=0})});
