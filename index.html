@@ -777,8 +777,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-26 08:23';
-var NEWS='New bird: African Marsh Harrier. References now sit at the bottom of each bird page and cover everything on it.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-26 09:34';
+var NEWS='New birds: African Olive Pigeon and African Paradise Flycatcher.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -862,7 +862,7 @@ var SP=[],byId=new Map(),CH=[],loaded=false,RNG=null,PICS={},THUMBS={},FEMPIC={}
 function identHtml(sp){var t=IDENT.t[sp.id];if(!t)return '';return '<div class="blk ident"><h3>Identification</h3><dl>'+t.split('|').map(function(p){var k=p.charAt(0),v=p.slice(2).trim(),lb=IDK[k]||'';if((k==='B'||k==='N')&&v.indexOf('Male is ')===0){lb+=' male';v=v.charAt(8).toUpperCase()+v.slice(9)}return '<div><dt>'+lb+'</dt><dd>'+esc(v)+'</dd></div>'}).join('')+'</dl></div>'}
 // weight and food from open datasets, and the list of sources actually used for this bird
 function traitsHtml(sp){var w=IDENT.w[sp.id],f=IDENT.f[sp.id],ln=(IDENT.l||{})[sp.id],hi=ln&&ln.indexOf('H:')===0;if(hi)ln=ln.slice(2);if(!w&&!f&&!ln)return '';
-  return '<div class="blk ident"><h3>'+(ln?'Size and food':'Weight and food')+'</h3><dl>'+(ln?'<div><dt>'+(hi?'Height':'Length')+'</dt><dd>'+esc(ln)+(ln.indexOf('cm')<0?' cm':'')+(hi?'':', bill tip to tail tip')+'.</dd></div>':'')+(w?'<div><dt>Weight</dt><dd>'+esc(w.charAt(0).toUpperCase()+w.slice(1))+' on average.</dd></div>':'')+(f?'<div><dt>Food</dt><dd>'+esc(f)+'</dd></div>':'')+'</dl></div>'}
+  return '<div class="blk ident"><h3>'+(ln?'Size and food':'Weight and food')+'</h3><dl>'+(ln?'<div><dt>'+(hi?'Height':'Length')+'</dt><dd>'+esc(ln)+(ln.indexOf('cm')<0?' cm':'')+(hi||ln.indexOf('cm')>=0?'':', bill tip to tail tip')+'.</dd></div>':'')+(w?'<div><dt>Weight</dt><dd>'+esc(w.charAt(0).toUpperCase()+w.slice(1))+' on average.</dd></div>':'')+(f?'<div><dt>Food</dt><dd>'+esc(f)+'</dd></div>':'')+'</dl></div>'}
 // References: the last block on every bird page, listing the source of each kind of information shown on that page
 function refsHtml(sp){var w=IDENT.w[sp.id],f=IDENT.f[sp.id],t=IDENT.t[sp.id],ln=(IDENT.l||{})[sp.id],hi=ln&&ln.indexOf('H:')===0,r=[];
   if(picHero(sp))r.push('Illustrations: AI-generated for LIFER. They may not be fully accurate, so check a field guide.');
