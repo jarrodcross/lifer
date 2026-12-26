@@ -780,8 +780,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-26 17:16';
-var NEWS='Kingfishers: all ten now have plates, nine of them new birds.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-26 17:53';
+var NEWS='Did you know? is now a short list of stand-out facts, each checked against a source.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -873,12 +873,12 @@ function refsHtml(sp){var w=IDENT.w[sp.id],f=IDENT.f[sp.id],t=IDENT.t[sp.id],ln=
   if(ln)r.push((hi?'Height':'Length')+': Wikipedia, article on this species (CC BY-SA 4.0), read 26 December 2026.');
   if(w)r.push(IDENT.ws[sp.id]?'Weight: Dunning J.B. 2008. CRC Handbook of Avian Body Masses, 2nd edition, as compiled in EltonTraits 1.0 (Wilman et al. 2014).':'Weight: Tobias J.A. et al. 2022. AVONET: morphological, ecological and geographical data for all birds. Ecology Letters 25: 581–597. Open data (CC BY 4.0).');
   if(f)r.push('Food: Wilman H. et al. 2014. EltonTraits 1.0: species-level foraging attributes of the world’s birds and mammals. Ecology 95: 2027. Open data (CC0).');
-  if(FACTS[sp.id])r.push('Did you know?: written for LIFER. Still being checked against published sources.');
+  if(FACTS[sp.id])r.push('Did you know?: written for LIFER in our own words and checked against Wikipedia and other published web sources, December 2026.');
   r.push('Names, status in South Africa, endemism and Red Data categories: BirdLife South Africa Checklist 2026'+(sp.x?', with the national lists of Namibia, Botswana, Zimbabwe and Mozambique':'')+'.');
   if(RNG||RATES)r.push('Distribution map, rarity grades and atlas figures: Southern African Bird Atlas Project 2 (SABAP2), all years since 2007.');
   if(SOLO)r.push('General, habitat and breeding text: Wikipedia, article on this species (CC BY-SA). Photos, where shown: Wikimedia Commons or iNaturalist, credited on the picture.');
   return '<details class="blk refs"><summary>References</summary><ul>'+r.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></details>'}
-var FACTS={};try{Promise.reject().then(function(r){return r.ok?r.json():null}).then(function(j){FACTS=j&&j.f||{}}).catch(function(){})}catch(x){} // one fun fact per bird, shown on its page // PLATES: species id -> [[plumage key, file]] for annotated plates; CUTS: the bird alone, cut from its first plate // PICS: species id -> illustration file, from pics.json // RNG: SABAP2 regional ranges from ranges.json, matched on the SABAP2 number
+var FACTS={};try{fetch('facts.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){FACTS=j&&j.f||{}}).catch(function(){})}catch(x){} // one fun fact per bird, shown on its page // PLATES: species id -> [[plumage key, file]] for annotated plates; CUTS: the bird alone, cut from its first plate // PICS: species id -> illustration file, from pics.json // RNG: SABAP2 regional ranges from ranges.json, matched on the SABAP2 number
 var server=new Map();            // doc id -> body, as last read from the account store
 var outbox=lsGet('sabirds.outbox',[]); // changes not yet confirmed by the store
 var col=null,mode='connecting',confirmed=false,flushing=false,slow=false,dl=null;
