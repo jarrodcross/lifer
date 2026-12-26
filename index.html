@@ -780,8 +780,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-26 15:33';
-var NEWS='Sunbirds: four more new birds with plates, and new plates for Variable and Purple-banded Sunbird.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-26 15:40';
+var NEWS='Swifts: every swift now shows its in-flight plate; the perched plates are gone.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
