@@ -561,6 +561,9 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 .pic.none{min-height:0}
 .picsl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.picsl::-webkit-scrollbar{display:none}.picsl>.pic{flex:0 0 100%;scroll-snap-align:center}
 .sexsw{display:flex;justify-content:center;gap:6px;margin:2px 0 6px}.sexsw button{border:0;border-radius:99px;padding:6px 13px;font:600 13px/1 var(--body);background:color-mix(in srgb,var(--surface) 55%,transparent);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:5px}.sexsw button b{font-size:19px;line-height:.8}.sexsw button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.samesex{margin:8px 0 0;font-size:12.5px;line-height:1.35;text-align:center;color:var(--ink);opacity:.8}
+.refs summary{cursor:pointer;font-weight:600;font-size:15px}.refs ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px;font-size:13px;line-height:1.45;opacity:.85}
+.ident dl{margin:0;display:grid;gap:10px}.ident dl>div{font-size:15px;line-height:1.45}.ident dt{font-weight:600;font-size:13px;letter-spacing:.02em;opacity:.75;margin-bottom:1px}.ident dd{margin:0}
 .blk.funfact{margin-top:18px;gap:0;background:color-mix(in srgb,var(--accent) 13%,var(--surface));border-radius:16px;padding:14px 16px}.blk.funfact{padding:14px 16px}.funfact h3{display:flex;align-items:center;gap:7px;margin:0 0 6px}.funfact h3 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}.funfact p{margin:0;font-size:15px;line-height:1.45}
 .ainote{margin:2px 0 6px;font-size:10.5px;line-height:1.35;text-align:center;color:var(--ink);opacity:.6}
 .picw{position:relative;display:inline-block;max-width:100%;line-height:0;-webkit-user-select:none;user-select:none}
@@ -774,8 +777,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-26 07:18';
-var NEWS='African Green Pigeon now has Male, Female and Juvenile plates.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-26 08:12';
+var NEWS='New on bird pages: Identification notes, size, food and references.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -855,7 +858,17 @@ function lsGet(k,f){try{var v=localStorage.getItem(k);return v?JSON.parse(v):f}c
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 
 /* ---------- data ---------- */
-var SP=[],byId=new Map(),CH=[],loaded=false,RNG=null,PICS={},THUMBS={},FEMPIC={},PLATES={},CUTS={},PKEY={},BN={},PICV=0;var FACTS={};try{Promise.reject().then(function(r){return r.ok?r.json():null}).then(function(j){FACTS=j&&j.f||{}}).catch(function(){})}catch(x){} // one fun fact per bird, shown on its page // PLATES: species id -> [[plumage key, file]] for annotated plates; CUTS: the bird alone, cut from its first plate // PICS: species id -> illustration file, from pics.json // RNG: SABAP2 regional ranges from ranges.json, matched on the SABAP2 number
+var SP=[],byId=new Map(),CH=[],loaded=false,RNG=null,PICS={},THUMBS={},FEMPIC={},PLATES={},CUTS={},PKEY={},BN={},PICV=0;var FACTS={},IDENT={a:{},t:{},f:{},w:{},ws:{}},IDN={1:'Male and female look alike in the field.',2:'Sexes alike in plumage, females slightly larger.',3:'Sexes alike in plumage, males slightly larger.',4:'Sexes alike in plumage, males larger with leg spurs.'},IDK={A:'Adult',M:'Male',F:'Female',B:'Breeding',N:'Non-breeding',J:'Juvenile',I:'Immature'};try{fetch('ident.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;IDENT.a=j.a||{};IDENT.f=j.f||{};IDENT.w=j.w||{};IDENT.ws=j.ws||{};IDENT.l=j.l||{};IDENT.t=j.t||{}}).catch(function(){})}catch(x){} // short identification notes: which birds have look-alike sexes, and how male, female and young differ
+function identHtml(sp){var t=IDENT.t[sp.id];if(!t)return '';return '<div class="blk ident"><h3>Identification</h3><dl>'+t.split('|').map(function(p){var k=p.charAt(0),v=p.slice(2).trim(),lb=IDK[k]||'';if((k==='B'||k==='N')&&v.indexOf('Male is ')===0){lb+=' male';v=v.charAt(8).toUpperCase()+v.slice(9)}return '<div><dt>'+lb+'</dt><dd>'+esc(v)+'</dd></div>'}).join('')+'</dl></div>'}
+// weight and food from open datasets, and the list of sources actually used for this bird
+function traitsHtml(sp){var w=IDENT.w[sp.id],f=IDENT.f[sp.id],t=IDENT.t[sp.id],ln=(IDENT.l||{})[sp.id],hi=ln&&ln.indexOf('H:')===0;if(hi)ln=ln.slice(2);if(!w&&!f&&!t&&!ln)return '';
+  var r=[];if(t)r.push('Identification: written for LIFER in our own words, not copied from any field guide. Still being checked against published sources.');
+  if(ln)r.push((hi?'Height':'Length')+': Wikipedia, article on this species (CC BY-SA 4.0), read 26 December 2026.');
+  if(f)r.push('Food: Wilman H. et al. 2014. EltonTraits 1.0: species-level foraging attributes of the world’s birds and mammals. Ecology 95: 2027. Open data (CC0).');
+  if(w)r.push(IDENT.ws[sp.id]?'Weight: Dunning J.B. 2008. CRC Handbook of Avian Body Masses, 2nd edition, as compiled in EltonTraits 1.0 (Wilman et al. 2014).':'Weight: Tobias J.A. et al. 2022. AVONET: morphological, ecological and geographical data for all birds. Ecology Letters 25: 581–597. Open data (CC BY 4.0).');
+  return (w||f||ln?'<div class="blk ident"><h3>'+(ln?'Size and food':'Weight and food')+'</h3><dl>'+(ln?'<div><dt>'+(hi?'Height':'Length')+'</dt><dd>'+esc(ln)+(ln.indexOf('cm')<0?' cm':'')+(hi?'':', bill tip to tail tip')+'.</dd></div>':'')+(w?'<div><dt>Weight</dt><dd>'+esc(w.charAt(0).toUpperCase()+w.slice(1))+' on average.</dd></div>':'')+(f?'<div><dt>Food</dt><dd>'+esc(f)+'</dd></div>':'')+'</dl></div>':'')+
+    '<details class="blk refs"><summary>References</summary><ul>'+r.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></details>'}
+var FACTS={};try{Promise.reject().then(function(r){return r.ok?r.json():null}).then(function(j){FACTS=j&&j.f||{}}).catch(function(){})}catch(x){} // one fun fact per bird, shown on its page // PLATES: species id -> [[plumage key, file]] for annotated plates; CUTS: the bird alone, cut from its first plate // PICS: species id -> illustration file, from pics.json // RNG: SABAP2 regional ranges from ranges.json, matched on the SABAP2 number
 var server=new Map();            // doc id -> body, as last read from the account store
 var outbox=lsGet('sabirds.outbox',[]); // changes not yet confirmed by the store
 var col=null,mode='connecting',confirmed=false,flushing=false,slow=false,dl=null;
@@ -1494,7 +1507,7 @@ function picHero(sp){var s=picSlides(sp);if(!s.length)return '';var one=s.length
   return (one?slide(s[0],0):'<div class="picsl'+(s[0].plate?' plates':'')+'" id="picsl">'+s.map(slide).join('')+'</div>')+
     (one?(s[0].k==='br'||s[0].k==='nb'||s[0].k==='im'?'<p class="pltag"><span>'+PLK[s[0].k]+(s[0].k==='im'?' bird':' plumage')+'</span></p>':'')
         :'<div class="sexsw" role="group" aria-label="Choose a picture">'+s.map(function(x,i){return '<button type="button" data-sex="'+i+'" aria-pressed="'+(i===0)+'">'+(PLG[x.k]?'<b aria-hidden="true">'+PLG[x.k]+'</b> ':'')+PLK[x.k]+'</button>'}).join('')+'</div>')+
-    '<p class="ainote">'+(one?'Illustration is':'Illustrations are')+' AI-generated and may not be 100% accurate. For accuracy, please consult your field guide.</p>'}
+    (IDENT.a[sp.id]?'<p class="samesex">'+(IDN[IDENT.a[sp.id]]||IDN[1])+'</p>':'')+'<p class="ainote">'+(one?'Illustration is':'Illustrations are')+' AI-generated and may not be 100% accurate. For accuracy, please consult your field guide.</p>'}
 /* ---------- Picture viewer: tap a picture to open it full screen; pinch, double-tap or scroll to zoom, drag to move, swipe or use the pills to change picture ---------- */
 var pv=null;
 function pvEl(){var el=document.getElementById('pv');if(el)return el;el=document.createElement('div');el.id='pv';el.hidden=true;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Illustration, full screen');
@@ -1581,7 +1594,7 @@ function openSpecies(id,keep){
      '<span>'+(l?(l.hist&&!l.first?'On your life list from before '+FIRST+' (details unknown)':'On your life list since '+esc(l.first?fmt(l.first):l.period))+(l.n?' · '+plural(l.n,'sighting'):'')+(l.how==='h'?' · heard only':'')+(l.pq?' · best photo: '+PQ[l.pq].toLowerCase():l.how?' · no photo yet':''):'Not on your life list yet')+'</span></div>'+
    '<div class="blk"><div class="duo"><button class="save" type="button" data-log="'+sp.id+'">Log a sighting</button>'+(sp.eb?'<a class="save alt" data-merlin="'+esc(sp.eb)+'" href="https://merlinbirds.org/species/'+esc(sp.eb)+'">Open in Merlin ↗</a>':mg?'<a class="save alt" data-gn="'+esc(mg.n)+'" data-nm="'+esc(sp.n)+'" href="'+esc(guideUrl(mg,sp))+'">'+esc(mg.n)+' ↗</a>':'<button class="save alt" type="button" data-gopen>Add a field guide</button>')+'</div>'+
      '<a class="callbtn" href="https://xeno-canto.org/explore?query='+sci+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg>Listen to its calls on Xeno-canto ↗</a>'+(typeof PLACES!=='undefined'&&PLACES&&sp.sab?'<div class="btns" style="margin-top:10px"><button class="btn" type="button" data-plbird="'+sp.id+'">Birding hotspots where it is recorded</button></div>':'')+'</div>'+
-   (FACTS[sp.id]?'<div class="blk funfact"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.300 1.100 2.200h5c.1-.9.5-1.700 1.100-2.200A6 6 0 0 0 12 3z"/></svg>Did you know?</h3><p>'+esc(FACTS[sp.id])+'</p></div>':'')+
+   identHtml(sp)+traitsHtml(sp)+(FACTS[sp.id]?'<div class="blk funfact"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.300 1.100 2.200h5c.1-.9.5-1.700 1.100-2.200A6 6 0 0 0 12 3z"/></svg>Did you know?</h3><p>'+esc(FACTS[sp.id])+'</p></div>':'')+
    '<div class="blk"><h3>Your records</h3>'+(l?'<div class="st" style="margin:0">'+statusPills(l)+(l.hist?'<span class="b">Historical</span>':'<span class="b b-lifer">Lifer no. '+l.no+'</span>')+'</div>'+
        '<dl class="facts">'+fact('Sightings',a.length?String(a.length):'None with a date')+fact('First seen',l.first?fmt(l.first):'')+fact('Last seen',l.last&&l.last!==l.first?fmt(l.last):'')+fact('Trips',esc(trs.join(', ')))+fact('Places',esc(plc.slice(0,4).join(', ')+(plc.length>4?' and '+(plc.length-4)+' more':'')))+'</dl>'
        :'<p class="muted" style="margin:0">You have not recorded this bird yet.</p>')+
