@@ -22,7 +22,7 @@ a{color:var(--ink)}a[role=button]{cursor:pointer;text-decoration:underline;-webk
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.labn{font-weight:400;text-transform:none;letter-spacing:0}.arx{margin-top:10px}.arx>summary{list-style:none;cursor:pointer}.arx>summary::-webkit-details-marker{display:none}.arx-s{display:block;font-size:15px;line-height:1.45;margin-top:2px}.arx>summary{display:flex;align-items:center;gap:12px}.arx-t{flex:1;min-width:0}.arx-b{flex:none;align-self:flex-start;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;border:2px solid rgba(128,128,128,.55);font-weight:700;font-size:15px}.btn.arx-d{background:var(--accent);color:var(--on-accent)}.arx .o,.arx[open] .c{display:none}.arx[open] .o{display:inline}.arx-b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.arx[open] .arx-b .v{display:none}.arx>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:6px}</style>
+.labn{font-weight:400;text-transform:none;letter-spacing:0}.arx{margin-top:10px}.arx>summary{list-style:none;cursor:pointer}.arx>summary::-webkit-details-marker{display:none}.arx-s{display:block;font-size:15px;line-height:1.45;margin-top:2px}.arx>summary{display:flex;align-items:center;gap:12px}.arx-t{flex:1;min-width:0}.arx-b{flex:none;align-self:flex-start;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;border:2px solid rgba(128,128,128,.55);font-weight:700;font-size:15px}.btn.arx-d{background:var(--accent);color:var(--on-accent)}.arx .o,.arx[open] .c{display:none}.arx[open] .o{display:inline}.arx-b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.arx[open] .arx-b .v{display:none}.arx>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:6px}form.nodate .dateonly{display:none}.chip.go::after{content:"\00a0\203A";font-weight:700}</style>
 </head>
 <body>
 
@@ -780,8 +780,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-26 21:34';
-var NEWS='Bird page: area lists fold away behind an Edit button. Hotspots: Near me is now Nearest.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-26 22:33';
+var NEWS='Bird page: Your records moved to the bottom. Tap a year to see and edit those records. Historical ticks can now be edited and given a date.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -1300,7 +1300,7 @@ function tripStats(tid){var o={sp:new Set(),rec:0,lif:0,list:[]};D.all.forEach(f
 function activeTrip(){var id=lsGet('sabirds.activetrip','');return id?D.trips.filter(function(t){return t.tid===id})[0]||null:null}
 function defaultTrip(d){return activeTrip()||tripFor(d)}
 function sightV(x,tid){return {d:x.d,sp:x.sp,loc:x.loc||'',n:x.n||1,how:x.how,pq:x.pq,q:x.pq>=2,url:x.url||'',notes:x.notes||'',prov:x.prov||'',country:x.country||'',trip:'',tid:tid,t:x.t||Date.now(),lat:x.lat!=null?x.lat:null,lng:x.lng!=null?x.lng:null}}
-function saveLabel(){var b=$('#f-save');if(!b||!form||form.sid)return;var id=$('#f-tid').value,t=id&&D.trips.filter(function(x){return x.tid===id})[0];b.textContent=t?'Save to '+t.n:'Save sighting'}
+function saveLabel(){var b=$('#f-save');if(!b||!form||form.sid||form.tk)return;var id=$('#f-tid').value,t=id&&D.trips.filter(function(x){return x.tid===id})[0];b.textContent=t?'Save to '+t.n:'Save sighting'}
 function tripFor(d){return D.trips.filter(function(t){return t.from&&d>=t.from&&d<=(t.to||t.from)})[0]||null}
 function renderTrips(){
   var act=activeTrip();
@@ -1476,6 +1476,7 @@ function render(){
   var gs=$('#g-sub');if(gs){var mgx=mainGuide();gs.textContent=mgx?'Main guide: '+mgx.n:D.guides.length?plural(D.guides.length,'guide')+' added':'Add the guide app or site you use'}
   if(ui.view==='home')renderHome();else if(ui.view==='logbook')renderLogbook();else if(ui.view==='birds')renderBirds();else if(ui.view==='stats')renderStats();
   if(sheetKind==='species')openSpecies(sheetArg,true);
+  if(sheetKind==='recs')openRecs(sheetArg,true);
   if(sheetKind==='filter')openFilter(true);
   if(sheetKind==='trip')openTrip(sheetArg);
   if(sheetKind==='areas')openAreas();
@@ -1505,7 +1506,7 @@ function openSheet(kind,arg,title,html,keep){
   document.body.style.overflow='hidden';
   if(!keep){$('.sheet-card').scrollTop=0;$('#sheet-x').focus()}
 }
-function sheetBack(){var p=sheetStack.pop();if(!p){closeSheet();return}var b=$('#sheet-body');b.innerHTML='';b.appendChild(p.frag);sheetKind=p.kind;sheetArg=p.arg;$('#sheet-title').textContent=p.title;$('.sheet-card').scrollTop=p.top;$('#sheet-x').setAttribute('aria-label',sheetStack.length?'Back':'Close')}
+function sheetBack(){var p=sheetStack.pop();if(!p){closeSheet();return}var b=$('#sheet-body');b.innerHTML='';b.appendChild(p.frag);sheetKind=p.kind;sheetArg=p.arg;$('#sheet-title').textContent=p.title;$('.sheet-card').scrollTop=p.top;$('#sheet-x').setAttribute('aria-label',sheetStack.length?'Back':'Close');if(D){if(sheetKind==='species')openSpecies(sheetArg,true);else if(sheetKind==='recs')openRecs(sheetArg,true)}}
 function closeSheet(){sheetStack.length=0;sheetKind='';sheetArg=null;$('#sheet').hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 function fact(k,v){return v?'<dt>'+k+'</dt><dd>'+v+'</dd>':''}
 // Male and female illustrations: swipe the picture or tap the symbol.
@@ -1601,23 +1602,22 @@ function openSpecies(id,keep){
   var histOn=(D.ticks.get(PRIOR)||new Set()).has(sp.id),hx=D.hist[sp.id]||{},trs=[],plc=[];
   a.forEach(function(x){if(x.trip&&trs.indexOf(x.trip)<0)trs.push(x.trip);if(x.loc&&plc.indexOf(x.loc)<0)plc.push(x.loc)});
   var mg=mainGuide(),sci=encodeURIComponent(sp.s),open=keep&&$('#sp-ref')&&$('#sp-ref').open;
+  var recEnt=[],recY={};a.forEach(function(x){var y=String(x.d).slice(0,4);recY[y]=(recY[y]||0)+1});
+  Object.keys(recY).forEach(function(y){recEnt.push([y,y+' · '+recY[y]])});
+  D.periods.forEach(function(p){if(p!==PRIOR&&!recY[p]&&(D.ticks.get(p)||new Set()).has(sp.id))recEnt.push([p,p+' · no details'])});
+  recEnt.sort(function(x,y){return x[0]<y[0]?1:-1});if(histOn)recEnt.push(['hist','Historical']);
+  var recBlk='<div class="blk"><h3>Your records</h3>'+(l?'<div class="st" style="margin:0">'+statusPills(l)+(l.hist?'<span class="b">Historical</span>':'<span class="b b-lifer">Lifer no. '+l.no+'</span>')+'</div>'+
+       '<dl class="facts">'+fact('Sightings',a.length?String(a.length):'None with a date')+fact('First seen',l.first?fmt(l.first):'')+fact('Last seen',l.last&&l.last!==l.first?fmt(l.last):'')+fact('Trips',esc(trs.join(', ')))+fact('Places',esc(plc.slice(0,4).join(', ')+(plc.length>4?' and '+(plc.length-4)+' more':'')))+'</dl>'
+       :'<p class="muted" style="margin:0">You have not recorded this bird yet.</p>')+
+     (a.some(hasPin)?'<div class="btns"><button class="btn primary" type="button" data-map="sp:'+sp.id+'">Show my '+plural(a.filter(hasPin).length,'pin')+' for this bird on a map</button></div>':a.length?'<p class="muted small" style="margin:8px 0 0">None of these sightings has a map pin yet. Add one under More details when you log or edit a sighting, and a map button appears here.</p>':'')+
+     (recEnt.length?'<span class="lab">Seen in <span class="labn">(tap to see your records)</span></span><div class="chips" style="flex-wrap:wrap">'+recEnt.map(function(e){return '<button class="chip alt go" type="button" data-recs="'+sp.id+'" data-y="'+esc(e[0])+'">'+esc(e[1])+'</button>'}).join('')+'</div>':'')+
+     (l?(function(){var on=[],ch=AREAS.map(function(R){var lg=a.some(function(x){return inReg(x,R)}),o=lg||regHit(regOf(sp.id),R);if(o)on.push(R);return '<button class="chip alt" type="button" data-area="'+esc(R)+'" data-id="'+sp.id+'" aria-pressed="'+o+'">'+esc(R)+(lg?' · logged':'')+'</button>'}).join('');return '<details class="arx" id="sp-areas"'+(keep&&$('#sp-areas')&&$('#sp-areas').open?' open':'')+'><summary><span class="arx-t"><span class="lab">On your lists for</span><span class="arx-s">'+(on.length?esc(on.join(', ')):'No area lists yet')+'</span></span><span class="arx-b" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg><span class="c">Edit</span><span class="o">Close</span></span></summary><p class="muted small" style="margin:2px 0 6px">Tap an area to add this bird to that list. No date needed.</p><div class="chips" style="flex-wrap:wrap">'+ch+'</div><div class="btns" style="margin-top:10px"><button class="btn arx-d" type="button" data-arxdone="1">Done</button></div></details>'})():'')+'</div>';
   var h='<div class="band c'+sp._c+'">'+(picHero(sp)||'<div class="pic none"><svg viewBox="0 0 120 80" aria-hidden="true"><ellipse cx="56" cy="42" rx="25" ry="16" transform="rotate(-18 56 42)"/><circle cx="80" cy="25" r="10.5"/><path d="M89 22l13 4-13 3zM37 49L10 60l25-3zM52 56l-3 12h3l4-11zM64 55l-2 13h3l3-12z"/><rect x="16" y="67" width="88" height="4" rx="2"/></svg><span>Illustration to come</span></div>')+'<span class="sci"><i>'+esc(sp.s)+'</i>'+(sp.af?' · '+esc(sp.af):'')+(sp.zu?' · '+esc(sp.zu):'')+'</span>'+
      '<span>'+(l&&!l.hist?'<span class="b b-lifer">Lifer no. '+l.no+'</span> ':'')+badges(sp)+'</span>'+
      '<span>'+(l?(l.hist&&!l.first?'On your life list from before '+FIRST+' (details unknown)':'On your life list since '+esc(l.first?fmt(l.first):l.period))+(l.n?' · '+plural(l.n,'sighting'):'')+(l.how==='h'?' · heard only':'')+(l.pq?' · best photo: '+PQ[l.pq].toLowerCase():l.how?' · no photo yet':''):'Not on your life list yet')+'</span></div>'+
    '<div class="blk"><div class="duo"><button class="save" type="button" data-log="'+sp.id+'">Log a sighting</button>'+(sp.eb?'<a class="save alt" data-merlin="'+esc(sp.eb)+'" href="https://merlinbirds.org/species/'+esc(sp.eb)+'">Open in Merlin ↗</a>':mg?'<a class="save alt" data-gn="'+esc(mg.n)+'" data-nm="'+esc(sp.n)+'" href="'+esc(guideUrl(mg,sp))+'">'+esc(mg.n)+' ↗</a>':'<button class="save alt" type="button" data-gopen>Add a field guide</button>')+'</div>'+
      '<a class="callbtn" href="https://xeno-canto.org/explore?query='+sci+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg>Listen to its calls on Xeno-canto ↗</a>'+(typeof PLACES!=='undefined'&&PLACES&&sp.sab?'<div class="btns" style="margin-top:10px"><button class="btn" type="button" data-plbird="'+sp.id+'">Birding hotspots where it is recorded</button></div>':'')+'</div>'+
    identHtml(sp)+traitsHtml(sp)+(FACTS[sp.id]?'<div class="blk funfact"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.300 1.100 2.200h5c.1-.9.5-1.700 1.100-2.200A6 6 0 0 0 12 3z"/></svg>Did you know?</h3><p>'+esc(FACTS[sp.id])+'</p></div>':'')+
-   '<div class="blk"><h3>Your records</h3>'+(l?'<div class="st" style="margin:0">'+statusPills(l)+(l.hist?'<span class="b">Historical</span>':'<span class="b b-lifer">Lifer no. '+l.no+'</span>')+'</div>'+
-       '<dl class="facts">'+fact('Sightings',a.length?String(a.length):'None with a date')+fact('First seen',l.first?fmt(l.first):'')+fact('Last seen',l.last&&l.last!==l.first?fmt(l.last):'')+fact('Trips',esc(trs.join(', ')))+fact('Places',esc(plc.slice(0,4).join(', ')+(plc.length>4?' and '+(plc.length-4)+' more':'')))+'</dl>'
-       :'<p class="muted" style="margin:0">You have not recorded this bird yet.</p>')+
-     (a.some(hasPin)?'<div class="btns"><button class="btn primary" type="button" data-map="sp:'+sp.id+'">Show my '+plural(a.filter(hasPin).length,'pin')+' for this bird on a map</button></div>':a.length?'<p class="muted small" style="margin:8px 0 0">None of these sightings has a map pin yet. Add one under More details when you log or edit a sighting, and a map button appears here.</p>':'')+
-     (a.length?'<div id="sp-sights">'+spSights(sp.id)+'</div>':'')+
-     (histOn?(a.length?'<details class="plsec" id="sp-hist" style="margin-top:10px"'+(keep&&$('#sp-hist')&&$('#sp-hist').open?' open':'')+'><summary><span>Earlier tick, details unknown</span></summary><div class="plbody"><p class="muted small" style="margin:0 0 8px">This is separate from the dated '+(a.length>1?'sightings':'sighting')+' above. To change a dated sighting, tap Edit next to it. The choices below belong only to the undated tick from before '+FIRST+'.</p>':'')+'<div class="hist"><strong>Details Unknown</strong><span class="muted small">Ticked as seen before '+FIRST+', with no date, place or trip. Add what you remember:</span>'+
-       '<div class="seg" style="background:var(--surface)">'+[['','Not sure'],['s','Seen'],['h','Heard only']].map(function(o){return '<button type="button" data-hh="'+o[0]+'" data-id="'+sp.id+'" aria-pressed="'+((hx.how||'')===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>'+
-       '<div class="seg" style="background:var(--surface)">'+[[0,'No photo'],[1,'Record shot'],[2,'Keeper'],[3,'Cracker']].map(function(o){return '<button type="button" data-hp="'+o[0]+'" data-id="'+sp.id+'" aria-pressed="'+((+hx.pq||0)===o[0])+'">'+o[1]+'</button>'}).join('')+'</div></div>'+(a.length?'</div></details>':''):'')+
-     '<span class="lab">Seen in <span class="labn">(tap a period to tick it)</span></span><div class="chips" style="flex-wrap:wrap">'+
-     D.periods.slice().reverse().map(function(p){var r=D.per.get(p).get(sp.id),on=D.seen.get(p).has(sp.id);return '<button class="chip alt" type="button" data-tick="'+sp.id+'" data-p="'+esc(p)+'" aria-pressed="'+on+'">'+esc(pn(p))+(r?' · '+r.n:'')+'</button>'}).join('')+'</div>'+
-     (l?(function(){var on=[],ch=AREAS.map(function(R){var lg=a.some(function(x){return inReg(x,R)}),o=lg||regHit(regOf(sp.id),R);if(o)on.push(R);return '<button class="chip alt" type="button" data-area="'+esc(R)+'" data-id="'+sp.id+'" aria-pressed="'+o+'">'+esc(R)+(lg?' · logged':'')+'</button>'}).join('');return '<details class="arx" id="sp-areas"'+(keep&&$('#sp-areas')&&$('#sp-areas').open?' open':'')+'><summary><span class="arx-t"><span class="lab">On your lists for</span><span class="arx-s">'+(on.length?esc(on.join(', ')):'No area lists yet')+'</span></span><span class="arx-b" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg><span class="c">Edit</span><span class="o">Close</span></span></summary><p class="muted small" style="margin:2px 0 6px">Tap an area to add this bird to that list. No date needed.</p><div class="chips" style="flex-wrap:wrap">'+ch+'</div><div class="btns" style="margin-top:10px"><button class="btn arx-d" type="button" data-arxdone="1">Done</button></div></details>'})():'')+'</div>'+
    '<div class="blk"><h3>About this bird</h3>'+(function(){var tg=birdTags(sp);return (tg.length?'<div class="chips" style="flex-wrap:wrap;margin-bottom:6px">'+tg.map(function(k){return '<button class="chip alt term" type="button" data-term="'+esc(k)+'" aria-expanded="false">'+esc(k)+'</button>'}).join('')+'</div><p class="termdef" id="term-def" hidden></p>':'')+'<p class="plain">'+esc(plainWords(sp))+'</p>'+rarityHtml(sp)})()+'<div class="wiki" id="sp-wiki" hidden></div>'+(SOLO?'':'<p class="termdef" style="margin:0 0 4px"><b>Viewing inside Claude.</b> Size, habitat, breeding, the Live map and the "where I am now" check cannot load here, because Claude blocks outside websites. They work on the web version: <a href="https://lifer.africa/" target="_blank" rel="noopener">lifer.africa ↗</a></p>')+'</div><div class="blk" id="sp-dist" hidden></div><div class="blk"><h3>Names and status</h3>'+(sp.eb?'<p class="wiki">For identification, photos and sounds: <a href="https://ebird.org/species/'+esc(sp.eb)+'">'+esc(sp.n)+' on eBird ↗</a></p>':'')+'<dl class="facts">'+
      fact('Status in SA',sp.x?'Not on the South African list':esc(sp.st||'Resident / regular'))+fact('Endemism',sp.x?'':sp.e?esc(END[sp.e]||sp.e):'Not endemic')+fact('Red Data',rd)+fact('Range note',esc(sp.rn))+fact('Former name',esc(sp.fn))+fact('Checklist name',esc(sp.c))+'</dl>'+
      '<details class="more" id="sp-ref"'+(open?' open':'')+'><summary>Field guide and atlas numbers</summary><div class="in"><dl class="facts">'+
@@ -1625,9 +1625,22 @@ function openSpecies(id,keep){
      '</div>'+
    '<div class="blk"><h3>Your photos</h3><div class="fld"><label for="sp-link">Link to your album of this bird</label><input id="sp-link" type="url" inputmode="url" placeholder="https://" value="'+esc(link)+'"></div><p class="err" id="sp-link-err" hidden></p>'+
      '<div class="btns"><button class="btn" type="button" data-savelink="'+sp.id+'">Save link</button>'+(/^https:\/\//.test(link)?'<a class="btn" href="'+esc(link)+'">Open photos</a>':'')+'</div></div>'+
-   refsHtml(sp);
+   recBlk+refsHtml(sp);
   openSheet('species',sp.id,sp.n,h,keep);wikiFill(sp.id);distFill(sp.id);
 }
+function openRecs(arg,keep){
+  var q=String(arg).split(':'),id=+q[0],y=q[1],sp=byId.get(id);if(!sp)return;
+  var isH=y==='hist',per=isH?PRIOR:y,L=isH?[]:(D.recs.get(id)||[]).filter(function(x){return String(x.d).slice(0,4)===y}).slice().reverse();
+  var tk=(D.ticks.get(per)||new Set()).has(id)&&(isH||!L.length),hx=D.hist[id]||{},rows=L.map(function(x){return sightRow(x,true,true)}).join('');
+  if(tk){var rg=regOf(id),sub=isH?([hx.loc,hx.prov||hx.country,rg.length?'On your lists for '+rg.join(', '):''].filter(Boolean).join(' · ')||'No date, place or province yet'):'Ticked as seen in '+y+', with no date or place';
+    rows+='<li class="row"><button class="row-main" type="button" data-tkedit="'+id+'" data-p="'+esc(per)+'"><span class="nm">'+(isH?'Details unknown':'No details')+'</span><span class="sci">'+esc(sub)+'</span>'+(isH?'<span class="st">'+statusPills({how:hx.how,pq:+hx.pq||0})+'</span>'+(hx.notes?'<span class="sci">'+esc(hx.notes)+'</span>':''):'')+'</button><span class="meta"><button class="linkbtn" type="button" data-tkedit="'+id+'" data-p="'+esc(per)+'">Edit</button></span></li>'}
+  var h='<div class="form"><p class="muted" style="margin:0">'+(isH?'Seen before '+FIRST+', details unknown. Tap Edit to add what you remember. Once you add a date, the record moves out of Historical to that date.':(L.length>1?'Your '+L.length+' sightings':L.length?'Your sighting':'Your record')+' of this bird in '+esc(y)+'. Tap Edit to change one.')+'</p>'+
+    (rows?'<ul class="rows" id="recs-rows">'+rows+'</ul>':'<p style="margin:0" id="recs-none">Nothing is recorded here for this bird any more.</p>')+
+    '<div class="btns"><button class="btn" type="button" data-log="'+id+'">Log another sighting</button></div></div>';
+  openSheet('recs',arg,sp.n+' · '+(isH?'Historical':y),h,keep)}
+function formDone(){var top=sheetStack[sheetStack.length-1];if(top&&top.kind==='recs')sheetBack();else closeSheet()}
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-recs],[data-tkedit]'):null;if(!t||!D)return;if(t.dataset.recs)openRecs(t.dataset.recs+':'+t.dataset.y);else openForm(null,+t.dataset.tkedit,{p:t.dataset.p})});
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='f-date'&&form&&form.tk){var f=$('#f');if(f)f.classList.toggle('nodate',!e.target.value)}});
 function openIdent(){
   openSheet('ident',null,'Identify a call','<div class="form"><p class="muted" style="margin:0">LIFER cannot use your microphone, so the listening happens in a sound ID app. Open one, let it listen, then come back and log the bird.</p>'+
     '<a class="save" style="text-align:center;text-decoration:none" href="'+(APPLE?'https://apps.apple.com/app/birdnet/id1541842885':'https://birdnet.cornell.edu/app/')+'">Open BirdNET ↗</a>'+
@@ -1636,38 +1649,41 @@ function openIdent(){
     '<p class="muted small" style="margin:0">To compare with a known call, open the bird in the Checklist and tap Listen to its calls.</p></div>');
 }
 var form=null;
-function openForm(sid,spId){
+function openForm(sid,spId,tk){
+  tk=!sid&&tk&&tk.p?tk.p:null;var isH=tk===PRIOR,hx0=isH?(D.hist[spId]||{}):{};
   var s=sid?D.all.filter(function(x){return x.sid===sid})[0]:null,last=lsGet('sabirds.last',{});
   form={how:s?s.how:'s',pq:s?s.pq:0,sid:s?s.sid:null,sp:s?s.sp:(spId||null),t:s?s.t:null,act:-1,list:[],lat:s?s.lat:null,lng:s?s.lng:null};
   var v=s||{d:today(),loc:'',prov:'',country:'South Africa',trip:'',tid:'',n:1};
-  if(!s){var viaTrip=!!ui.logTrip,dt=viaTrip?D.trips.filter(function(x){return x.tid===ui.logTrip})[0]:defaultTrip(v.d);ui.logTrip=null;
+  if(tk){form.tk=tk;v.d='';if(isH){form.how=hx0.how||'n';form.pq=+hx0.pq||0;var rg0=regOf(spId),pv0=rg0.filter(function(x){return SAPROV.indexOf(x)>=0});v.loc=hx0.loc||'';v.notes=hx0.notes||'';v.prov=hx0.prov||(pv0.length===1?pv0[0]:'');v.country=hx0.country||(v.prov||rg0.indexOf('South Africa')>=0?'South Africa':rg0.length===1?rg0[0]:'')}}
+  if(!s&&!tk){var viaTrip=!!ui.logTrip,dt=viaTrip?D.trips.filter(function(x){return x.tid===ui.logTrip})[0]:defaultTrip(v.d);ui.logTrip=null;
     if(dt){v.tid=dt.tid;v.trip=dt.n;if(viaTrip&&!(activeTrip()&&activeTrip().tid===dt.tid)&&dt.from&&(v.d<dt.from||v.d>(dt.to||dt.from)))v.d=dt.from;if(dt.loc){v.loc=dt.loc;v.prov=dt.prov;v.country=dt.country||v.country}}}
-  if(!s&&typeof PM!=='undefined'&&PM&&PM.lat!=null){if(!v.loc)v.loc=PM.loc||'';if(PM.prov){v.prov=PM.prov;v.country=PM.country||'South Africa'}else if(PM.country){v.prov='';v.country=PM.country}form.lat=PM.lat;form.lng=PM.lng} // logging from Birds Around Me: the place, area and pin come from where the person is standing
+  if(!s&&!tk&&typeof PM!=='undefined'&&PM&&PM.lat!=null){if(!v.loc)v.loc=PM.loc||'';if(PM.prov){v.prov=PM.prov;v.country=PM.country||'South Africa'}else if(PM.country){v.prov='';v.country=PM.country}form.lat=PM.lat;form.lng=PM.lng} // logging from Birds Around Me: the place, area and pin come from where the person is standing
   form.tripTouched=!!s;
   var sp=byId.get(form.sp),locs={},trips={},recent=[];LOCS.forEach(function(l){locs[l[0]]=1});
   D.all.forEach(function(x){if(x.loc)locs[x.loc]=1;if(recent.length<6&&recent.indexOf(x.sp)<0&&byId.has(x.sp))recent.push(x.sp)});
   function opts(a,cur){return '<option value="">Not set</option>'+a.map(function(o){return '<option'+(o===cur?' selected':'')+'>'+esc(o)+'</option>'}).join('')}
   var extra=[v.prov,v.country].filter(Boolean).join(' · ');
   var tripSel='<div class="fld"><label for="f-tid">Trip or outing</label><select id="f-tid"><option value="">No trip</option>'+D.trips.map(function(t){return '<option value="'+esc(t.tid)+'"'+(t.tid===v.tid?' selected':'')+'>'+esc(t.n)+'</option>'}).join('')+'</select></div>';
-  var h='<form class="form" id="f" novalidate autocomplete="off">'+
-   '<div class="fld"><label for="f-bird">Which bird?</label><input id="f-bird" type="text" placeholder="Type a name in English or Afrikaans" value="'+esc(sp?sp.n:'')+'" role="combobox" aria-expanded="false" aria-controls="f-sugg" aria-autocomplete="list"><ul class="sugg" id="f-sugg" role="listbox"></ul><span class="sci" id="f-sci">'+(sp?'<i>'+esc(sp.s)+'</i>':'')+'</span>'+
+  var h='<form class="form'+(tk?' nodate':'')+'" id="f" novalidate autocomplete="off">'+
+   '<div class="fld"><label for="f-bird">Which bird?</label><input id="f-bird" type="text" placeholder="Type a name in English or Afrikaans" value="'+esc(sp?sp.n:'')+'"'+(tk?' readonly':'')+' role="combobox" aria-expanded="false" aria-controls="f-sugg" aria-autocomplete="list"><ul class="sugg" id="f-sugg" role="listbox"></ul><span class="sci" id="f-sci">'+(sp?'<i>'+esc(sp.s)+'</i>':'')+'</span>'+
      (!s&&!sp?'<button class="linkbtn" type="button" data-ident>Heard it but not sure what it is? Identify its call</button>':'')+'</div>'+
-   '<div class="two"><div class="fld"><label for="f-date">When</label><input id="f-date" type="date" value="'+esc(v.d)+'"></div><div class="fld"><label for="f-loc">Where</label><input id="f-loc" type="text" placeholder="e.g. Rietvlei" value="'+esc(v.loc||'')+'" role="combobox" aria-expanded="false" aria-controls="f-loc-sugg" aria-autocomplete="list"></div></div><ul class="sugg" id="f-loc-sugg" role="listbox"></ul>'+
+   '<div class="two"><div class="fld"><label for="f-date">When'+(tk?' (if you know)':'')+'</label><input id="f-date" type="date" value="'+esc(v.d)+'"></div><div class="fld"><label for="f-loc">Where</label><input id="f-loc" type="text" placeholder="e.g. Rietvlei" value="'+esc(v.loc||'')+'" role="combobox" aria-expanded="false" aria-controls="f-loc-sugg" aria-autocomplete="list"></div></div><ul class="sugg" id="f-loc-sugg" role="listbox"></ul>'+
+   (tk?'<p class="muted small" id="f-tkhint" style="margin:0">'+(isH?'Leave the date empty if you do not know it. Once you add a date, this record moves out of Historical to that date.':'Choose the date you saw it to turn this tick into a full sighting.')+'</p>':'')+
    (!s&&!v.loc&&last.loc?'<div class="chips" id="f-lastloc"><button class="chip alt" type="button" data-locpick="'+esc(last.loc)+'" data-for="f-loc">Same place as last time: '+esc(last.loc)+'</button></div>':'')+
-   (D.trips.length?tripSel:'<input type="hidden" id="f-tid" value="">')+
-   '<div class="quick"><div class="step"><button type="button" data-step="-1" aria-label="One fewer">−</button><input id="f-count" type="number" inputmode="numeric" min="1" value="'+esc(v.n||1)+'" aria-label="How many"><button type="button" data-step="1" aria-label="One more">+</button></div>'+
-     '<div class="seg" style="flex:1;background:var(--bg)" id="f-how">'+[['s','Seen'],['h','Heard only']].map(function(o){return '<button type="button" data-how="'+o[0]+'" aria-pressed="'+(form.how===o[0])+'">'+o[1]+'</button>'}).join('')+'</div></div>'+
+   (D.trips.length?(tk?tripSel.replace('class="fld"','class="fld dateonly"'):tripSel):'<input type="hidden" id="f-tid" value="">')+
+   '<div class="quick"><div class="step'+(tk?' dateonly':'')+'"><button type="button" data-step="-1" aria-label="One fewer">−</button><input id="f-count" type="number" inputmode="numeric" min="1" value="'+esc(v.n||1)+'" aria-label="How many"><button type="button" data-step="1" aria-label="One more">+</button></div>'+
+     '<div class="seg" style="flex:1;background:var(--bg)" id="f-how">'+(isH?[['n','Not sure'],['s','Seen'],['h','Heard only']]:[['s','Seen'],['h','Heard only']]).map(function(o){return '<button type="button" data-how="'+o[0]+'" aria-pressed="'+(form.how===o[0])+'">'+o[1]+'</button>'}).join('')+'</div></div>'+
    '<div class="fld"><span class="lab">Photo</span><div class="seg" style="background:var(--bg)" id="f-pq">'+[[0,'None'],[1,'Record shot'],[2,'Keeper'],[3,'Cracker']].map(function(o){return '<button type="button" data-pq="'+o[0]+'" aria-pressed="'+(form.pq===o[0])+'">'+o[1]+'</button>'}).join('')+'</div></div>'+
    '<div class="two"><div class="fld"><label for="f-prov">Province</label><select id="f-prov">'+opts(PROV,v.prov)+'</select></div><div class="fld"><label for="f-country">Country</label><select id="f-country">'+opts(COUNTRY,v.country)+'</select></div></div>'+
-   '<details class="more"'+(s?' open':'')+'><summary id="f-sum">More details (photo link, notes, map pin)</summary><div class="in">'+
-     '<div class="fld"><label for="f-url">Photo link</label><input id="f-url" type="url" inputmode="url" placeholder="https://" value="'+esc(v.url||'')+'"></div>'+
+   '<details class="more"'+(s||tk?' open':'')+'><summary id="f-sum">More details (photo link, notes, map pin)</summary><div class="in">'+
+     '<div class="fld'+(tk?' dateonly':'')+'"><label for="f-url">Photo link</label><input id="f-url" type="url" inputmode="url" placeholder="https://" value="'+esc(v.url||'')+'"></div>'+
      '<div class="fld"><label for="f-notes">Notes</label><textarea id="f-notes" rows="2">'+esc(v.notes||'')+'</textarea></div>'+
-     '<div class="fld"><label for="f-pin">Map pin (coordinates or a Google Maps link)</label><div class="pinrow"><input id="f-pin" type="text" inputmode="text" placeholder="-33.9431, 19.8912" value="'+(form.lat!=null&&form.lng!=null?esc(form.lat+', '+form.lng):'')+'">'+(SOLO&&navigator.geolocation?'<button class="pinbtn geo" type="button" id="f-geo" aria-label="Use my current location" title="Use my current location"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg></button>':'')+(SOLO?'<button class="pinbtn" type="button" id="f-pick" aria-label="Choose the exact spot on a map" title="Choose the spot on a map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></button>':'<a class="pinbtn" id="f-map" href="https://www.google.com/maps/" aria-label="Open Google Maps to find the exact spot" title="Open Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a>')+'</div>'+
+     '<div class="fld'+(tk?' dateonly':'')+'"><label for="f-pin">Map pin (coordinates or a Google Maps link)</label><div class="pinrow"><input id="f-pin" type="text" inputmode="text" placeholder="-33.9431, 19.8912" value="'+(form.lat!=null&&form.lng!=null?esc(form.lat+', '+form.lng):'')+'">'+(SOLO&&navigator.geolocation?'<button class="pinbtn geo" type="button" id="f-geo" aria-label="Use my current location" title="Use my current location"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg></button>':'')+(SOLO?'<button class="pinbtn" type="button" id="f-pick" aria-label="Choose the exact spot on a map" title="Choose the spot on a map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></button>':'<a class="pinbtn" id="f-map" href="https://www.google.com/maps/" aria-label="Open Google Maps to find the exact spot" title="Open Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a>')+'</div>'+
        '<span class="sci">'+(SOLO?(navigator.geolocation?'Tap the target to pin where you are standing now. ':'')+'Tap the map pin to choose the exact spot on a map: move the map until the marker sits on the spot, then tap Use this spot. You can also paste coordinates or a Google Maps link.':'Tap the pin to open Google Maps. Press and hold the exact spot, copy the coordinates it shows, then come back and paste them here.')+'</span></div>'+'</div></details>'+
    '<p class="err" id="f-err" hidden></p>'+
-   '<button class="save" type="submit" id="f-save">'+(s?'Save changes':'Save sighting')+'</button>'+
-   '<div class="btns" style="justify-content:center">'+(s?'<button class="btn danger" type="button" id="f-del">Delete this sighting</button>':'<button class="btn" type="button" id="f-more">Save and log another</button>')+'</div></form>';
-  openSheet('form',null,s?'Edit sighting':'Log a sighting',h);saveLabel();pinLink();
+   '<button class="save" type="submit" id="f-save">'+(s||tk?'Save changes':'Save sighting')+'</button>'+
+   '<div class="btns" style="justify-content:center">'+(tk?'<button class="btn danger" type="button" id="f-tkdel">Remove this record</button>':s?'<button class="btn danger" type="button" id="f-del">Delete this sighting</button>':'<button class="btn" type="button" id="f-more">Save and log another</button>')+'</div></form>';
+  openSheet('form',null,tk?'Edit record':s?'Edit sighting':'Log a sighting',h);saveLabel();pinLink();
   if(!sp)$('#f-bird').focus();
 }
 // About, terms of use, privacy, sources and copyright. Plain-language drafts; LEGAL holds the details that may change.
@@ -1768,12 +1784,18 @@ function saveForm(again){
   if(!form.sp){var qn=norm($('#f-bird').value),hit=qn?SP.filter(function(sp){return sp._n===qn||(sp.af&&norm(sp.af)===qn)})[0]:null;if(hit)form.sp=hit.id} // an empty box must never match a bird that simply has no Afrikaans name
   if(!form.sp)return fail('Pick a bird from the suggestions so it matches the checklist.',$('#f-bird'));
   var d=$('#f-date').value,dt=new Date(d+'T00:00:00');
+  if(form.tk&&!d){if(form.tk!==PRIOR)return fail('Choose the date you saw it, so this tick becomes a full sighting.',$('#f-date'));
+    var hid=form.sp,h0=D.hist[hid]||{},rg=regOf(hid),hp=$('#f-prov').value,hc=$('#f-country').value;
+    if(h0.prov&&h0.prov!==hp)rg=rg.filter(function(x){return x!==h0.prov});
+    if(hp&&AREAS.indexOf(hp)>=0&&rg.indexOf(hp)<0)rg.push(hp);if(hc&&AREAS.indexOf(hc)>=0&&!regHit(rg,hc))rg.push(hc);
+    var hv={how:form.how==='n'?'':form.how,pq:form.pq,reg:rg.join('|'),loc:$('#f-loc').value.trim(),prov:hp,country:hc,notes:$('#f-notes').value.trim()};
+    formDone();queue({t:'h',id:hid,v:hv});toast('Historical record updated');return true}
   if(!/^\d{4}-\d\d-\d\d$/.test(d)||isNaN(dt))return fail('Choose the date of the sighting.',$('#f-date'));
   if(d>today())return fail('That date is in the future. Choose today or an earlier date.',$('#f-date'));
   var url=$('#f-url').value.trim();
   if(url&&!/^https:\/\/\S+$/.test(url))return fail('The photo link must start with https://',$('#f-url'),true);
   var n=Math.max(1,Math.floor(+$('#f-count').value||1));
-  var v={d:d,sp:form.sp,loc:$('#f-loc').value.trim(),n:n,how:form.how,pq:form.pq,q:form.pq>=2,url:url,notes:$('#f-notes').value.trim(),prov:$('#f-prov').value,country:$('#f-country').value,trip:'',tid:$('#f-tid').value,t:form.t||Date.now()};
+  var v={d:d,sp:form.sp,loc:$('#f-loc').value.trim(),n:n,how:form.how==='n'?'s':form.how,pq:form.pq,q:form.pq>=2,url:url,notes:$('#f-notes').value.trim(),prov:$('#f-prov').value,country:$('#f-country').value,trip:'',tid:$('#f-tid').value,t:form.t||Date.now()};
   if(!v.prov&&(!v.country||v.country==='South Africa')&&!form.provAsked&&!ui.noProv){form.provAsked=true;return fail('Choose a province so this counts on your provincial lists, or tap Save again to leave it out.',$('#f-prov'))}
   if(!v.prov&&form.provAsked)ui.noProv=true; // they chose to leave it out: do not ask again until the app is reopened
   var pin=parsePin($('#f-pin').value);
@@ -1781,8 +1803,9 @@ function saveForm(again){
   v.lat=pin?pin.lat:null;v.lng=pin?pin.lng:null;
   var was=D.life.has(v.sp),sid=form.sid||(Date.now().toString(36)+Math.random().toString(36).slice(2,8)),sp=byId.get(v.sp),edit=!!form.sid;
   lsSet('sabirds.last',{loc:v.loc,prov:v.prov,country:v.country});
-  if(again)sheetKind='';else closeSheet();
+  if(again)sheetKind='';else{formDone();if(sheetKind==='recs'&&+String(sheetArg).split(':')[0]===v.sp)sheetArg=v.sp+':'+v.d.slice(0,4)}
   queue({t:'s',sid:sid,v:v});
+  if(form.tk){var tkp=form.tk;form.tk=null;queue({t:'k',p:tkp,id:v.sp,on:false});if(tkp===PRIOR)queue({t:'h',id:v.sp,v:{how:'',pq:0,reg:regOf(v.sp).join('|')}});toast('Moved to '+fmt(v.d));return true}
   var l=D.life.get(v.sp);
   if(!edit&&!was&&l&&!l.hist){toast('Lifer no. '+l.no+': '+sp.n+'!',null,true);confetti()}
   else toast(edit?'Sighting updated':'Logged '+sp.n,edit?null:function(){queue({t:'s',sid:sid,v:null})});
@@ -1807,7 +1830,7 @@ function rateRegions(){return RATES?F.regions.filter(function(r){return RATES.re
 var AREAS=['South Africa'].concat(FPROV.filter(function(x){return SAPROV.indexOf(x)>=0}),['Lesotho','Eswatini'],XREG),AM=null;
 function regOf(id){var h=D&&D.hist[id];return h&&h.reg?String(h.reg).split('|').filter(Boolean):[]}
 function regHit(a,R){return a.indexOf(R)>=0||(R==='South Africa'&&a.some(function(x){return SAPROV.indexOf(x)>=0}))}
-function setReg(id,R,on){var h=D.hist[id]||{},a=regOf(id).filter(function(x){return x!==R});if(on)a.push(R);return {t:'h',id:id,v:{how:h.how||'',pq:+h.pq||0,reg:a.join('|')}}}
+function setReg(id,R,on){var h=D.hist[id]||{},a=regOf(id).filter(function(x){return x!==R});if(on)a.push(R);return {t:'h',id:id,v:Object.assign({},h,{how:h.how||'',pq:+h.pq||0,reg:a.join('|')})}}
 function loggedIn(id,R){return (D.recs.get(id)||[]).some(function(x){return inReg(x,R)})}
 function areaSeen(R){var set=new Set();D.all.forEach(function(x){if(byId.has(x.sp)&&inReg(x,R))set.add(x.sp)});Object.keys(D.hist).forEach(function(k){if(byId.has(+k)&&D.life.has(+k)&&regHit(regOf(+k),R))set.add(+k)});return set}
 function areaTotal(R){if(R==='South Africa')return SATOTAL;var i=RNG?RNG.regions.indexOf(R):-1,n=0;if(i<0)return 0;SP.forEach(function(sp){if(sp._r!=null&&(sp._r&(1<<i)))n++});return n}
@@ -2776,7 +2799,7 @@ function restoreFrom(text){
   (o.trips||[]).forEach(function(t){if(t&&t.tid)ops.push({t:'tr',tid:str(t.tid),v:{n:str(t.n),type:str(t.type),from:str(t.from),to:str(t.to),loc:str(t.loc),prov:str(t.prov),country:str(t.country),notes:str(t.notes),t:+t.t||Date.now()}})});
   (o.guides||[]).forEach(function(g){if(g&&g.gid&&/^https:\/\//.test(g.u||''))ops.push({t:'g',gid:str(g.gid),v:{n:str(g.n),u:str(g.u),ios:/^https:\/\//.test(g.ios||'')?str(g.ios):'',main:!!g.main,home:false}})});
   Object.keys(o.links||{}).forEach(function(k){if(byId.has(+k)&&/^https:\/\//.test(o.links[k]||''))ops.push({t:'l',id:+k,url:str(o.links[k])})});
-  Object.keys(o.hist||{}).forEach(function(k){var h=o.hist[k];if(byId.has(+k)&&h)ops.push({t:'h',id:+k,v:{how:h.how==='s'||h.how==='h'?h.how:'',pq:Math.max(0,Math.min(3,+h.pq||0)),reg:String(h.reg||'').split('|').filter(function(x){return AREAS.indexOf(x)>=0}).join('|')}})});
+  Object.keys(o.hist||{}).forEach(function(k){var h=o.hist[k];if(byId.has(+k)&&h)ops.push({t:'h',id:+k,v:{how:h.how==='s'||h.how==='h'?h.how:'',pq:Math.max(0,Math.min(3,+h.pq||0)),reg:String(h.reg||'').split('|').filter(function(x){return AREAS.indexOf(x)>=0}).join('|'),loc:String(h.loc||'').slice(0,120),prov:PROV.indexOf(h.prov)>=0?h.prov:'',country:COUNTRY.indexOf(h.country)>=0?h.country:'',notes:String(h.notes||'').slice(0,2000)}})});
   var nu=0,want=[];
   // every name this list of undated birds has ever had, so an older backup still restores them
   Object.keys(o.ticks||{}).forEach(function(p0){var p=(p0===PRIOR||p0===OLDPRIOR||p0==='Details Unknown'||p0==='prior'||/^(prior to|historical)/i.test(p0))?PRIOR:p0;if(p!==PRIOR&&!/^\d{4}$/.test(p))return;(o.ticks[p0]||[]).forEach(function(id){if(byId.has(+id)){ops.push({t:'k',p:p,id:+id,on:true});nk++;if(p===PRIOR){nu++;want.push(+id)}}})});
@@ -2886,7 +2909,7 @@ document.addEventListener('click',function(e){
   if(d.fx){if(d.fx.indexOf('r:')===0)F.regions=F.regions.filter(function(r){return r!==d.fx.slice(2)});else if(d.fx==='d'){F.from='';F.to=''}else F[d.fx]=d.fx==='type'?'all':'';setF();return}
   if('fclear' in d){F=Object.assign({},F0,{regions:[]});setF();return}
   if(d.gdel){var gx=D.guides.filter(function(x){return x.gid===d.gdel})[0];askSure('This removes '+(gx?gx.n:'this guide')+' from your field guides.',function(){queue({t:'g',gid:d.gdel,v:null});toast('Guide removed')});return}
-  if('hh' in d||'hp' in d){var hid=+d.id,hc=D.hist[hid]||{};queue({t:'h',id:hid,v:{how:'hh' in d?d.hh:(hc.how||''),pq:'hp' in d?+d.hp:(+hc.pq||0),reg:hc.reg||''}});return}
+  if('hh' in d||'hp' in d){var hid=+d.id,hc=D.hist[hid]||{};queue({t:'h',id:hid,v:Object.assign({},hc,{how:'hh' in d?d.hh:(hc.how||''),pq:'hp' in d?+d.hp:(+hc.pq||0),reg:hc.reg||''})});return}
   if(d.tripactive){var on=!(activeTrip()&&activeTrip().tid===d.tripactive);lsSet('sabirds.activetrip',on?d.tripactive:'');render();toast(on?'New sightings will go to this trip until you stop':'Stopped. New sightings go by date again');return}
   if(d.lb){ui.lb=d.lb;renderFbar();renderLogbook();return}
   if('tripnew' in d){openTripEdit(null);return}
@@ -2968,7 +2991,10 @@ document.addEventListener('click',function(e){
   else if(e.target.id==='s-list'&&ui.pool){var sc=scope(),lab=F.group||(FTYPES.filter(function(x){return x[0]===F.type})[0]||['','Birds'])[1];
     openSheet('list',null,lab,'<p class="muted" style="margin:0 0 10px">'+(F.regions.length?'Regional ranges are from SABAP2 atlas records. ':'')+'A tick means you have seen it within this filter.</p><ul class="rows">'+ui.pool.map(function(id){return birdRow(byId.get(id),sc.seen.has(id),'','')}).join('')+'</ul>')}
   else if(e.target.id==='f-del'){var dsid=form.sid,dsp=byId.get(form.sp);
-    askSure('This deletes your sighting of '+(dsp?dsp.n:'this bird')+'. It cannot be undone.',function(){closeSheet();queue({t:'s',sid:dsid,v:null});toast('Sighting deleted')});
+    askSure('This deletes your sighting of '+(dsp?dsp.n:'this bird')+'. It cannot be undone.',function(){formDone();queue({t:'s',sid:dsid,v:null});toast('Sighting deleted')});
+  }
+  else if(e.target.id==='f-tkdel'){var kp=form.tk,kid=form.sp,ksp=byId.get(kid);
+    askSure('This removes the '+(kp===PRIOR?'Historical':kp)+' record for '+(ksp?ksp.n:'this bird')+'. If it has no other records, it also comes off your life list.',function(){formDone();queue({t:'k',p:kp,id:kid,on:false});toast('Record removed',function(){queue({t:'k',p:kp,id:kid,on:true})})});
   }
   else if(e.target.id==='tr-del'){var dtid=sheetArg,dtr=D.trips.filter(function(x){return x.tid===dtid})[0],dn=tripStats(dtid).rec;
     askSure('This deletes the trip '+(dtr?dtr.n:'')+'. '+(dn?(dn===1?'Its 1 sighting stays':'Its '+dn+' sightings stay')+' in your logbook without a trip.':'It has no sightings.'),function(){closeSheet();queue({t:'tr',tid:dtid,v:null});toast('Trip deleted')});
