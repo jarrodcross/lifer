@@ -781,8 +781,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-27 14:33';
-var NEWS='Logo in the top left is a touch larger.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-27 14:40';
+var NEWS='Help button turns into Close and returns you to the page you were on.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -1519,12 +1519,17 @@ function render(){
 }
 function route(){
   var v=(location.hash||'').slice(1);if(v==='trips')ui.lb='trips';v=ALIAS[v]||v;if(!TITLES[v])v='home';
+  var was=ui.view,isHelp=v==='about'||v==='updates',wasHelp=was==='about'||was==='updates',backY=-1;
+  if(isHelp&&was&&!wasHelp){ui.helpFrom=was;ui.helpY=window.scrollY||0}        // remember the page Help was opened from
+  if(!isHelp&&wasHelp&&ui.helpClose&&v===ui.helpFrom)backY=ui.helpY||0;ui.helpClose=false;
+  var hb=$('#helpbtn');hb.textContent=isHelp?'Close':'Help';hb.setAttribute('href',isHelp?'#'+(ui.helpFrom||'home'):'#about');
   ui.view=v;
   ['home','birds','logbook','stats','about','updates'].forEach(function(k){$('#v-'+k).hidden=k!==v});
   if(v==='updates')openUpdates();
   if(v==='about'&&ui.openBk){ui.openBk=false;var bb=$('#bk-box');bb.open=true;setTimeout(function(){bb.scrollIntoView({block:'start'})},50)}
   document.querySelectorAll('.tabs a').forEach(function(a){if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   window.scrollTo(0,0);render();
+  if(backY>0)window.scrollTo(0,backY);
 }
 
 /* ---------- sheets ---------- */
@@ -3018,6 +3023,7 @@ document.addEventListener('click',function(e){
 });
 $('#fab').addEventListener('click',function(){if(D)openForm(null,null)});
 $('#h-bk').addEventListener('click',function(){ui.openBk=true});
+$('#helpbtn').addEventListener('click',function(){if(ui.view==='about'||ui.view==='updates')ui.helpClose=true}); // Close goes back to where Help was opened
 $('#brand').addEventListener('click',function(){if(ui.view==='home')window.scrollTo(0,0)}); // already on Home: back to the top
 $('#sheet-x').addEventListener('click',sheetBack);
 $('.sheet-card').addEventListener('scroll',function(){$('.sheet-h').classList.toggle('stuck',this.scrollTop>4)},{passive:true});
