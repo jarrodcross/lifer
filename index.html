@@ -67,9 +67,9 @@ a{color:var(--ink)}a[role=button]{cursor:pointer;text-decoration:underline;-webk
 
 <style>
 .app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:112px}
-.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:10px;padding:7px 16px;border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:10px;padding:5px 16px;border-bottom:1px solid var(--line)}
 .brand{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;border-radius:10px}
-.mark{flex:none;width:38px;height:38px;display:block;object-fit:contain}
+.mark{flex:none;width:44px;height:44px;display:block;object-fit:contain}
 .top h1{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;font-weight:900;letter-spacing:.09em;line-height:1}
 .top h1 small{display:block;font:500 11px/1.3 var(--body);letter-spacing:.01em;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis}
 .sync{flex:none;display:flex;align-items:center;font-size:0;padding:6px}.sync[hidden]{display:none}
@@ -87,7 +87,7 @@ a{color:var(--ink)}a[role=button]{cursor:pointer;text-decoration:underline;-webk
 </style>
 <div class="app">
 <header class="top">
-  <a class="brand" id="brand" href="#home" aria-label="LIFER. Go to Home"><img class="mark" src="bird.png" alt="" width="38" height="38">
+  <a class="brand" id="brand" href="#home" aria-label="LIFER. Go to Home"><img class="mark" src="bird.png" alt="" width="44" height="44">
   <h1 id="viewTitle">LIFER.<small> Southern African Birding</small></h1></a>
   <span id="sync" class="sync">Connecting</span>
   <button class="ibtn" id="setbtn" type="button" aria-label="Settings" data-settings><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
@@ -727,7 +727,7 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 @media (min-width:1000px){
   .app{max-width:1320px;padding:0 28px 40px;display:grid;grid-template-columns:232px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:36px;align-items:start}
   .top{grid-column:1/-1;padding:14px 4px;margin-bottom:22px}
-  .mark{width:46px;height:46px}.top h1{font-size:18px}.top h1 small{font-size:12.5px}
+  .mark{width:52px;height:52px}.top h1{font-size:18px}.top h1 small{font-size:12.5px}
   .ibtn{font-size:14.5px;padding:9px 18px}
   main{grid-column:2;grid-row:2;min-width:0}
   /* the tab bar becomes a side menu */
@@ -781,8 +781,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-27 14:20';
-var NEWS='Six cisticola comparison plates added to the twelve birds they compare.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-27 14:33';
+var NEWS='Logo in the top left is a touch larger.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
