@@ -781,8 +781,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-27 06:56';
-var NEWS='Faster pictures: smaller thumbnails that load from the saved copy. Logbook shows bird pictures and area ticks.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-27 07:11';
+var NEWS='My Sightings Map: filter by year, and search for a bird by name.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -1556,7 +1556,7 @@ function picHero(sp){var s=picSlides(sp);if(!s.length)return '';var one=s.length
   return (one?slide(s[0],0):'<div class="picsl'+(s[0].plate?' plates':'')+'" id="picsl">'+s.map(slide).join('')+'</div>')+
     (one?(s[0].k==='br'||s[0].k==='nb'||s[0].k==='im'?'<p class="pltag"><span>'+PLK[s[0].k]+(s[0].k==='im'?' bird':' plumage')+'</span></p>':'')
         :'<div class="sexsw" role="group" aria-label="Choose a picture">'+s.map(function(x,i){return '<button type="button" data-sex="'+i+'" aria-pressed="'+(i===0)+'">'+(PLG[x.k]?'<b aria-hidden="true">'+PLG[x.k]+'</b> ':'')+PLK[x.k]+'</button>'}).join('')+'</div>')+
-    (IDENT.a[sp.id]?'<p class="samesex">'+(IDN[IDENT.a[sp.id]]||IDN[1])+'</p>':'')+'<p class="ainote">'+(one?'Illustration is':'Illustrations are')+' AI-generated and may not be 100% accurate. For accuracy, please consult your field guide.</p>'}
+    (IDENT.a[sp.id]?'<p class="samesex">'+(IDN[IDENT.a[sp.id]]||IDN[1])+'</p>':'')+'<p class="ainote">'+(one?'Illustration is':'Illustrations are')+' AI-generated as an identification aid and may not be 100% accurate. Check your field guide.</p>'}
 /* ---------- Picture viewer: tap a picture to open it full screen; pinch, double-tap or scroll to zoom, drag to move, swipe or use the pills to change picture ---------- */
 var pv=null;
 function pvEl(){var el=document.getElementById('pv');if(el)return el;el=document.createElement('div');el.id='pv';el.hidden=true;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Illustration, full screen');
@@ -2063,12 +2063,12 @@ function leaflet(){return leafP||(leafP=new Promise(function(ok,no){if(window.L)
     var j=document.createElement('script'),me=k;j.src=SRC[k]+'.js';j.onload=function(){if(window.L){done=true;ok()}else fail()};j.onerror=fail;document.head.appendChild(j);
     setTimeout(function(){if(!window.L&&k===me)fail()},12000)}
   load()}))}
-var MF={sp:'',prov:''}; // the map's own bird and province choices, used when it shows all sightings
+var MF={sp:'',prov:'',yr:''}; // the map's own bird and province choices, used when it shows all sightings
 function mapData(arg){var p=String(arg).split(':'),list=p[0]==='sp'?(D.recs.get(+p[1])||[]):p[0]==='trip'?tripStats(p[1]).list:scope().sights,g={},n=0,opt=null;
-  if(p[0]==='all'){var os={},op={};list.forEach(function(s){if(!hasPin(s))return;var b=byId.get(s.sp);if(b)os[b.id]=b.n;if(s.prov)op[s.prov]=1});
-    opt={sp:Object.keys(os).map(function(k){return [k,os[k]]}).sort(function(a,b){return a[1]<b[1]?-1:1}),prov:Object.keys(op).sort()};
-    if(MF.sp&&!os[MF.sp])MF.sp='';if(MF.prov&&!op[MF.prov])MF.prov='';
-    list=list.filter(function(s){return (!MF.sp||String(s.sp)===String(MF.sp))&&(!MF.prov||s.prov===MF.prov)})}
+  if(p[0]==='all'){var os={},op={},oy={};list.forEach(function(s){if(!hasPin(s))return;var b=byId.get(s.sp);if(b)os[b.id]=b.n;if(s.prov)op[s.prov]=1;oy[String(s.d).slice(0,4)]=1});
+    opt={sp:Object.keys(os).map(function(k){return [k,os[k]]}).sort(function(a,b){return a[1]<b[1]?-1:1}),prov:Object.keys(op).sort(),yr:Object.keys(oy).sort().reverse()};
+    if(MF.sp&&!os[MF.sp])MF.sp='';if(MF.prov&&!op[MF.prov])MF.prov='';if(MF.yr&&!oy[MF.yr])MF.yr='';
+    list=list.filter(function(s){return (!MF.sp||String(s.sp)===String(MF.sp))&&(!MF.prov||s.prov===MF.prov)&&(!MF.yr||String(s.d).slice(0,4)===MF.yr)})}
   list.forEach(function(s){if(!hasPin(s))return;n++;var k=(+s.lat).toFixed(3)+','+(+s.lng).toFixed(3),o=g[k]||(g[k]={lat:+s.lat,lng:+s.lng,loc:'',sp:[],n:0,d:''});
     o.n++;if(s.loc&&!o.loc)o.loc=s.loc;if(s.d>o.d)o.d=s.d;var b=byId.get(s.sp);if(b&&o.sp.indexOf(b.n)<0)o.sp.push(b.n)});
   return {opt:opt,pts:Object.keys(g).map(function(k){return g[k]}),pinned:n,total:list.length,title:p[0]==='sp'?(byId.get(+p[1])||{}).n:p[0]==='trip'?((D.trips.filter(function(t){return t.tid===p[1]})[0]||{}).n||'Trip'):'My Sightings Map'}}
@@ -2271,7 +2271,14 @@ function mapRow(){var b=$('#h-map');if(!b||!D)return;var n=D.all.filter(hasPin).
 document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-mymap]'):null;if(!t||!D)return;
   if(!D.all.some(hasPin)){toast('None of your sightings has a pin yet. When you log a bird, open More details and tap Use my location, or paste coordinates.',null,true);return}
   if(!scope().sights.some(hasPin)){toast('No pinned sightings match your filter. Clear the filter to see them all.',null,true);return}openMap('all')});
-document.addEventListener('change',function(e){var id=e.target&&e.target.id;if(id!=='mf-sp'&&id!=='mf-prov')return;MF.sp=$('#mf-sp').value;MF.prov=$('#mf-prov').value;openMap('all')});
+// the map's bird search: type part of a name (English or Afrikaans), then tap a bird that has map pins
+document.addEventListener('input',function(e){if(!e.target||e.target.id!=='mf-q')return;var q=norm(e.target.value),box=$('#mf-sugg');if(!box)return;
+  if(!q){box.innerHTML='';e.target.setAttribute('aria-expanded','false');if(MF.sp){MF.sp='';openMap('all');var f=$('#mf-q');if(f)f.focus()}return}
+  var hits=MFO.filter(function(o){var sp=byId.get(+o[0]);return norm(o[1]+' '+(sp&&sp.af||'')).indexOf(q)>=0}).slice(0,8);
+  box.innerHTML=hits.length?hits.map(function(o){var sp=byId.get(+o[0]);return '<li role="option"><button type="button" data-mfsp="'+o[0]+'"><span class="nm">'+esc(o[1])+'</span>'+(sp&&sp.af?'<span class="sci">'+esc(sp.af)+'</span>':'')+'</button></li>'}).join(''):'<li role="option"><button type="button" disabled><span class="sci">No bird with a map pin matches that.</span></button></li>';
+  e.target.setAttribute('aria-expanded','true')});
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-mfsp]'):null;if(!t)return;MF.sp=t.getAttribute('data-mfsp');openMap('all')});
+document.addEventListener('change',function(e){var id=e.target&&e.target.id;if(id!=='mf-sp'&&id!=='mf-prov'&&id!=='mf-yr')return;MF.sp=$('#mf-sp').value;MF.prov=$('#mf-prov').value;MF.yr=$('#mf-yr').value;openMap('all')});
 var _rh3=renderHome;renderHome=function(){_rh3();goalDraw();photoDraw();mapRow()};
 
 /* ---------- Birding places: a guide to sites, loaded from places.json when that file exists ---------- */
@@ -2698,8 +2705,9 @@ function plainMap(el,m,B){
   el.addEventListener('click',function(e){var z=e.target.closest('[data-pmz]');if(z)zoom(+z.dataset.pmz)});
   function show(o){var b=$('#map-info');if(!b)return;b.hidden=false;b.innerHTML='<strong>'+esc(o.loc||'Pinned place')+'</strong><span class="muted small">'+plural(o.sp.length,'species')+' · '+plural(o.n,'sighting')+' · last '+esc(fmt(o.d))+'</span><span class="small">'+esc(o.sp.slice(0,12).join(', '))+(o.sp.length>12?' and '+(o.sp.length-12)+' more':'')+'</span><a class="btn" style="justify-self:start" href="https://www.google.com/maps/search/?api=1&query='+o.lat+','+o.lng+'">Open in Google Maps ↗</a>'}
   fit();draw();if(m.pts.length===1)show(m.pts[0])}
-function openMap(arg){var m=mapData(arg);
-  openSheet('map',arg,'Map: '+m.title,'<div class="form">'+(m.opt&&(m.opt.sp.length>1||m.opt.prov.length>1)?'<div class="two"><div class="fld"><label for="mf-sp">Bird</label><select id="mf-sp"><option value="">All birds</option>'+m.opt.sp.map(function(o){return '<option value="'+o[0]+'"'+(String(MF.sp)===String(o[0])?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select></div><div class="fld"><label for="mf-prov">Province</label><select id="mf-prov"><option value="">All provinces</option>'+m.opt.prov.map(function(o){return '<option'+(MF.prov===o?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select></div></div>':'')+'<div id="map"></div><div id="map-info" class="card" style="display:grid;gap:4px;padding:12px 14px" hidden></div><p class="muted small" id="map-note" style="margin:0">'+plural(m.pinned,'sighting')+' at '+plural(m.pts.length,'place')+(m.total>m.pinned?'. '+(m.total-m.pinned)+' more without a map pin '+(m.total-m.pinned===1?'is':'are')+' not shown':'')+'.</p></div>');
+var MFO=[];
+function openMap(arg){var m=mapData(arg);MFO=m.opt?m.opt.sp:[];
+  openSheet('map',arg,'Map: '+m.title,'<div class="form">'+(m.opt&&(m.opt.sp.length>1||m.opt.prov.length>1||m.opt.yr.length>1)?'<div class="two"><div class="fld" style="grid-column:1/-1"><label for="mf-q">Bird</label><input id="mf-q" type="search" autocomplete="off" placeholder="All birds. Type a name to pick one" value="'+esc(MF.sp&&byId.get(+MF.sp)?byId.get(+MF.sp).n:'')+'" role="combobox" aria-expanded="false" aria-controls="mf-sugg" aria-autocomplete="list"><ul class="sugg" id="mf-sugg" role="listbox"></ul><input type="hidden" id="mf-sp" value="'+esc(MF.sp)+'"></div><div class="fld"><label for="mf-prov">Province</label><select id="mf-prov"><option value="">All provinces</option>'+m.opt.prov.map(function(o){return '<option'+(MF.prov===o?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select></div><div class="fld"><label for="mf-yr">Year</label><select id="mf-yr"><option value="">All years</option>'+m.opt.yr.map(function(o){return '<option'+(MF.yr===o?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select></div></div>':'')+'<div id="map"></div><div id="map-info" class="card" style="display:grid;gap:4px;padding:12px 14px" hidden></div><p class="muted small" id="map-note" style="margin:0">'+plural(m.pinned,'sighting')+' at '+plural(m.pts.length,'place')+(m.total>m.pinned?'. '+(m.total-m.pinned)+' more without a map pin '+(m.total-m.pinned===1?'is':'are')+' not shown':'')+'.</p></div>');
   $('#map-info').hidden=true;
   function plain(){basemap().then(function(B){var el=$('#map');if(!el||sheetKind!=='map')return;plainMap(el,m,B);var n=$('#map-note');if(n)n.textContent+=' Simple map shown while offline. Tap a pin to see the birds logged there; the number on a pin is how many species.'})}
   if(!SOLO||navigator.onLine===false&&!window.L&&!('serviceWorker' in navigator&&navigator.serviceWorker.controller)){plain();return}
