@@ -781,8 +781,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-26 23:41';
-var NEWS='Afrikaans now covers the whole app, including Help. Bird descriptions, hotspot pages and legal pages stay in English.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-27 06:56';
+var NEWS='Faster pictures: smaller thumbnails that load from the saved copy. Logbook shows bird pictures and area ticks.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -1039,6 +1039,7 @@ function badges(sp){
   if(sp.st)h+='<span class="b">'+esc(sp.st)+'</span>';
   return h;
 }
+function rowPic(sp){return '<img class="th" src="'+esc(THUMBS[sp.id]||PICS[sp.id])+'" alt="" width="44" height="44" loading="lazy" data-open="'+sp.id+'">'}
 function birdRow(sp,on,tickAttr,meta,st){
   var av=tickAttr?'<button class="av'+(on?' on':'')+'" type="button" '+tickAttr+' aria-pressed="'+!!on+'" aria-label="'+esc((on?'Seen: ':'Mark as seen: ')+sp.n)+'"><i>'+(on?'✓':'+')+'</i></button>'
                  :'<span class="av'+(on?' on':'')+'" aria-hidden="true"><i>'+(on?'✓':esc(sp._g.charAt(0)))+'</i></span>';
@@ -1070,7 +1071,7 @@ function sightRow(s,showDate,inBird){
   if(s.loc)bits.push(esc(s.loc));if(s.n>1)bits.push('×'+esc(s.n));if(s.trip)bits.push(esc(s.trip));
   if(inBird)return '<li class="row"><button class="row-main" type="button" data-edit="'+esc(s.sid)+'"><span class="nm">'+fmt(s.d)+(D.liferSid.has(s.sid)?'<span class="b b-lifer">Lifer</span>':'')+'</span><span class="sci">'+esc([s.loc||'No place noted',s.prov||s.country,s.n>1?'×'+s.n:'',s.trip?'Trip: '+s.trip:''].filter(Boolean).join(' · '))+'</span><span class="st">'+statusPills(s)+'</span>'+(s.notes?'<span class="sci">'+esc(s.notes)+'</span>':'')+'</button><span class="meta"><button class="linkbtn" type="button" data-edit="'+esc(s.sid)+'">Edit</button></span></li>';
   var b=(D.liferSid.has(s.sid)&&inRange(s.d)?'<span class="b b-lifer">Lifer</span>':'')+(s.how==='h'?'<span class="b b-thr">Heard</span>':'')+(s.pq?'<span class="b b-photo">'+PQ[s.pq]+'</span>':'');
-  return '<li class="row c'+(sp?sp._c:5)+'"><span class="av on" aria-hidden="true"'+(sp&&!inBird?' data-open="'+sp.id+'"':'')+'><i>'+esc(sp?sp._g.charAt(0):'?')+'</i></span><button class="row-main" type="button" '+(sp&&!inBird?'data-open="'+sp.id+'"':'data-edit="'+esc(s.sid)+'"')+'><span class="nm">'+esc(sp?sp.n:'Bird not on the list')+'</span><span class="sci">'+(bits.join(' · ')||'No place noted')+'</span></button><span class="meta">'+(showDate?'<span>'+nice(s.d)+'</span>':'')+b+'<button class="linkbtn" type="button" data-edit="'+esc(s.sid)+'">Edit</button></span></li>';
+  return '<li class="row c'+(sp?sp._c:5)+'">'+(sp&&(THUMBS[sp.id]||PICS[sp.id])?rowPic(sp):'<span class="av on" aria-hidden="true"'+(sp?' data-open="'+sp.id+'"':'')+'><i>'+esc(sp?sp._g.charAt(0):'?')+'</i></span>')+'<button class="row-main" type="button" '+(sp&&!inBird?'data-open="'+sp.id+'"':'data-edit="'+esc(s.sid)+'"')+'><span class="nm">'+esc(sp?sp.n:'Bird not on the list')+'</span><span class="sci">'+(bits.join(' · ')||'No place noted')+'</span></button><span class="meta">'+(showDate?'<span>'+nice(s.d)+'</span>':'')+b+'<button class="linkbtn" type="button" data-edit="'+esc(s.sid)+'">Edit</button></span></li>';
 }
 document.addEventListener('click',function(e){var q=e.target.closest&&e.target.closest('[data-pctq]');if(q)toast(q.getAttribute('data-pctq'))});
 function toast(msg,undo,big){
@@ -1175,7 +1176,7 @@ function renderFbar(){
   var t=fTags(),h='<button class="fbtn'+(t.length?' on':'')+'" type="button" data-fopen><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>Filter'+(t.length?' · '+t.length:'')+'</button>'+(t.length?'<div class="ftags">':'')+
     t.map(function(x){return '<button class="ftag" type="button" data-fx="'+esc(x[0])+'" aria-label="Remove filter: '+esc(x[1])+'">'+esc(x[1])+'<b aria-hidden="true">×</b></button>'}).join('')+
     (t.length?'<button class="linkbtn" type="button" data-fclear>Clear all</button></div>':'')+
-    (fSight()&&!tickPeriod()?'<p class="sum fnote" title="Birds you ticked without a sighting have no date or place, so this filter cannot place them.">Details Unknown birds are hidden by this filter.</p>':'');
+    (fSight()&&!tickPeriod()?'<p class="sum fnote" title="Birds you ticked without a sighting have no date or place, so this filter cannot place them.">'+(F.regions.length&&!F.from&&!F.to&&!F.mon&&!F.trip&&!F.loc?'Details Unknown birds that are on no area list are hidden by this filter.':'Details Unknown birds are hidden by this filter.')+'</p>':'');
   var fb=h.indexOf('</button>')+9,mg=mainGuide(),BK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4zM5 16a4 4 0 0 1 4-4h9"/></svg>';
   var gh=mg?'<a class="gbtn" data-gn="'+esc(mg.n)+'" href="'+esc(guideUrl(mg,{n:'',s:'',r7:''}))+'" title="Open '+esc(mg.n)+'">'+BK+'<span>My Field Guide</span></a>':'<button class="gbtn ghost ico" type="button" data-gopen title="Add a field guide">'+BK+'<span>Add field guide</span></button>';
   document.querySelectorAll('[data-fbar]').forEach(function(el){var k=el.closest('section').id.slice(2),t='<h2 class="vt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(VICON[k]||'')+'"/></svg>'+esc(TITLES[k]||'')+'</h2>';
@@ -1356,7 +1357,16 @@ function saveTrip(){
 function askSure(msg,yes,title,label){$('#sure-t').textContent=title||'Are you sure?';var y=$('#sure-yes');y.textContent=label||'Yes, delete';y.className='btn '+(label?'primary':'del');$('#sure-m').textContent=msg;$('#sure').hidden=false;askSure.yes=yes;$('#sure-no').focus()}
 // Birds ticked with no dated sighting: one group per year, then Historical. Hidden while a place, month or trip filter is on, because these ticks have none.
 function lbTicks(q){
-  if(F.regions.length||F.mon||F.trip||F.loc)return '';
+  if(F.mon||F.trip||F.loc)return '';
+  if(F.regions.length){if(F.from||F.to)return '';var hr='';
+    // birds put on an area list with a tick, with no dated sighting in that area
+    F.regions.forEach(function(R){var ids=[];Object.keys(D.hist).forEach(function(k){var id=+k,sp=byId.get(id);if(!sp||!D.life.has(id)||!spOk(sp)||!regHit(regOf(id),R))return;
+        if((D.recs.get(id)||[]).some(function(x){return inReg(x,R)}))return;var hx=D.hist[id]||{};if(q&&norm([sp.n,sp.af,hx.loc,hx.notes].join(' ')).indexOf(q)<0)return;ids.push(id)});
+      if(!ids.length)return;ids.sort(function(a,b){return byId.get(a).n<byId.get(b).n?-1:1});var key='r:'+R,all=ui.lbAll===key,show=all?ids:ids.slice(0,30);
+      hr+='<p class="day">'+esc(R)+' \u00b7 ticked, no details<span>'+plural(ids.length,'bird')+'</span></p><ul class="card rows">'+show.map(function(id){var sp=byId.get(id),hx=D.hist[id]||{},isT=(D.ticks.get(PRIOR)||new Set()).has(id);
+        return '<li class="row c'+sp._c+'">'+(THUMBS[sp.id]||PICS[sp.id]?rowPic(sp):'<span class="av on" aria-hidden="true" data-open="'+sp.id+'"><i>'+esc(sp._g.charAt(0))+'</i></span>')+'<button class="row-main" type="button" data-open="'+sp.id+'"><span class="nm">'+esc(sp.n)+'</span><span class="sci">'+esc(hx.loc||'On this area list, no date or place')+'</span></button><span class="meta">'+(isT?'<button class="linkbtn" type="button" data-tkedit="'+sp.id+'" data-p="'+esc(PRIOR)+'">Edit</button>':'<button class="linkbtn" type="button" data-open="'+sp.id+'">Open</button>')+'</span></li>'}).join('')+'</ul>'+
+        (ids.length>show.length?'<div class="btns" style="margin:8px 0 0"><button class="btn" type="button" data-lball="'+esc(key)+'">Show all '+ids.length+'</button></div>':'')});
+    return hr}
   var pe=periodExact(),P=(F.from||F.to)?(pe?[pe]:[]):D.periods.slice(1).reverse().concat([PRIOR]),h='';
   P.forEach(function(p){var isH=p===PRIOR,ids=[];(D.ticks.get(p)||new Set()).forEach(function(id){var sp=byId.get(id);if(!sp||!spOk(sp))return;
       if(!isH&&D.per.get(p)&&D.per.get(p).has(id))return;
@@ -1366,7 +1376,7 @@ function lbTicks(q){
     var all=ui.lbAll===p,show=all?ids:ids.slice(0,30);
     h+='<p class="day">'+(isH?'Historical \u00b7 details unknown':esc(p)+' \u00b7 no details')+'<span>'+plural(ids.length,'bird')+'</span></p><ul class="card rows">'+show.map(function(id){var sp=byId.get(id),hx=isH?(D.hist[id]||{}):{},sub=isH?([hx.loc,hx.prov||hx.country].filter(Boolean).join(' \u00b7 ')||'No date or place yet'):'Ticked, no date or place',
         b=(hx.how==='h'?'<span class="b b-thr">Heard</span>':'')+(+hx.pq?'<span class="b b-photo">'+PQ[+hx.pq]+'</span>':'');
-      return '<li class="row c'+sp._c+'"><span class="av on" aria-hidden="true" data-open="'+sp.id+'"><i>'+esc(sp._g.charAt(0))+'</i></span><button class="row-main" type="button" data-open="'+sp.id+'"><span class="nm">'+esc(sp.n)+'</span><span class="sci">'+esc(sub)+'</span></button><span class="meta">'+b+'<button class="linkbtn" type="button" data-tkedit="'+sp.id+'" data-p="'+esc(p)+'">Edit</button></span></li>'}).join('')+'</ul>'+
+      return '<li class="row c'+sp._c+'">'+(THUMBS[sp.id]||PICS[sp.id]?rowPic(sp):'<span class="av on" aria-hidden="true" data-open="'+sp.id+'"><i>'+esc(sp._g.charAt(0))+'</i></span>')+'<button class="row-main" type="button" data-open="'+sp.id+'"><span class="nm">'+esc(sp.n)+'</span><span class="sci">'+esc(sub)+'</span></button><span class="meta">'+b+'<button class="linkbtn" type="button" data-tkedit="'+sp.id+'" data-p="'+esc(p)+'">Edit</button></span></li>'}).join('')+'</ul>'+
       (ids.length>show.length?'<div class="btns" style="margin:8px 0 0"><button class="btn" type="button" data-lball="'+esc(p)+'">Show all '+ids.length+'</button></div>':'')});
   return h}
 document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-lball]'):null;if(!t||!D)return;ui.lbAll=t.getAttribute('data-lball');renderLogbook()});
