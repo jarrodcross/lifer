@@ -22,7 +22,7 @@ a{color:var(--ink)}a[role=button]{cursor:pointer;text-decoration:underline;-webk
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.labn{font-weight:400;text-transform:none;letter-spacing:0}.arx{margin-top:10px}.arx>summary{list-style:none;cursor:pointer}.arx>summary::-webkit-details-marker{display:none}.arx-s{display:block;font-size:15px;line-height:1.45;margin-top:2px}.arx>summary{display:flex;align-items:center;gap:12px}.arx-t{flex:1;min-width:0}.arx-b{flex:none;align-self:flex-start;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;border:2px solid rgba(128,128,128,.55);font-weight:700;font-size:15px}.btn.arx-d{background:var(--accent);color:var(--on-accent)}.arx .o,.arx[open] .c{display:none}.arx[open] .o{display:inline}.arx-b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.arx[open] .arx-b .v{display:none}.arx>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:6px}form.nodate .dateonly{display:none}.chip.go::after{content:"\00a0\203A";font-weight:700}</style>
+.labn{font-weight:400;text-transform:none;letter-spacing:0}.arx{margin-top:10px}.arx>summary{list-style:none;cursor:pointer}.arx>summary::-webkit-details-marker{display:none}.arx-s{display:block;font-size:15px;line-height:1.45;margin-top:2px}.arx>summary{display:flex;align-items:center;gap:12px}.arx-t{flex:1;min-width:0}.arx-b{flex:none;align-self:flex-start;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;border:2px solid rgba(128,128,128,.55);font-weight:700;font-size:15px}.btn.arx-d{background:var(--accent);color:var(--on-accent)}.arx .o,.arx[open] .c{display:none}.arx[open] .o{display:inline}.arx-b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.arx[open] .arx-b .v{display:none}.arx>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:6px}form.nodate .dateonly{display:none}.chip.go::after{content:"\00a0\203A";font-weight:700}#bk-box{scroll-margin-top:96px}</style>
 </head>
 <body>
 
@@ -155,7 +155,7 @@ a{color:var(--ink)}a[role=button]{cursor:pointer;text-decoration:underline;-webk
 </style>
 <section id="v-home" class="view">
   <div class="fbar" data-fbar></div>
-  <a class="card navrow new" href="#about" id="h-bk" hidden><span><strong>Back up your sightings</strong><small id="h-bk-sub"></small></span><b aria-hidden="true">›</b></a>
+  <a class="card navrow new" href="#about" id="h-bk" hidden><span><strong>Back up your lists</strong><small id="h-bk-sub"></small></span><b aria-hidden="true">›</b></a>
   <a class="card navrow new" href="#updates" id="h-upd" hidden><span><strong>The checklist has been updated</strong><small id="h-upd-sub"></small></span><b aria-hidden="true">›</b></a>
   <div class="hero">
     <div class="ring"><svg viewBox="0 0 128 128" aria-hidden="true"><circle class="tr" cx="64" cy="64" r="56"/><circle class="pr" id="ring" cx="64" cy="64" r="56"/></svg><b id="s-life">–</b></div>
@@ -399,20 +399,21 @@ button.navrow{width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
   <a class="card navrow" href="#updates" hidden style="display:none"><span><strong>Checklist updates</strong><small id="upd-sub">Name and status changes from BirdLife South Africa</small></span><b aria-hidden="true">›</b></a>
   <button class="card navrow" type="button" id="tut-open" hidden><span><strong>Watch the tour</strong><small>A one-minute video of what LIFER does</small></span><b aria-hidden="true">›</b></button>
   <button class="card navrow" type="button" data-terms><span><strong>Birding terms</strong><small>Lifer, mega, vagrant, pentad and the rest, in plain words</small></span><b aria-hidden="true">›</b></button>
-  <button class="card navrow" type="button" data-gopen hidden style="display:none"><span><strong>My field guides</strong><small id="g-sub">Add the guide app or site you use</small></span><b aria-hidden="true">›</b></button>
+  <div class="card navrow" id="howto"><span><strong>How to use the app</strong><small>Video tutorials (coming soon)</small></span></div>
+  <button class="card navrow" type="button" data-gopen hidden style="display:none"><span><strong>Linked birding apps</strong><small id="g-sub">Roberts, eBird, Xeno-canto and BirdNET</small></span><b aria-hidden="true">›</b></button>
   <div class="card acc">
-    <details><summary>Export my sightings</summary><div class="in">
+    <details><summary>Export my lists</summary><div class="in">
       <p id="sync-long" class="muted">Checking where your sightings are saved.</p>
       <div class="btns"><button class="btn primary" id="dl-csv" hidden>Download CSV</button><button class="btn" id="copy-rows">Copy rows for a spreadsheet</button></div>
       <textarea id="copy-out" readonly hidden aria-label="Sightings as tab-separated rows"></textarea>
     </div></details>
-    <details id="bk-box"><summary>Back up, restore and import</summary><div class="in">
+    <details id="bk-box"><summary>Back up, restore and import my lists</summary><div class="in">
       <p class="small" id="bk-last" style="font-weight:600"></p>
-      <p class="muted small">A backup holds everything: dated sightings, birds ticked under Details Unknown, area ticks, trips, your year target and photo links. Restoring adds to what is here and never deletes. Export my sightings is different: it is a spreadsheet of dated sightings only.</p>
+      <p class="muted small">A backup holds everything: dated sightings, birds ticked under Details Unknown, area ticks, trips, your year target and photo links. Restoring adds to what is here and never deletes. Export my lists is different: it is a spreadsheet of dated sightings only.</p>
       <div class="btns"><button class="btn primary" id="bk-dl" hidden>Download backup</button><button class="btn" id="bk-copy">Copy backup</button></div>
       <details class="guide" id="bk-guide"><summary>How to back up, step by step</summary><div id="bk-guide-b"></div></details>
       <div class="fld"><label for="rs-file">Restore from a backup file</label><input id="rs-file" type="file"></div>
-      <div class="fld"><label for="im-file">Import sightings from a CSV file (Roberts, eBird, BirdLasser or a LIFER export)</label><input id="im-file" type="file" accept=".csv,text/csv,text/plain"></div>
+      <div class="fld"><label for="im-file">Import a list from a CSV file (Roberts, eBird, BirdLasser or a LIFER export)</label><input id="im-file" type="file" accept=".csv,text/csv,text/plain"></div>
       <p class="err" id="io-err" hidden></p>
     </div></details>
     <details><summary>Getting started</summary><div class="in">
@@ -441,8 +442,8 @@ button.navrow{width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
         <li><b>How rare is it?</b> opens to grade the bird in each province, from Common to Rarity. It is a guide from atlas lists, not the official rarities list.</li>
         <li><b>Where it occurs</b> has up to three maps. Range is a smoothed picture of atlas records. Squares shows the exact 9 km atlas squares. Live shows recent records from GBIF and lets you pick the years.</li>
         <li>The bar chart under the map shows which months the bird is reported.</li>
-        <li>Listen to its calls opens recordings of the bird. Open in Merlin takes you to photos, sounds and identification help.</li>
-        <li>Choose your field guide app under Settings, My field guides. Its button then appears on every bird's page. Roberts cannot jump to a bird, so the app copies the bird's name for you to paste into its search.</li>
+        <li>Listen to its calls opens recordings of the bird.</li>
+        <li>The Roberts Birds app is your field guide: its button is on every bird's page. Roberts cannot jump to a bird, so the app copies the bird's name for you to paste into its search. Settings, Linked birding apps, lists every app LIFER opens.</li>
       </ul>
     </div></details>
     <details><summary>What needs a connection</summary><div class="in">
@@ -460,7 +461,7 @@ button.navrow{width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
     <details><summary>Keeping your records safe</summary><div class="in">
       <ul class="how">
         <li>On the web version your records live on that device, in that browser. Clearing the browser's data, or switching phone, loses them unless you have a backup. The copy inside Claude keeps its own separate records in your Claude account.</li>
-        <li>Use Back up, restore and import above to make a backup, and keep it somewhere safe. The app reminds you when a backup is due.</li>
+        <li>Use Back up, restore and import my lists above to make a backup, and keep it somewhere safe. The app reminds you when a backup is due.</li>
         <li>After a backup, a green Backed up tick shows with the time and how many birds and sightings the file holds. LIFER can confirm the file was made. It cannot see inside your cloud, so after uploading, open Drive or OneDrive once to check the file is there.</li>
         <li>The backup screen has a step-by-step guide for putting the file in OneDrive, Google Drive or iCloud.</li>
         <li>To move to a new phone, download a backup on the old one and restore it on the new one. Restoring adds records and never deletes.</li>
@@ -780,8 +781,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-26 22:46';
-var NEWS='Hotspots: each page can show how far it is from you.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-26 23:41';
+var NEWS='Afrikaans now covers the whole app, including Help. Bird descriptions, hotspot pages and legal pages stay in English.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -800,7 +801,7 @@ function instSteps(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(
   if(and)return /SamsungBrowser/.test(ua)?['Tap the menu (three lines) at the bottom right.','Tap Add to, then Home screen.','Tap Add. LIFER appears on your home screen like any other app.']:['Tap the menu (three dots) at the top right of your browser.','Tap Add to Home screen, or Install app.','Tap Install. LIFER appears on your home screen like any other app.'];
   var mac=/Macintosh|Mac OS X/.test(ua);
   return ['In Chrome or Edge, click the install icon at the right of the address bar (a screen with a down arrow). If you do not see it, open the browser menu (three dots) and choose Install LIFER, or Apps, then Install this site as an app.','Click Install. LIFER opens in its own window, without the browser bars.',mac?'It is added to your Applications folder and Launchpad. To keep it handy, right-click its icon in the Dock, then choose Options, then Keep in Dock.':'It is added to your Start menu, and Windows offers to pin it to the taskbar and put a shortcut on the desktop. Say yes to the ones you want.',mac?'In Safari, open the File menu and choose Add to Dock.':'If you were not offered a desktop shortcut, find LIFER in the Start menu and drag it to the desktop.']}
-function instHow(){openSheet('install',null,'Install LIFER','<div class="form"><p style="margin:0 0 8px">'+(isPhone()?'Installing puts LIFER on your home screen. It opens full screen like an app and works without a signal.':'Installing gives LIFER its own window and a shortcut on this computer, like any other program. It works without a connection.')+' It is free and takes a few seconds.</p><ol style="margin:0;padding-left:22px;line-height:1.5">'+instSteps().map(function(x){return '<li style="margin:6px 0">'+esc(x)+'</li>'}).join('')+'</ol><p class="muted small" style="margin:12px 0 0">Your records stay on this device. If you have already logged birds in the browser, make a backup first (Help, Back up, restore and import) and restore it in the installed app if they do not appear there.</p></div>')}
+function instHow(){openSheet('install',null,'Install LIFER','<div class="form"><p style="margin:0 0 8px">'+(isPhone()?'Installing puts LIFER on your home screen. It opens full screen like an app and works without a signal.':'Installing gives LIFER its own window and a shortcut on this computer, like any other program. It works without a connection.')+' It is free and takes a few seconds.</p><ol style="margin:0;padding-left:22px;line-height:1.5">'+instSteps().map(function(x){return '<li style="margin:6px 0">'+esc(x)+'</li>'}).join('')+'</ol><p class="muted small" style="margin:12px 0 0">Your records stay on this device. If you have already logged birds in the browser, make a backup first (Help, Back up, restore and import my lists) and restore it in the installed app if they do not appear there.</p></div>')}
 /* ---------- First-run tour: a short video, shown once the first time the installed app opens. Skip is always on screen. ---------- */
 function tutShow(){if(document.getElementById('tut'))return;var wide=window.innerWidth>=900&&window.innerWidth>window.innerHeight;
   var o=document.createElement('div');o.id='tut';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','LIFER tour');
@@ -999,7 +1000,7 @@ function flush(){
 }
 function renderSync(){
   var el=$('#sync'),long=$('#sync-long'),t,l,warn=false;
-  if(mode==='local'){t='On this device';warn=true;l='Your sightings are kept in this browser on this device only. Save a backup file regularly from Help, under Back up, restore and import.'}
+  if(mode==='local'){t='On this device';warn=true;l='Your sightings are kept in this browser on this device only. Save a backup file regularly from Help, under Back up, restore and import my lists.'}
   else if(mode==='blocked'){t='Not saved';warn=true;l='Your account storage refused the last change, so new entries are kept on this device only. '+outbox.length+' waiting.'}
   else if(mode==='connecting'){t=slow?'Still connecting':'Connecting';warn=true;l=slow?'Your saved sightings cannot be reached yet. Anything you log now is kept on this device and saved when the connection returns.':'Loading your saved sightings.'}
   else if(outbox.length){t='Saving '+outbox.length;warn=true;l=outbox.length+' change(s) waiting to be saved to your account. They are kept on this device until then.'}
@@ -1353,15 +1354,32 @@ function saveTrip(){
     function(){loose.forEach(function(x){queue({t:'s',sid:x.sid,v:sightV(x,tid)})});toast('Added '+plural(loose.length,'sighting')+' to '+n)},'Add existing sightings?','Add '+(loose.length===1?'it':'them'));
 }
 function askSure(msg,yes,title,label){$('#sure-t').textContent=title||'Are you sure?';var y=$('#sure-yes');y.textContent=label||'Yes, delete';y.className='btn '+(label?'primary':'del');$('#sure-m').textContent=msg;$('#sure').hidden=false;askSure.yes=yes;$('#sure-no').focus()}
+// Birds ticked with no dated sighting: one group per year, then Historical. Hidden while a place, month or trip filter is on, because these ticks have none.
+function lbTicks(q){
+  if(F.regions.length||F.mon||F.trip||F.loc)return '';
+  var pe=periodExact(),P=(F.from||F.to)?(pe?[pe]:[]):D.periods.slice(1).reverse().concat([PRIOR]),h='';
+  P.forEach(function(p){var isH=p===PRIOR,ids=[];(D.ticks.get(p)||new Set()).forEach(function(id){var sp=byId.get(id);if(!sp||!spOk(sp))return;
+      if(!isH&&D.per.get(p)&&D.per.get(p).has(id))return;
+      var hx=isH?(D.hist[id]||{}):{};if(q&&norm([sp.n,sp.af,hx.loc,hx.prov,hx.notes].join(' ')).indexOf(q)<0)return;ids.push(id)});
+    if(!ids.length)return;
+    ids.sort(function(a,b){return byId.get(a).n<byId.get(b).n?-1:1});
+    var all=ui.lbAll===p,show=all?ids:ids.slice(0,30);
+    h+='<p class="day">'+(isH?'Historical \u00b7 details unknown':esc(p)+' \u00b7 no details')+'<span>'+plural(ids.length,'bird')+'</span></p><ul class="card rows">'+show.map(function(id){var sp=byId.get(id),hx=isH?(D.hist[id]||{}):{},sub=isH?([hx.loc,hx.prov||hx.country].filter(Boolean).join(' \u00b7 ')||'No date or place yet'):'Ticked, no date or place',
+        b=(hx.how==='h'?'<span class="b b-thr">Heard</span>':'')+(+hx.pq?'<span class="b b-photo">'+PQ[+hx.pq]+'</span>':'');
+      return '<li class="row c'+sp._c+'"><span class="av on" aria-hidden="true" data-open="'+sp.id+'"><i>'+esc(sp._g.charAt(0))+'</i></span><button class="row-main" type="button" data-open="'+sp.id+'"><span class="nm">'+esc(sp.n)+'</span><span class="sci">'+esc(sub)+'</span></button><span class="meta">'+b+'<button class="linkbtn" type="button" data-tkedit="'+sp.id+'" data-p="'+esc(p)+'">Edit</button></span></li>'}).join('')+'</ul>'+
+      (ids.length>show.length?'<div class="btns" style="margin:8px 0 0"><button class="btn" type="button" data-lball="'+esc(p)+'">Show all '+ids.length+'</button></div>':'')});
+  return h}
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-lball]'):null;if(!t||!D)return;ui.lbAll=t.getAttribute('data-lball');renderLogbook()});
 function renderLogbook(){
   pressRow($('#lb-seg'),[['sightings','Sightings'],['trips','Trips and outings'+(D.trips.length?' · '+D.trips.length:'')]],ui.lb,'data-lb');
   $('#lb-sight').hidden=ui.lb!=='sightings';$('#lb-trips').hidden=ui.lb!=='trips';
   if(ui.lb==='trips'){renderTrips();return}
   var q=norm(ui.gq),sc=scope(),list=sc.sights;
   if(q)list=list.filter(function(s){var sp=byId.get(s.sp);return norm([sp?sp.n:'',sp?sp.af:'',s.loc,s.trip,s.notes,s.prov].join(' ')).indexOf(q)>=0});
-  if(!list.length){$('#sight-list').innerHTML='<div class="card empty">'+(D.all.length?'No sightings match'+(sc.active?' your filter'+(q?' and search':''):' that search')+'.':'Nothing logged yet. Tap the orange plus to add your first bird.')+'</div>';return}
+  var tkH=lbTicks(q);
+  if(!list.length&&!tkH){$('#sight-list').innerHTML='<div class="card empty">'+(D.all.length||D.life.size?'No sightings match'+(sc.active?' your filter'+(q?' and search':''):' that search')+'.':'Nothing logged yet. Tap the orange plus to add your first bird.')+'</div>';return}
   var days=[],cur=null;list.forEach(function(s){if(!cur||cur.d!==s.d)days.push(cur={d:s.d,a:[]});cur.a.push(s)});
-  $('#sight-list').innerHTML=(q?'<p class="sum" style="margin:0 0 10px">'+esc(plural(list.length,'sighting')+(list.length===1?' matches':' match')+' \u201c'+ui.gq.trim()+'\u201d'+(sc.active?' in your filter':''))+'</p>':'')+(list.some(hasPin)?'<button class="btn mapbtn" type="button" data-map="all">Show these sightings on a map</button>':'')+days.map(function(g){return '<p class="day">'+nice(g.d)+'<span>'+plural(g.a.length,'sighting')+'</span></p><ul class="card rows">'+g.a.map(function(s){return sightRow(s,false)}).join('')+'</ul>'}).join('');
+  $('#sight-list').innerHTML=(q?'<p class="sum" style="margin:0 0 10px">'+esc(plural(list.length,'sighting')+(list.length===1?' matches':' match')+' \u201c'+ui.gq.trim()+'\u201d'+(sc.active?' in your filter':''))+'</p>':'')+(list.some(hasPin)?'<button class="btn mapbtn" type="button" data-map="all">Show these sightings on a map</button>':'')+days.map(function(g){return '<p class="day">'+nice(g.d)+'<span>'+plural(g.a.length,'sighting')+'</span></p><ul class="card rows">'+g.a.map(function(s){return sightRow(s,false)}).join('')+'</ul>'}).join('')+tkH;
 }
 var GPRE=[
   {n:'Roberts Birds',u:'https://play.google.com/store/apps/details?id=co.za.highbranching.robertsbirds',ios:'https://apps.apple.com/za/app/roberts-birds/id6737166138'},
@@ -1376,7 +1394,15 @@ function renderGuides(){
   $('#g-pre').hidden=!pre;$('#g-pre-c').innerHTML=pre;
   el.innerHTML=D.guides.map(function(g){return '<div class="gitem"><div><strong>'+esc(g.n)+(g.main?' <span class="b b-lifer">Main guide</span>':'')+'</strong><small>'+esc(g.u)+'</small>'+(g.ios?'<small>Apple devices: '+esc(g.ios)+'</small>':'')+'</div><button class="btn" type="button" data-gedit="'+esc(g.gid)+'">Edit</button>'+(g.main?'':'<button class="btn" type="button" data-gmain="'+esc(g.gid)+'">Make main</button>')+'<button class="btn danger" type="button" data-gdel="'+esc(g.gid)+'">Remove</button></div>'}).join('');
 }
-function openGuides(){
+function openApps(){
+  function it(n,what,url,lab){return '<li style="display:block;padding:10px 0;border-bottom:1px solid var(--line)"><b>'+n+'</b><span class="muted small" style="display:block;margin:2px 0 6px">'+what+'</span><a class="linkbtn" href="'+url+'" target="_blank" rel="noopener">'+lab+' \u2197</a></li>'}
+  openSheet('apps',null,'Linked birding apps','<div class="form"><p class="muted" style="margin:0">LIFER does not replace these apps. It opens them for the things they do best. Some need their own account or purchase.</p><ul class="applist" style="list-style:none;margin:0;padding:0">'+
+    it('Roberts Birds app','Your field guide. Its button is on every bird\u2019s page. Roberts cannot jump straight to a bird, so LIFER copies the bird\u2019s name for you to paste into its search.',esc(APPLE&&ROBERTS.ios?ROBERTS.ios:ROBERTS.u),'Get Roberts')+
+    it('eBird','Each bird\u2019s page links to its eBird page. Rare Bird Alerts on Home uses your own eBird key.','https://ebird.org/','eBird website')+
+    it('Xeno-canto','Listen to its calls on a bird\u2019s page opens that bird\u2019s recordings.','https://xeno-canto.org/','Xeno-canto website')+
+    it('BirdNET','Identify a call sends you to BirdNET to do the listening, because LIFER cannot use your microphone.',APPLE?'https://apps.apple.com/app/birdnet/id1541842885':'https://birdnet.cornell.edu/app/','Get BirdNET')+
+    '</ul></div>')}
+function openFieldGuides(){
   ui.gEdit=null;
   openSheet('guides',null,'My field guides','<div class="form"><p class="muted" style="margin:0">Your main guide gets a button at the top of every bird page. Other guides appear lower on the bird page.</p><div class="glist" id="g-list"></div><div class="fld" id="g-pre"><span class="lab">Quick add</span><div class="chips" id="g-pre-c" style="flex-wrap:wrap"></div></div><p class="lab" style="margin:4px 0 0">Or add your own</p>'+
     '<div class="fld"><label for="g-name">Name</label><input id="g-name" type="text" placeholder="Roberts, Sasol, eBird"></div>'+
@@ -1473,7 +1499,7 @@ function render(){
   if(!loaded||!D)return;
   renderSync();renderFbar();renderUpdBadge();
   if(sheetKind==='guides')renderGuides();
-  var gs=$('#g-sub');if(gs){var mgx=mainGuide();gs.textContent=mgx?'Main guide: '+mgx.n:D.guides.length?plural(D.guides.length,'guide')+' added':'Add the guide app or site you use'}
+  var gs=$('#g-sub');if(gs){gs.textContent='Roberts, eBird, Xeno-canto and BirdNET'}
   if(ui.view==='home')renderHome();else if(ui.view==='logbook')renderLogbook();else if(ui.view==='birds')renderBirds();else if(ui.view==='stats')renderStats();
   if(sheetKind==='species')openSpecies(sheetArg,true);
   if(sheetKind==='recs')openRecs(sheetArg,true);
@@ -1615,8 +1641,8 @@ function openSpecies(id,keep){
   var h='<div class="band c'+sp._c+'">'+(picHero(sp)||'<div class="pic none"><svg viewBox="0 0 120 80" aria-hidden="true"><ellipse cx="56" cy="42" rx="25" ry="16" transform="rotate(-18 56 42)"/><circle cx="80" cy="25" r="10.5"/><path d="M89 22l13 4-13 3zM37 49L10 60l25-3zM52 56l-3 12h3l4-11zM64 55l-2 13h3l3-12z"/><rect x="16" y="67" width="88" height="4" rx="2"/></svg><span>Illustration to come</span></div>')+'<span class="sci"><i>'+esc(sp.s)+'</i>'+(sp.af?' · '+esc(sp.af):'')+(sp.zu?' · '+esc(sp.zu):'')+'</span>'+
      '<span>'+(l&&!l.hist?'<span class="b b-lifer">Lifer no. '+l.no+'</span> ':'')+badges(sp)+'</span>'+
      '<span>'+(l?(l.hist&&!l.first?'On your life list from before '+FIRST+' (details unknown)':'On your life list since '+esc(l.first?fmt(l.first):l.period))+(l.n?' · '+plural(l.n,'sighting'):'')+(l.how==='h'?' · heard only':'')+(l.pq?' · best photo: '+PQ[l.pq].toLowerCase():l.how?' · no photo yet':''):'Not on your life list yet')+'</span></div>'+
-   '<div class="blk"><div class="duo"><button class="save" type="button" data-log="'+sp.id+'">Log a sighting</button>'+(sp.eb?'<a class="save alt" data-merlin="'+esc(sp.eb)+'" href="https://merlinbirds.org/species/'+esc(sp.eb)+'">Open in Merlin ↗</a>':mg?'<a class="save alt" data-gn="'+esc(mg.n)+'" data-nm="'+esc(sp.n)+'" href="'+esc(guideUrl(mg,sp))+'">'+esc(mg.n)+' ↗</a>':'<button class="save alt" type="button" data-gopen>Add a field guide</button>')+'</div>'+
-     '<a class="callbtn" href="https://xeno-canto.org/explore?query='+sci+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg>Listen to its calls on Xeno-canto ↗</a>'+(typeof PLACES!=='undefined'&&PLACES&&sp.sab?'<div class="btns" style="margin-top:10px"><button class="btn" type="button" data-plbird="'+sp.id+'">Birding hotspots where it is recorded</button></div>':'')+'</div>'+
+   '<div class="blk"><button class="save" type="button" style="width:100%;margin:0 0 10px" data-log="'+sp.id+'">Log a sighting</button>'+
+     '<a class="callbtn" href="https://xeno-canto.org/explore?query='+sci+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg>Listen to its calls on Xeno-canto ↗</a>'+(mg?'<a class="callbtn" style="margin-top:10px" data-gn="'+esc(mg.n)+'" data-nm="'+esc(sp.n)+'" href="'+esc(guideUrl(mg,sp))+'">'+esc(mg.n)+' ↗</a>':'')+(typeof PLACES!=='undefined'&&PLACES&&sp.sab?'<div class="btns" style="margin-top:10px"><button class="btn" type="button" data-plbird="'+sp.id+'">Birding hotspots where it is recorded</button></div>':'')+'</div>'+
    identHtml(sp)+traitsHtml(sp)+(FACTS[sp.id]?'<div class="blk funfact"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.300 1.100 2.200h5c.1-.9.5-1.700 1.100-2.200A6 6 0 0 0 12 3z"/></svg>Did you know?</h3><p>'+esc(FACTS[sp.id])+'</p></div>':'')+
    '<div class="blk"><h3>About this bird</h3>'+(function(){var tg=birdTags(sp);return (tg.length?'<div class="chips" style="flex-wrap:wrap;margin-bottom:6px">'+tg.map(function(k){return '<button class="chip alt term" type="button" data-term="'+esc(k)+'" aria-expanded="false">'+esc(k)+'</button>'}).join('')+'</div><p class="termdef" id="term-def" hidden></p>':'')+'<p class="plain">'+esc(plainWords(sp))+'</p>'+rarityHtml(sp)})()+'<div class="wiki" id="sp-wiki" hidden></div>'+(SOLO?'':'<p class="termdef" style="margin:0 0 4px"><b>Viewing inside Claude.</b> Size, habitat, breeding, the Live map and the "where I am now" check cannot load here, because Claude blocks outside websites. They work on the web version: <a href="https://lifer.africa/" target="_blank" rel="noopener">lifer.africa ↗</a></p>')+'</div><div class="blk" id="sp-dist" hidden></div><div class="blk"><h3>Names and status</h3>'+(sp.eb?'<p class="wiki">For identification, photos and sounds: <a href="https://ebird.org/species/'+esc(sp.eb)+'">'+esc(sp.n)+' on eBird ↗</a></p>':'')+'<dl class="facts">'+
      fact('Status in SA',sp.x?'Not on the South African list':esc(sp.st||'Resident / regular'))+fact('Endemism',sp.x?'':sp.e?esc(END[sp.e]||sp.e):'Not endemic')+fact('Red Data',rd)+fact('Range note',esc(sp.rn))+fact('Former name',esc(sp.fn))+fact('Checklist name',esc(sp.c))+'</dl>'+
@@ -1723,7 +1749,7 @@ function openLegal(){if(!LEGALON)return;
     H('Your rights')+P('You can delete everything the app holds by clearing this site\u2019s data in your browser or uninstalling the app. For anything you have emailed us, you may ask to see it, correct it or have it deleted by writing to '+M+'. You may also complain to the Information Regulator of South Africa.')+
     H('Changes')+P('If the app starts collecting information, for example through accounts, online backup or public contributions, this policy will be updated before that happens.');
   var src=P('LIFER draws on these sources. Each remains the property of its owner and is used under its own terms.')+
-    '<ul style="margin:0 0 8px;padding-left:20px"><li><b>Species list:</b> BirdLife South Africa Checklist of Birds, 2026 (v16.1), with additional species of Namibia, Botswana, Zimbabwe and Mozambique from SABAP2 records.</li><li><b>Where birds occur:</b> Southern African Bird Atlas Project 2 (SABAP2), FitzPatrick Institute of African Ornithology, University of Cape Town.</li><li><b>Recent records:</b> GBIF, the Global Biodiversity Information Facility, and eBird, Cornell Lab of Ornithology.</li><li><b>Bird descriptions:</b> based on Wikipedia articles, used under the Creative Commons Attribution-ShareAlike 4.0 licence. Text adapted from Wikipedia stays available under that licence.</li><li><b>Bird photographs:</b> where a bird has no illustration yet, a photograph from Wikimedia Commons is shown. Each one names its photographer and licence beneath it, with a link to the source. If Wikimedia Commons has none, a photograph from iNaturalist may be shown, credited the same way. Only photographs under free licences are used.</li>'+(typeof PLACES!=='undefined'&&PLACES?'<li><b>Birding hotspots:</b> compiled from publicly available sources, including reserve, park and tourism websites, birding organisations and published site guides, together with bird atlas data and local knowledge. Each place page lists the sources used for that place under \u201cWhere this information comes from\u201d, and says when a write-up is still a draft that has not been checked.</li>':'')+'<li><b>Maps:</b> \u00a9 OpenStreetMap contributors, under the Open Database Licence. Drawn with Leaflet.</li><li><b>Lettering:</b> Gabarito and Figtree, under the SIL Open Font Licence.</li><li><b>Illustrations:</b> made for LIFER using AI image tools. They may not be 100% accurate. For accuracy, please consult your field guide.</li><li><b>Links to other guides and apps</b> (Roberts, Merlin, BirdNET, Xeno-canto, eBird, Google Maps) are for your convenience. Their names and marks belong to their owners.</li></ul>'+
+    '<ul style="margin:0 0 8px;padding-left:20px"><li><b>Species list:</b> BirdLife South Africa Checklist of Birds, 2026 (v16.1), with additional species of Namibia, Botswana, Zimbabwe and Mozambique from SABAP2 records.</li><li><b>Where birds occur:</b> Southern African Bird Atlas Project 2 (SABAP2), FitzPatrick Institute of African Ornithology, University of Cape Town.</li><li><b>Recent records:</b> GBIF, the Global Biodiversity Information Facility, and eBird, Cornell Lab of Ornithology.</li><li><b>Bird descriptions:</b> based on Wikipedia articles, used under the Creative Commons Attribution-ShareAlike 4.0 licence. Text adapted from Wikipedia stays available under that licence.</li><li><b>Bird photographs:</b> where a bird has no illustration yet, a photograph from Wikimedia Commons is shown. Each one names its photographer and licence beneath it, with a link to the source. If Wikimedia Commons has none, a photograph from iNaturalist may be shown, credited the same way. Only photographs under free licences are used.</li>'+(typeof PLACES!=='undefined'&&PLACES?'<li><b>Birding hotspots:</b> compiled from publicly available sources, including reserve, park and tourism websites, birding organisations and published site guides, together with bird atlas data and local knowledge. Each place page lists the sources used for that place under \u201cWhere this information comes from\u201d, and says when a write-up is still a draft that has not been checked.</li>':'')+'<li><b>Maps:</b> \u00a9 OpenStreetMap contributors, under the Open Database Licence. Drawn with Leaflet.</li><li><b>Lettering:</b> Gabarito and Figtree, under the SIL Open Font Licence.</li><li><b>Illustrations:</b> made for LIFER using AI image tools. They may not be 100% accurate. For accuracy, please consult your field guide.</li><li><b>Links to other guides and apps</b> (Roberts, BirdNET, Xeno-canto, eBird, Google Maps) are for your convenience. Their names and marks belong to their owners.</li></ul>'+
     P('If you believe something in the app uses your work incorrectly, write to '+M+' and it will be corrected or removed.');
   var copy=P('\u00a9 '+new Date().getFullYear()+' lifer.africa. All rights reserved.')+P('The LIFER name, design, code, text and bird illustrations may not be copied, reused or sold without written permission. Bird names, records, maps and descriptions from the sources listed belong to those sources.');
   openSheet('legal',null,'About LIFER','<div class="form"><p class="muted small" style="margin:0 0 10px">Version '+esc(VER)+' \u00b7 Terms and privacy policy dated '+LEGAL.date+'</p>'+
@@ -2482,16 +2508,33 @@ document.addEventListener('click',function(e){var t=e.target.closest?e.target.cl
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hsecApply);else hsecApply();
 var _rhHs=renderHome;renderHome=function(){_rhHs();if(typeof nearTile==='function'){nearTile();if(typeof tilesFix==='function')tilesFix()}hsecApply();setTimeout(hsecApply,1500)};
 var TRX=null,trOn=false;
-function trText(v){var m=/^(\s*)([\s\S]*?)(\s*)$/.exec(v),c=m[2];if(!c||c.length>220)return v;var t=TRX.get(c);
-  if(t==null){var nums=c.match(/\d[\d.,]*/g);if(nums){t=TRX.get(c.replace(/\d[\d.,]*/g,'#'));if(t!=null){var i=0;t=t.replace(/#/g,function(){return nums[i++]||''})}}}
-  if(t==null){var ci=c.indexOf(': ');if(ci>0&&ci<40){var a1=TRX.get(c.slice(0,ci)),a2=TRX.get(c.slice(ci+2));if(a1!=null||a2!=null)t=(a1!=null?a1:c.slice(0,ci))+': '+(a2!=null?a2:c.slice(ci+2))}}
-  return t==null?v:m[1]+t+m[3]}
+var TRBI=null,TRMEMO={},TRMO={Jan:'Jan',Feb:'Feb',Mar:'Mrt',Apr:'Apr',May:'Mei',Jun:'Jun',Jul:'Jul',Aug:'Aug',Sep:'Sep',Oct:'Okt',Nov:'Nov',Dec:'Des'};
+// Bird names inside a sentence are swapped for a blank before the phrase is looked up, then put back (in the chosen name language).
+function trBirds(k,b){if(!TRBI){TRBI=new Map();SP.forEach(function(sp){[sp.n,sp.af].forEach(function(n){if(!n)return;var w=n.split(/[ \-]/)[0],a=TRBI.get(w);if(!a)TRBI.set(w,a=[]);if(a.indexOf(n)<0)a.push(n)})});TRBI.forEach(function(a){a.sort(function(x,y){return y.length-x.length})})}
+  var out='',pos=0,re=/[A-Z\u00c0-\u00de][A-Za-z\u00c0-\u00ff\u2019']*/g,m;
+  while((m=re.exec(k))){if(m.index<pos)continue;if(m.index>0&&/[A-Za-z\u00c0-\u00ff]/.test(k.charAt(m.index-1)))continue;var c=TRBI.get(m[0]);if(!c)continue;
+    for(var i=0;i<c.length;i++){var n=c[i];if(k.substr(m.index,n.length)===n&&!/[A-Za-z\u00c0-\u00ff]/.test(k.charAt(m.index+n.length))){out+=k.slice(pos,m.index)+'{b}';b.push(n);pos=m.index+n.length;re.lastIndex=pos;break}}}
+  return out+k.slice(pos)}
+function trFull(c){var q=[],d=[],b=[],k=c.replace(/\u201c[^\u201d]*\u201d/g,function(m){q.push(m);return '\u201c{q}\u201d'}).replace(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})\b/g,function(m,a,mo,y){d.push(a+' '+TRMO[mo]+' '+y);return '{d}'});
+  k=trBirds(k,b);if(k==='{b}')return null;
+  var nums=k.match(/\d[\d.,]*/g)||[];k=k.replace(/\d[\d.,]*/g,'#');
+  var t=TRX.get(k);if(t==null)return null;var ni=0,qi=0,di=0,bi=0;
+  return t.replace(/\u201c\{q\}\u201d/g,function(){return q[qi++]||''}).replace(/\{d\}/g,function(){return d[di++]||''}).replace(/#/g,function(){return nums[ni++]||''}).replace(/\{b\}/g,function(){var n=b[bi++]||'',tn=TRX.get(n);return tn!=null?tn:n})}
+function trPhrase(c,deep){if(!c)return null;var t=TRX.get(c);if(t!=null)return t;if(c.length>1600)return null;
+  if(Object.prototype.hasOwnProperty.call(TRMEMO,c))return TRMEMO[c];
+  var nums=c.match(/\d[\d.,]*/g);if(nums){t=TRX.get(c.replace(/\d[\d.,]*/g,'#'));if(t!=null){var i=0;t=t.replace(/#/g,function(){return nums[i++]||''})}}
+  if(t==null)t=trFull(c);
+  if(t==null&&!deep&&c.indexOf(' \u00b7 ')>0){var ps=c.split(' \u00b7 '),hit=false,o=ps.map(function(x){var r=trPhrase(x,false);if(r!=null){hit=true;return r}return x});if(hit)t=o.join(' \u00b7 ')}
+  if(t==null){var ci=c.indexOf(': ');if(ci>0&&ci<40){var a1=trPhrase(c.slice(0,ci),true),a2=trPhrase(c.slice(ci+2),true);if(a1!=null||a2!=null)t=(a1!=null?a1:c.slice(0,ci))+': '+(a2!=null?a2:c.slice(ci+2))}}
+  if(t==null&&c.indexOf(', ')>0&&c.length<200){var ls=c.split(', '),all=ls.map(function(x){return TRX.get(x)});if(all.every(function(x){return x!=null}))t=all.join(', ')}
+  TRMEMO[c]=t;return t}
+function trText(v){var m=/^(\s*)([\s\S]*?)(\s*)$/.exec(v),c=m[2];if(!c)return v;var t=trPhrase(c,false);return t==null?v:m[1]+t+m[3]}
 function trNode(n){if(n.nodeType===3){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))return;var v=n.nodeValue,t=trText(v);if(t!==v){if(p.nodeName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',v.trim());n.nodeValue=t}return}
   if(n.nodeType!==1||/^(SCRIPT|STYLE|TEXTAREA|SVG)$/i.test(n.nodeName))return;
   ['placeholder','aria-label','title'].forEach(function(a){var v=n.getAttribute&&n.getAttribute(a);if(v){var t=trText(v);if(t!==v)n.setAttribute(a,t)}});
   for(var c=n.firstChild;c;c=c.nextSibling)trNode(c)}
 function trStart(){if(trOn||!TRX||!TRX.size)return;trOn=true;trNode(document.body);
-  new MutationObserver(function(L){L.forEach(function(m){if(m.type==='characterData')trNode(m.target);else [].forEach.call(m.addedNodes,trNode)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
+  new MutationObserver(function(L){L.forEach(function(m){if(m.type==='characterData')trNode(m.target);else if(m.type==='attributes'){var v=m.target.getAttribute(m.attributeName);if(v){var t=trText(v);if(t!==v)m.target.setAttribute(m.attributeName,t)}}else [].forEach.call(m.addedNodes,trNode)})}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title']})}
 function trInit(){if(TRX)return;var nm=SET.names||'en',af=SET.lang==='af';if(nm==='en'&&!af)return;TRX=new Map();
   if(nm!=='en')SP.forEach(function(sp){if(sp.af&&sp.af!==sp.n)TRX.set(sp.n,nm==='both'?sp.af+' ('+sp.n+')':sp.af)});
   if(af)fetch('af.json').then(function(r){return r.ok?r.json():{}}).then(function(j){Object.keys(j).forEach(function(k){if(j[k])TRX.set(k,j[k])});trStart()},trStart);else trStart()}
@@ -2507,10 +2550,10 @@ function openSettings(){function row(h,n,b){return '<div style="padding:14px 0;b
     row('Home screen','Your life list total always shows. Switch the other parts on or off.',hsecRow())+
     row('Year target',t?'Your target for '+CY+' is '+t+' species.':'No target set for '+CY+'.','<button class="btn" type="button" id="set-goal">'+(t?'Change target':'Set a target')+'</button>')+
     row('Rare Bird Alerts',k?'Your eBird key is saved on this device.':'Needs a free eBird key, entered once.','<button class="btn" type="button" data-rare>'+(k?'Open Rare Bird Alerts':'Add eBird key')+'</button>')+
-    row('My field guides',(function(){var g=mainGuide();return g?'Main guide: '+esc(g.n)+'. Its button is on every bird\u2019s page.':'Add the guide app or site you use. Its button then appears on every bird\u2019s page.'})(),'<button class="btn" type="button" data-gopen>'+(mainGuide()?'Change field guides':'Add a field guide')+'</button>')+row('Backup','Save or restore your records.','<a class="btn" href="#about" id="set-bk">Open backup</a>')+
+    row('Linked birding apps','Roberts, eBird, Xeno-canto and BirdNET open from LIFER.','<button class="btn" type="button" data-gopen>See linked apps</button>')+row('Backup','Save or restore your lists.','<a class="btn" href="#about" id="set-bk">Open backup</a>')+
     row(LEGALON?'About and legal':'Version',LEGALON?'Version '+esc(VER):'',LEGALON?'<button class="btn" type="button" data-legal>About, terms and privacy</button>':'<span class="muted small">'+esc(VER)+'</span>')+'<p class="muted small" style="margin:14px 0 0">Settings are saved on this device only.</p></div>');
   $('#set-prov').addEventListener('change',function(){SET.prov=this.value;lsSet('sabirds.set',SET);toast('Home province saved')});
-  $('#set-goal').addEventListener('click',function(){openGoal()});$('#set-bk').addEventListener('click',function(){closeSheet()})}
+  $('#set-goal').addEventListener('click',function(){openGoal()});$('#set-bk').addEventListener('click',function(e){e.preventDefault();closeSheet();ui.openBk=true;if((location.hash||'')==='#about')route();else location.hash='#about'})}
 document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-settings],[data-set]'):null;if(!t)return;
   if(!t.dataset.set){e.preventDefault();openSettings();return}
   var k=t.dataset.set,v=t.dataset.v;if((SET[k]||'')===v)return;SET[k]=v;lsSet('sabirds.set',SET);
@@ -2880,7 +2923,7 @@ function importCSV(text){
   var unkOn=c.list>=0||nb>=ops.length*0.6; // a list typed in at one sitting (a Roberts life list, or most of the file) starts ticked; a long day's checklist does not
   var mk=Object.keys(miss).sort(function(a,b){return miss[b]-miss[a]}),mn=mk.reduce(function(a,k){return a+miss[k]},0);
   ui.imp=ops;ioErr('');
-  openSheet('import',null,'Import sightings','<div class="form"><dl class="facts"><dt>Rows in the file</dt><dd>'+(rows.length-1)+'</dd><dt>Ready to import</dt><dd>'+ops.length+'</dd>'+
+  openSheet('import',null,'Import a list','<div class="form"><dl class="facts"><dt>Rows in the file</dt><dd>'+(rows.length-1)+'</dd><dt>Ready to import</dt><dd>'+ops.length+'</dd>'+
     (dup?'<dt>Already in your logbook</dt><dd>'+dup+'</dd>':'')+(bad?'<dt>No usable date</dt><dd>'+bad+'</dd>':'')+(mn?'<dt>Bird not matched</dt><dd>'+mn+'</dd>':'')+'</dl>'+
     (mk.length?'<p class="muted small" style="margin:0">Not matched to the checklist: '+esc(mk.slice(0,12).map(function(k){return k+(miss[k]>1?' ×'+miss[k]:'')}).join(', '))+(mk.length>12?' and '+(mk.length-12)+' more':'')+'. These rows are skipped.</p>':'')+
     (nb?'<div style="border:1px solid var(--line,#d9d4c5);border-radius:12px;padding:12px;margin:2px 0"><p style="margin:0 0 8px"><b>'+nb+' of these birds share a day and a place</b> ('+esc(big.slice(0,3).map(function(b){return b[1]+' on '+fmt(b[0])}).join(', '))+(big.length>3?' and more':'')+').</p><p class="muted small" style="margin:0 0 10px">If you saw them all that day, leave the box clear. If that is the day you typed in an older list, tick it: the birds go on your life list under Details Unknown, with no date or map pin, and the rest of the file comes in as dated sightings.</p><label style="display:flex;gap:10px;align-items:flex-start;margin:0;font-weight:600"><input type="checkbox" id="im-unk" style="width:auto;margin-top:3px"'+(unkOn?' checked':'')+'>Add these '+nb+' as Details Unknown</label></div>':'')+
@@ -2927,7 +2970,7 @@ document.addEventListener('click',function(e){
   if(d.how&&form){form.how=d.how;document.querySelectorAll('#f-how button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.how===d.how)});return}
   if(d.pq&&form){form.pq=+d.pq;document.querySelectorAll('#f-pq button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.pq===d.pq)});return}
   if(d.gpre){var gp=GPRE[+d.gpre];if(gp){var first=!mainGuide();saveGuide('g'+Date.now().toString(36),{n:gp.n,u:gp.u,ios:gp.ios,main:first,home:false});toast('Added '+gp.n+(first?' as your main guide':''))}return}
-  if('gopen' in d){openGuides();return}
+  if('gopen' in d){openApps();return}
   if(d.gmain){var gm=D.guides.filter(function(x){return x.gid===d.gmain})[0];if(gm){saveGuide(gm.gid,{n:gm.n,u:gm.u,ios:gm.ios,main:true,home:false});toast(gm.n+' is now your main guide')}return}
   if(d.gedit){var g=D.guides.filter(function(x){return x.gid===d.gedit})[0];if(!g)return;ui.gEdit=g.gid;$('#g-name').value=g.n;$('#g-url').value=g.u;$('#g-ios').value=g.ios;$('#g-main').checked=g.main;$('#g-add').textContent='Save changes';$('#g-name').focus();return}
   if(d.open)openSpecies(d.open);
