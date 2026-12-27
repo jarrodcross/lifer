@@ -781,8 +781,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-27 10:14';
-var NEWS='New plates: Verreauxs Eagle-Owl and all seven nightjars.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-27 11:14';
+var NEWS='New plates: six barbets and two tinkerbirds, with a comparison.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -1547,11 +1547,11 @@ function closeSheet(){sheetStack.length=0;sheetKind='';sheetArg=null;$('#sheet')
 function fact(k,v){return v?'<dt>'+k+'</dt><dd>'+v+'</dd>':''}
 // Male and female illustrations: swipe the picture or tap the symbol.
 /* ---------- A bird's pictures: one slide per picture. Annotated plates sit on their own white page; older cut-outs sit on the band. ---------- */
-var PLK={ad:'Adult',br:'Breeding',nb:'Non-breeding',im:'Immature',m:'Male',f:'Female',dk:'Dark form',pa:'Pale form',bb:'Black-billed',yb:'Yellow-billed',yi:'Yellow-billed immature',jv:'Juvenile',nm:'Non-breeding male',fl:'In flight',cp:'Compare'},PLG={m:'\u2642',f:'\u2640'};
+var PLK={ad:'Adult',br:'Breeding',nb:'Non-breeding',im:'Immature',m:'Male',f:'Female',dk:'Dark form',pa:'Pale form',yf:'Yellow form',bb:'Black-billed',yb:'Yellow-billed',yi:'Yellow-billed immature',jv:'Juvenile',nm:'Non-breeding male',fl:'In flight',cp:'Compare'},PLG={m:'\u2642',f:'\u2640'};
 var MAGSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 8v5M8 10.5h5"/></svg>';
 function picSlides(sp){var p=PLATES[sp.id];if(p&&p.length)return p.map(function(x){return {k:x[0],u:x[1],plate:1}});var pic=PICS[sp.id];if(!pic)return [];return FEMPIC[sp.id]?[{k:'m',u:pic},{k:'f',u:FEMPIC[sp.id]}]:[{k:'',u:pic}]}
 function picHero(sp){var s=picSlides(sp);if(!s.length)return '';var one=s.length===1;
-  function alt(x){return 'Illustration of '+(x.k==='m'?'a male ':x.k==='f'?'a female ':'')+sp.n+(x.k==='br'||x.k==='nb'?', '+PLK[x.k].toLowerCase()+' plumage':x.k==='im'?', immature':x.k==='jv'?', juvenile':x.k==='nm'?', non-breeding male':x.k==='dk'||x.k==='pa'||x.k==='bb'||x.k==='yb'||x.k==='yi'?', '+PLK[x.k].toLowerCase():x.k==='ad'&&!one?', adult':'')}
+  function alt(x){return 'Illustration of '+(x.k==='m'?'a male ':x.k==='f'?'a female ':'')+sp.n+(x.k==='br'||x.k==='nb'?', '+PLK[x.k].toLowerCase()+' plumage':x.k==='im'?', immature':x.k==='jv'?', juvenile':x.k==='nm'?', non-breeding male':x.k==='dk'||x.k==='pa'||x.k==='yf'||x.k==='bb'||x.k==='yb'||x.k==='yi'?', '+PLK[x.k].toLowerCase():x.k==='ad'&&!one?', adult':'')}
   function slide(x,i){return '<div class="pic'+(x.plate?' plate':'')+'"><div class="picw"><img src="'+esc(x.u)+'" alt="'+esc(alt(x))+'"'+(i?' loading="lazy"':'')+' draggable="false"><button type="button" class="magb" data-mag aria-label="Open this illustration full screen to zoom in" title="Zoom in">'+MAGSVG+'</button></div></div>'}
   return (one?slide(s[0],0):'<div class="picsl'+(s[0].plate?' plates':'')+'" id="picsl">'+s.map(slide).join('')+'</div>')+
     (one?(s[0].k==='br'||s[0].k==='nb'||s[0].k==='im'?'<p class="pltag"><span>'+PLK[s[0].k]+(s[0].k==='im'?' bird':' plumage')+'</span></p>':'')
