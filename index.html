@@ -580,6 +580,10 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 .picw img{cursor:zoom-in}
 .picsl.plates{width:min(100%,460px);margin:0 auto 6px;border-radius:27px;background:#fff;box-shadow:0 8px 22px -14px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.05);overscroll-behavior-x:contain}
 .sexsw[hidden]{display:none}
+/* Illustrations on a bird's page run edge to edge, square-cornered, straight under the header */
+.band>.picsl.plates,.band>.pic.plate{width:auto;max-width:none;margin:-18px -18px 0;border-radius:0;box-shadow:none;padding:0}
+.band .pic.plate .picw{width:100%;max-width:none}
+.band .pic.plate img{border-radius:0;box-shadow:none}
 .picsl.morph{display:grid;overflow:hidden;scroll-snap-type:none}.picsl.morph>.pic{grid-area:1/1;min-width:0;background:transparent}
 .picsl.morph>.pic+.pic{pointer-events:none}.picsl.morph.hi>.pic+.pic{pointer-events:auto}
 .picsl.morph .mfull{opacity:0;background:transparent}.picsl.morph.hi .mfull{opacity:1;background:#fff}
@@ -798,8 +802,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-28 23:12';
-var NEWS='26 more birds illustrated. Flycatchers, tits, batises, penduline-tits and tit-babblers'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-28 23:26';
+var NEWS='Illustrations run edge to edge under the header. Soft page-turn sound between pictures'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -1590,7 +1594,7 @@ function picHero(sp){var s=picSlides(sp);if(!s.length)return '';var one=s.length
       (IDENT.a[sp.id]?'<p class="samesex">'+(IDN[IDENT.a[sp.id]]||IDN[1])+'</p>':'')+'<p class="ainote">Illustrations are AI-generated as an identification aid and may not be 100% accurate. Check your field guide. The in-between stages are an impression, not a drawing of real birds.</p>'}
   return (one?slide(s[0],0):'<div class="picsl'+(s[0].plate?' plates':'')+'" id="picsl">'+s.map(slide).join('')+'</div>')+
     (one?(s[0].k==='br'||s[0].k==='nb'||s[0].k==='im'?'<p class="pltag"><span>'+PLK[s[0].k]+(s[0].k==='im'?' bird':' plumage')+'</span></p>':'')
-        :'<div class="sexsw" role="group" aria-label="Choose a picture">'+s.map(function(x,i){return '<button type="button" data-sex="'+i+'" aria-pressed="'+(i===0)+'">'+(PLG[x.k]?'<b aria-hidden="true">'+PLG[x.k]+'</b> ':'')+PLK[x.k]+'</button>'}).join('')+'</div>')+
+        :'<div class="sexsw" role="group" aria-label="Choose a picture">'+s.map(function(x,i){return '<button type="button" data-sex="'+i+'" aria-pressed="'+(i===0)+'">'+(PLG[x.k]?'<b aria-hidden="true">'+PLG[x.k]+'</b> ':'')+PLK[x.k]+'</button>'}).join('')+'</div><button type="button" class="sndb" data-snd>'+sndLabel()+'</button>')+
     (IDENT.a[sp.id]?'<p class="samesex">'+(IDN[IDENT.a[sp.id]]||IDN[1])+'</p>':'')+'<p class="ainote">'+(one?'Illustration is':'Illustrations are')+' AI-generated as an identification aid and may not be 100% accurate. Check your field guide.</p>'}
 /* ---------- Picture viewer: tap a picture to open it full screen; pinch, double-tap or scroll to zoom, drag to move, swipe or use the pills to change picture ---------- */
 var pv=null;
@@ -1663,7 +1667,21 @@ function morphDraw(v){var b=$('#picsl');if(!b||!b.dataset.morph)return;var cv=b.
     x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(st.small,0,0,S,S);x.globalCompositeOperation='source-in';var w=src.naturalWidth,h=src.naturalHeight,q=S/Math.max(w,h);x.drawImage(src,(S-w*q)/2,(S-h*q)/2,w*q,h*q);x.globalCompositeOperation='source-over'})}
 document.addEventListener('input',function(e){var t=e.target;if(!t||t.id!=='morph-r')return;var b=$('#picsl'),v=+t.value/100;if(!b)return;morphDraw(v);b.classList.toggle('hi',v>=.5);var x=$('#morph-a'),y=$('#morph-b');if(x)x.classList.toggle('on',v<.5);if(y)y.classList.toggle('on',v>=.5)});
 document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-sex]'):null;if(!t)return;var b=$('#picsl');if(!b)return;b.scrollTo({left:+t.dataset.sex*b.clientWidth,behavior:'smooth'})});
-document.addEventListener('scroll',function(e){var b=e.target;if(!b||b.id!=='picsl')return;var i=Math.round(b.scrollLeft/Math.max(1,b.clientWidth));[].forEach.call(document.querySelectorAll('.sexsw [data-sex]'),function(x){x.setAttribute('aria-pressed',String(+x.dataset.sex===i))})},true);
+// A soft page-turn sound when you move from one picture of a bird to the next. Made in the browser, so there is no sound file to load.
+var SNDK='sabirds.snd',sndCtx=null,sndBuf=null;
+function sndOn(){return lsGet(SNDK,'1')!=='0'}
+function sndLabel(){return sndOn()?'Page sound: on':'Page sound: off'}
+function sndWake(){if(!sndOn())return;try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!sndCtx)sndCtx=new AC();if(sndCtx.state==='suspended')sndCtx.resume()}catch(x){}}
+['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,sndWake,{passive:true,capture:true})});
+function pageTurn(){if(!sndOn()||!sndCtx||sndCtx.state!=='running')return;try{var c=sndCtx,t=c.currentTime,n,d,i;
+  if(!sndBuf){n=Math.floor(c.sampleRate*.5);sndBuf=c.createBuffer(1,n,c.sampleRate);d=sndBuf.getChannelData(0);var v=0;for(i=0;i<n;i++){v=v*.82+(Math.random()*2-1)*.18;d[i]=v*3}}   // soft, papery noise
+  var src=c.createBufferSource();src.buffer=sndBuf;src.playbackRate.value=.9+Math.random()*.2;
+  var bp=c.createBiquadFilter();bp.type='bandpass';bp.Q.value=.7;bp.frequency.setValueAtTime(900,t);bp.frequency.exponentialRampToValueAtTime(3200,t+.16);bp.frequency.exponentialRampToValueAtTime(1400,t+.34);
+  var hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=500;
+  var g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.07);g.gain.exponentialRampToValueAtTime(.05,t+.2);g.gain.exponentialRampToValueAtTime(.11,t+.27);g.gain.exponentialRampToValueAtTime(.0001,t+.4);   // lift, slide, settle
+  src.connect(bp);bp.connect(hp);hp.connect(g);g.connect(c.destination);src.start(t);src.stop(t+.45)}catch(x){}}
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-snd]'):null;if(!t)return;lsSet(SNDK,sndOn()?'0':'1');t.textContent=sndLabel();if(sndOn()){sndWake();setTimeout(pageTurn,60)}});
+document.addEventListener('scroll',function(e){var b=e.target;if(!b||b.id!=='picsl')return;var i=Math.round(b.scrollLeft/Math.max(1,b.clientWidth));if(b._pg==null)b._pg=0;if(i!==b._pg){b._pg=i;pageTurn()}[].forEach.call(document.querySelectorAll('.sexsw [data-sex]'),function(x){x.setAttribute('aria-pressed',String(+x.dataset.sex===i))})},true);
 // A bird's own sightings: newest first, five at a time, with year and order choices once there are many.
 var SS={id:0,yr:'',ord:'new',n:5};
 function spSights(id){
