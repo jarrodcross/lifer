@@ -1,0 +1,29 @@
+{
+ "note": "Rarities reported through LIFER. id: species id; loc: place; prov: province; d: date first reported; last: date last seen; src: where the report came from; note: short remark. No observer names. No exact sites for sensitive species.",
+ "upd": "2026-12-28",
+ "list": [
+  {
+   "id": 468,
+   "loc": "Seeberg Hide, West Coast National Park",
+   "prov": "Western Cape",
+   "d": "2026-12-28 07:44",
+   "src": "Reported to LIFER"
+  },
+  {
+   "id": 137,
+   "loc": "Agulhas National Park",
+   "prov": "Western Cape",
+   "d": "2026-12-28 08:30",
+   "src": "Reported to LIFER",
+   "note": "Permission is needed to enter. Arrange it with the park before you go."
+  },
+  {
+   "id": 41,
+   "loc": "Vrolijkheid Nature Reserve",
+   "prov": "Western Cape",
+   "d": "2026-12-28",
+   "src": "Reported to LIFER",
+   "note": "Still present this morning. Use the correct entrance to the reserve and do not go onto private property."
+  }
+ ]
+}

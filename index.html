@@ -553,7 +553,8 @@ label.fl{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:
 .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.two>*{min-width:0}.fld input[type=date]{min-width:0;max-width:100%}
 details.rarebox{background:var(--surface);border:2px solid var(--ink);padding:0 14px}
 details.rarebox summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;list-style:none}details.rarebox summary::-webkit-details-marker{display:none}
-details.rarebox summary::after{content:'';flex:none;width:9px;height:9px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);margin:0 4px 4px 2px;transition:transform .2s}details.rarebox[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+details.rarebox summary::after{content:'';flex:none;width:9px;height:9px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);margin:0 4px 4px 2px;transition:transform .2s}
+details.rarebox[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
 .rq{display:grid;gap:1px;margin-right:auto}details.rarebox summary .rarw{white-space:nowrap;flex:none}.rq strong{font-size:16px;font-weight:800}.rq small{font-size:12.5px;font-weight:500;color:var(--muted)}
 details.guide{background:var(--bg);border-radius:14px;padding:0 14px}details.guide>summary{padding:13px 0;font-weight:700;cursor:pointer;font-size:14.5px}details.guide>div{display:grid;gap:8px;padding-bottom:14px}
 details.more .in{display:grid;gap:12px;padding-bottom:14px}
@@ -781,8 +782,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-28 09:39';
-var NEWS='Bird pages now show only the Listen to its calls link'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-28 10:01';
+var NEWS='Rare Bird Alerts now shows rarities reported through LIFER'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -862,8 +863,12 @@ function lsGet(k,f){try{var v=localStorage.getItem(k);return v?JSON.parse(v):f}c
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 
 /* ---------- data ---------- */
-var SP=[],byId=new Map(),CH=[],loaded=false,RNG=null,PICS={},THUMBS={},FEMPIC={},PLATES={},CUTS={},PKEY={},BN={},PICV=0;var FACTS={},IDENT={a:{},t:{},f:{},w:{},ws:{}},IDN={1:'Male and female look alike in the field.',2:'Sexes alike in plumage, females slightly larger.',3:'Sexes alike in plumage, males slightly larger.',4:'Sexes alike in plumage, males larger with leg spurs.'},IDK={A:'Adult',M:'Male',F:'Female',B:'Breeding',N:'Non-breeding',J:'Juvenile',I:'Immature'};try{fetch('ident.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;IDENT.a=j.a||{};IDENT.f=j.f||{};IDENT.w=j.w||{};IDENT.ws=j.ws||{};IDENT.l=j.l||{};IDENT.t=j.t||{}}).catch(function(){})}catch(x){} // short identification notes: which birds have look-alike sexes, and how male, female and young differ
-function identHtml(sp){var t=IDENT.t[sp.id];if(!t)return '';return '<div class="blk ident"><h3>Identification</h3><dl>'+t.split('|').map(function(p){var k=p.charAt(0),v=p.slice(2).trim(),lb=IDK[k]||'';if((k==='B'||k==='N')&&v.indexOf('Male is ')===0){lb+=' male';v=v.charAt(8).toUpperCase()+v.slice(9)}return '<div><dt>'+lb+'</dt><dd>'+esc(v)+'</dd></div>'}).join('')+'</dl></div>'}
+var SP=[],byId=new Map(),CH=[],loaded=false,RNG=null,PICS={},THUMBS={},FEMPIC={},PLATES={},CUTS={},PKEY={},BN={},PICV=0;var FACTS={},IDENT={a:{},t:{},f:{},w:{},ws:{}},IDN={1:'Male and female look alike in the field.',2:'Sexes alike in plumage, females slightly larger.',3:'Sexes alike in plumage, males slightly larger.',4:'Sexes alike in plumage, males larger with leg spurs.'},IDK={A:'Adult',M:'Male',F:'Female',B:'Breeding',N:'Non-breeding',J:'Juvenile',I:'Immature'};try{fetch('ident.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;IDENT.a=j.a||{};IDENT.f=j.f||{};IDENT.w=j.w||{};IDENT.ws=j.ws||{};IDENT.l=j.l||{};IDENT.y=j.y||{};IDENT.t=j.t||{}}).catch(function(){})}catch(x){} // short identification notes: which birds have look-alike sexes, and how male, female and young differ
+function identHtml(sp){var t=IDENT.t[sp.id];if(!t)return '';var K={};t.split('|').forEach(function(p){K[p.charAt(0)]=1});var ac=IDENT.a[sp.id],top='';
+  var sx=K.M||K.F?'Male and female look different.':ac?(IDN[ac]||IDN[1]):'';
+  var se=K.B||K.N?'Breeding and non-breeding birds look different.':(IDENT.y||{})[sp.id]?'Looks the same all year.':'';
+  
+  return '<div class="blk ident"><h3>Identification</h3><dl>'+top+t.split('|').map(function(p){var k=p.charAt(0),v=p.slice(2).trim(),lb=IDK[k]||'';if((k==='B'||k==='N')&&v.indexOf('Male is ')===0){lb+=' male';v=v.charAt(8).toUpperCase()+v.slice(9)}return '<div><dt>'+lb+'</dt><dd>'+esc(v)+'</dd></div>'}).join('')+'</dl></div>'}
 // weight and food from open datasets, and the list of sources actually used for this bird
 function traitsHtml(sp){var w=IDENT.w[sp.id],f=IDENT.f[sp.id],ln=(IDENT.l||{})[sp.id],hi=ln&&ln.indexOf('H:')===0;if(hi)ln=ln.slice(2);if(!w&&!f&&!ln)return '';
   return '<div class="blk ident"><h3>'+(ln?'Size and food':'Weight and food')+'</h3><dl>'+(ln?'<div><dt>'+(hi?'Height':'Length')+'</dt><dd>'+esc(ln)+(ln.indexOf('cm')<0?' cm':'')+(hi||ln.indexOf('cm')>=0?'':', bill tip to tail tip')+'.</dd></div>':'')+(w?'<div><dt>Weight</dt><dd>'+esc(w.charAt(0).toUpperCase()+w.slice(1))+' on average.</dd></div>':'')+(f?'<div><dt>Food</dt><dd>'+esc(f)+'</dd></div>':'')+'</dl></div>'}
@@ -2223,10 +2228,16 @@ function rareNeed(o){var sp=ebSp(o.c);if(!sp)return '';if(!D.life.has(sp.id))ret
 function rareBadge(){var b=$('#h-rare'),s2=$('#h-rare-s');if(!b)return;b.hidden=!SOLO;if(!SOLO)return;if(!ebKey()){s2.textContent='Set up once with a free eBird key';return}
   rareFetch().then(function(l){if(!l)return;var seen=+lsGet(RSEEN,0)||0,need=l.filter(rareNeed).length,fresh=l.filter(function(o){return Date.parse(o.d.replace(' ','T'))>seen}).length;
     s2.textContent=l.length?(need?need+' you need, ':'')+l.length+' reported in 14 days':'Nothing unusual reported in the last 14 days'},function(e){s2.textContent=e.message})}
+// Rarities reported through LIFER itself (rare.json on the site, kept by the moderator): shown above the eBird list and needing no key. An entry drops off 14 days after it was last seen.
+var LRARE=[];try{fetch('rare.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&Array.isArray(j.list))LRARE=j.list;if(sheetKind==='rare'){var b=$('#lrare');if(b)b.innerHTML=lrareHtml()}}).catch(function(){})}catch(x){}
+function lrareLive(){var cut=Date.now()-14*864e5;return LRARE.filter(function(o){var t=Date.parse(String(o.last||o.d||'').slice(0,10)+'T12:00:00');return o&&byId.get(o.id)&&t&&t>=cut}).sort(function(x,y){return (x.last||x.d)<(y.last||y.d)?1:-1})}
+function lrareHtml(){var a=lrareLive();if(!a.length)return '';
+  return '<h4 style="margin:0 0 6px">Reported in LIFER</h4><ul class="rarelist" style="margin-bottom:14px">'+a.map(function(o){var sp=byId.get(o.id),nd=!D.life.has(o.id);
+    return '<li><div><b><a role="button" tabindex="0" data-rarebird="'+sp.id+'">'+esc(sp.n)+'</a></b>'+(nd?'<small style="margin:3px 0"><span class="rarw rar4" style="font-size:11.5px;padding:2px 8px">Lifer for you</span></small>':'')+'<small>'+esc(o.loc||'')+(o.prov?', '+esc(o.prov):'')+'</small><small>'+(o.last&&o.last!==o.d?'Still present '+rareDay(o.last).toLowerCase()+' \u00b7 first reported '+rareDay(o.d).toLowerCase():rareDay(o.d))+(o.src?' \u00b7 '+esc(o.src):'')+'</small>'+(o.note?'<small>'+esc(o.note)+'</small>':'')+'</div></li>'}).join('')+'</ul>'}
 function rareDay(d){var t=new Date(d.replace(' ','T')),n=new Date(),days=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);return (days<=0?'Today':days===1?'Yesterday':days+' days ago')+(d.length>10?', '+d.slice(11,16):'')}
 function openRare(){var key=ebKey();
   var setup='<details class="more"'+(key?'':' open')+' style="margin:0 0 12px"><summary>'+(key?'eBird key':'Set up: add your eBird key')+'</summary><div style="padding-top:10px"><p class="small" style="margin:0 0 8px">This list comes from eBird. eBird asks each person to use their own free key. Get one at <a href="https://ebird.org/api/keygen" target="_blank" rel="noopener">ebird.org/api/keygen ↗</a> (you sign in to eBird and it shows a short code), then paste it here. It is kept on this device only and is not put in your backups.</p><div class="btns"><input class="inp" id="rare-key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your eBird key" value="'+esc(key)+'" style="flex:1;min-width:0"><button class="btn primary" type="button" data-rarekey>Save</button>'+(key?'<button class="btn" type="button" data-rarekey="clear">Remove</button>':'')+'</div></div></details>';
-  openSheet('rare',null,'Rare Bird Alerts','<div class="form">'+setup+'<div id="rare-body">'+(key?'<p class="muted">Loading from eBird…</p>':'')+'</div></div>');if(key)rareDraw(false)}
+  openSheet('rare',null,'Rare Bird Alerts','<div class="form"><div id="lrare">'+lrareHtml()+'</div>'+setup+'<div id="rare-body">'+(key?'<p class="muted">Loading from eBird…</p>':'')+'</div></div>');if(key)rareDraw(false)}
 function rareDraw(force){var box=$('#rare-body');if(!box)return;var only=lsGet('sabirds.rareonly',''),prov=lsGet('sabirds.rareprov',''),lvl=lsGet('sabirds.rarelvl','');
   rareFetch(force).then(function(l){box=$('#rare-body');if(!box||!l)return;lsSet(RSEEN,Date.now());
     var provs=[];l.forEach(function(o){if(o.prov&&provs.indexOf(o.prov)<0)provs.push(o.prov)});provs.sort();if(provs.indexOf(prov)<0)prov='';
