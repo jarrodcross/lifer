@@ -791,8 +791,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-28 11:48';
-var NEWS='Moderator shortcut page with its own icon'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-28 12:16';
+var NEWS='Contact address is now hello at lifer.africa'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -1744,7 +1744,7 @@ function openForm(sid,spId,tk){
   if(!sp)$('#f-bird').focus();
 }
 // About, terms of use, privacy, sources and copyright. Plain-language drafts; LEGAL holds the details that may change.
-var LEGAL={pub:true,owner:'Reconn Media (Pty) Ltd, trading as Grasp Digital',mail:'jarrod.cross@graspdigital.io',date:'24 December 2026'};
+var LEGAL={pub:true,owner:'Reconn Media (Pty) Ltd, trading as Grasp Digital',mail:'hello@lifer.africa',date:'24 December 2026'};
 var LEGALON=!SOLO||LEGAL.pub;if(!LEGALON)document.documentElement.classList.add('nolegal');
 function openLegal(){if(!LEGALON)return;
   function P(t){return '<p style="margin:0 0 8px">'+t+'</p>'}
