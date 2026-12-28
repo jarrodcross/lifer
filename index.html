@@ -791,8 +791,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-28 11:41';
-var NEWS='Rare Bird Alerts: Refresh at the top; the moderator box stands out'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-28 11:48';
+var NEWS='Moderator shortcut page with its own icon'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -2239,7 +2239,9 @@ function rareBadge(){var b=$('#h-rare'),s2=$('#h-rare-s');if(!b)return;var hm=$(
     s2.textContent=l.length?(need?need+' you need, ':'')+l.length+' reported in 14 days':'Nothing unusual reported in the last 14 days'},function(e){s2.textContent=e.message})}
 // Rarities reported through LIFER itself (rare.json on the site, kept by the moderator): shown above the eBird list and needing no key. An entry drops off 14 days after it was last seen.
 var LRARE=[],RAPI='https://liferapi.jarrod-cross.workers.dev',MODK='sabirds.modkey',MODUI='sabirds.modui';
-try{if(/^#mod(erator)?$/i.test(location.hash))localStorage.setItem(MODUI,'1')}catch(x){}
+var MODGO=false;try{if(/^#mod(erator)?$/i.test(location.hash)){localStorage.setItem(MODUI,'1');MODGO=true}}catch(x){}
+// Arriving by the moderator address or shortcut opens the form itself once the app has loaded, then tidies the address so a reload does not reopen it.
+if(MODGO&&SOLO)(function(){var n=0;(function go(){var t=$('#h-mod');if(SP&&SP.length&&t&&D){try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}rareBadge();t.click()}else if(n++<60)setTimeout(go,250)})()})();
 function modKey(){try{return localStorage.getItem(MODK)||''}catch(e){return ''}}
 function modOn(){try{return SOLO&&(!!localStorage.getItem(MODUI)||!!modKey())}catch(e){return false}}
 // The list is read from LIFER's own small server; if that cannot be reached (or inside Claude, which cannot call out) the copy kept with the site is used.
