@@ -781,8 +781,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-28 03:46';
-var NEWS='Croaking Cisticola breeding plate redrawn'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-28 07:08';
+var NEWS='Red-capped and Spike-heeled Lark stand more upright'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -2036,6 +2036,15 @@ function placePhotoGet(pl){var k=pl.slug;if(k in PLPH)return Promise.resolve(PLP
     .then(function(v){return v?keep(v):fails?null:keep(0)})}
 function placePhoto(pl,slug){if(!SOLO)return;placePhotoGet(pl).then(function(c){if(sheetKind!=='place'||sheetArg!==slug)return;var bx=$('#sheet-body .pl-cover');if(!bx)return;if(!c){var lb=bx.querySelector('span');if(lb)lb.textContent=c===null?'Photo could not be loaded · check your connection':'No free photo found yet';return}
   bx.outerHTML='<img src="'+esc(c.u)+'" alt="'+esc(pl.n)+'" style="width:100%;max-height:260px;object-fit:cover;border-radius:16px;display:block;margin-bottom:4px" loading="lazy"><p class="muted small" style="margin:0 0 8px;font-size:11px">'+(/^https:\/\//.test(c.url)?'<a href="'+esc(c.url)+'" target="_blank" rel="noopener" style="color:inherit">':'')+'Photo: '+esc(c.by||'see source')+', '+esc(c.lic)+', via Wikimedia Commons'+(/^https:\/\//.test(c.url)?' \u2197</a>':'')+'. Interim picture.</p>'})}
+// Hotspot list thumbnails: a row with no stored photo looks one up the first time it scrolls into view (two at a time), and keeps the drawn picture if none is found.
+var PLTQ=[],PLTN=0,PLIO=null,PLMT=0;
+function plThumbRun(){while(PLTN<2&&PLTQ.length){(function(a){PLTN++;var slug=a.getAttribute('data-place'),pl=PLACES&&PLACES.places.filter(function(p){return p.slug===slug})[0];
+  (pl?placePhotoGet(pl):Promise.resolve(0)).then(function(c){if(!c||!c.u||!document.body.contains(a))return;var im=new Image(),small=c.u.replace(/\/\d+px-/,'/250px-');im.alt='';
+    im.onload=function(){a.innerHTML='';a.appendChild(im)};im.onerror=function(){if(im.src!==c.u)im.src=c.u};im.src=small}).catch(function(){}).then(function(){PLTN--;plThumbRun()})})(PLTQ.shift())}}
+function plThumbScan(){if(!SOLO||!window.IntersectionObserver)return;
+  if(!PLIO)PLIO=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){PLIO.unobserve(e.target);PLTQ.push(e.target);plThumbRun()}})},{rootMargin:'200px'});
+  var L=document.querySelectorAll('a.pl-th:not([data-ph])');for(var i=0;i<L.length;i++){L[i].setAttribute('data-ph','1');if(!L[i].querySelector('img'))PLIO.observe(L[i])}}
+if(SOLO&&window.MutationObserver&&document.body)new MutationObserver(function(){if(PLMT)return;PLMT=setTimeout(function(){PLMT=0;plThumbScan()},150)}).observe(document.body,{childList:true,subtree:true});
 // Second source for a photo when Wikipedia has none: iNaturalist's photos for the species, free licences only.
 var INAT=lsGet('sabirds.inat1',{});
 function inatGet(sp){var k=sp.s;if(k in INAT)return Promise.resolve(INAT[k]||null);var B='https://api.inaturalist.org/v1/taxa';
