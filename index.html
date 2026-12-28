@@ -583,7 +583,7 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 .picsl.morph{display:grid;overflow:hidden;scroll-snap-type:none}.picsl.morph>.pic{grid-area:1/1;min-width:0;background:transparent}
 .picsl.morph>.pic+.pic{pointer-events:none}.picsl.morph.hi>.pic+.pic{pointer-events:auto}
 .picsl.morph .mfull{opacity:0;background:transparent}.picsl.morph.hi .mfull{opacity:1;background:#fff}
-.picsl.morph .mk{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;-webkit-mask:var(--mk) center/100% 100% no-repeat;mask:var(--mk) center/100% 100% no-repeat}.picsl.morph .mkb{opacity:var(--m,0)}
+.picsl.morph .mk{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;-webkit-mask:var(--mk) center/100% 100% no-repeat;mask:var(--mk) center/100% 100% no-repeat}.picsl.morph canvas.mk{-webkit-mask:none;mask:none}
 .morphsl{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;width:min(100%,460px);margin:6px auto 4px;font:600 12.5px/1.2 var(--body);color:var(--ink)}.morphsl input{width:100%;accent-color:var(--orange,#f58220);height:28px;margin:0}
 .morphsl span{opacity:.6}.morphsl span.on{opacity:1}.morphn{margin:0 0 6px;text-align:center;font-size:12px;color:var(--ink);opacity:.7}
 .picsl.plates>.pic.plate{margin:0}.picsl.plates .picw{width:100%}
@@ -798,8 +798,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-28 13:33';
-var NEWS='Five terns illustrated today. Plumage slider on White-winged and Whiskered Tern'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-28 15:36';
+var NEWS='Plumage and age sliders on ten birds. Twelve birds redrawn, among them five terns and three mousebirds'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -1583,11 +1583,11 @@ function picHero(sp){var s=picSlides(sp);if(!s.length)return '';var one=s.length
   function slide(x,i){return '<div class="pic'+(x.plate?' plate':'')+'"><div class="picw"><img src="'+esc(x.u)+'" alt="'+esc(alt(x))+'"'+(i?' loading="lazy"':'')+' draggable="false"><button type="button" class="magb" data-mag aria-label="Open this illustration full screen to zoom in" title="Zoom in">'+MAGSVG+'</button></div></div>'}
   // A plumage slider: two plates drawn in the same pose fade from one to the other. Only the birds fade; the labels and the small pictures change over at the halfway mark.
   if(MORPH[sp.id]&&s.length===2){var mi=function(x,c){return '<img class="'+c+'" src="'+esc(x.u)+'" alt="" aria-hidden="true" draggable="false">'},mag='<button type="button" class="magb" data-mag aria-label="Open this illustration full screen to zoom in" title="Zoom in">'+MAGSVG+'</button>';
-    return '<div class="picsl plates morph" id="picsl" style="--m:0;--mk:url(data:image/png;base64,'+MORPH[sp.id]+')"><div class="pic plate"><div class="picw"><img src="'+esc(s[0].u)+'" alt="'+esc(alt(s[0]))+'" draggable="false">'+mag+'</div></div>'+
-      '<div class="pic plate"><div class="picw"><img class="mfull" src="'+esc(s[1].u)+'" alt="'+esc(alt(s[1]))+'" draggable="false">'+mi(s[0],'mk')+mi(s[1],'mk mkb')+mag+'</div></div></div>'+
-      '<div class="morphsl"><span class="on" id="morph-a">'+PLK[s[0].k]+'</span><input type="range" min="0" max="100" value="0" step="1" id="morph-r" aria-label="Plumage, from '+PLK[s[0].k].toLowerCase()+' to '+PLK[s[1].k].toLowerCase()+'"><span id="morph-b">'+PLK[s[1].k]+'</span></div><p class="morphn">Slide to see the plumage change.</p>'+
+    return '<div class="picsl plates morph" id="picsl" data-morph="'+sp.id+'" style="--mk:url(data:image/png;base64,'+MORPH[sp.id]+')"><div class="pic plate"><div class="picw"><img src="'+esc(s[0].u)+'" alt="'+esc(alt(s[0]))+'" draggable="false">'+mag+'</div></div>'+
+      '<div class="pic plate"><div class="picw"><img class="mfull" src="'+esc(s[1].u)+'" alt="'+esc(alt(s[1]))+'" draggable="false">'+mi(s[0],'mk')+'<canvas class="mk mkc" aria-hidden="true"></canvas>'+mag+'</div></div></div>'+
+      '<div class="morphsl"><span class="on" id="morph-a">'+PLK[s[0].k]+'</span><input type="range" min="0" max="100" value="0" step="1" id="morph-r" aria-label="Plumage, from '+PLK[s[0].k].toLowerCase()+' to '+PLK[s[1].k].toLowerCase()+'"><span id="morph-b">'+PLK[s[1].k]+'</span></div><p class="morphn">'+(s[0].k==='im'||s[0].k==='jv'?'Slide to see the bird grow into adult plumage.':'Slide to see the plumage change.')+'</p>'+
       '<div class="sexsw" hidden>'+s.map(function(x,i){return '<button type="button" data-sex="'+i+'">'+PLK[x.k]+'</button>'}).join('')+'</div>'+
-      (IDENT.a[sp.id]?'<p class="samesex">'+(IDN[IDENT.a[sp.id]]||IDN[1])+'</p>':'')+'<p class="ainote">Illustrations are AI-generated as an identification aid and may not be 100% accurate. Check your field guide. The in-between stages are a blend, not a drawing of real moult.</p>'}
+      (IDENT.a[sp.id]?'<p class="samesex">'+(IDN[IDENT.a[sp.id]]||IDN[1])+'</p>':'')+'<p class="ainote">Illustrations are AI-generated as an identification aid and may not be 100% accurate. Check your field guide. The in-between stages are an impression of moult, not a drawing of it.</p>'}
   return (one?slide(s[0],0):'<div class="picsl'+(s[0].plate?' plates':'')+'" id="picsl">'+s.map(slide).join('')+'</div>')+
     (one?(s[0].k==='br'||s[0].k==='nb'||s[0].k==='im'?'<p class="pltag"><span>'+PLK[s[0].k]+(s[0].k==='im'?' bird':' plumage')+'</span></p>':'')
         :'<div class="sexsw" role="group" aria-label="Choose a picture">'+s.map(function(x,i){return '<button type="button" data-sex="'+i+'" aria-pressed="'+(i===0)+'">'+(PLG[x.k]?'<b aria-hidden="true">'+PLG[x.k]+'</b> ':'')+PLK[x.k]+'</button>'}).join('')+'</div>')+
@@ -1646,7 +1646,22 @@ document.addEventListener('keydown',function(e){if(!pv)return;var k=e.key;
   else if(k==='ArrowRight'||k==='ArrowLeft'){if(pv.sl.length>1){pvShow(pv.i+(k==='ArrowRight'?1:-1));e.preventDefault()}}
   else if(k==='+'||k==='='||k==='-'){var r=$('#pv-s').getBoundingClientRect();pvZoom(pv.s*(k==='-'?1/1.4:1.4),r.left+r.width/2,r.top+r.height/2,true);e.preventDefault()}
   else if(k==='Tab'){var f=[].slice.call($('#pv').querySelectorAll('button')),n=f.indexOf(document.activeElement);f[(n+(e.shiftKey?-1:1)+f.length)%f.length].focus();e.preventDefault()}},true);
-document.addEventListener('input',function(e){var t=e.target;if(!t||t.id!=='morph-r')return;var b=$('#picsl'),v=+t.value/100;if(!b)return;b.style.setProperty('--m',String(v));b.classList.toggle('hi',v>=.5);var x=$('#morph-a'),y=$('#morph-b');if(x)x.classList.toggle('on',v<.5);if(y)y.classList.toggle('on',v>=.5)});
+// Plumage slider: new feathers come in as patches. Each spot on the bird has its own moment to change, set by a fixed patchy pattern, so the bird goes blotchy in between.
+var MORPHS={};
+function morphNoise(n){var s=20261228;function rnd(){s=(s*1664525+1013904223)>>>0;return s/4294967296}
+  function layer(cell){var g=Math.ceil(n/cell)+2,r=new Float32Array(g*g),i;for(i=0;i<r.length;i++)r[i]=rnd();return function(x,y){var fx=x/cell,fy=y/cell,x0=fx|0,y0=fy|0,tx=fx-x0,ty=fy-y0;tx=tx*tx*(3-2*tx);ty=ty*ty*(3-2*ty);var a=r[y0*g+x0],b=r[y0*g+x0+1],c=r[(y0+1)*g+x0],d=r[(y0+1)*g+x0+1];return (a+(b-a)*tx)*(1-ty)+(c+(d-c)*tx)*ty}}
+  var A=layer(15),B=layer(6),C=layer(2.5),o=new Float32Array(n*n),lo=9,hi=-9,x,y,v;for(y=0;y<n;y++)for(x=0;x<n;x++){v=A(x,y)*.5+B(x,y)*.33+C(x,y)*.17;o[y*n+x]=v;if(v<lo)lo=v;if(v>hi)hi=v}
+  for(x=0;x<o.length;x++)o[x]=(o[x]-lo)/(hi-lo);return o}
+function morphState(id,then){var st=MORPHS[id];if(st){if(st.ready)then(st);else st.wait.push(then);return}
+  st=MORPHS[id]={ready:false,wait:[then]};var im=new Image();im.onload=function(){var n=im.naturalWidth,c=document.createElement('canvas');c.width=c.height=n;var x=c.getContext('2d');x.drawImage(im,0,0);var d=x.getImageData(0,0,n,n).data,m=new Float32Array(n*n),i;for(i=0;i<m.length;i++)m[i]=d[i*4+3]/255;
+    st.n=n;st.mask=m;st.noise=morphNoise(n);st.small=c;st.ready=true;st.wait.splice(0).forEach(function(f){f(st)})};im.src='data:image/png;base64,'+MORPH[id]}
+function morphDraw(v){var b=$('#picsl');if(!b||!b.dataset.morph)return;var cv=b.querySelector('canvas.mkc'),src=b.querySelector('img.mfull');if(!cv||!src)return;
+  if(!src.naturalWidth){src.addEventListener('load',function(){morphDraw(v)},{once:true});return}
+  morphState(b.dataset.morph,function(st){var n=st.n,sx=st.small.getContext('2d'),id=sx.createImageData(n,n),d=id.data,e=.16,k=v*(1+e),i,a;
+    for(i=0;i<n*n;i++){a=(k-st.noise[i])/e;a=a<0?0:a>1?1:a;d[i*4+3]=Math.round(255*a*st.mask[i])}sx.putImageData(id,0,0);
+    var S=Math.min(1000,Math.max(src.naturalWidth,src.naturalHeight));if(cv.width!==S){cv.width=S;cv.height=S}var x=cv.getContext('2d');x.globalCompositeOperation='source-over';x.clearRect(0,0,S,S);if(v<=0)return;
+    x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(st.small,0,0,S,S);x.globalCompositeOperation='source-in';var w=src.naturalWidth,h=src.naturalHeight,q=S/Math.max(w,h);x.drawImage(src,(S-w*q)/2,(S-h*q)/2,w*q,h*q);x.globalCompositeOperation='source-over'})}
+document.addEventListener('input',function(e){var t=e.target;if(!t||t.id!=='morph-r')return;var b=$('#picsl'),v=+t.value/100;if(!b)return;morphDraw(v);b.classList.toggle('hi',v>=.5);var x=$('#morph-a'),y=$('#morph-b');if(x)x.classList.toggle('on',v<.5);if(y)y.classList.toggle('on',v>=.5)});
 document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-sex]'):null;if(!t)return;var b=$('#picsl');if(!b)return;b.scrollTo({left:+t.dataset.sex*b.clientWidth,behavior:'smooth'})});
 document.addEventListener('scroll',function(e){var b=e.target;if(!b||b.id!=='picsl')return;var i=Math.round(b.scrollLeft/Math.max(1,b.clientWidth));[].forEach.call(document.querySelectorAll('.sexsw [data-sex]'),function(x){x.setAttribute('aria-pressed',String(+x.dataset.sex===i))})},true);
 // A bird's own sightings: newest first, five at a time, with year and order choices once there are many.
