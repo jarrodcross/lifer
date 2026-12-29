@@ -811,8 +811,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-29 08:46';
-var NEWS='Adult and young birds use two buttons. Sliders are for breeding and non-breeding plumage'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-29 09:31';
+var NEWS='Yellow-billed, White and Saddle-billed Stork show adult and immature. Swiping past the last picture goes to the next bird'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -1591,11 +1591,13 @@ function spNavDraw(id){var el=$('#sheet-sub');if(!el)return;var sp=id!=null&&byI
   el.innerHTML=(p?'<button type="button" data-spnav="p" data-id="'+p.id+'" aria-label="Previous: '+esc(p.n)+'"><b>\u2039</b><em>'+esc(p.n)+'</em></button>':'<i></i>')+'<span>'+esc(ty)+' '+(i+1)+' of '+g.length+'</span>'+(n?'<button type="button" data-spnav="n" data-id="'+n.id+'" aria-label="Next: '+esc(n.n)+'"><em>'+esc(n.n)+'</em><b>\u203a</b></button>':'<i></i>');el.hidden=false}
 function spNavGo(dir){if(sheetKind!=='species')return false;var b=$('#sheet-sub [data-spnav="'+dir+'"]');if(!b)return false;openSpecies(+b.dataset.id);pageTurn();$('.sheet-card').scrollTop=0;return true}
 document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-spnav]'):null;if(!t)return;spNavGo(t.dataset.spnav)});
-(function(){var x0=0,y0=0,t0=0,ok=false;
+(function(){var x0=0,y0=0,t0=0,ok=false,car=null,cl=0;
   function blocked(el){for(;el&&el!==document.body;el=el.parentNode){if(el.nodeType!==1)continue;if(el.id==='sheet-body'||el.classList.contains('sheet-card'))break;var tg=el.tagName;if(tg==='INPUT'||tg==='SELECT'||tg==='TEXTAREA'||el.classList.contains('leaflet-container')||el.classList.contains('morphsl'))return true;
       if(el.scrollWidth>el.clientWidth+4){var o=getComputedStyle(el).overflowX;if(o==='auto'||o==='scroll')return true}}return false}
-  document.addEventListener('touchstart',function(e){ok=false;if(sheetKind!=='species'||e.touches.length!==1||!e.target.closest||!e.target.closest('.sheet-card')||blocked(e.target))return;ok=true;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
-  document.addEventListener('touchend',function(e){if(!ok)return;ok=false;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Date.now()-t0>700||Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6)return;spNavGo(dx<0?'n':'p')},{passive:true})})();
+  document.addEventListener('touchstart',function(e){ok=false;car=null;if(sheetKind!=='species'||e.touches.length!==1||!e.target.closest||!e.target.closest('.sheet-card'))return;
+    // a bird's own pictures swipe first; at the first or last picture the swipe carries on to the previous or next bird
+    var c=e.target.closest('#picsl');if(c&&!c.classList.contains('morph')&&c.scrollWidth>c.clientWidth+4){car=c;cl=c.scrollLeft}else if(blocked(e.target))return;ok=true;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
+  document.addEventListener('touchend',function(e){if(!ok)return;ok=false;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Date.now()-t0>700||Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6)return;if(car){var end=car.scrollWidth-car.clientWidth;if(dx<0?cl<end-6:cl>6)return}spNavGo(dx<0?'n':'p')},{passive:true})})();
 function closeSheet(){sheetStack.length=0;sheetKind='';sheetArg=null;$('#sheet').hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 function fact(k,v){return v?'<dt>'+k+'</dt><dd>'+v+'</dd>':''}
 // Male and female illustrations: swipe the picture or tap the symbol.
