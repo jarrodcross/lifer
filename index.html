@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LIFER. Southern African Birding</title>
-<meta name="claude:search" content="LIFER. Southern African Birding is a phone-sized birding app covering 978 species: the BirdLife South Africa Checklist 2026 plus birds of Namibia, Botswana, Zimbabwe and Mozambique. Log a sighting in a few taps, tick year lists, and watch a life list ring, milestones and latest lifers grow on the home screen. Look up any species, filter by country or province, and see the 884-bird South African list on its own. Calm olive green, black, white and grey with one orange accent; a bird life list and sightings logbook.">
+<meta name="claude:search" content="LIFER. Southern African Birding is a phone-sized birding app covering 976 species: the BirdLife South Africa Checklist 2026 plus birds of Namibia, Botswana, Zimbabwe and Mozambique. Log a sighting in a few taps, tick year lists, and watch a life list ring, milestones and latest lifers grow on the home screen. Look up any species, filter by country or province, and see the 884-bird South African list on its own. Calm olive green, black, white and grey with one orange accent; a bird life list and sightings logbook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;900&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
@@ -159,7 +159,7 @@ a{color:var(--ink)}a[role=button]{cursor:pointer;text-decoration:underline;-webk
   <a class="card navrow new" href="#updates" id="h-upd" hidden><span><strong>The checklist has been updated</strong><small id="h-upd-sub"></small></span><b aria-hidden="true">›</b></a>
   <div class="hero">
     <div class="ring"><svg viewBox="0 0 128 128" aria-hidden="true"><circle class="tr" cx="64" cy="64" r="56"/><circle class="pr" id="ring" cx="64" cy="64" r="56"/></svg><b id="s-life">–</b></div>
-    <div class="hero-t"><strong id="s-life-l">birds on your life list</strong><span id="s-pct">of 978 species on the southern African list</span><span class="next" id="s-next">Loading your sightings</span><button class="next nextb" type="button" id="s-list" hidden></button></div>
+    <div class="hero-t"><strong id="s-life-l">birds on your life list</strong><span id="s-pct">of 976 species on the southern African list</span><span class="next" id="s-next">Loading your sightings</span><button class="next nextb" type="button" id="s-list" hidden></button></div>
     <div class="hseg" id="h-seg" role="group" aria-label="Count birds by how you recorded them"></div>
   </div>
   <div class="htiles">
@@ -306,7 +306,7 @@ a.ftag{text-decoration:none}
   <div class="fbar" data-fbar></div>
   <div class="tools">
     <div id="qk"></div>
-    <div class="sbw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input class="search" id="q-birds" type="search" placeholder="Search 978 birds by any name" aria-label="Search birds by English, Afrikaans, isiZulu or scientific name"></div>
+    <div class="sbw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input class="search" id="q-birds" type="search" placeholder="Search 976 birds by any name" aria-label="Search birds by English, Afrikaans, isiZulu or scientific name"></div>
     <div class="seg" id="b-show"></div>
     <div class="sortrow"><span class="lab" id="b-sort-l">Sort</span><div class="seg" id="b-sort" role="group" aria-labelledby="b-sort-l"></div></div>
     <p class="sum" id="b-sum"></p>
@@ -480,7 +480,7 @@ button.navrow{width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
       <dl class="keys"><dt>E</dt><dd>Endemic to South Africa</dd><dt>SLE</dt><dd>Endemic to South Africa, Lesotho and Eswatini</dd><dt>NE</dt><dd>Near endemic</dd><dt>BNE</dt><dd>Breeding near endemic</dd><dt>CR</dt><dd>Critically Endangered</dd><dt>EN</dt><dd>Endangered</dd><dt>VU</dt><dd>Vulnerable</dd><dt>NT</dt><dd>Near Threatened</dd></dl>
     </div></details>
   </div>
-  <p class="sum">Species list: BirdLife South Africa Checklist 2026, v16.1 (884 species), plus 94 species of Namibia, Botswana, Zimbabwe and Mozambique taken from SABAP2 records. Report vagrants to rarities@birdlife.org.za</p>
+  <p class="sum">Species list: BirdLife South Africa Checklist 2026, v16.1 (884 species), plus 92 species of Namibia, Botswana, Zimbabwe and Mozambique taken from SABAP2 records. Report vagrants to rarities@birdlife.org.za</p>
   <div class="btns" style="margin:14px 0 4px"><button class="btn" type="button" data-legal>About, terms of use and privacy</button></div>
   <p class="sum" id="ver"></p>
   <p class="sum" id="rng-src"></p>
@@ -811,8 +811,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-29 13:33';
-var NEWS='Tern plates rearranged to fill the picture box, so birds and labels show larger'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-29 14:18';
+var NEWS='New plates for barbets, tinkerbirds, woodpeckers and the wryneck'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -864,7 +864,7 @@ if(SOLO){try{var mf=document.createElement('link');mf.rel='manifest';mf.href='ma
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){})}catch(x){}}
 var T0=Date.now(),SPLASH=2000; // the loading artwork stays up for two seconds on every open, then fades
 function hideSplash(){var el=$('#splash');if(!el)return;setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove()},600)},Math.max(0,SPLASH-(Date.now()-T0)))} // keep the artwork up long enough to be seen
-var CY=new Date().getFullYear(), FIRST=2026, PRIOR='Historical (Details Unknown)', OLDPRIOR='Prior to 2026', TOTAL=978,SATOTAL=884;
+var CY=new Date().getFullYear(), FIRST=2026, PRIOR='Historical (Details Unknown)', OLDPRIOR='Prior to 2026', TOTAL=976,SATOTAL=884;
 var YP=CY<FIRST?PRIOR:String(CY);
 var PROV=['Eastern Cape','Free State','Gauteng','KwaZulu-Natal','Limpopo','Mpumalanga','North West','Northern Cape','Western Cape','Lesotho','Eswatini','Prince Edward Islands','Pelagic (at sea)'];
 var COUNTRY=['South Africa','Lesotho','Eswatini','Namibia','Botswana','Zimbabwe','Mozambique','At sea','Other'];
@@ -2427,7 +2427,7 @@ function goalDraw(){var box=$('#y-goal');if(!box||!D)return;var n=(D.seen.get(St
   box.innerHTML=t?'<div class="ygoal"><span class="ybar"><i style="width:'+Math.min(100,Math.round(n/t*100))+'%"></i></span><button type="button" data-ygoal>'+(n>=t?'Target of '+t+' reached':(t-n)+' to go to your target of '+t)+'</button></div>':
     '<button class="ylink" type="button" data-ygoal>Set a target for '+CY+(last?' · you saw '+last+' in '+(CY-1):'')+'</button>'}
 function openGoal(){var t=yTarget(),last=(D.seen.get(String(CY-1))||new Set()).size;
-  openSheet('goal',null,'Target for '+CY,'<div class="form"><p style="margin:0 0 10px">How many species would you like to see in '+CY+'?'+(last?' You saw '+last+' in '+(CY-1)+'.':'')+'</p><div class="btns"><input id="yg-n" type="number" inputmode="numeric" min="1" max="978" value="'+(t||'')+'" placeholder="e.g. 300" style="flex:1;min-width:0"><button class="btn primary" type="button" data-ygsave>Save</button>'+(t?'<button class="btn" type="button" data-ygsave="clear">Remove</button>':'')+'</div></div>')}
+  openSheet('goal',null,'Target for '+CY,'<div class="form"><p style="margin:0 0 10px">How many species would you like to see in '+CY+'?'+(last?' You saw '+last+' in '+(CY-1)+'.':'')+'</p><div class="btns"><input id="yg-n" type="number" inputmode="numeric" min="1" max="976" value="'+(t||'')+'" placeholder="e.g. 300" style="flex:1;min-width:0"><button class="btn primary" type="button" data-ygsave>Save</button>'+(t?'<button class="btn" type="button" data-ygsave="clear">Remove</button>':'')+'</div></div>')}
 function photoNeed(){var a=[];D.life.forEach(function(l,id){var sp=byId.get(id);if(sp&&(l.pq||0)<2)a.push([sp,l.pq||0,l.how])});a.sort(function(x,y){return x[0].n<y[0].n?-1:1});return a}
 function photoDraw(){var b=$('#h-photo');if(!b||!D)return;var a=photoNeed(),none=a.filter(function(x){return !x[1]}).length;b.hidden=!D.life.size;
   $('#h-photo-s').textContent=a.length?plural(a.length,'bird')+' still without a keeper':'Every bird on your list has a keeper'}
@@ -2452,7 +2452,7 @@ function openLst(kind,tab){if(!D)return;var isT=kind==='thr',done=[],todo=[],nm=
 document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-lst]'):null;if(!t)return;var a=t.getAttribute('data-lst').split(':');openLst(a[0],a[1])});
 document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-ygoal],[data-ygsave],[data-tophoto],[data-insthow]'):null;if(!t)return;var d=t.dataset;if('insthow' in d){instHow();return}
   if('tophoto' in d)openPhoto();else if('ygoal' in d)openGoal();
-  else if('ygsave' in d){var v=d.ygsave==='clear'?0:Math.round(+($('#yg-n').value||0));if(d.ygsave!=='clear'&&!(v>=1&&v<=978)){toast('Enter a number between 1 and 978.');return}if(v)lsSet('sabirds.ytarget',{y:CY,n:v});else try{localStorage.removeItem('sabirds.ytarget')}catch(x){}closeSheet();goalDraw()}});
+  else if('ygsave' in d){var v=d.ygsave==='clear'?0:Math.round(+($('#yg-n').value||0));if(d.ygsave!=='clear'&&!(v>=1&&v<=976)){toast('Enter a number between 1 and 976.');return}if(v)lsSet('sabirds.ytarget',{y:CY,n:v});else try{localStorage.removeItem('sabirds.ytarget')}catch(x){}closeSheet();goalDraw()}});
 function mapRow(){var b=$('#h-map');if(!b||!D)return;var n=D.all.filter(hasPin).length,pl={};D.all.forEach(function(x){if(hasPin(x))pl[(+x.lat).toFixed(3)+','+(+x.lng).toFixed(3)]=1});var np=Object.keys(pl).length;
   b.hidden=!D.all.length;$('#h-map-s').textContent=n?plural(n,'pinned sighting')+' at '+plural(np,'place'):'No pins yet, add one when you log a bird'}
 document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-mymap]'):null;if(!t||!D)return;
@@ -3327,7 +3327,7 @@ window.addEventListener('hashchange',route);
 /* ---------- start ---------- */
 initStore();
 Promise.all([fetch('species.json').then(function(r){return r.json()}),fetch('changes.json').then(function(r){return r.json()}),fetch('ranges.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch('rates.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch('pics.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch('months.json').then(function(r){return r.ok?r.json():null}).then(function(j){MONTHS=j&&j.sp||null;OCC=j&&j.o||null;PENTN=j&&j.n||0;PX=j&&j.px||{}}).catch(function(){})]).then(function(r){
-  try{$('#q-birds').placeholder='Search '+(r[0]&&r[0].length||978)+' birds by any name'}catch(x){}
+  try{$('#q-birds').placeholder='Search '+(r[0]&&r[0].length||976)+' birds by any name'}catch(x){}
   PICS=r[4]&&r[4].pics||{};THUMBS=r[4]&&r[4].thumbs||{};FEMPIC=r[4]&&r[4].female||{};PLATES=r[4]&&r[4].plates||{};MORPH=r[4]&&r[4].morph||{};CUTS=r[4]&&r[4].cut||{};
   BN=r[4]&&r[4].bn||{};PICV=r[4]&&r[4].v||0;PKEY={};Object.keys(PICS).forEach(function(k){PKEY[PICS[k]]=[k,0,k]});Object.keys(FEMPIC).forEach(function(k){PKEY[FEMPIC[k]]=[k+'f',0,k]});Object.keys(CUTS).forEach(function(k){PKEY[CUTS[k]]=[k+'c',0,k]});Object.keys(PLATES).forEach(function(k){PLATES[k].forEach(function(x,n){PKEY[x[1]]=[k+'p'+(n+1),0,k]})});Object.keys(THUMBS).forEach(function(k){PKEY[THUMBS[k]]=[k,1,k]}); // picture file -> [its key in a bundle, is it a thumbnail, species number]
   if(SOLO&&r[4]&&r[4].v){[PICS,THUMBS,FEMPIC,CUTS].forEach(function(m){Object.keys(m).forEach(function(k){m[k]+='?v='+r[4].v})});Object.keys(PLATES).forEach(function(k){PLATES[k]=PLATES[k].map(function(x){return [x[0],x[1]+'?v='+r[4].v]})})} // a replaced picture keeps its file name, so the list's version number is added to make browsers fetch it afresh
