@@ -901,8 +901,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-30 17:39';
-var NEWS='Birding hotspots: 72 destination photos with full credits'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-30 17:58';
+var NEWS='Hotspots: checked costs and hours for 55 destinations'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -2363,6 +2363,10 @@ function placePhotoGet(pl){var k=pl.slug;if(k in PLPH)return Promise.resolve(PLP
 // Without them the drawn illustration is used. Looking up an unreviewed photo online is switched off (PLLOOK), so every picture shown has been checked for reuse.
 var PLLOOK=false;
 function plCover(p){if(!p||!p.cover)return '';if(p.credit==='LIFER')return p.cover.replace(/^\//,'');var h=p.ph;return h&&h.creator&&/^https:\/\//.test(h.source||'')&&/^https:\/\/creativecommons\.org\//.test(h.licence_url||'')&&h.licence?p.cover.replace(/^\//,''):''}
+// Costs and hours that were re-checked against the operator's own pages: the checked note, anything kept from the older note, when it was checked, how long the prices hold, and the pages used.
+function plVisit(v){var host=function(u){return u.replace(/^https:\/\/(www\.)?/,'').split(/[\/?#]/)[0]};
+  return '<p class="plain" style="margin:0">'+ptxt(v.text)+'</p>'+(v.retained?'<p class="plain" style="margin:8px 0 0">'+ptxt(v.retained)+'</p>':'')+
+    '<p class="muted small plcr" style="margin:8px 0 0;font-size:11.5px;line-height:1.45;overflow-wrap:anywhere">Checked '+esc(fmt(v.reviewed))+(v.through?' \u00b7 prices valid until '+esc(fmt(v.through)):'')+' \u00b7 fees and hours change, so confirm before you travel.'+((v.sources||[]).length?'<br>From: '+v.sources.filter(function(u){return /^https:\/\//.test(u)}).map(function(u){return plLink(u,host(u))}).join(' \u00b7 '):'')+'</p>'}
 function plLink(u,t){return /^https:\/\//.test(u||'')?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+' \u2197</a>':esc(t)}
 // The credit under a photo: title, creator, where it is from, the licence, and whether it was changed.
 function plCredit(p){if(p.credit==='LIFER'||!p.ph)return 'Photo: LIFER';var h=p.ph;return 'Photo: '+(h.title?'\u201c'+esc(h.title)+'\u201d ':'')+'by '+esc(h.creator)+' \u00b7 '+plLink(h.source,h.provider||'Source')+' \u00b7 '+plLink(h.licence_url,h.licence)+(h.change_note?' \u00b7 '+esc(/No edits by Lifer/i.test(h.change_note)?'Not edited':h.change_note):'')+(h.attribution_as_supplied?' \u00b7 '+esc(h.attribution_as_supplied):'')}
@@ -2888,7 +2892,7 @@ function openPlace(slug){var pl=PLACES&&PLACES.places.filter(function(p){return 
     (function(){var d=plDistHtml(pl);return d?'<p class="small" id="pl-dist" style="margin:8px 0 2px">'+d+'</p>':''})()+
     '<div class="btns" style="margin:4px 0 6px">'+(pl.lat!=null&&pl.lng!=null?'<a class="btn" href="https://www.google.com/maps/search/?api=1&query='+pl.lat+','+pl.lng+'" target="_blank" rel="noopener">Open in Maps \u2197</a>':'')+(/^https:\/\//.test(pl.web)?'<a class="btn" href="'+esc(pl.web)+'" target="_blank" rel="noopener">Official website \u2197</a>':'')+'</div>'+
     (function(){var K=PLACES.places.filter(function(x){return x.t==='s'&&x.par===pl.slug}).sort(function(x,y){return (y.star-x.star)||x.n.localeCompare(y.n)});return K.length?dd('Places inside',K.length,'<ul class="rarelist">'+K.map(function(k){return '<li style="display:block"><a role="button" tabindex="0" data-place="'+esc(k.slug)+'"><b>'+esc(k.n.replace(/^[^\u2013]{3,30} \u2013 /,''))+'</b></a>'+(k.star?' <span class="plstar" title="Priority">\u2605</span>':'')+(k.hab||k.priv||k.res?'<small style="display:block">'+esc([k.hab,k.res?'Restricted access':k.priv?'Private land':''].filter(Boolean).join(' \u00b7 '))+'</small>':'')+'</li>'}).join('')+'</ul>'):''})()+
-    '<p class="plgrp">Plan your visit</p>'+sec('Best time to visit',pl.best)+sec('Getting there',pl.acc)+sec('Facilities',pl.fac)+sec('Costs and hours',pl.cost)+sec('Safety',pl.safe)+
+    '<p class="plgrp">Plan your visit</p>'+sec('Best time to visit',pl.best)+sec('Getting there',pl.acc)+sec('Facilities',pl.fac)+(pl.vr&&pl.vr.text?dd('Costs and hours','',plVisit(pl.vr)):sec('Costs and hours',pl.cost))+sec('Safety',pl.safe)+
     '<p class="plgrp">Birds</p>'+
     '<div id="pl-key">'+(pl.key.length?dd('Key species',pl.key.length,'<div class="chips" style="flex-wrap:wrap">'+birds(pl.key)+'</div>'):'')+'</div>'+
     '<div id="pl-birds">'+dd('Birds recorded here','','<p class="muted small" style="margin:0">Working it out from the bird atlas…</p>')+'</div>'+
