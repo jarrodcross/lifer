@@ -817,8 +817,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-30 11:23';
-var NEWS='Likely lifer is no longer offered when the checklist shows only birds you have seen'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-30 11:36';
+var NEWS='Seen today and Add a day now show on every LIFER rare sighting for the moderator'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -2374,7 +2374,7 @@ document.addEventListener('click',function(e){var t=e.target.closest?e.target.cl
   else if(a==='seen'||a==='del'||a==='day'){e.preventDefault();
     if(a==='del'){var ids=String(t.dataset.rid||'').split(',').filter(Boolean);if(!ids.length)return;if(!t.dataset.sure){t.dataset.sure='1';t.textContent='Tap again to remove';return}
       Promise.all(ids.map(function(r){return modCall('DELETE','/rare/'+r)})).then(function(){toast('Removed');return lrareLoad()},function(er){toast(er.message);return lrareLoad()});return}
-    var o=lrareLive().filter(function(x){return String(x.rid)===t.dataset.rid})[0];if(!o)return;var sp=byId.get(o.id);
+    var o=lrareLive().filter(function(x){return x.key===t.dataset.rkey})[0];if(!o)return;var sp=byId.get(o.id);
     // Add another day: the form is filled with the bird and place, ready for the date and a note.
     if(a==='day'){var dd=$('#rmod');if(!dd||!$('#rm-sp'))return;dd.open=true;$('#rm-sp').value=sp.n;$('#rm-loc').value=o.loc;if(AREAS.indexOf(o.prov)>0)$('#rm-prov').value=o.prov;var sg=$('#rm-src');if(sg&&o.src)sg.value=o.src;
       say('Pick the day it was seen, add a note if you like, then Publish.');try{dd.scrollIntoView({block:'start'})}catch(x){}try{$('#rm-d').focus()}catch(x){}return}
@@ -2394,7 +2394,7 @@ function lrareLive(){var cut=Date.now()-14*864e5,G={},out=[];
     if(g.lat==null&&typeof o.lat==='number'){g.lat=o.lat;g.lng=o.lng}if(!g.slug&&o.slug)g.slug=o.slug;
     g.days.sort(function(x,y){return x.d<y.d?1:-1})});
   out.forEach(function(g){var n=g.days[0];g.last=g.days.length>1?n.d:'';g.src=n.src;g.rid=n.rids.length?n.rids[0]:(g.days.filter(function(x){return x.rids.length})[0]||{rids:[null]}).rids[0];
-    g.note=(g.days.filter(function(x){return x.note})[0]||{note:''}).note});
+    g.note=(g.days.filter(function(x){return x.note})[0]||{note:''}).note;g.key=g.id+'|'+norm(g.loc)+'|'+g.prov+'|'+g.d});
   return out.filter(function(g){return tm(g.days[0].d)>=cut}).sort(function(x,y){return x.days[0].d<y.days[0].d?1:-1})}
 function lrareWhen(o){var n=o.days?o.days.length:0,f=o.days?o.days[n-1].d:o.d;if(n<2)return rareDay(f);
   return 'Still present '+rareDay(o.days[0].d).toLowerCase()+' \u00b7 seen on '+n+' days since '+fmt(f.slice(0,10)).replace(/ \d{4}$/,'')}
@@ -2412,7 +2412,7 @@ function openRare(){var key=ebKey();
 // One list: rarities reported through LIFER first, then eBird's (if the person has added a key). A bird reported both ways in the same province is shown once, as the LIFER report with the eBird link.
 function rareDraw(force){var box=$('#rare-body');if(!box)return;var only=lsGet('sabirds.rareonly',''),prov=lsGet('sabirds.rareprov',''),lvl=lsGet('sabirds.rarelvl',''),src=lsGet('sabirds.raresrc','');
   function show(eb,err){box=$('#rare-body');if(!box)return;if(eb)lsSet(RSEEN,Date.now());
-    var own=lrareLive().map(function(o){var sp=byId.get(o.id);return {lf:1,c:sp.eb||'',sp:sp,n:sp.n,d:o.last||o.d,d0:o.d,days:o.days,loc:o.loc||'',prov:o.prov||'',note:o.note||'',src:o.src||'',lat:typeof o.lat==='number'?o.lat:null,lng:typeof o.lng==='number'?o.lng:null,slug:o.slug||'',rid:o.rid}});
+    var own=lrareLive().map(function(o){var sp=byId.get(o.id);return {lf:1,c:sp.eb||'',sp:sp,n:sp.n,d:o.last||o.d,d0:o.d,days:o.days,key:o.key,loc:o.loc||'',prov:o.prov||'',note:o.note||'',src:o.src||'',lat:typeof o.lat==='number'?o.lat:null,lng:typeof o.lng==='number'?o.lng:null,slug:o.slug||'',rid:o.rid}});
     var l=own.concat((eb||[]).filter(function(e){var m=own.filter(function(o){return o.c&&o.c===e.c&&o.prov===e.prov})[0];if(m){m.sub=e.sub;return false}return true}));
     function spOf(o){return o.sp||ebSp(o.c)}
     function lev(o){if(o._lv)return o._lv;if(o.lf){var sp=o.sp;if(sp.st==='Vagrant'||!RATES)return o._lv=sp.st==='Vagrant'||!RATES?'nat':'loc';var sa=RATES.regions.filter(function(r){return SAPROV.indexOf(r)>=0});if(rateOf(sp,sa)<1)return o._lv='nat';return o._lv=RATES.regions.indexOf(o.prov)>=0&&rateOf(sp,[o.prov])<1?'prov':'loc'}return rareLevel(o)}
@@ -2437,7 +2437,7 @@ function rareDraw(force){var box=$('#rare-body');if(!box)return;var only=lsGet('
     box.innerHTML=topbar+(l.length?filt:'')+(err?'<p class="muted small" style="margin:0 0 8px">eBird\u2019s alerts could not be loaded: '+esc(err)+'</p>':'')+
       (a.length?grp(a.map(function(o){var sp=spOf(o),nd=need(o),L=RLV[LO[lev(o)]],mp=o.lf&&o.lat!=null?'https://www.google.com/maps/search/?api=1&query='+o.lat+','+o.lng:'';
         return '<li><div><b>'+(sp?'<a role="button" tabindex="0" data-rarebird="'+sp.id+'">'+esc(sp.n)+'</a>':esc(o.n))+'</b><small style="margin:3px 0"><span class="rarw '+L[2]+'" title="'+esc(L[3])+'" style="font-size:11.5px;padding:2px 8px">'+L[1]+'</span>'+(nd?' <span class="rarw rar4" style="font-size:11.5px;padding:2px 8px">'+esc(nd)+'</span>':'')+'</small><small>'+esc(o.loc)+(o.prov?', '+esc(o.prov):'')+'</small>'+
-          (o.lf?'<small>'+lrareWhen(o)+(o.src&&o.src!=='Reported to LIFER'?' \u00b7 '+esc(o.src):'')+'</small>'+(o.note?'<small>'+esc(o.note)+'</small>':'')+(mp||o.sub?'<small class="rlinks">'+(mp?'<a href="'+mp+'" target="_blank" rel="noopener">Open in Maps ↗</a>':'')+(o.sub?'<a href="https://ebird.org/checklist/'+esc(o.sub)+'" target="_blank" rel="noopener">Also on eBird ↗</a>':'')+'</small>':'')+lrareDays(o,!!modKey())+(o.rid!=null&&modKey()?'<small class="rlinks"><a role="button" tabindex="0" data-rmod="seen" data-rid="'+o.rid+'">Seen today</a><a role="button" tabindex="0" data-rmod="day" data-rid="'+o.rid+'">Add a day</a>'+(o.days.length<2?'<a role="button" tabindex="0" data-rmod="del" data-rid="'+o.days[0].rids.join(',')+'">Remove</a>':'')+'</small>':'')
+          (o.lf?'<small>'+lrareWhen(o)+(o.src&&o.src!=='Reported to LIFER'?' \u00b7 '+esc(o.src):'')+'</small>'+(o.note?'<small>'+esc(o.note)+'</small>':'')+(mp||o.sub?'<small class="rlinks">'+(mp?'<a href="'+mp+'" target="_blank" rel="noopener">Open in Maps ↗</a>':'')+(o.sub?'<a href="https://ebird.org/checklist/'+esc(o.sub)+'" target="_blank" rel="noopener">Also on eBird ↗</a>':'')+'</small>':'')+lrareDays(o,!!modKey())+(o.key&&modKey()?'<small class="rlinks"><a role="button" tabindex="0" data-rmod="seen" data-rkey="'+esc(o.key)+'">Seen today</a><a role="button" tabindex="0" data-rmod="day" data-rkey="'+esc(o.key)+'">Add a day</a>'+(o.days.length<2&&o.days[0].rids.length?'<a role="button" tabindex="0" data-rmod="del" data-rid="'+o.days[0].rids.join(',')+'">Remove</a>':'')+'</small>':'')
             :'<small>'+rareDay(o.d)+(o.num?' \u00b7 '+o.num+' seen':'')+(o.cnt>1?' \u00b7 '+o.cnt+' reports':'')+(o.rev&&o.ok?' \u00b7 confirmed':' \u00b7 not yet confirmed')+'</small>')+'</div>'+
           (o.lf?'<span class="btn rsrc" title="'+esc(o.src||'Reported through LIFER')+'">'+(/telegram/i.test(o.src)?'Telegram':'LIFER')+'</span>':o.sub?'<a class="btn" href="https://ebird.org/checklist/'+esc(o.sub)+'" target="_blank" rel="noopener" aria-label="Open the report on eBird">eBird ↗</a>':'')+'</li>'}))
         :'<p class="muted">'+(l.length?'Nothing matches these choices.':eb?'Nothing unusual has been reported in South Africa in the last 14 days.':'No rarities have been reported through LIFER in the last 14 days.')+'</p>')+
