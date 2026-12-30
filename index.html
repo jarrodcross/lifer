@@ -495,8 +495,8 @@ button.navrow{width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
     <details><summary>Keeping your records safe</summary><div class="in">
       <ul class="how">
         <li>On the web version your records live on that device, in that browser. Clearing the browser's data, or losing or replacing the phone, loses them unless they are backed up. The copy inside Claude keeps its own separate records in your Claude account.</li>
-        <li><b>Sign in to log birds.</b> On lifer.africa, tap Continue with Google on the home screen or under Settings. Browsing birds, calls and hotspots needs no sign-in, but logging does. Once you are signed in, your lists are saved to LIFER's server by themselves whenever they change. No file is made and there is nothing to remember.</li>
-        <li><b>New or replaced phone:</b> open lifer.africa, sign in with the same Google account and tap Restore my lists. Restoring adds records and never deletes.</li>
+        <li><b>Sign in to log birds.</b> On lifer.africa, tap Continue with Google or Continue with Microsoft on the home screen or under Settings. Browsing birds, calls and hotspots needs no sign-in, but logging does. Once you are signed in, your lists are saved to LIFER's server by themselves whenever they change. No file is made and there is nothing to remember.</li>
+        <li><b>New or replaced phone:</b> open lifer.africa, sign in the same way as before, with the same Google or Microsoft account, and tap Restore my lists. Restoring adds records and never deletes.</li>
         <li><b>A backup file as well:</b> use Back up, restore and import my lists above to download a file of your lists that you keep yourself, somewhere safe such as OneDrive, Google Drive or iCloud. The backup screen has a step-by-step guide.</li>
         <li>After a file backup, a green Backed up tick shows with the time and how many birds and sightings the file holds. LIFER can confirm the file was made. It cannot see inside your cloud, so after uploading, open Drive or OneDrive once to check the file is there.</li>
               </ul>
@@ -906,8 +906,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-30 20:43';
-var NEWS='Sign in to log birds; your lists are then saved automatically'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-30 21:03';
+var NEWS='Sign in with Google or Microsoft to log birds'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -1087,7 +1087,7 @@ function sndSaveAll(){if(sndBusy||!sndCan())return;var el=$('#snd-off');var list
 function sndDrop(){caches.delete(SNDC).then(function(){toast('Saved calls removed');sndRowDraw()},function(){sndRowDraw()})}
 
 /* ---------- Save to LIFER: sign in with Google or Microsoft and keep a backup on LIFER's server. No password is made or stored; the server keeps a name, an email address and the backup. ---------- */
-var AUTH={google:'418748008271-lrvseol0tdk9m2fqtl3hj6n4utam9h8m.apps.googleusercontent.com',microsoft:''}; // the public client IDs from Google and Microsoft; while one is empty its button says sign-in is not switched on yet
+var AUTH={google:'418748008271-lrvseol0tdk9m2fqtl3hj6n4utam9h8m.apps.googleusercontent.com',microsoft:'30453729-55f1-400f-89a9-e14e1a406785'}; // the public client IDs from Google and Microsoft; while one is empty its button says sign-in is not switched on yet
 var AAPI='https://liferapi.jarrod-cross.workers.dev'; // the same server as rare sightings; named here because sign-in can finish before the rest of the app has started
 var ACK='sabirds.acct',ANK='sabirds.authn',AUTHMSG='';
 function acct(){var a=lsGet(ACK,null);return a&&a.t?a:null}
@@ -1112,12 +1112,12 @@ var ACCTWHERE='<p class="muted small" style="margin:8px 0 0">Kept on LIFER.AFRIC
 // Sign-in is needed to log birds on lifer.africa itself (it cannot work anywhere else, because Google only returns people to that address). 'sabirds.gate' forces it on for testing.
 var AUTHHERE=/(^|\.)lifer\.africa$/.test(location.hostname)||lsGet('sabirds.gate',0)===1;
 function needSign(){return SOLO&&AUTHHERE&&!!(AUTH.google||AUTH.microsoft)&&!acct()}
-function openSignin(){openSheet('signin',null,'Sign in to LIFER.AFRICA','<div class="form"><p style="margin:0 0 12px">Sign in to log birds and keep your life list. Browsing birds, calls and hotspots stays open to everyone.</p><div class="acct" style="margin:0"><p class="muted small" style="margin:0 0 10px">No new password: your Google account confirms it is you. LIFER.AFRICA keeps your name and email address, and saves your lists for you so that a new or replaced phone gets them back.</p>'+acctBtns()+'</div></div>')}
+function openSignin(){openSheet('signin',null,'Sign in to LIFER.AFRICA','<div class="form"><p style="margin:0 0 12px">Sign in to log birds and keep your life list. Browsing birds, calls and hotspots stays open to everyone.</p><div class="acct" style="margin:0"><p class="muted small" style="margin:0 0 10px">No new password: your Google or Microsoft account confirms it is you. LIFER.AFRICA keeps your name and email address, and saves your lists for you so that a new or replaced phone gets them back.</p>'+acctBtns()+'</div></div>')}
 var ACCTNEWS='Send me LIFER.AFRICA news by email';
-function acctBtns(){return '<div class="btns">'+(AUTH.google?'<button class="btn primary" type="button" data-auth="google"><i class="ag" aria-hidden="true">G</i>Continue with Google</button>':'')+(AUTH.microsoft?'<button class="btn" type="button" data-auth="microsoft"><i class="am" aria-hidden="true"></i>Continue with Microsoft</button>':'')+'</div><label class="acctn"><input type="checkbox" class="acct-news"><span>Send me LIFER.AFRICA news by email</span></label>'}
+function acctBtns(){return '<div class="btns">'+(AUTH.google?'<button class="btn primary" type="button" data-auth="google"><i class="ag" aria-hidden="true">G</i>Continue with Google</button>':'')+(AUTH.microsoft?'<button class="btn primary" type="button" data-auth="microsoft"><i class="ag" aria-hidden="true">M</i>Continue with Microsoft</button>':'')+'</div><label class="acctn"><input type="checkbox" class="acct-news"><span>Send me LIFER.AFRICA news by email</span></label>'+(AUTH.google&&AUTH.microsoft?'<p class="muted small" style="margin:10px 0 0;font-size:12.5px">Use the same one each time: Google and Microsoft keep separate lists.</p>':'')}
 function acctHtml(){if(!SOLO)return '';var a=acct(),msg=AUTHMSG?'<p class="small" role="status" style="font-weight:600;margin:0 0 8px">'+esc(AUTHMSG)+'</p>':'';
   if(!a){if(!AUTH.google&&!AUTH.microsoft)return '';
-    return '<div class="acct"><b>Sign in to LIFER.AFRICA</b>'+msg+'<p class="muted small">Sign in to log birds and keep your life list. Your lists are then saved for you automatically, so a new or replaced phone gets them back. No new password: your Google account confirms it is you.</p>'+acctBtns()+ACCTWHERE+'</div>'}
+    return '<div class="acct"><b>Sign in to LIFER.AFRICA</b>'+msg+'<p class="muted small">Sign in to log birds and keep your life list. Your lists are then saved for you automatically, so a new or replaced phone gets them back. No new password: your Google or Microsoft account confirms it is you.</p>'+acctBtns()+ACCTWHERE+'</div>'}
   return '<div class="acct"><b>Your LIFER.AFRICA account</b>'+msg+'<p class="small" style="margin:0 0 2px">Signed in as <b>'+esc(a.name||a.email)+'</b>'+(a.name&&a.email?' \u00b7 '+esc(a.email):'')+'</p><p class="muted small" id="acct-st" style="margin:0 0 10px">Last saved to LIFER.AFRICA: '+esc(acctWhen(a.saved))+(a.held?'':'. Saved again automatically when your lists change.')+'</p>'+
     (a.held?'<p class="small" style="margin:0 0 8px">A backup is already saved for you. <b>Restore</b> adds it to what is on this device. Nothing here is deleted.</p><div class="btns"><button class="btn primary" type="button" data-acct="restore">Restore my lists</button><button class="btn" type="button" data-acct="keep">Use this device\u2019s lists instead</button></div>'
       :'<div class="btns"><button class="btn primary" type="button" data-acct="save">Save now</button><button class="btn" type="button" data-acct="restore"'+(a.saved?'':' disabled')+'>Restore my lists</button></div>')+ACCTWHERE+'<label class="acctn"><input type="checkbox" data-acctnews'+(a.news?' checked':'')+'><span>'+ACCTNEWS+'</span></label>'+
