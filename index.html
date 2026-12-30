@@ -120,7 +120,7 @@ a{color:var(--ink)}a[role=button]{cursor:pointer;text-decoration:underline;-webk
 .hseg button{transition:background-color .25s ease,color .25s ease}
 .hseg button[aria-pressed="true"]{background:var(--hs);color:#fff;box-shadow:0 4px 12px rgba(21,22,20,.22)}
 .hseg button[aria-pressed="true"] span{opacity:.85}
-.year{background:var(--ink);color:var(--bg);border-radius:24px;padding:18px 18px 14px;display:grid;gap:12px}
+.year{background:var(--ink);color:var(--bg);border-radius:24px;padding:18px 18px 14px;display:grid;gap:12px;grid-template-rows:auto auto 1fr auto}.year #y-months{align-self:end}
 .year-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .year-h b{font:900 34px/1 var(--display)}
 .year-h span{font-weight:600}
@@ -280,6 +280,21 @@ a.ftag{text-decoration:none}
 .sndbtn .sndtime{font:600 13px var(--body,inherit);opacity:.85}
 .sndbtn .sndbar{position:absolute;left:0;bottom:0;height:4px;width:0;background:currentColor;opacity:.55;transition:width .25s linear}
 .sndnid{margin:7px 2px 0;font-size:12.5px;font-weight:700;color:#a4400a}
+.wave{display:flex;align-items:center;gap:14px;padding:16px 16px 12px 14px;border-radius:20px;background:#233a2e;margin:0 0 10px}
+.wplay{flex:none;width:58px;height:58px;border-radius:50%;border:0;display:grid;place-items:center;background:#f4b47c;color:#1c2b22;cursor:pointer}.wplay[disabled]{opacity:.55;cursor:default}
+.wplay svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round}.wplay .i-play{fill:currentColor;stroke-width:1.5;stroke-linejoin:round}.wplay .i-stop{display:none}.wplay.on .i-play{display:none}.wplay.on .i-stop{display:inline}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wmain{flex:1;min-width:0}.wbars{position:relative;cursor:pointer;touch-action:manipulation}
+.wbars svg{display:block;width:100%;height:76px}.wbars path{fill:none;stroke-linecap:butt}.wbars .sa{stroke:#c8d8ae}.wbars .sb{stroke:#f4b47c}
+.wbars #spec-h{position:absolute;top:-4px;bottom:-4px;left:0;width:2px;margin-left:-1px;background:#fff;border-radius:2px;pointer-events:none}
+.wbars #spec-m{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#e6eed8;font-size:13px;pointer-events:none}.wbars #spec-m[hidden]{display:none}
+.wtime{display:flex;justify-content:space-between;margin:6px 0 0;font:500 13px/1 var(--body);color:#e6eed8;font-variant-numeric:tabular-nums}
+.callctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.callctl .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;font:700 15px var(--display);cursor:pointer}.callctl .btn[disabled]{opacity:.5;cursor:default}
+.callctl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.callctl .i-play{fill:currentColor}.callctl .i-stop{display:none;stroke-width:3.2}.callctl .on .i-play{display:none}.callctl .on .i-stop{display:inline}
+.callctl [data-callrep][aria-pressed=true]{background:#4a5620;color:#fff}
+.callethic{border-radius:16px;padding:13px 15px;margin:0 0 12px;background:color-mix(in srgb,var(--accent) 13%,var(--surface));font-size:13.5px;line-height:1.45}
+.callethic b{display:block;font:800 14.5px var(--display);margin:0 0 3px}.callethic p{margin:0 0 6px}.callethic a{color:inherit;font-weight:700}
 .sndcred{margin:7px 2px 0;font-size:12.5px;line-height:1.45;color:var(--muted)}.sndcred a,.sndmore a,.sndlist a{color:inherit}
 .sndmore{margin:2px 2px 0;font-size:12.5px;color:var(--muted)}.sndmore summary{cursor:pointer;font-weight:600;padding:6px 0}.sndmore p{margin:0 0 6px;line-height:1.45;overflow-wrap:anywhere}
 .sndlist{list-style:none;margin:0;padding:0}.sndlist li{padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}.sndlist li b{display:block;font-size:14.5px;color:var(--ink)}.sndlist li span{display:block}
@@ -815,12 +830,22 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 }
 .botd{display:none}
 @media (min-width:1000px){
-  .botd:not([hidden]){display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:28px;align-items:center;padding:22px 30px 22px 22px;border-radius:28px;background:linear-gradient(120deg,color-mix(in srgb,var(--olive) 46%,var(--surface)) 0,var(--surface) 78%);box-shadow:0 1px 0 var(--line)}
-  .botd img{width:100%;aspect-ratio:1/1;object-fit:contain;cursor:pointer;transition:transform .25s ease}.botd img:hover{transform:scale(1.03)}
-  .botd-k{display:inline-block;font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--on-accent);background:var(--accent);padding:5px 11px;border-radius:99px}
-  .botd h3{font:800 34px/1.1 var(--display);margin:12px 0 4px}.botd h3 a{color:inherit;text-decoration:none}.botd h3 a:hover{text-decoration:underline}
-  .botd-s{margin:0 0 10px;color:var(--muted);font-size:15px}.botd-f{margin:0 0 10px;font-size:16px;line-height:1.5;max-width:60ch}.botd-l{margin:0 0 14px;font-size:14px;font-weight:600;color:var(--muted)}
-  .botd .btns{display:flex;gap:10px;flex-wrap:wrap}.botd .btn{cursor:pointer}.botd .btn.on{box-shadow:inset 0 0 0 2px var(--ink)}.botd .btn[data-sndplay]{background:#4a5620;color:#fff}
+  /* Bird of the day: a wide banner at the top of Home. Words on the left, the bird large on the right, standing on the bottom edge. */
+  .botd:not([hidden]){position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.5fr);align-items:stretch;min-height:330px;border-radius:28px;overflow:hidden;color:#f6ecce;
+    background:radial-gradient(ellipse 58% 105% at 80% 62%,#6c7722 0,#454e14 40%,#262d08 100%)}
+  .botd::before{content:'';position:absolute;right:4%;bottom:-46%;width:44%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(246,236,206,.22),transparent 72%);pointer-events:none}
+  .botd::after{content:'';position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--accent),transparent 70%);opacity:.9;pointer-events:none}
+  .botd-t{position:relative;z-index:1;align-self:center;padding:32px 8px 34px 40px;min-width:0}
+  .botd-k{display:inline-block;font:700 12px var(--body);letter-spacing:.09em;text-transform:uppercase;color:#1c2206;background:var(--accent);padding:5px 12px;border-radius:99px}
+  .botd-d{margin-left:11px;font:500 13.5px var(--body);opacity:.72}
+  .botd h3{font:800 46px/1.08 var(--display);margin:16px 0 6px;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.botd h3 a{color:inherit;text-decoration:none;cursor:pointer}.botd h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+  .botd-s{margin:0 0 14px;font-size:16px;opacity:.8}
+  .botd-f{margin:0 0 16px;font-size:16px;line-height:1.5;max-width:52ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .botd-c{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 20px}.botd-c span{font:600 12.5px var(--body);padding:5px 12px;border-radius:99px;background:rgba(246,236,206,.14);color:#f6ecce}.botd-c .yes{background:#f6ecce;color:#262d08}
+  .botd .btns{display:flex;gap:10px;flex-wrap:wrap}.botd .btn{cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:13px 20px}.botd .btn.primary{background:var(--accent);color:#1c2206}.botd .btn.primary:hover{filter:brightness(1.06)}
+  .botd .btn[data-sndplay]{background:transparent;color:#f6ecce;box-shadow:inset 0 0 0 1.5px rgba(246,236,206,.6)}.botd .btn[data-sndplay]:hover{background:rgba(246,236,206,.12)}.botd .btn svg{width:16px;height:16px;fill:currentColor;stroke:none}
+  .botd-p{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;padding:20px 34px 0 0;min-width:0}
+  .botd-p img{display:block;max-width:100%;max-height:320px;width:auto;height:auto;object-fit:contain;cursor:pointer;filter:drop-shadow(0 18px 20px rgba(0,0,0,.42));transition:transform .35s ease;transform-origin:50% 100%}.botd-p img:hover{transform:scale(1.04)}
   /* mouse feedback on a wide screen */
   .card,.htiles .btn,.lifer,#b-rows>*{transition:box-shadow .15s ease,transform .15s ease}
   .htiles .btn:hover,.card.navrow:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
@@ -861,8 +886,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-30 13:31';
-var NEWS='Shorter Log bird button beside Play call'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-30 14:13';
+var NEWS='Bird of the day returns to the top of Home with a new design. Life list and year cards are the same height'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -973,30 +998,57 @@ function sndLink(u,t){return /^https:\/\//.test(u||'')?'<a href="'+esc(u)+'" tar
 function sndCredit(o){return 'Recording: '+esc(o.r||'Unknown')+' \u00b7 '+sndLink(o.u,o.src)+' \u00b7 '+sndLink(SNDLIC[o.l],o.l)+(o.co?' \u00b7 recorded '+(/^outside/.test(o.co)?'':'in ')+esc(o.co):'')}
 // On a bird page the Play call button shares a row with Log sighting; the recording's credit sits right under that row.
 function sndBtnHtml(id){var o=SND[id];if(!o)return '';
-  return '<button class="callbtn sndbtn" type="button" data-sndplay="'+id+'" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l10.5-6.5z"/><path class="i-stop" d="M8 6v12M16 6v12"/></svg><span class="sndlab">Play call</span><span class="sndtime">'+Math.round(o.s)+' s</span><i class="sndbar" aria-hidden="true"></i></button>'}
+  return '<button class="callbtn sndbtn" type="button" data-sndplay="'+id+'" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l10.5-6.5z"/><path class="i-stop" d="M8 6v12M16 6v12"/></svg><span class="sndlab">Play call</span><span class="sndtime">'+Math.round(o.s)+' s</span></button>'}
 function sndHtml(id){var o=SND[id];if(!o)return '';
   return '<div class="sndbox">'+(o.nid?'<p class="sndnid">Not yet confirmed. The bird in this recording still has to be checked.</p>':'')+'<p class="sndcred">'+sndCredit(o)+'</p><details class="sndmore"><summary>Full credit</summary><p>'+esc(o.c)+'</p><p><a role="button" tabindex="0" data-sndcred>Credits for all bird sounds</a></p></details></div>'}
-var sndA=null,sndId=0;
-function sndBtn(){return sndId?document.querySelector('[data-sndplay="'+sndId+'"]'):null}
-function sndShow(on,frac){var b=sndBtn();if(!b)return;b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('on',!!on);var l=b.querySelector('.sndlab'),bar=b.querySelector('.sndbar');if(l)l.textContent=on?'Stop':'Play call';if(bar)bar.style.width=(on?Math.max(0,Math.min(1,frac||0))*100:0)+'%'}
-function sndStop(){if(sndA){try{sndA.pause()}catch(x){}sndA.onended=sndA.onerror=sndA.ontimeupdate=null;sndA=null}sndShow(false);sndId=0}
-function sndPlayBird(id){var o=SND[id];if(!o)return;var same=sndId===id&&sndA;sndStop();if(same)return;
-  var a;try{a=new Audio()}catch(x){toast('This device cannot play sounds here.');return}
-  if(SOLO&&a.canPlayType&&!a.canPlayType('audio/mp4; codecs="mp4a.40.2"')&&!a.canPlayType('audio/mp4')){toast('This browser cannot play these sound files.');return}
-  sndA=a;sndId=id;a.preload='auto';sndShow(true,0);
-  a.ontimeupdate=function(){if(sndA!==a)return;if(!sndBtn()){sndStop();return}sndShow(true,a.duration?a.currentTime/a.duration:0)}; // the bird page was closed or changed: stop
-  a.onended=function(){if(sndA===a)sndStop()};
-  a.onerror=function(){if(sndA!==a)return;sndStop();toast(navigator.onLine===false?'You are offline and this call is not saved on this device yet.':'This call could not be played. Try again.')};
-  function go(src){if(sndA!==a)return;a.src=src;var pr;try{pr=a.play()}catch(x){}if(pr&&pr.catch)pr.catch(function(){if(sndA===a&&a.error){sndStop();toast('This call could not be played. Try again.')}})}
-  if(SOLO){go(sndUrl(o));return}
-  // Inside Claude the calls are kept as MP3 copies in a few larger files; the one call is cut out of its file. The website plays the supplied M4A files.
-  sndPack(id).then(function(u){go(u||sndUrl(o))})}
+/* The call screen: a picture of the sound (a spectrogram) with play, pause and repeat once, and a reminder to use playback with care. */
+var CALLGUIDE='https://www.africanbirdclub.org/code-of-practice-for-birders/';
+var sndA=null,sndId=0,sndRep=false,sndRaf=0,sndBlob='';
+function sndStop(){if(sndRaf){cancelAnimationFrame(sndRaf);sndRaf=0}if(sndA){try{sndA.pause()}catch(x){}sndA.onended=sndA.onerror=sndA.onplay=sndA.onpause=null;sndA=null}if(sndBlob){try{URL.revokeObjectURL(sndBlob)}catch(x){}sndBlob=''}sndId=0;sndRep=false}
+// The call's bytes: on the website the M4A file itself; inside Claude an MP3 copy cut out of one of a few larger files.
 var SNDPK=null,SNDPB={};
-function sndPack(id){if(!SNDPK)SNDPK=fetch('sounds/packs.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}});
-  return SNDPK.then(function(ix){var e=ix[id];if(!e)return '';if(!SNDPB[e[0]])SNDPB[e[0]]=fetch('sounds/p'+e[0]+'.mp3?v='+SNDBYTES).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()});
-    return SNDPB[e[0]].then(function(buf){return URL.createObjectURL(new Blob([buf.slice(e[1],e[1]+e[2])],{type:'audio/mpeg'}))})}).catch(function(){return ''})}
-document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-sndplay],[data-sndcred],[data-sndsave],[data-snddrop]'):null;if(!t)return;
-  if('sndplay' in t.dataset){sndPlayBird(+t.dataset.sndplay)}else if('sndcred' in t.dataset){sndStop();openSndCredits()}else if('sndsave' in t.dataset){sndSaveAll(t)}else if('snddrop' in t.dataset){sndDrop()}});
+function sndBytes(id){var o=SND[id];function direct(){return fetch(sndUrl(o)).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(b){return {buf:b,type:'audio/mp4'}})}
+  if(SOLO)return direct();
+  if(!SNDPK)SNDPK=fetch('sounds/packs.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}});
+  return SNDPK.then(function(ix){var e=ix[id];if(!e)return direct();if(!SNDPB[e[0]])SNDPB[e[0]]=fetch('sounds/p'+e[0]+'.mp3?v='+SNDBYTES).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()});
+    return SNDPB[e[0]].then(function(buf){return {buf:buf.slice(e[1],e[1]+e[2]),type:'audio/mpeg'}})}).catch(direct)}
+function openCall(id){var o=SND[id],sp=byId.get(id);if(!o||!sp)return;sndStop();
+  openSheet('call',id,sp.n,'<div class="callp"><p class="muted small" style="margin:0 0 8px"><i>'+esc(sp.s)+'</i> \u00b7 '+Math.round(o.s)+' seconds</p>'+
+    '<div class="wave"><button class="wplay" type="button" data-callgo disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8.5 5.5v13l10.5-6.5z"/><path class="i-stop" d="M8.5 6v12M15.5 6v12"/></svg><span class="vh">Play</span></button>'+
+    '<div class="wmain"><div class="wbars" id="spec" role="img" aria-label="The loudness of the call over time"><svg id="spec-c" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="spec-cp"><rect id="spec-cr" x="0" y="0" width="0" height="100"/></clipPath></defs><path class="sa" id="spec-a" d=""/><path class="sb" id="spec-b" d="" clip-path="url(#spec-cp)"/></svg><i id="spec-h"></i><span id="spec-m">Loading the call\u2026</span></div>'+
+    '<p class="wtime"><span id="spec-t">0:00</span><span>'+callTime(o.s)+'</span></p></div></div>'+
+    '<div class="callctl"><button class="btn" type="button" data-callrep aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3l3 3-3 3M20 6H9a5 5 0 0 0-5 5v1M7 21l-3-3 3-3M4 18h11a5 5 0 0 0 5-5v-1"/></svg><span>Repeat \u00d71</span></button><span class="muted small">Tap the bars to jump to that moment</span></div>'+
+    '<div class="callethic"><b>Please use playback with care</b><p>Played outdoors, a call can pull a bird away from its nest, its food or its territory. Keep it quiet and brief, and stop once the bird answers. Do not use it for rare or threatened birds, near a nest, or where a reserve does not allow it.</p><a href="'+CALLGUIDE+'" target="_blank" rel="noopener">Birders\u2019 code of practice \u2197</a></div>'+
+    sndHtml(id)+'</div>');
+  var a;try{a=new Audio()}catch(x){callMsg('This device cannot play sounds here.');return}
+  sndA=a;sndId=id;a.preload='auto';
+  sndBytes(id).then(function(d){if(sndA!==a||!$('#spec-a'))return;
+    if(a.canPlayType&&!a.canPlayType(d.type)){callMsg('This browser cannot play these sound files.');return}
+    sndBlob=URL.createObjectURL(new Blob([d.buf],{type:d.type}));a.src=sndBlob;
+    [].forEach.call(document.querySelectorAll('[data-callgo],[data-callrep]'),function(b){b.disabled=false});
+    callMsg('Drawing the sound\u2026');callDraw(d.buf.slice(0),function(ok){if(sndA===a)callMsg(ok?'':'The picture could not be drawn on this device. The call still plays.')})
+  },function(){if(sndA===a)callMsg(navigator.onLine===false?'You are offline and this call is not saved on this device yet.':'This call could not be loaded. Close this and try again.')});
+  function tick(){sndRaf=0;if(sndA!==a)return;var h=$('#spec-h');if(!h){sndStop();return}var fr=a.duration?Math.min(1,a.currentTime/a.duration):0;h.style.left=fr*100+'%';var tt=$('#spec-t');if(tt)tt.textContent=callTime(Math.floor(a.currentTime));var cr=$('#spec-cr');if(cr)cr.setAttribute('width',(fr*600).toFixed(1));if(!a.paused)sndRaf=requestAnimationFrame(tick)}
+  function lab(){var b=document.querySelector('[data-callgo]');if(!b)return;var on=!a.paused;b.classList.toggle('on',on);b.setAttribute('aria-label',on?'Pause':'Play');b.querySelector('span').textContent=on?'Pause':(a.currentTime>0&&!a.ended?'Resume':'Play')}
+  a.onplay=function(){lab();if(!sndRaf)sndRaf=requestAnimationFrame(tick)};a.onpause=function(){lab();tick()};
+  a.onended=function(){if(sndA!==a)return;if(sndRep){sndRep=false;var r=document.querySelector('[data-callrep]');if(r){r.setAttribute('aria-pressed','false');r.querySelector('span').textContent='Repeat \u00d71'}a.currentTime=0;var p=a.play();if(p&&p.catch)p.catch(function(){})}else{lab();var b=document.querySelector('[data-callgo] span');if(b)b.textContent='Play again'}};
+  a.onerror=function(){if(sndA===a)callMsg('This call could not be played. Close this and try again.')}}
+function callMsg(x){var m=$('#spec-m');if(m){m.textContent=x;m.hidden=!x}}
+// Draws the call as a row of bars: the clip is cut into equal slices and each bar's height is how loud that slice is.
+function callTime(x){x=Math.max(0,Math.round(x));return Math.floor(x/60)+':'+('0'+x%60).slice(-2)}
+function callDraw(buf,done){if(!$('#spec-a')){done(false);return}var OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,AC=window.AudioContext||window.webkitAudioContext,ctx;
+  try{ctx=OC?new OC(1,2,44100):new AC()}catch(x){done(false);return}
+  function fail(){done(false)}
+  function draw(ab){try{var x=ab.getChannelData(0),B=96,n=Math.floor(x.length/B),v=[],mx=1e-9,i,j,d='',bw=600/B;if(n<1){fail();return}
+      for(i=0;i<B;i++){var q=0;for(j=i*n;j<(i+1)*n;j++)q+=x[j]*x[j];q=Math.sqrt(q/n);v.push(q);if(q>mx)mx=q}
+      for(i=0;i<B;i++){var h=Math.max(5,Math.pow(v[i]/mx,.6)*92),cx=((i+.5)*bw).toFixed(1);d+='M'+cx+' '+(50-h/2).toFixed(1)+'V'+(50+h/2).toFixed(1)}
+      var a=$('#spec-a'),b=$('#spec-b');if(!a||!b){fail();return}a.setAttribute('d',d);b.setAttribute('d',d);a.style.strokeWidth=b.style.strokeWidth=(bw*.62).toFixed(1);done(true)}catch(x){fail()}}
+  try{var pr=ctx.decodeAudioData(buf,draw,fail);if(pr&&pr.catch)pr.catch(function(){})}catch(x){fail()}}
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-sndplay],[data-sndcred],[data-sndsave],[data-snddrop],[data-callgo],[data-callrep],#spec'):null;if(!t)return;
+  if('sndplay' in t.dataset){openCall(+t.dataset.sndplay)}else if('sndcred' in t.dataset){sndStop();openSndCredits()}else if('sndsave' in t.dataset){sndSaveAll(t)}else if('snddrop' in t.dataset){sndDrop()}
+  else if('callgo' in t.dataset){if(!sndA)return;if(sndA.paused){if(sndA.ended)sndA.currentTime=0;var p=sndA.play();if(p&&p.catch)p.catch(function(){})}else sndA.pause()}
+  else if('callrep' in t.dataset){sndRep=!sndRep;t.setAttribute('aria-pressed',sndRep?'true':'false');t.querySelector('span').textContent=sndRep?'Will repeat once':'Repeat \u00d71'}
+  else if(t.id==='spec'&&sndA&&sndA.duration){var r=t.getBoundingClientRect();sndA.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*sndA.duration;var h=$('#spec-h'),f2=sndA.currentTime/sndA.duration;if(h)h.style.left=(f2*100)+'%';var c2=$('#spec-cr');if(c2)c2.setAttribute('width',(f2*600).toFixed(1))}});
 // Every recording's credit in one list, with the source and licence links.
 function openSndCredits(){var ids=Object.keys(SND).filter(function(i){return byId.get(+i)}).sort(function(x,y){return byId.get(+x).n<byId.get(+y).n?-1:1}),by=0;ids.forEach(function(i){if(SND[i].l!=='CC0 1.0')by++});
   openSheet('sndcred',null,'Bird sound credits','<div class="form"><p class="muted small" style="margin:0 0 10px">'+ids.length+' recordings from iNaturalist, Wikimedia Commons and Xeno-canto. '+by+' are under Creative Commons Attribution (CC BY) and '+(ids.length-by)+' are released with no rights reserved (CC0). LIFER thanks every recordist. Each entry gives the recordist, the source, the licence and what was changed.</p><ul class="sndlist">'+
@@ -1357,8 +1409,21 @@ function renderHome(){
 // Bird of the day: one illustrated bird, the same for everyone on a given day. Shown on wide screens, where Home has the room.
 function drawBotd(){var el=$('#h-botd');if(!el||!D)return;var ids=Object.keys(PLATES).map(Number).filter(function(i){return byId.get(i)}).sort(function(a,b){return a-b});if(!ids.length){el.hidden=true;return}
   var n=new Date(),day=Math.floor(new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime()/864e5),sp=byId.get(ids[((day*2654435761)>>>0)%ids.length]),on=D.life.has(sp.id),f=FACTS[sp.id]||'';
-  el.hidden=false;el.innerHTML='<img src="'+esc(CUTS[sp.id]||PICS[sp.id]||PLATES[sp.id][0][1])+'" alt="Illustration of '+esc(sp.n)+'" data-open="'+sp.id+'"><div><span class="botd-k">Bird of the day</span><h3><a role="button" tabindex="0" data-open="'+sp.id+'">'+esc(sp.n)+'</a></h3><p class="botd-s"><i>'+esc(sp.s)+'</i>'+(sp.af?' \u00b7 '+esc(sp.af):'')+'</p>'+(f?'<p class="botd-f">'+esc(f)+'</p>':'')+'<p class="botd-l">'+(on?'\u2713 On your life list':'Not on your life list yet')+'</p><div class="btns"><button class="btn primary" type="button" data-open="'+sp.id+'">Open this bird</button>'+(SND[sp.id]?'<button class="btn" type="button" data-sndplay="'+sp.id+'" aria-pressed="false"><span class="sndlab">Play call</span></button>':'')+'</div></div>'}
-function drawHome(AF){try{drawBotd()}catch(x){}
+  var tags=[];try{tags=birdTags(sp).filter(function(t){return t!=='Migrant'&&t!=='Resident'&&t!=='Rarity'}).slice(0,3)}catch(x){}
+  var tease=f;if(!tease){try{var it=(IDENT.t[sp.id]||'').split('|')[0];tease=it?it.slice(2).trim():''}catch(x){}}
+  var WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  el.hidden=false;el.innerHTML='<div class="botd-t"><span class="botd-k">Bird of the day</span><span class="botd-d">'+WD[n.getDay()]+' '+n.getDate()+' '+MON[n.getMonth()]+'</span><h3><a role="button" tabindex="0" data-open="'+sp.id+'">'+esc(sp.n)+'</a></h3><p class="botd-s"><i>'+esc(sp.s)+'</i>'+(sp.af?' \u00b7 '+esc(sp.af):'')+'</p>'+
+    (tease?'<p class="botd-f">'+esc(tease)+'</p>':'')+'<p class="botd-c">'+tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'<span class="'+(on?'yes':'no')+'">'+(on?'\u2713 On your life list':'Not on your life list yet')+'</span></p>'+
+    '<div class="btns"><button class="btn primary" type="button" data-open="'+sp.id+'">Open this bird</button>'+(SND[sp.id]?'<button class="btn" type="button" data-sndplay="'+sp.id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13l10.5-6.5z"/></svg>Play call</button>':'')+'</div></div>'+
+    '<div class="botd-p"><img src="'+esc(CUTS[sp.id]||PICS[sp.id]||PLATES[sp.id][0][1])+'" alt="Illustration of '+esc(sp.n)+'" data-open="'+sp.id+'"></div>';try{botdFit();setTimeout(botdFit,400)}catch(x){}}
+// The bird's name stays on one line: the lettering is made smaller, step by step, until the whole name fits.
+function botdFit(){var h=document.querySelector('#h-botd h3');if(!h||!h.clientWidth)return;var z=46;h.style.fontSize=z+'px';while(z>22&&h.scrollWidth>h.clientWidth+1){z-=1;h.style.fontSize=z+'px'}}
+window.addEventListener('resize',function(){try{botdFit()}catch(x){}});
+// On a wide screen the life-list card and the year card sit side by side; they are given the same height.
+function homeEven(){var h=document.querySelector('#v-home .hero'),y=document.querySelector('#v-home .year');if(!h||!y)return;h.style.minHeight=y.style.minHeight='';if(!h.offsetHeight||!y.offsetHeight)return;
+  if(Math.abs(h.getBoundingClientRect().top-y.getBoundingClientRect().top)>3||h.getBoundingClientRect().left===y.getBoundingClientRect().left)return;var m=Math.max(h.offsetHeight,y.offsetHeight);h.style.minHeight=y.style.minHeight=m+'px'}
+window.addEventListener('resize',function(){try{homeEven()}catch(x){}});
+function drawHome(AF){try{drawBotd()}catch(x){}setTimeout(function(){try{homeEven()}catch(x){}},0);setTimeout(function(){try{homeEven()}catch(x){}},600);
   var sc=scope(),seen=sc.seen,sights=sc.sights,A=sc.active,life=D.life.size,n=seen.size,yr=new Map(),lifersY=0;
   if(sc.bySight){for(var i=sights.length-1;i>=0;i--){var s=sights[i];if(seen.has(s.sp)&&periodOf(s.d)===YP){if(!yr.has(s.sp))yr.set(s.sp,s.d);if(D.liferSid.has(s.sid))lifersY++}}}
   else{(D.seen.get(YP)||new Set()).forEach(function(id){if(!seen.has(id))return;var r=D.per.get(YP).get(id);yr.set(id,r?r.first:'')});
@@ -1691,7 +1756,7 @@ function openSheet(kind,arg,title,html,keep){
 // On a wide screen the bird page shows the picture beside the text; the picture stays put below the heading, whose height is measured here.
 function sheetFit(){try{var h=$('.sheet-h');$('#sheet').style.setProperty('--shh',(h?h.offsetHeight:96)+'px')}catch(x){}}
 window.addEventListener('resize',function(){if(!$('#sheet').hidden)sheetFit()});
-function sheetBack(){var p=sheetStack.pop();if(!p){closeSheet();return}var b=$('#sheet-body');b.innerHTML='';b.appendChild(p.frag);sheetKind=p.kind;sheetArg=p.arg;$('#sheet').dataset.kind=p.kind;setTimeout(sheetFit,0);$('#sheet-title').textContent=p.title;spNavDraw(p.kind==='species'?p.arg:null);$('.sheet-card').scrollTop=p.top;$('#sheet-x').setAttribute('aria-label',sheetStack.length?'Back':'Close');if(D){if(sheetKind==='species')openSpecies(sheetArg,true);else if(sheetKind==='recs')openRecs(sheetArg,true)}}
+function sheetBack(){try{sndStop()}catch(x){}var p=sheetStack.pop();if(!p){closeSheet();return}var b=$('#sheet-body');b.innerHTML='';b.appendChild(p.frag);sheetKind=p.kind;sheetArg=p.arg;$('#sheet').dataset.kind=p.kind;setTimeout(sheetFit,0);$('#sheet-title').textContent=p.title;spNavDraw(p.kind==='species'?p.arg:null);$('.sheet-card').scrollTop=p.top;$('#sheet-x').setAttribute('aria-label',sheetStack.length?'Back':'Close');if(D){if(sheetKind==='species')openSpecies(sheetArg,true);else if(sheetKind==='recs')openRecs(sheetArg,true)}}
 // Previous and next bird of the same kind (all the terns, all the batises): shown small under the bird's name, and reached by swiping the page sideways.
 function spKin(sp){var w=function(x){var a=x.n.replace(/\s*\([^)]*\)/g,'').trim().split(' ');return a[a.length-1].toLowerCase()},k=w(sp);return SP.filter(function(x){return w(x)===k}).sort(function(a,b){return a.n<b.n?-1:a.n>b.n?1:0})}
 function spNavDraw(id){var el=$('#sheet-sub');if(!el)return;var sp=id!=null&&byId.get(+id);if(!sp){el.hidden=true;el.innerHTML='';return}
