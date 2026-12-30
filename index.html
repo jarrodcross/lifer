@@ -279,6 +279,9 @@ a.ftag{text-decoration:none}
 .sndbtn .i-play{fill:currentColor;stroke-linejoin:round}.sndbtn .i-stop{display:none;stroke-width:3.2}.sndbtn.on .i-play{display:none}.sndbtn.on .i-stop{display:inline}
 .sndbtn .sndtime{font:600 13px var(--body,inherit);opacity:.85}
 .sndbtn .sndbar{position:absolute;left:0;bottom:0;height:4px;width:0;background:currentColor;opacity:.55;transition:width .25s linear}
+.acct{border-radius:16px;padding:13px 14px;margin:0 0 14px;background:color-mix(in srgb,var(--olive) 22%,var(--surface))}.acct>b{display:block;font:800 16px var(--display);margin:0 0 4px}.acct .btns .btn{display:inline-flex;align-items:center;gap:9px}.acct .btn[disabled]{opacity:.5}
+.acct .ag{font:800 15px/1 var(--body);font-style:normal;width:18px;text-align:center}.acct .am{width:15px;height:15px;display:inline-block;background:linear-gradient(currentColor,currentColor) 0 0/7px 7px no-repeat,linear-gradient(currentColor,currentColor) 8px 0/7px 7px no-repeat,linear-gradient(currentColor,currentColor) 0 8px/7px 7px no-repeat,linear-gradient(currentColor,currentColor) 8px 8px/7px 7px no-repeat}
+.acctl{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0 0}.acctl a{color:var(--muted);padding:6px 0}
 .sndnid{margin:7px 2px 0;font-size:12.5px;font-weight:700;color:#a4400a}
 .wave{display:flex;align-items:center;gap:14px;padding:16px 16px 12px 14px;border-radius:20px;background:#233a2e;margin:0 0 10px}
 .wplay{flex:none;width:58px;height:58px;border-radius:50%;border:0;display:grid;place-items:center;background:#f4b47c;color:#1c2b22;cursor:pointer}.wplay[disabled]{opacity:.55;cursor:default}
@@ -433,6 +436,7 @@ button.navrow{width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
       <textarea id="copy-out" readonly hidden aria-label="Sightings as tab-separated rows"></textarea>
     </div></details>
     <details id="bk-box"><summary>Back up, restore and import my lists</summary><div class="in">
+      <div id="acct-box"></div>
       <p class="small" id="bk-last" style="font-weight:600"></p>
       <p class="muted small">A backup holds everything: dated sightings, birds ticked under Details Unknown, area ticks, trips, your year target and photo links. Restoring adds to what is here and never deletes. Export my lists is different: it is a spreadsheet of dated sightings only.</p>
       <div class="btns"><button class="btn primary" id="bk-dl" hidden>Download backup</button><button class="btn" id="bk-copy">Copy backup</button></div>
@@ -831,32 +835,31 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 .botd{display:none}
 /* Bird of the day on a phone: one slim row. The whole row opens the bird. */
 @media (max-width:999px){
-  .botd:not([hidden]){position:relative;display:flex;align-items:center;gap:12px;padding:7px 34px 7px 8px;border-radius:18px;overflow:hidden;color:#f6ecce;background:linear-gradient(100deg,#262d08 0,#454e14 70%,#5d661c 100%)}
-  .botd-p{order:-1;flex:none;width:58px;height:58px;display:grid;place-items:center}.botd-p img{max-width:58px;max-height:58px;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(0,0,0,.4))}
+  .botd:not([hidden]){position:relative;display:flex;align-items:center;gap:12px;padding:7px 34px 7px 8px;border-radius:18px;overflow:hidden;color:var(--ink);background:#fff;box-shadow:0 1px 0 var(--line)}
+  .botd-p{order:-1;flex:none;width:58px;height:58px;display:grid;place-items:center}.botd-p img{max-width:58px;max-height:58px;width:auto;height:auto;object-fit:contain}
   .botd-t{flex:1;min-width:0;display:grid;gap:1px}
   .botd-k{font:700 10px/1.3 var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
   .botd h3{font:800 17px/1.2 var(--display);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.botd h3 a{color:inherit;text-decoration:none}.botd h3 a::after{content:'';position:absolute;inset:0}
   .botd-d,.botd-s,.botd-f,.botd .btns,.botd-c span:not(:last-child){display:none}
-  .botd-c{margin:0;font:500 12px/1.3 var(--body);opacity:.78}
+  .botd-c{margin:0;font:500 12px/1.3 var(--body);color:var(--muted)}
   .botd::after{content:'\203A';position:absolute;right:14px;top:50%;transform:translateY(-54%);font:400 24px/1 var(--body);opacity:.7;pointer-events:none}
 }
 @media (min-width:1000px){
   /* Bird of the day: a wide banner at the top of Home. Words on the left, the bird large on the right, standing on the bottom edge. */
-  .botd:not([hidden]){position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.5fr);align-items:stretch;min-height:330px;border-radius:28px;overflow:hidden;color:#f6ecce;
-    background:radial-gradient(ellipse 58% 105% at 80% 62%,#6c7722 0,#454e14 40%,#262d08 100%)}
-  .botd::before{content:'';position:absolute;right:4%;bottom:-46%;width:44%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(246,236,206,.22),transparent 72%);pointer-events:none}
+  .botd:not([hidden]){position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%);align-items:stretch;min-height:340px;border-radius:28px;overflow:hidden;color:var(--ink);background:#fff;box-shadow:0 1px 0 var(--line)}
+  .botd::before{content:none}
   .botd::after{content:'';position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--accent),transparent 70%);opacity:.9;pointer-events:none}
   .botd-t{position:relative;z-index:1;align-self:center;padding:32px 8px 34px 40px;min-width:0}
   .botd-k{display:inline-block;font:700 12px var(--body);letter-spacing:.09em;text-transform:uppercase;color:#1c2206;background:var(--accent);padding:5px 12px;border-radius:99px}
-  .botd-d{margin-left:11px;font:500 13.5px var(--body);opacity:.72}
+  .botd-d{margin-left:11px;font:500 13.5px var(--body);color:var(--muted)}
   .botd h3{font:800 46px/1.08 var(--display);margin:16px 0 6px;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.botd h3 a{color:inherit;text-decoration:none;cursor:pointer}.botd h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-  .botd-s{margin:0 0 14px;font-size:16px;opacity:.8}
-  .botd-f{margin:0 0 16px;font-size:16px;line-height:1.5;max-width:52ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .botd-c{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 20px}.botd-c span{font:600 12.5px var(--body);padding:5px 12px;border-radius:99px;background:rgba(246,236,206,.14);color:#f6ecce}.botd-c .yes{background:#f6ecce;color:#262d08}
+  .botd-s{margin:0 0 14px;font-size:16px;color:var(--muted)}
+  .botd-f{margin:0 0 16px;font-size:16px;line-height:1.5;max-width:50ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .botd-c{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 20px}.botd-c span{font:600 12.5px var(--body);padding:5px 12px;border-radius:99px;background:var(--bg);color:var(--muted)}.botd-c .yes{background:color-mix(in srgb,#2e7d32 20%,#fff);color:#1d4d20}
   .botd .btns{display:flex;gap:10px;flex-wrap:wrap}.botd .btn{cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:13px 20px}.botd .btn.primary{background:var(--accent);color:#1c2206}.botd .btn.primary:hover{filter:brightness(1.06)}
-  .botd .btn[data-sndplay]{background:transparent;color:#f6ecce;box-shadow:inset 0 0 0 1.5px rgba(246,236,206,.6)}.botd .btn[data-sndplay]:hover{background:rgba(246,236,206,.12)}.botd .btn svg{width:16px;height:16px;fill:currentColor;stroke:none}
-  .botd-p{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;padding:20px 34px 0 0;min-width:0}
-  .botd-p img{display:block;max-width:100%;max-height:320px;width:auto;height:auto;object-fit:contain;cursor:pointer;filter:drop-shadow(0 18px 20px rgba(0,0,0,.42));transition:transform .35s ease;transform-origin:50% 100%}.botd-p img:hover{transform:scale(1.04)}
+  .botd .btn[data-sndplay]{background:#4a5620;color:#fff}.botd .btn[data-sndplay]:hover{filter:brightness(1.1)}.botd .btn svg{width:16px;height:16px;fill:currentColor;stroke:none}
+  .botd-p{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;padding:22px 30px 0 6px;min-width:0}
+  .botd-p img{display:block;width:100%;height:318px;object-fit:contain;object-position:50% 100%;cursor:pointer;transition:transform .35s ease;transform-origin:50% 100%}.botd-p img:hover{transform:scale(1.04)}
   /* mouse feedback on a wide screen */
   .card,.htiles .btn,.lifer,#b-rows>*{transition:box-shadow .15s ease,transform .15s ease}
   .htiles .btn:hover,.card.navrow:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
@@ -897,8 +900,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-30 16:09';
-var NEWS='New plates for Crested and Coqui Francolin'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-30 17:29';
+var NEWS='Bird of the day removed for now'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -1076,6 +1079,52 @@ function sndSaveAll(){if(sndBusy||!sndCan())return;var el=$('#snd-off');var list
       return c.match(u).then(function(m){if(m)return;return fetch(u,{cache:'no-store'}).then(function(r){if(!r||r.status!==200)throw 0;return c.put(u,r)})}).then(function(){done++},function(){fail++}).then(function(){if((done+fail)%5===0)say('Saving calls: '+(done+fail)+' of '+list.length+'\u2026 Keep this screen open.');return next()})}
     return Promise.all([next(),next(),next()])}).then(function(){sndBusy=false;var e=$('#snd-off');if(e)delete e.dataset.busy;toast(fail?fail+' calls could not be saved. Check your connection and try again.':'All calls saved for offline use');sndRowDraw()},function(){sndBusy=false;var e=$('#snd-off');if(e)delete e.dataset.busy;toast('The calls could not be saved on this device.');sndRowDraw()})}
 function sndDrop(){caches.delete(SNDC).then(function(){toast('Saved calls removed');sndRowDraw()},function(){sndRowDraw()})}
+
+/* ---------- Save to LIFER: sign in with Google or Microsoft and keep a backup on LIFER's server. No password is made or stored; the server keeps a name, an email address and the backup. ---------- */
+var AUTH={google:'',microsoft:''}; // the public client IDs from Google and Microsoft; while one is empty its button says sign-in is not switched on yet
+var AAPI='https://liferapi.jarrod-cross.workers.dev'; // the same server as rare sightings; named here because sign-in can finish before the rest of the app has started
+var ACK='sabirds.acct',ANK='sabirds.authn',AUTHMSG='';
+function acct(){var a=lsGet(ACK,null);return a&&a.t?a:null}
+function acctSet(a){if(a)lsSet(ACK,a);else{try{localStorage.removeItem(ACK)}catch(x){}}}
+function acctRand(n){var u=new Uint8Array(n);crypto.getRandomValues(u);return Array.prototype.map.call(u,function(v){return ('0'+v.toString(16)).slice(-2)}).join('')}
+function acctCall(method,path,body){var a=acct();if(!a)return Promise.reject(new Error('Please sign in first.'));
+  return fetch(AAPI+path,{method:method,headers:{'Authorization':'Bearer '+a.t,'Content-Type':'application/json'},body:body}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(r.status===401){acctSet(null);acctDraw();throw new Error('Please sign in again.')}if(!r.ok)throw new Error(j.error||'The server did not accept that.');return j})},function(){throw new Error(navigator.onLine===false?'You are offline.':'The server could not be reached.')})}
+// Step 1: the person is sent to Google or Microsoft, which asks them to pick their account and sends them back here with a signed proof of who they are.
+function authStart(prov){if(!AUTH[prov]){toast('Sign-in is not switched on yet.');return}var st={p:prov,n:acctRand(24),s:acctRand(16),t:Date.now()};lsSet(ANK,st);
+  var q={client_id:AUTH[prov],response_type:'id_token',redirect_uri:location.origin+location.pathname,scope:'openid email profile',nonce:st.n,state:st.s,prompt:'select_account'};if(prov==='microsoft')q.response_mode='fragment';
+  location.assign((prov==='google'?'https://accounts.google.com/o/oauth2/v2/auth':'https://login.microsoftonline.com/common/oauth2/v2.0/authorize')+'?'+Object.keys(q).map(function(k){return k+'='+encodeURIComponent(q[k])}).join('&'))}
+// Step 2: back in the app, the proof is passed to LIFER's server, which checks it and signs this device in.
+(function(){var h=location.hash||'';if(!/[#&](id_token|error)=/.test(h)||!/[#&]state=/.test(h))return;var q={};h.replace(/^#/,'').split('&').forEach(function(x){var i=x.indexOf('=');if(i>0)q[x.slice(0,i)]=decodeURIComponent(x.slice(i+1).replace(/\+/g,' '))});
+  var st=lsGet(ANK,null);try{localStorage.removeItem(ANK)}catch(x){}try{history.replaceState(null,'',location.pathname+location.search+'#about')}catch(x){location.hash='about'}
+  function say(m){AUTHMSG=m;try{acctDraw();var b=$('#bk-box');if(b)b.open=true;toast(m)}catch(x){}}
+  if(!st||q.state!==st.s||Date.now()-st.t>9e5){setTimeout(function(){say('Sign-in did not finish. Please try again.')},2500);return}
+  if(q.error||!q.id_token){setTimeout(function(){say(q.error==='access_denied'?'Sign-in was cancelled.':'Sign-in did not finish. Please try again.')},2500);return}
+  fetch(AAPI+'/auth/'+st.p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id_token:q.id_token,nonce:st.n})}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||!j.token)throw new Error(j.error||'That sign-in was not accepted.');
+    acctSet({t:j.token,name:j.name||'',email:j.email||'',p:st.p,saved:j.saved||'',held:!!j.saved,sig:''});setTimeout(function(){say('Signed in'+(j.name?' as '+j.name:'')+'.')},600)})}).catch(function(e){setTimeout(function(){say(e&&e.message&&!/fetch/i.test(e.message)?e.message:'The server could not be reached. Please try again.')},2500)})})();
+function acctWhen(x){if(!x)return 'nothing saved yet';var d=new Date(x);return nice(iso(d)).toLowerCase()+', '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function acctDraw(){var el=$('#acct-box');if(!el)return;if(!SOLO){el.innerHTML='';return}var a=acct(),msg=AUTHMSG?'<p class="small" role="status" style="font-weight:600;margin:0 0 8px">'+esc(AUTHMSG)+'</p>':'';
+  if(!a){var off=!AUTH.google&&!AUTH.microsoft;if(off){el.innerHTML='';return}
+    el.innerHTML='<div class="acct"><b>Save to LIFER</b>'+msg+'<p class="muted small">Sign in once and your lists are kept safe on LIFER\u2019s server, so a new or replaced phone gets them back. Your name and email address are used only to find your backup.</p><div class="btns"><button class="btn" type="button" data-auth="google"'+(AUTH.google?'':' disabled')+'><i class="ag" aria-hidden="true">G</i>Continue with Google</button><button class="btn" type="button" data-auth="microsoft"'+(AUTH.microsoft?'':' disabled')+'><i class="am" aria-hidden="true"></i>Continue with Microsoft</button></div>'+(off?'<p class="muted small" style="margin:8px 0 0">Sign-in is being set up and will be switched on soon.</p>':'')+'</div>';return}
+  el.innerHTML='<div class="acct"><b>Save to LIFER</b>'+msg+'<p class="small" style="margin:0 0 2px">Signed in as <b>'+esc(a.name||a.email)+'</b>'+(a.name&&a.email?' \u00b7 '+esc(a.email):'')+'</p><p class="muted small" id="acct-st" style="margin:0 0 10px">Last saved to LIFER: '+esc(acctWhen(a.saved))+'</p>'+
+    (a.held?'<p class="small" style="margin:0 0 8px">A backup is already saved for you. <b>Restore</b> adds it to what is on this device. Nothing here is deleted.</p><div class="btns"><button class="btn primary" type="button" data-acct="restore">Restore my lists</button><button class="btn" type="button" data-acct="keep">Use this device\u2019s lists instead</button></div>'
+      :'<div class="btns"><button class="btn primary" type="button" data-acct="save">Save now</button><button class="btn" type="button" data-acct="restore"'+(a.saved?'':' disabled')+'>Restore my lists</button></div>')+
+    '<p class="small acctl"><a role="button" tabindex="0" data-acct="out">Sign out</a><a role="button" tabindex="0" data-acct="del">Delete my account and backup</a></p></div>'}
+function acctSig(){var o=backupObj();o.made='';var t=JSON.stringify(o),h=0,i;for(i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return t.length+':'+h}
+var acctBusy=false,acctTry=0,acctPending=false;
+// Called when a restore has really been carried out (the person confirmed it): only then is this device treated as up to date.
+function acctRestored(){if(!acctPending)return;acctPending=false;var b=acct();if(!b)return;b.held=false;b.sig='';acctSet(b);AUTHMSG='Your saved lists were added to this device.';acctDraw()}
+function acctSave(quiet){var a=acct();if(!a||acctBusy||!D)return Promise.resolve();var sig;try{sig=acctSig()}catch(x){return Promise.resolve()}acctBusy=true;acctTry=Date.now();
+  return acctCall('PUT','/backup',JSON.stringify(backupObj())).then(function(j){acctBusy=false;var b=acct();if(!b)return;b.saved=j.saved;b.sig=sig;b.held=false;acctSet(b);AUTHMSG=quiet?AUTHMSG:'Saved to LIFER.';acctDraw();if(!quiet)toast('Saved to LIFER')},function(e){acctBusy=false;if(!quiet){AUTHMSG='Not saved. '+e.message;acctDraw();toast('Not saved. '+e.message)}})}
+function acctRestore(){return acctCall('GET','/backup').then(function(j){if(!j.backup){AUTHMSG='There is no saved backup yet.';acctDraw();return}var o=null;try{o=JSON.parse(j.backup)}catch(x){}if(!o||(!(o.sightings||[]).length&&!Object.keys(o.ticks||{}).length&&!Object.keys(o.hist||{}).length)){var b0=acct();if(b0){b0.held=false;acctSet(b0)}AUTHMSG='The saved backup is empty, so there was nothing to restore.';acctDraw();return}
+    acctPending=true;AUTHMSG='Check the summary, then tap Restore.';acctDraw();restoreFrom(j.backup)},function(e){AUTHMSG='Not restored. '+e.message;acctDraw();toast('Not restored. '+e.message)})}
+// Quiet saving: when the lists have changed, and at most every ten minutes, the backup is sent again. It never runs while a saved backup is still waiting to be restored on this device.
+function acctAuto(){var a=acct();if(!a||a.held||!SOLO||!D||acctBusy||Date.now()-acctTry<6e5||navigator.onLine===false)return;var sig;try{sig=acctSig()}catch(x){return}if(sig!==a.sig)acctSave(true)}
+setInterval(function(){try{acctAuto()}catch(x){}},60000);document.addEventListener('visibilitychange',function(){if(document.hidden){try{acctAuto()}catch(x){}}});
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-auth],[data-acct]'):null;if(!t)return;if(t.dataset.auth){authStart(t.dataset.auth);return}var k=t.dataset.acct;AUTHMSG='';
+  if(k==='save'||k==='keep'){t.disabled=true;acctSave(false)}
+  else if(k==='restore'){t.disabled=true;acctRestore()}
+  else if(k==='out'){acctCall('POST','/signout','{}').then(function(){},function(){}).then(function(){acctSet(null);AUTHMSG='Signed out. Your lists are still on this device.';acctDraw()})}
+  else if(k==='del'){if(!t.dataset.sure){t.dataset.sure='1';t.textContent='Tap again to delete your account and saved backup';return}acctCall('DELETE','/account').then(function(){acctSet(null);AUTHMSG='Your account and saved backup were deleted. Your lists are still on this device.';acctDraw()},function(er){AUTHMSG='Not deleted. '+er.message;acctDraw()})}});
 var FACTS={};try{fetch('facts.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){FACTS=j&&j.f||{};try{drawBotd()}catch(x){}}).catch(function(){})}catch(x){} // one fun fact per bird, shown on its page // PLATES: species id -> [[plumage key, file]] for annotated plates; CUTS: the bird alone, cut from its first plate // PICS: species id -> illustration file, from pics.json // RNG: SABAP2 regional ranges from ranges.json, matched on the SABAP2 number
 var server=new Map();            // doc id -> body, as last read from the account store
 var outbox=lsGet('sabirds.outbox',[]); // changes not yet confirmed by the store
@@ -1418,7 +1467,8 @@ function renderHome(){
   try{drawHome(AF)}finally{F.how=keep[0];F.photo=keep[1]}
 }
 // Bird of the day: one illustrated bird, the same for everyone on a given day. Shown on wide screens, where Home has the room.
-function drawBotd(){var el=$('#h-botd');if(!el||!D)return;var ids=Object.keys(PLATES).map(Number).filter(function(i){return byId.get(i)}).sort(function(a,b){return a-b});if(!ids.length){el.hidden=true;return}
+var BOTD=false; // Bird of the day is switched off for now; set to true to bring it back
+function drawBotd(){var el=$('#h-botd');if(!el)return;if(!BOTD){el.hidden=true;el.innerHTML='';return}if(!D)return;var ids=Object.keys(PLATES).map(Number).filter(function(i){return byId.get(i)}).sort(function(a,b){return a-b});if(!ids.length){el.hidden=true;return}
   var n=new Date(),day=Math.floor(new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime()/864e5),sp=byId.get(ids[((day*2654435761)>>>0)%ids.length]),on=D.life.has(sp.id),f=FACTS[sp.id]||'';
   var tags=[];try{tags=birdTags(sp).filter(function(t){return t!=='Migrant'&&t!=='Resident'&&t!=='Rarity'}).slice(0,3)}catch(x){}
   var tease=f;if(!tease){try{var it=(IDENT.t[sp.id]||'').split('|')[0];tease=it?it.slice(2).trim():''}catch(x){}}
@@ -1434,7 +1484,7 @@ window.addEventListener('resize',function(){try{botdFit()}catch(x){}});
 function homeEven(){var h=document.querySelector('#v-home .hero'),y=document.querySelector('#v-home .year');if(!h||!y)return;h.style.minHeight=y.style.minHeight='';if(!h.offsetHeight||!y.offsetHeight)return;
   if(Math.abs(h.getBoundingClientRect().top-y.getBoundingClientRect().top)>3||h.getBoundingClientRect().left===y.getBoundingClientRect().left)return;var m=Math.max(h.offsetHeight,y.offsetHeight);h.style.minHeight=y.style.minHeight=m+'px'}
 window.addEventListener('resize',function(){try{homeEven()}catch(x){}});
-function drawHome(AF){try{drawBotd()}catch(x){}setTimeout(function(){try{homeEven()}catch(x){}},0);setTimeout(function(){try{homeEven()}catch(x){}},600);
+function drawHome(AF){try{drawBotd()}catch(x){}try{acctDraw()}catch(x){}setTimeout(function(){try{homeEven()}catch(x){}},0);setTimeout(function(){try{homeEven()}catch(x){}},600);
   var sc=scope(),seen=sc.seen,sights=sc.sights,A=sc.active,life=D.life.size,n=seen.size,yr=new Map(),lifersY=0;
   if(sc.bySight){for(var i=sights.length-1;i>=0;i--){var s=sights[i];if(seen.has(s.sp)&&periodOf(s.d)===YP){if(!yr.has(s.sp))yr.set(s.sp,s.d);if(D.liferSid.has(s.sid))lifersY++}}}
   else{(D.seen.get(YP)||new Set()).forEach(function(id){if(!seen.has(id))return;var r=D.per.get(YP).get(id);yr.set(id,r?r.first:'')});
@@ -2025,7 +2075,7 @@ function openLegal(){if(!LEGALON)return;
     H('10. Changes and law')+P('These terms may be updated. The date above shows the current version, and continuing to use the app means you accept it. South African law applies.');
   var priv=P('This policy applies from '+LEGAL.date+'. It explains what happens to information when you use LIFER, in line with South Africa\u2019s Protection of Personal Information Act (POPIA).')+
     H('Who is responsible')+P(LEGAL.owner.charAt(0).toUpperCase()+LEGAL.owner.slice(1)+'. Contact: '+M+'.')+
-    H('What we collect')+P('Through the app: nothing. LIFER has no accounts, no sign-in, no advertising and no visitor tracking or analytics. We cannot see your life list, your sightings or your locations.')+
+    H('What we collect')+(AUTH.google||AUTH.microsoft?P('Unless you sign in to save a backup: nothing. LIFER has no advertising and no visitor tracking or analytics, and without signing in we cannot see your life list, your sightings or your locations.')+P('If you choose Save to LIFER and sign in with Google or Microsoft, we keep three things on our server: your name, your email address, and your backup (your sightings with their dates and places, ticks, trips, notes and photo links). They are kept so that you can get your lists back on another device, and are used for nothing else. They are not sold or shared, and we never receive your password. Your eBird key is not part of the backup. Choose Delete my account and backup at any time to erase all three.'):P('Through the app: nothing. LIFER has no accounts, no sign-in, no advertising and no visitor tracking or analytics. We cannot see your life list, your sightings or your locations.'))+
     H('What is stored on your device')+P(SOLO?'Your sightings, trips, photo links, notes, map pins, settings and, if you enter one, your eBird key are stored in this browser on this device. They stay there until you delete them, clear the browser\u2019s data for this site, or remove the app.':'In this copy of the app, your records are saved privately to your Claude account.')+
     H('Location')+P('Your location is used only when you tap a button that asks for it. It is used to fill in a map pin or centre a map, and is saved only in the sighting on your device. Birds Around Me uses it on your device to pick your square on the bird atlas grid; that position is not saved or sent anywhere.')+
     H('What leaves your device')+P('To show maps and bird information, your browser fetches data directly from other services. As with any website, each one receives your internet (IP) address and the item requested, and handles it under its own privacy policy:')+
@@ -3284,7 +3334,7 @@ function restoreFrom(text){
     ops.push({t:'s',sid:str(s.sid),v:sightV({d:s.d,sp:+s.sp,loc:str(s.loc),n:Math.max(1,Math.floor(+s.n||1)),how:s.how==='h'?'h':'s',pq:Math.max(0,Math.min(3,+s.pq||0)),url:/^https:\/\//.test(s.url||'')?s.url:'',notes:str(s.notes),prov:str(s.prov),country:str(s.country),t:+s.t||Date.now(),lat:typeof s.lat==='number'?s.lat:null,lng:typeof s.lng==='number'?s.lng:null},str(s.tid))});ns++});
   if(!ops.length){ioErr('That backup is empty.');return}
   ioErr('');
-  askSure('This backup from '+fmt(String(o.made||'').slice(0,10))+' holds '+plural(ns,'dated sighting')+', '+plural(nu,'bird')+' under Details Unknown'+(nk-nu?', '+plural(nk-nu,'other tick'):'')+' and '+plural((o.trips||[]).length,'trip')+'. Restoring adds them to what is here. Nothing is deleted.',function(){bulk(ops);
+  askSure('This backup from '+fmt(String(o.made||'').slice(0,10))+' holds '+plural(ns,'dated sighting')+', '+plural(nu,'bird')+' under Details Unknown'+(nk-nu?', '+plural(nk-nu,'other tick'):'')+' and '+plural((o.trips||[]).length,'trip')+'. Restoring adds them to what is here. Nothing is deleted.',function(){bulk(ops);try{acctRestored()}catch(x){}
     // check the undated birds really arrived, and say so either way
     var got=D.ticks.get(PRIOR)||new Set(),miss=want.filter(function(id){return !got.has(id)}).length;
     toast(miss?'Restored, but '+plural(miss,'bird')+' under Details Unknown did not come through. Please tell the developer.':'Backup restored. Your life list is now '+plural(D.life.size,'bird')+(nu?', with '+got.size+' under Details Unknown':'')+'.',null,true)},'Restore this backup?','Restore');
