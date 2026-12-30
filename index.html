@@ -817,8 +817,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-30 11:18';
-var NEWS='Rare sightings now keep every day a bird is confirmed and show them as one entry with a day by day list'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-30 11:23';
+var NEWS='Likely lifer is no longer offered when the checklist shows only birds you have seen'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -1484,9 +1484,10 @@ function searchSp(q){
 function renderBirds(){
   var sc=scope(),seen=QK?quickSeen():sc.seen,bySight=QK?false:sc.bySight,tp=QK?'':sc.tp,rm=regMask(),rr=rateRegions(),byLifer=ui.sort==='lifer'&&!!RATES,byCommon=ui.sort==='common'&&!!RATES,PMo=(typeof PM!=='undefined'&&PM&&!QK)?PM:null,pool=SP.filter(function(sp){return PMo?PMo.cls.has(sp.id):spOk(sp)&&(rm==null||ranged(sp,rm)||seen.has(sp.id))}),inPool=new Set(),nSeen=0,q=norm(ui.q);
   var rateX=function(sp){return PMo?PMo.cls.get(sp.id)||0:rateOf(sp,rr)};if(PMo){byLifer=ui.sort==='lifer';byCommon=ui.sort==='common';rm=null}
+  var noLf=ui.show==='seen';if(noLf)byLifer=false; // Likely lifer is about birds still to see, so it is not offered on the Seen tab
   var anyReg=!PMo&&!rr.length&&byLifer;if(anyReg)rr=RATES.regions; // no region chosen: rank on the best rate in any region
   var crrAll=!PMo&&byCommon&&!rr.length;if(crrAll)rr=(SET&&SET.prov&&RATES.regions.indexOf(SET.prov)>=0)?[SET.prov]:RATES.regions.slice(); // Most common with no area chosen: the home province, or wherever each bird is commonest
-  pressRow($('#b-sort'),[['az','A to Z'],['grp','Type'],['common','Common'],['lifer','Likely lifer']],byLifer?'lifer':byCommon?'common':ui.sort==='grp'?'grp':'az','data-sort');
+  pressRow($('#b-sort'),[['az','A to Z'],['grp','Type'],['common','Common']].concat(noLf?[]:[['lifer','Likely lifer']]),byLifer?'lifer':byCommon?'common':ui.sort==='grp'?'grp':'az','data-sort');
   pool.forEach(function(sp){inPool.add(sp.id);if(seen.has(sp.id))nSeen++});
   renderQuick(nSeen);
   try{$('#q-birds').placeholder='Search '+pool.length+(pool.length===1?' bird':' birds')+' by any name'}catch(x){} // the number is what the search will look through: the checklist as filtered
