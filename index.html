@@ -153,6 +153,7 @@ a{color:var(--ink)}a[role=button]{cursor:pointer;text-decoration:underline;-webk
   <div class="fbar" data-fbar></div>
   <a class="card navrow new" href="#about" id="h-bk" hidden><span><strong>Back up your lists</strong><small id="h-bk-sub"></small></span><b aria-hidden="true">›</b></a>
   <a class="card navrow new" href="#updates" id="h-upd" hidden><span><strong>The checklist has been updated</strong><small id="h-upd-sub"></small></span><b aria-hidden="true">›</b></a>
+  <div class="botd" id="h-botd" hidden></div>
   <div class="hero">
     <div class="ring"><svg viewBox="0 0 128 128" aria-hidden="true"><circle class="tr" cx="64" cy="64" r="56"/><circle class="pr" id="ring" cx="64" cy="64" r="56"/></svg><b id="s-life">–</b></div>
     <div class="hero-t"><strong id="s-life-l">birds on your life list</strong><span id="s-pct">of 976 species on the southern African list</span><span class="next" id="s-next">Loading your sightings</span><button class="next nextb" type="button" id="s-list" hidden></button></div>
@@ -160,7 +161,7 @@ a{color:var(--ink)}a[role=button]{cursor:pointer;text-decoration:underline;-webk
   </div>
   <div class="htiles">
     <button class="btn areabtn" type="button" data-rare id="h-rare" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg></i><span><b>Rare Bird Alerts</b><span class="muted small" id="h-rare-s">Recent rarities reported on eBird</span></span><span aria-hidden="true">›</span></button>
-    <button class="btn areabtn" type="button" data-modtile id="h-mod" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V6z"/><path d="M12 8.5v6M9 11.5h6"/></svg></i><span><b>Moderator</b><span class="muted small" id="h-mod-s">Add or update a rare sighting</span></span><span aria-hidden="true">›</span></button>
+    
     <button class="btn areabtn" type="button" data-near id="h-near" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg></i><span><b>Birds Around Me</b><span class="muted small">What is recorded where you are now</span></span><span aria-hidden="true">›</span></button>
     <button class="btn areabtn" type="button" data-areas><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></i><span><b>My Area Lists</b><span class="muted small" id="h-areas-s">South Africa and each province</span></span><span aria-hidden="true">›</span></button>
     <button class="btn areabtn" type="button" data-guides id="h-guides" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></i><span><b>Find a Local Guide</b><span class="muted small" id="h-guides-s"></span></span><span aria-hidden="true">›</span></button>
@@ -181,6 +182,7 @@ a{color:var(--ink)}a[role=button]{cursor:pointer;text-decoration:underline;-webk
   </div>
   <div id="h-lifers-wrap" hidden><div class="sec-h"><h2 id="h-lifers-t">Latest lifers</h2><a href="#birds">Life list</a></div><div class="lifers" id="h-lifers"></div></div>
   <div><div class="sec-h"><h2>Recent sightings</h2><a href="#logbook">Logbook</a></div><ul class="card rows" id="h-latest"></ul></div>
+  <button class="btn areabtn" type="button" data-modtile id="h-mod" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V6z"/><path d="M12 8.5v6M9 11.5h6"/></svg></i><span><b>Moderator</b><span class="muted small" id="h-mod-s">Add or update a rare sighting</span></span><span aria-hidden="true">›</span></button>
   <div class="appfoot"><span>LIFER. Southern African Birding</span><br><span data-ver></span> · &copy; <span data-yr>2026</span> lifer.africa<br><button type="button" data-legal>About, terms and privacy</button></div>
 </section>
 
@@ -270,6 +272,17 @@ a.ftag{text-decoration:none}
 .gitem small{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .callbtn{display:flex;align-items:center;justify-content:center;gap:9px;padding:13px;border-radius:16px;background:var(--bg);color:var(--ink);font:700 15px var(--display);text-decoration:none}
 .callbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.acts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin:0 0 10px}.acts>.save{flex:1 1 0;min-width:0;margin:0;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}.acts>.save svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+#sndbtnslot{flex:1 1 0;min-width:0;display:flex}#sndbtnslot:empty{display:none}
+.sndbox{margin:-4px 0 10px}
+.sndbtn{position:relative;overflow:hidden;width:100%;border:0;cursor:pointer;background:#4a5620;color:#fff;font:700 17px var(--display);padding:15px 10px;white-space:nowrap}
+.sndbtn .i-play{fill:currentColor;stroke-linejoin:round}.sndbtn .i-stop{display:none;stroke-width:3.2}.sndbtn.on .i-play{display:none}.sndbtn.on .i-stop{display:inline}
+.sndbtn .sndtime{font:600 13px var(--body,inherit);opacity:.85}
+.sndbtn .sndbar{position:absolute;left:0;bottom:0;height:4px;width:0;background:currentColor;opacity:.55;transition:width .25s linear}
+.sndnid{margin:7px 2px 0;font-size:12.5px;font-weight:700;color:#a4400a}
+.sndcred{margin:7px 2px 0;font-size:12.5px;line-height:1.45;color:var(--muted)}.sndcred a,.sndmore a,.sndlist a{color:inherit}
+.sndmore{margin:2px 2px 0;font-size:12.5px;color:var(--muted)}.sndmore summary{cursor:pointer;font-weight:600;padding:6px 0}.sndmore p{margin:0 0 6px;line-height:1.45;overflow-wrap:anywhere}
+.sndlist{list-style:none;margin:0;padding:0}.sndlist li{padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}.sndlist li b{display:block;font-size:14.5px;color:var(--ink)}.sndlist li span{display:block}
 .sortrow{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;padding-left:0}.sortrow .lab{padding-left:4px}#b-sort.seg{grid-auto-flow:row;grid-template-columns:auto auto auto auto}#b-sort.seg>*{white-space:nowrap;padding-left:8px;padding-right:8px}
 .sortrow .seg{flex:1}
 .sortrow .lab{font-size:13px;font-weight:600;color:var(--muted)}
@@ -651,6 +664,9 @@ details.more .fld input,details.more .fld select,details.more .fld textarea{back
 .htiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;break-inside:avoid}
 .htiles .areabtn{background:var(--surface);flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:9px;padding:14px;border-radius:18px;height:100%;margin:0}
 .htiles .areabtn[hidden]{display:none}
+#h-mod{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--surface);border-radius:18px;padding:14px 16px;margin:0;cursor:pointer}#h-mod[hidden]{display:none}
+#h-mod .ti{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--olive-deep) 16%,var(--surface))}#h-mod .ti svg{width:20px;height:20px;fill:none;stroke:var(--olive-deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#h-mod>span:nth-of-type(1){flex:1;min-width:0;display:grid;gap:2px}#h-mod b{font:800 16px/1.2 var(--display)}#h-mod .small{font-size:13px;font-weight:500}#h-mod>span[aria-hidden]{font-size:20px;color:var(--muted)}
 .htiles .areabtn>span[aria-hidden]{display:none}
 .htiles .areabtn>span:first-of-type{font-size:15px}@media (max-width:420px){.htiles .areabtn{padding:14px 12px}.htiles .areabtn b{font-size:14px;letter-spacing:-.01em}}@media (max-width:340px){.htiles .areabtn b{font-size:12.5px}}
 .htiles .areabtn>span:first-of-type{display:grid;gap:2px;min-width:0;width:100%}.htiles .areabtn{min-width:0;overflow:hidden}.htiles .areabtn b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.htiles .areabtn .small{font-size:13px;line-height:1.35;min-height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -695,6 +711,7 @@ details#rmod{background:var(--ink);color:var(--surface);padding:0 14px}details#r
 .rarelist .rpen{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:7px 12px;color:var(--muted)}
 .rarelist .rpen span{font-size:12px;font-weight:600;line-height:1;color:var(--ink)}
 .rarelist .rpen[aria-expanded=true]{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.rarelist small.rok{color:color-mix(in srgb,#2e7d32 70%,var(--ink));font-weight:700;font-size:13px;margin-top:5px}
 .rarelist .rmenu{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .rarelist .rmenu[hidden]{display:none}
 .rarelist .rmenu .btn{flex:1 1 auto;min-height:44px;padding:0 14px;font-size:14px}.rarelist .rlinks a{color:inherit;font-weight:600}
@@ -796,8 +813,30 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
   #upd,#inst{bottom:28px;left:auto;right:28px;transform:none;animation:none}
   a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 }
+.botd{display:none}
+@media (min-width:1000px){
+  .botd:not([hidden]){display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:28px;align-items:center;padding:22px 30px 22px 22px;border-radius:28px;background:linear-gradient(120deg,color-mix(in srgb,var(--olive) 46%,var(--surface)) 0,var(--surface) 78%);box-shadow:0 1px 0 var(--line)}
+  .botd img{width:100%;aspect-ratio:1/1;object-fit:contain;cursor:pointer;transition:transform .25s ease}.botd img:hover{transform:scale(1.03)}
+  .botd-k{display:inline-block;font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--on-accent);background:var(--accent);padding:5px 11px;border-radius:99px}
+  .botd h3{font:800 34px/1.1 var(--display);margin:12px 0 4px}.botd h3 a{color:inherit;text-decoration:none}.botd h3 a:hover{text-decoration:underline}
+  .botd-s{margin:0 0 10px;color:var(--muted);font-size:15px}.botd-f{margin:0 0 10px;font-size:16px;line-height:1.5;max-width:60ch}.botd-l{margin:0 0 14px;font-size:14px;font-weight:600;color:var(--muted)}
+  .botd .btns{display:flex;gap:10px;flex-wrap:wrap}.botd .btn{cursor:pointer}.botd .btn.on{box-shadow:inset 0 0 0 2px var(--ink)}.botd .btn[data-sndplay]{background:#4a5620;color:#fff}
+  /* mouse feedback on a wide screen */
+  .card,.htiles .btn,.lifer,#b-rows>*{transition:box-shadow .15s ease,transform .15s ease}
+  .htiles .btn:hover,.card.navrow:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+  #b-rows>*:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+}
 @media (min-width:1180px){
   .view{max-width:none}
+  #v-home>.botd{column-span:all}
+  /* the bird page: picture on the left and staying in place, text on the right */
+  #sheet[data-kind=species]{justify-content:center;align-items:center}
+  #sheet[data-kind=species] .sheet-card{width:min(1240px,94vw);height:auto;max-height:calc(100vh - 44px);border-radius:26px;box-shadow:0 24px 70px rgba(0,0,0,.35);animation:popin .2s ease-out}
+  #sheet[data-kind=species] #sheet-body{display:grid;grid-template-columns:minmax(0,52fr) minmax(0,48fr);column-gap:30px;align-items:start}
+  #sheet[data-kind=species] #sheet-body>*{grid-column:2;min-width:0}
+  #sheet[data-kind=species] #sheet-body>.band{grid-column:1;grid-row:1/span 40;position:sticky;top:var(--shh,96px);margin:0 0 0 -18px;border-radius:0 22px 22px 0;max-height:calc(100vh - 44px - var(--shh,96px));overflow:auto}
+  #sheet[data-kind=species] #sheet-body>.band .pic.plate{max-width:calc(100vh - 44px - var(--shh,96px) - 120px);margin-left:auto;margin-right:auto}
+  @keyframes popin{from{transform:scale(.98);opacity:0}to{transform:none;opacity:1}}
   #v-home,#v-stats{display:block;columns:2;column-gap:28px}
   #v-home>*,#v-stats>*{break-inside:avoid;margin:0 0 24px;width:100%}
   #v-home>[hidden],#v-stats>[hidden]{display:none}
@@ -822,8 +861,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-30 12:58';
-var NEWS='Moderator choices on a rare sighting now open from an Edit button with larger tap areas'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-30 13:15';
+var NEWS='Log sighting and Play call share one row. Call files renamed'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -924,7 +963,57 @@ function refsHtml(sp){var w=IDENT.w[sp.id],f=IDENT.f[sp.id],t=IDENT.t[sp.id],ln=
   if(RNG||RATES)r.push('Distribution map, rarity grades and atlas figures: Southern African Bird Atlas Project 2 (SABAP2), all years since 2007.');
   if(SOLO)r.push('General, habitat and breeding text: Wikipedia, article on this species (CC BY-SA). Photos, where shown: Wikimedia Commons or iNaturalist, credited on the picture.');
   return '<details class="blk refs"><summary>References</summary><ul>'+r.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></details>'}
-var FACTS={};try{fetch('facts.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){FACTS=j&&j.f||{}}).catch(function(){})}catch(x){} // one fun fact per bird, shown on its page // PLATES: species id -> [[plumage key, file]] for annotated plates; CUTS: the bird alone, cut from its first plate // PICS: species id -> illustration file, from pics.json // RNG: SABAP2 regional ranges from ranges.json, matched on the SABAP2 number
+
+/* ---------- Bird sounds: one recording per bird (sounds.json, files in sounds/). Every recording is CC0 or CC BY; its credit is shown beside the player and in the full credits list. ---------- */
+var SND={},SNDLIC={},SNDC='lifer-sounds';
+try{fetch('sounds.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.t)return;SND=j.t;SNDLIC=j.lic||{};SNDBYTES=j.bytes||0;try{drawBotd()}catch(x){}if(sheetKind==='species'&&sheetArg!=null&&$('#sndslot')){$('#sndslot').innerHTML=sndHtml(+sheetArg);if($('#sndbtnslot'))$('#sndbtnslot').innerHTML=sndBtnHtml(+sheetArg)}}).catch(function(){})}catch(x){}
+function sndUrl(o){return 'sounds/'+o.f+(o.v?'?v='+o.v:'')} // the file keeps its name when a clip is replaced; the short version on the end makes devices fetch the new one
+function sndLink(u,t){return /^https:\/\//.test(u||'')?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+' ↗</a>':esc(t)}
+// The short credit: who recorded it, where it is from, the licence and what was changed. The supplied full credit text sits under "Full credit".
+function sndCredit(o){return 'Recording: '+esc(o.r||'Unknown')+' \u00b7 '+sndLink(o.u,o.src)+' \u00b7 '+sndLink(SNDLIC[o.l],o.l)+(o.co?' \u00b7 recorded '+(/^outside/.test(o.co)?'':'in ')+esc(o.co):'')}
+// On a bird page the Play call button shares a row with Log sighting; the recording's credit sits right under that row.
+function sndBtnHtml(id){var o=SND[id];if(!o)return '';
+  return '<button class="callbtn sndbtn" type="button" data-sndplay="'+id+'" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l10.5-6.5z"/><path class="i-stop" d="M8 6v12M16 6v12"/></svg><span class="sndlab">Play call</span><span class="sndtime">'+Math.round(o.s)+' s</span><i class="sndbar" aria-hidden="true"></i></button>'}
+function sndHtml(id){var o=SND[id];if(!o)return '';
+  return '<div class="sndbox">'+(o.nid?'<p class="sndnid">Not yet confirmed. The bird in this recording still has to be checked.</p>':'')+'<p class="sndcred">'+sndCredit(o)+'</p><details class="sndmore"><summary>Full credit</summary><p>'+esc(o.c)+'</p><p><a role="button" tabindex="0" data-sndcred>Credits for all bird sounds</a></p></details></div>'}
+var sndA=null,sndId=0;
+function sndBtn(){return sndId?document.querySelector('[data-sndplay="'+sndId+'"]'):null}
+function sndShow(on,frac){var b=sndBtn();if(!b)return;b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('on',!!on);var l=b.querySelector('.sndlab'),bar=b.querySelector('.sndbar');if(l)l.textContent=on?'Stop':'Play call';if(bar)bar.style.width=(on?Math.max(0,Math.min(1,frac||0))*100:0)+'%'}
+function sndStop(){if(sndA){try{sndA.pause()}catch(x){}sndA.onended=sndA.onerror=sndA.ontimeupdate=null;sndA=null}sndShow(false);sndId=0}
+function sndPlayBird(id){var o=SND[id];if(!o)return;var same=sndId===id&&sndA;sndStop();if(same)return;
+  var a;try{a=new Audio()}catch(x){toast('This device cannot play sounds here.');return}
+  if(SOLO&&a.canPlayType&&!a.canPlayType('audio/mp4; codecs="mp4a.40.2"')&&!a.canPlayType('audio/mp4')){toast('This browser cannot play these sound files.');return}
+  sndA=a;sndId=id;a.preload='auto';sndShow(true,0);
+  a.ontimeupdate=function(){if(sndA!==a)return;if(!sndBtn()){sndStop();return}sndShow(true,a.duration?a.currentTime/a.duration:0)}; // the bird page was closed or changed: stop
+  a.onended=function(){if(sndA===a)sndStop()};
+  a.onerror=function(){if(sndA!==a)return;sndStop();toast(navigator.onLine===false?'You are offline and this call is not saved on this device yet.':'This call could not be played. Try again.')};
+  function go(src){if(sndA!==a)return;a.src=src;var pr;try{pr=a.play()}catch(x){}if(pr&&pr.catch)pr.catch(function(){if(sndA===a&&a.error){sndStop();toast('This call could not be played. Try again.')}})}
+  if(SOLO){go(sndUrl(o));return}
+  // Inside Claude the calls are kept as MP3 copies in a few larger files; the one call is cut out of its file. The website plays the supplied M4A files.
+  sndPack(id).then(function(u){go(u||sndUrl(o))})}
+var SNDPK=null,SNDPB={};
+function sndPack(id){if(!SNDPK)SNDPK=fetch('sounds/packs.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}});
+  return SNDPK.then(function(ix){var e=ix[id];if(!e)return '';if(!SNDPB[e[0]])SNDPB[e[0]]=fetch('sounds/p'+e[0]+'.mp3?v='+SNDBYTES).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()});
+    return SNDPB[e[0]].then(function(buf){return URL.createObjectURL(new Blob([buf.slice(e[1],e[1]+e[2])],{type:'audio/mpeg'}))})}).catch(function(){return ''})}
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-sndplay],[data-sndcred],[data-sndsave],[data-snddrop]'):null;if(!t)return;
+  if('sndplay' in t.dataset){sndPlayBird(+t.dataset.sndplay)}else if('sndcred' in t.dataset){sndStop();openSndCredits()}else if('sndsave' in t.dataset){sndSaveAll(t)}else if('snddrop' in t.dataset){sndDrop()}});
+// Every recording's credit in one list, with the source and licence links.
+function openSndCredits(){var ids=Object.keys(SND).filter(function(i){return byId.get(+i)}).sort(function(x,y){return byId.get(+x).n<byId.get(+y).n?-1:1}),by=0;ids.forEach(function(i){if(SND[i].l!=='CC0 1.0')by++});
+  openSheet('sndcred',null,'Bird sound credits','<div class="form"><p class="muted small" style="margin:0 0 10px">'+ids.length+' recordings from iNaturalist, Wikimedia Commons and Xeno-canto. '+by+' are under Creative Commons Attribution (CC BY) and '+(ids.length-by)+' are released with no rights reserved (CC0). LIFER thanks every recordist. Each entry gives the recordist, the source, the licence and what was changed.</p><ul class="sndlist">'+
+    ids.map(function(i){var o=SND[i];return '<li><b>'+esc(byId.get(+i).n)+(o.nid?' (not yet confirmed)':'')+'</b><span>'+sndCredit(o)+'</span><span>'+esc(o.ch)+'</span></li>'}).join('')+'</ul><p class="muted small">If a recording is yours and something here is wrong, write to hello@lifer.africa and it will be corrected or removed.</p></div>')}
+// Offline: a call is kept on the device the first time it is played. Save all keeps every call, for places with no signal.
+function sndCan(){try{return SOLO&&'caches' in window&&!!navigator.serviceWorker}catch(x){return false}}
+function sndCount(){return caches.open(SNDC).then(function(c){return c.keys()}).then(function(k){return k.length},function(){return 0})}
+function sndRowDraw(){var el=$('#snd-off');if(!el)return;var n=Object.keys(SND).length;if(!sndCan()){el.innerHTML='<span class="muted small">Saving for offline works on lifer.africa.</span>';return}
+  sndCount().then(function(k){el=$('#snd-off');if(!el||el.dataset.busy)return;el.innerHTML='<p class="muted small" style="margin:0 0 8px">'+(k>=n&&n?'All '+n+' calls are saved on this device.':k+' of '+n+' calls saved on this device.')+'</p><div class="btns">'+(k<n?'<button class="btn" type="button" data-sndsave>Save all calls (about '+Math.round((SNDBYTES||62e6)/1e6)+' MB)</button>':'')+(k?'<button class="btn" type="button" data-snddrop>Remove saved calls</button>':'')+'</div>'})}
+var SNDBYTES=0,sndBusy=false;
+function sndSaveAll(){if(sndBusy||!sndCan())return;var el=$('#snd-off');var list=Object.keys(SND).map(function(i){return sndUrl(SND[i])}),done=0,fail=0,i=0;sndBusy=true;if(el)el.dataset.busy='1';
+  function say(x){var e=$('#snd-off');if(e)e.innerHTML='<p class="muted small" style="margin:0" role="status">'+x+'</p>'}
+  caches.open(SNDC).then(function(c){function next(){if(i>=list.length)return Promise.resolve();var u=list[i++];
+      return c.match(u).then(function(m){if(m)return;return fetch(u,{cache:'no-store'}).then(function(r){if(!r||r.status!==200)throw 0;return c.put(u,r)})}).then(function(){done++},function(){fail++}).then(function(){if((done+fail)%5===0)say('Saving calls: '+(done+fail)+' of '+list.length+'\u2026 Keep this screen open.');return next()})}
+    return Promise.all([next(),next(),next()])}).then(function(){sndBusy=false;var e=$('#snd-off');if(e)delete e.dataset.busy;toast(fail?fail+' calls could not be saved. Check your connection and try again.':'All calls saved for offline use');sndRowDraw()},function(){sndBusy=false;var e=$('#snd-off');if(e)delete e.dataset.busy;toast('The calls could not be saved on this device.');sndRowDraw()})}
+function sndDrop(){caches.delete(SNDC).then(function(){toast('Saved calls removed');sndRowDraw()},function(){sndRowDraw()})}
+var FACTS={};try{fetch('facts.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){FACTS=j&&j.f||{};try{drawBotd()}catch(x){}}).catch(function(){})}catch(x){} // one fun fact per bird, shown on its page // PLATES: species id -> [[plumage key, file]] for annotated plates; CUTS: the bird alone, cut from its first plate // PICS: species id -> illustration file, from pics.json // RNG: SABAP2 regional ranges from ranges.json, matched on the SABAP2 number
 var server=new Map();            // doc id -> body, as last read from the account store
 var outbox=lsGet('sabirds.outbox',[]); // changes not yet confirmed by the store
 var col=null,mode='connecting',confirmed=false,flushing=false,slow=false,dl=null;
@@ -1265,7 +1354,11 @@ function renderHome(){
   if(!F.how&&!F.photo&&ui.hq!=='all'){F.how=ui.hq==='s'?'s':ui.hq==='h'?'h':'';F.photo=ui.hq==='p'?'yes':''}
   try{drawHome(AF)}finally{F.how=keep[0];F.photo=keep[1]}
 }
-function drawHome(AF){
+// Bird of the day: one illustrated bird, the same for everyone on a given day. Shown on wide screens, where Home has the room.
+function drawBotd(){var el=$('#h-botd');if(!el||!D)return;var ids=Object.keys(PLATES).map(Number).filter(function(i){return byId.get(i)}).sort(function(a,b){return a-b});if(!ids.length){el.hidden=true;return}
+  var n=new Date(),day=Math.floor(new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime()/864e5),sp=byId.get(ids[((day*2654435761)>>>0)%ids.length]),on=D.life.has(sp.id),f=FACTS[sp.id]||'';
+  el.hidden=false;el.innerHTML='<img src="'+esc(CUTS[sp.id]||PICS[sp.id]||PLATES[sp.id][0][1])+'" alt="Illustration of '+esc(sp.n)+'" data-open="'+sp.id+'"><div><span class="botd-k">Bird of the day</span><h3><a role="button" tabindex="0" data-open="'+sp.id+'">'+esc(sp.n)+'</a></h3><p class="botd-s"><i>'+esc(sp.s)+'</i>'+(sp.af?' \u00b7 '+esc(sp.af):'')+'</p>'+(f?'<p class="botd-f">'+esc(f)+'</p>':'')+'<p class="botd-l">'+(on?'\u2713 On your life list':'Not on your life list yet')+'</p><div class="btns"><button class="btn primary" type="button" data-open="'+sp.id+'">Open this bird</button>'+(SND[sp.id]?'<button class="btn" type="button" data-sndplay="'+sp.id+'" aria-pressed="false"><span class="sndlab">Play call</span></button>':'')+'</div></div>'}
+function drawHome(AF){try{drawBotd()}catch(x){}
   var sc=scope(),seen=sc.seen,sights=sc.sights,A=sc.active,life=D.life.size,n=seen.size,yr=new Map(),lifersY=0;
   if(sc.bySight){for(var i=sights.length-1;i>=0;i--){var s=sights[i];if(seen.has(s.sp)&&periodOf(s.d)===YP){if(!yr.has(s.sp))yr.set(s.sp,s.d);if(D.liferSid.has(s.sid))lifersY++}}}
   else{(D.seen.get(YP)||new Set()).forEach(function(id){if(!seen.has(id))return;var r=D.per.get(YP).get(id);yr.set(id,r?r.first:'')});
@@ -1591,17 +1684,20 @@ function openSheet(kind,arg,title,html,keep){
     if(top&&top.kind===kind)sheetStack.pop(); // going back to the screen we came from by its own button
     else if(kind!==sheetKind){var st0=$('.sheet-card').scrollTop,fr=document.createDocumentFragment();while(body0.firstChild)fr.appendChild(body0.firstChild);sheetStack.push({kind:sheetKind,arg:sheetArg,title:$('#sheet-title').textContent,frag:fr,top:st0});if(sheetStack.length>6)sheetStack.shift()}}
   else if(!keep&&!openNow){sheetStack.length=0;lastFocus=document.activeElement}
-  sheetKind=kind;sheetArg=arg;$('#sheet-title').textContent=title;spNavDraw(kind==='species'?arg:null);$('#sheet-body').innerHTML=html;$('#sheet').hidden=false;
+  sheetKind=kind;sheetArg=arg;$('#sheet-title').textContent=title;spNavDraw(kind==='species'?arg:null);$('#sheet-body').innerHTML=html;$('#sheet').dataset.kind=kind;$('#sheet').hidden=false;sheetFit();
   document.body.style.overflow='hidden';
   if(!keep){$('.sheet-card').scrollTop=0;$('#sheet-x').focus()}
 }
-function sheetBack(){var p=sheetStack.pop();if(!p){closeSheet();return}var b=$('#sheet-body');b.innerHTML='';b.appendChild(p.frag);sheetKind=p.kind;sheetArg=p.arg;$('#sheet-title').textContent=p.title;spNavDraw(p.kind==='species'?p.arg:null);$('.sheet-card').scrollTop=p.top;$('#sheet-x').setAttribute('aria-label',sheetStack.length?'Back':'Close');if(D){if(sheetKind==='species')openSpecies(sheetArg,true);else if(sheetKind==='recs')openRecs(sheetArg,true)}}
+// On a wide screen the bird page shows the picture beside the text; the picture stays put below the heading, whose height is measured here.
+function sheetFit(){try{var h=$('.sheet-h');$('#sheet').style.setProperty('--shh',(h?h.offsetHeight:96)+'px')}catch(x){}}
+window.addEventListener('resize',function(){if(!$('#sheet').hidden)sheetFit()});
+function sheetBack(){var p=sheetStack.pop();if(!p){closeSheet();return}var b=$('#sheet-body');b.innerHTML='';b.appendChild(p.frag);sheetKind=p.kind;sheetArg=p.arg;$('#sheet').dataset.kind=p.kind;setTimeout(sheetFit,0);$('#sheet-title').textContent=p.title;spNavDraw(p.kind==='species'?p.arg:null);$('.sheet-card').scrollTop=p.top;$('#sheet-x').setAttribute('aria-label',sheetStack.length?'Back':'Close');if(D){if(sheetKind==='species')openSpecies(sheetArg,true);else if(sheetKind==='recs')openRecs(sheetArg,true)}}
 // Previous and next bird of the same kind (all the terns, all the batises): shown small under the bird's name, and reached by swiping the page sideways.
 function spKin(sp){var w=function(x){var a=x.n.replace(/\s*\([^)]*\)/g,'').trim().split(' ');return a[a.length-1].toLowerCase()},k=w(sp);return SP.filter(function(x){return w(x)===k}).sort(function(a,b){return a.n<b.n?-1:a.n>b.n?1:0})}
 function spNavDraw(id){var el=$('#sheet-sub');if(!el)return;var sp=id!=null&&byId.get(+id);if(!sp){el.hidden=true;el.innerHTML='';return}
   var g=spKin(sp),i=g.indexOf(sp);if(g.length<2||i<0){el.hidden=true;el.innerHTML='';return}var p=g[i-1],n=g[i+1],ty=sp.n.replace(/\s*\([^)]*\)/g,'').trim().split(' ').pop();
   el.innerHTML=(p?'<button type="button" data-spnav="p" data-id="'+p.id+'" aria-label="Previous: '+esc(p.n)+'"><b>\u2039</b><em>'+esc(p.n)+'</em></button>':'<i></i>')+'<span>'+esc(ty)+' '+(i+1)+' of '+g.length+'</span>'+(n?'<button type="button" data-spnav="n" data-id="'+n.id+'" aria-label="Next: '+esc(n.n)+'"><em>'+esc(n.n)+'</em><b>\u203a</b></button>':'<i></i>');el.hidden=false}
-function spNavGo(dir){if(sheetKind!=='species')return false;var b=$('#sheet-sub [data-spnav="'+dir+'"]');if(!b)return false;openSpecies(+b.dataset.id);pageTurn();$('.sheet-card').scrollTop=0;return true}
+function spNavGo(dir){if(sheetKind!=='species')return false;var b=$('#sheet-sub [data-spnav="'+dir+'"]');if(!b)return false;try{sndStop()}catch(x){}openSpecies(+b.dataset.id);pageTurn();$('.sheet-card').scrollTop=0;return true}
 document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-spnav]'):null;if(!t)return;spNavGo(t.dataset.spnav)});
 (function(){var x0=0,y0=0,t0=0,ok=false,car=null,cl=0;
   function blocked(el){for(;el&&el!==document.body;el=el.parentNode){if(el.nodeType!==1)continue;if(el.id==='sheet-body'||el.classList.contains('sheet-card'))break;var tg=el.tagName;if(tg==='INPUT'||tg==='SELECT'||tg==='TEXTAREA'||el.classList.contains('leaflet-container')||el.classList.contains('morphsl'))return true;
@@ -1610,7 +1706,7 @@ document.addEventListener('click',function(e){var t=e.target.closest?e.target.cl
     // a bird's own pictures swipe first; at the first or last picture the swipe carries on to the previous or next bird
     var c=e.target.closest('#picsl');if(c&&!c.classList.contains('morph')&&c.scrollWidth>c.clientWidth+4){car=c;cl=c.scrollLeft}else if(blocked(e.target))return;ok=true;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
   document.addEventListener('touchend',function(e){if(!ok)return;ok=false;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Date.now()-t0>700||Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6)return;if(car){var end=car.scrollWidth-car.clientWidth;if(dx<0?cl<end-6:cl>6)return}spNavGo(dx<0?'n':'p')},{passive:true})})();
-function closeSheet(){sheetStack.length=0;sheetKind='';sheetArg=null;$('#sheet').hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function closeSheet(){try{sndStop()}catch(x){}sheetStack.length=0;sheetKind='';sheetArg=null;$('#sheet').hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 function fact(k,v){return v?'<dt>'+k+'</dt><dd>'+v+'</dd>':''}
 // Male and female illustrations: swipe the picture or tap the symbol.
 /* ---------- A bird's pictures: one slide per picture. Annotated plates sit on their own white page; older cut-outs sit on the band. ---------- */
@@ -1758,8 +1854,8 @@ function openSpecies(id,keep){
   var h='<div class="band c'+sp._c+'">'+(picHero(sp)||'<div class="pic none"><svg viewBox="0 0 120 80" aria-hidden="true"><ellipse cx="56" cy="42" rx="25" ry="16" transform="rotate(-18 56 42)"/><circle cx="80" cy="25" r="10.5"/><path d="M89 22l13 4-13 3zM37 49L10 60l25-3zM52 56l-3 12h3l4-11zM64 55l-2 13h3l3-12z"/><rect x="16" y="67" width="88" height="4" rx="2"/></svg><span>Illustration to come</span></div>')+'<span class="sci"><i>'+esc(sp.s)+'</i>'+(sp.af?' · '+esc(sp.af):'')+(sp.zu?' · '+esc(sp.zu):'')+'</span>'+
      (function(){var b=(l&&!l.hist?'<span class="b b-lifer">Lifer no. '+l.no+'</span> ':'')+badges(sp);return b?'<span>'+b+'</span>':''})()+
      '<span class="lifel">'+(l?(l.hist&&!l.first?'On your life list from before '+FIRST+' (details unknown)':'On your life list since '+esc(l.first?fmt(l.first):l.period))+(l.n?' · '+plural(l.n,'sighting'):'')+(l.how==='h'?' · heard only':'')+(l.pq?' · best photo: '+PQ[l.pq].toLowerCase():l.how?' · no photo yet':''):'Not on your life list yet')+'</span></div>'+
-   '<div class="blk"><button class="save" type="button" style="width:100%;margin:0 0 10px" data-log="'+sp.id+'">Log a sighting</button>'+
-     (typeof PLACES!=='undefined'&&PLACES&&sp.sab&&findWorth(sp,l)?'<button class="callbtn" type="button" style="width:100%;border:0;cursor:pointer;margin:0 0 10px" data-plbird="'+sp.id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.500-5.600-6.500-10.500a6.500 6.500 0 0 1 13 0C18.500 15.400 12 21 12 21z"/><circle cx="12" cy="10.500" r="2.300"/></svg>Where can I find this bird?</button>':'')+'<a class="callbtn" href="https://xeno-canto.org/explore?query='+sci+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg>Listen to its calls on Xeno-canto ↗</a>'+'</div>'+
+   '<div class="blk"><div class="acts"><button class="save" type="button" data-log="'+sp.id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Log sighting</button><span id="sndbtnslot">'+sndBtnHtml(sp.id)+'</span></div><div id="sndslot">'+sndHtml(sp.id)+'</div>'+
+     (typeof PLACES!=='undefined'&&PLACES&&sp.sab&&findWorth(sp,l)?'<button class="callbtn" type="button" style="width:100%;border:0;cursor:pointer;margin:0 0 10px" data-plbird="'+sp.id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.500-5.600-6.500-10.500a6.500 6.500 0 0 1 13 0C18.500 15.400 12 21 12 21z"/><circle cx="12" cy="10.500" r="2.300"/></svg>Where can I find this bird?</button>':'')+'<a class="callbtn" href="https://xeno-canto.org/explore?query='+sci+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg>'+(SND[sp.id]?'More calls on Xeno-canto ↗':'Listen to its calls on Xeno-canto ↗')+'</a>'+'</div>'+
    identHtml(sp)+traitsHtml(sp)+(FACTS[sp.id]?'<div class="blk funfact"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.300 1.100 2.200h5c.1-.9.5-1.700 1.100-2.200A6 6 0 0 0 12 3z"/></svg>Did you know?</h3><p>'+esc(FACTS[sp.id])+'</p></div>':'')+
    '<div class="blk"><h3>About this bird</h3>'+(function(){var tg=birdTags(sp);return (tg.length?'<div class="chips" style="flex-wrap:wrap;margin-bottom:6px">'+tg.map(function(k){return '<button class="chip alt term" type="button" data-term="'+esc(k)+'" aria-expanded="false">'+esc(k)+'</button>'}).join('')+'</div><p class="termdef" id="term-def" hidden></p>':'')+'<p class="plain">'+esc(plainWords(sp))+'</p>'+rarityHtml(sp)})()+'<div class="wiki" id="sp-wiki" hidden></div>'+(SOLO?'':'<p class="termdef" style="margin:0 0 4px"><b>Viewing inside Claude.</b> Size, habitat, breeding, the Live map and the "where I am now" check cannot load here, because Claude blocks outside websites. They work on the web version: <a href="https://lifer.africa/" target="_blank" rel="noopener">lifer.africa ↗</a></p>')+'</div><div class="blk" id="sp-dist" hidden></div><div class="blk"><h3>Names and status</h3>'+(sp.eb?'<p class="wiki">For identification, photos and sounds: <a href="https://ebird.org/species/'+esc(sp.eb)+'">'+esc(sp.n)+' on eBird ↗</a></p>':'')+'<dl class="facts">'+
      fact('Status in SA',sp.x?'Not on the South African list':esc(sp.st||'Resident / regular'))+fact('Endemism',sp.x?'':sp.e?esc(END[sp.e]||sp.e):'Not endemic')+fact('Red Data',rd)+fact('Range note',esc(sp.rn))+fact('Former name',esc(sp.fn))+fact('Checklist name',esc(sp.c))+'</dl>'+
@@ -1866,7 +1962,7 @@ function openLegal(){if(!LEGALON)return;
     H('Your rights')+P('You can delete everything the app holds by clearing this site\u2019s data in your browser or uninstalling the app. For anything you have emailed us, you may ask to see it, correct it or have it deleted by writing to '+M+'. You may also complain to the Information Regulator of South Africa.')+
     H('Changes')+P('If the app starts collecting information, for example through accounts, online backup or public contributions, this policy will be updated before that happens.');
   var src=P('LIFER draws on these sources. Each remains the property of its owner and is used under its own terms.')+
-    '<ul style="margin:0 0 8px;padding-left:20px"><li><b>Species list:</b> BirdLife South Africa Checklist of Birds, 2026 (v16.1), with additional species of Namibia, Botswana, Zimbabwe and Mozambique from SABAP2 records.</li><li><b>Where birds occur:</b> Southern African Bird Atlas Project 2 (SABAP2), FitzPatrick Institute of African Ornithology, University of Cape Town.</li><li><b>Recent records:</b> GBIF, the Global Biodiversity Information Facility, and eBird, Cornell Lab of Ornithology.</li><li><b>Bird descriptions:</b> based on Wikipedia articles, used under the Creative Commons Attribution-ShareAlike 4.0 licence. Text adapted from Wikipedia stays available under that licence.</li><li><b>Bird photographs:</b> where a bird has no illustration yet, a photograph from Wikimedia Commons is shown. Each one names its photographer and licence beneath it, with a link to the source. If Wikimedia Commons has none, a photograph from iNaturalist may be shown, credited the same way. Only photographs under free licences are used.</li>'+(typeof PLACES!=='undefined'&&PLACES?'<li><b>Birding hotspots:</b> compiled from publicly available sources, including reserve, park and tourism websites, birding organisations and published site guides, together with bird atlas data and local knowledge. Each place page lists the sources used for that place under \u201cWhere this information comes from\u201d, and says when a write-up is still a draft that has not been checked.</li>':'')+'<li><b>Maps:</b> \u00a9 OpenStreetMap contributors, under the Open Database Licence. Drawn with Leaflet.</li><li><b>Lettering:</b> Gabarito and Figtree, under the SIL Open Font Licence.</li><li><b>Illustrations:</b> made for LIFER using AI image tools. They may not be 100% accurate. For accuracy, please consult your field guide.</li><li><b>Links to other guides and apps</b> (Roberts, BirdNET, Xeno-canto, eBird, Google Maps) are for your convenience. Their names and marks belong to their owners.</li></ul>'+
+    '<ul style="margin:0 0 8px;padding-left:20px"><li><b>Species list:</b> BirdLife South Africa Checklist of Birds, 2026 (v16.1), with additional species of Namibia, Botswana, Zimbabwe and Mozambique from SABAP2 records.</li><li><b>Where birds occur:</b> Southern African Bird Atlas Project 2 (SABAP2), FitzPatrick Institute of African Ornithology, University of Cape Town.</li><li><b>Recent records:</b> GBIF, the Global Biodiversity Information Facility, and eBird, Cornell Lab of Ornithology.</li><li><b>Bird descriptions:</b> based on Wikipedia articles, used under the Creative Commons Attribution-ShareAlike 4.0 licence. Text adapted from Wikipedia stays available under that licence.</li><li><b>Bird photographs:</b> where a bird has no illustration yet, a photograph from Wikimedia Commons is shown. Each one names its photographer and licence beneath it, with a link to the source. If Wikimedia Commons has none, a photograph from iNaturalist may be shown, credited the same way. Only photographs under free licences are used.</li>'+(typeof PLACES!=='undefined'&&PLACES?'<li><b>Birding hotspots:</b> compiled from publicly available sources, including reserve, park and tourism websites, birding organisations and published site guides, together with bird atlas data and local knowledge. Each place page lists the sources used for that place under \u201cWhere this information comes from\u201d, and says when a write-up is still a draft that has not been checked.</li>':'')+'<li><b>Maps:</b> \u00a9 OpenStreetMap contributors, under the Open Database Licence. Drawn with Leaflet.</li><li><b>Lettering:</b> Gabarito and Figtree, under the SIL Open Font Licence.</li><li><b>Bird sounds:</b> recordings shared by their recordists on iNaturalist, Wikimedia Commons and Xeno-canto, under Creative Commons Attribution (CC BY 4.0) or with no rights reserved (CC0 1.0). Each recording is credited beside its player. Most were shortened and all were converted and levelled; nothing else was changed. <a role="button" tabindex="0" data-sndcred>See every recording\u2019s credit</a>.</li><li><b>Illustrations:</b> made for LIFER using AI image tools. They may not be 100% accurate. For accuracy, please consult your field guide.</li><li><b>Links to other guides and apps</b> (Roberts, BirdNET, Xeno-canto, eBird, Google Maps) are for your convenience. Their names and marks belong to their owners.</li></ul>'+
     P('If you believe something in the app uses your work incorrectly, write to '+M+' and it will be corrected or removed.');
   var copy=P('\u00a9 '+new Date().getFullYear()+' lifer.africa. All rights reserved.')+P('The LIFER name, design, code, text and bird illustrations may not be copied, reused or sold without written permission. Bird names, records, maps and descriptions from the sources listed belong to those sources.');
   openSheet('legal',null,'About LIFER','<div class="form"><p class="muted small" style="margin:0 0 10px">Version '+esc(VER)+' \u00b7 Terms and privacy policy dated '+LEGAL.date+'</p>'+
@@ -2377,10 +2473,11 @@ document.addEventListener('click',function(e){var t=e.target.closest?e.target.cl
     if(!sp){say('Pick a bird from the list.');return}if(!loc){say('Say where it was seen.');return}if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){say('Pick the date.');return}
     t.disabled=true;say('Publishing…');
     modCall('POST','/rare',{id:sp.id,loc:loc,prov:$('#rm-prov').value,d:d+(tm?' '+tm:''),src:$('#rm-src').value,note:($('#rm-note').value||'').trim(),lat:pl&&pl.lat!=null?pl.lat:null,lng:pl&&pl.lng!=null?pl.lng:null,slug:pl?pl.slug:''})
-      .then(function(){toast(sp.n+' published');['rm-sp','rm-loc','rm-t','rm-note'].forEach(function(i){var x=$('#'+i);if(x)x.value=''});say('');t.disabled=false;return lrareLoad()},function(er){t.disabled=false;say(er.message)})}
+      .then(function(){toast('Saved: '+sp.n+' published');rdone(sp.id,loc,$('#rm-prov').value,'Saved. '+nice(d)+' is now on the list.');['rm-sp','rm-loc','rm-t','rm-note'].forEach(function(i){var x=$('#'+i);if(x)x.value=''});say('\u2713 Saved. '+sp.n+' at '+loc+' is published for '+(/^\d/.test(nice(d))?nice(d):nice(d).toLowerCase())+'. You can close this.');t.disabled=false;return lrareLoad()},function(er){t.disabled=false;say('Not saved. '+er.message)})}
   else if(a==='seen'||a==='del'||a==='day'){e.preventDefault();
     if(a==='del'){var ids=String(t.dataset.rid||'').split(',').filter(Boolean);if(!ids.length)return;if(!t.dataset.sure){t.dataset.sure='1';t.textContent='Tap again to remove';return}
-      Promise.all(ids.map(function(r){return modCall('DELETE','/rare/'+r)})).then(function(){toast('Removed');return lrareLoad()},function(er){toast(er.message);return lrareLoad()});return}
+      var gg=lrareLive().filter(function(g){return g.days.some(function(x){return x.rids.some(function(r){return ids.indexOf(String(r))>=0})})})[0];t.textContent='Removing\u2026';
+      Promise.all(ids.map(function(r){return modCall('DELETE','/rare/'+r)})).then(function(){if(gg)rdone(gg.id,gg.loc,gg.prov,'Saved. That day was removed.');toast('Saved: removed');return lrareLoad()},function(er){toast('Not removed. '+er.message);return lrareLoad()});return}
     var o=lrareLive().filter(function(x){return x.key===t.dataset.rkey})[0];if(!o)return;var sp=byId.get(o.id);
     // Add another day: the form is filled with the bird and place, ready for the date and a note.
     if(a==='day'){var dd=$('#rmod');if(!dd||!$('#rm-sp'))return;dd.open=true;$('#rm-sp').value=sp.n;$('#rm-loc').value=o.loc;if(AREAS.indexOf(o.prov)>0)$('#rm-prov').value=o.prov;var sg=$('#rm-src');if(sg&&o.src)sg.value=o.src;
@@ -2388,7 +2485,8 @@ document.addEventListener('click',function(e){var t=e.target.closest?e.target.cl
     // Seen today: a new report for today is added beside the earlier ones, so every day stays on record.
     var td=modToday();if(o.days.some(function(x){return x.d.slice(0,10)===td})){toast('Already marked as seen today');return}
     var nw=new Date(),hm=('0'+nw.getHours()).slice(-2)+':'+('0'+nw.getMinutes()).slice(-2);
-    modCall('POST','/rare',{id:o.id,loc:o.loc,prov:o.prov,d:td+' '+hm,src:o.src,note:'',lat:o.lat,lng:o.lng,slug:o.slug}).then(function(){toast('Marked as seen today');return lrareLoad()},function(er){toast(er.message)})}});
+    var lb=t.textContent;t.disabled=true;t.textContent='Saving\u2026';
+    modCall('POST','/rare',{id:o.id,loc:o.loc,prov:o.prov,d:td+' '+hm,src:o.src,note:'',lat:o.lat,lng:o.lng,slug:o.slug}).then(function(){rdone(o.id,o.loc,o.prov,'Saved. Marked as seen today at '+hm+'.');toast('Saved: seen today');return lrareLoad()},function(er){t.disabled=false;t.textContent=lb;toast('Not saved. '+er.message)})}});
 // Reports of the same bird at the same place are shown as one entry with a list of the days it was seen. Each confirmation is kept as its own report, so no day is overwritten. A gap of more than 14 days starts a new entry.
 function lrareLive(){var cut=Date.now()-14*864e5,G={},out=[];
   function dy(x){return String(x||'').slice(0,10)}function tm(x){return Date.parse(dy(x)+'T12:00:00')}
@@ -2403,6 +2501,10 @@ function lrareLive(){var cut=Date.now()-14*864e5,G={},out=[];
   out.forEach(function(g){var n=g.days[0];g.last=g.days.length>1?n.d:'';g.src=n.src;g.rid=n.rids.length?n.rids[0]:(g.days.filter(function(x){return x.rids.length})[0]||{rids:[null]}).rids[0];
     g.note=(g.days.filter(function(x){return x.note})[0]||{note:''}).note;g.key=g.id+'|'+norm(g.loc)+'|'+g.prov+'|'+g.d});
   return out.filter(function(g){return tm(g.days[0].d)>=cut}).sort(function(x,y){return x.days[0].d<y.days[0].d?1:-1})}
+// After a moderator action the entry itself says it was saved, for a minute, so there is no doubt before the sheet is closed.
+var RDONE=null;
+function rdone(id,loc,prov,msg){RDONE={k:id+'|'+norm(loc||'')+'|'+(prov||'')+'|',m:msg,t:Date.now()}}
+function rdoneHtml(o){return RDONE&&o.key&&o.key.indexOf(RDONE.k)===0&&Date.now()-RDONE.t<6e4?'<small class="rok" role="status">\u2713 '+esc(RDONE.m)+'</small>':''}
 function lrareWhen(o){var n=o.days?o.days.length:0,f=o.days?o.days[n-1].d:o.d;if(n<2)return rareDay(f);
   return 'Still present '+rareDay(o.days[0].d).toLowerCase()+' \u00b7 seen on '+n+' days since '+fmt(f.slice(0,10)).replace(/ \d{4}$/,'')}
 // The days a bird was seen, newest first. The moderator can take a single day off.
@@ -2444,7 +2546,7 @@ function rareDraw(force){var box=$('#rare-body');if(!box)return;var only=lsGet('
     box.innerHTML=topbar+(l.length?filt:'')+(err?'<p class="muted small" style="margin:0 0 8px">eBird\u2019s alerts could not be loaded: '+esc(err)+'</p>':'')+
       (a.length?grp(a.map(function(o){var sp=spOf(o),nd=need(o),L=RLV[LO[lev(o)]],mp=o.lf&&o.lat!=null?'https://www.google.com/maps/search/?api=1&query='+o.lat+','+o.lng:'';
         return '<li><div><b>'+(sp?'<a role="button" tabindex="0" data-rarebird="'+sp.id+'">'+esc(sp.n)+'</a>':esc(o.n))+'</b><small style="margin:3px 0"><span class="rarw '+L[2]+'" title="'+esc(L[3])+'" style="font-size:11.5px;padding:2px 8px">'+L[1]+'</span>'+(nd?' <span class="rarw rar4" style="font-size:11.5px;padding:2px 8px">'+esc(nd)+'</span>':'')+'</small><small>'+esc(o.loc)+(o.prov?', '+esc(o.prov):'')+'</small>'+
-          (o.lf?'<small>'+lrareWhen(o)+(o.src&&o.src!=='Reported to LIFER'?' \u00b7 '+esc(o.src):'')+'</small>'+(o.note?'<small>'+esc(o.note)+'</small>':'')+(mp||o.sub?'<small class="rlinks">'+(mp?'<a href="'+mp+'" target="_blank" rel="noopener">Open in Maps ↗</a>':'')+(o.sub?'<a href="https://ebird.org/checklist/'+esc(o.sub)+'" target="_blank" rel="noopener">Also on eBird ↗</a>':'')+'</small>':'')+lrareDays(o,!!modKey())+(o.key&&modKey()?'<div class="rmenu" hidden><button class="btn" type="button" data-rmod="seen" data-rkey="'+esc(o.key)+'">Seen today</button><button class="btn" type="button" data-rmod="day" data-rkey="'+esc(o.key)+'">Add a day</button>'+(o.days.length<2&&o.days[0].rids.length?'<button class="btn" type="button" data-rmod="del" data-rid="'+o.days[0].rids.join(',')+'">Remove</button>':'')+'</div>':'')
+          (o.lf?'<small>'+lrareWhen(o)+(o.src&&o.src!=='Reported to LIFER'?' \u00b7 '+esc(o.src):'')+'</small>'+(o.note?'<small>'+esc(o.note)+'</small>':'')+(mp||o.sub?'<small class="rlinks">'+(mp?'<a href="'+mp+'" target="_blank" rel="noopener">Open in Maps ↗</a>':'')+(o.sub?'<a href="https://ebird.org/checklist/'+esc(o.sub)+'" target="_blank" rel="noopener">Also on eBird ↗</a>':'')+'</small>':'')+rdoneHtml(o)+lrareDays(o,!!modKey())+(o.key&&modKey()?'<div class="rmenu" hidden><button class="btn" type="button" data-rmod="seen" data-rkey="'+esc(o.key)+'">Seen today</button><button class="btn" type="button" data-rmod="day" data-rkey="'+esc(o.key)+'">Add a day</button>'+(o.days.length<2&&o.days[0].rids.length?'<button class="btn" type="button" data-rmod="del" data-rid="'+o.days[0].rids.join(',')+'">Remove</button>':'')+'</div>':'')
             :'<small>'+rareDay(o.d)+(o.num?' \u00b7 '+o.num+' seen':'')+(o.cnt>1?' \u00b7 '+o.cnt+' reports':'')+(o.rev&&o.ok?' \u00b7 confirmed':' \u00b7 not yet confirmed')+'</small>')+'</div>'+
           (o.lf?'<span class="rside"><span class="btn rsrc" title="'+esc(o.src||'Reported through LIFER')+'">'+(/telegram/i.test(o.src)?'Telegram':'LIFER')+'</span>'+(o.key&&modKey()?'<button class="btn rpen" type="button" data-rpen aria-label="Update this sighting" aria-expanded="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19l1-4.2L16.6 4.2a1.7 1.7 0 0 1 2.4 0l.8.8a1.7 1.7 0 0 1 0 2.4L9.2 18z"/><path d="M14.4 6.4l3.2 3.2"/></svg><span>Edit</span></button>':'')+'</span>':o.sub?'<a class="btn" href="https://ebird.org/checklist/'+esc(o.sub)+'" target="_blank" rel="noopener" aria-label="Open the report on eBird">eBird ↗</a>':'')+'</li>'}))
         :'<p class="muted">'+(l.length?'Nothing matches these choices.':eb?'Nothing unusual has been reported in South Africa in the last 14 days.':'No rarities have been reported through LIFER in the last 14 days.')+'</p>')+
@@ -2795,9 +2897,11 @@ function openSettings(){function row(h,n,b){return '<div style="padding:14px 0;b
     row('Home screen','Your life list total always shows. Switch the other parts on or off.',hsecRow())+
     row('Year target',t?'Your target for '+CY+' is '+t+' species.':'No target set for '+CY+'.','<button class="btn" type="button" id="set-goal">'+(t?'Change target':'Set a target')+'</button>')+
     row('Rare Bird Alerts',k?'Your eBird key is saved on this device.':'Needs a free eBird key, entered once.','<button class="btn" type="button" data-rare>'+(k?'Open Rare Bird Alerts':'Add eBird key')+'</button>')+
+    row('Bird calls','Each call is kept on this device the first time you play it, so it plays again with no signal.','<div id="snd-off"></div><div style="margin-top:8px"><button class="btn" type="button" data-sndcred>Sound credits</button></div>')+
     row('Page-turn sound','A soft page turn when you move between pictures of a bird.','<div class="chips" role="group" aria-label="Page-turn sound">'+[['1','On'],['0','Off']].map(function(o){return '<button class="chip" type="button" style="border-radius:99px;border:1px solid var(--line)" data-sndset="'+o[0]+'" aria-pressed="'+((sndOn()?'1':'0')===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>')+
     row('Linked birding apps','Roberts, eBird, Xeno-canto and BirdNET open from LIFER.','<button class="btn" type="button" data-gopen>See linked apps</button>')+row('Backup','Save or restore your lists.','<a class="btn" href="#about" id="set-bk">Open backup</a>')+
     row(LEGALON?'About and legal':'Version',LEGALON?'Version '+esc(VER):'',LEGALON?'<button class="btn" type="button" data-legal>About, terms and privacy</button>':'<span class="muted small">'+esc(VER)+'</span>')+'<p class="muted small" style="margin:14px 0 0">Settings are saved on this device only.</p></div>');
+  try{sndRowDraw()}catch(x){}
   $('#set-prov').addEventListener('change',function(){SET.prov=this.value;lsSet('sabirds.set',SET);toast('Home province saved')});
   $('#set-goal').addEventListener('click',function(){openGoal()});$('#set-bk').addEventListener('click',function(e){e.preventDefault();closeSheet();ui.openBk=true;if((location.hash||'')==='#about')route();else location.hash='#about'})}
 document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-settings],[data-set]'):null;if(!t)return;
@@ -3260,6 +3364,8 @@ document.addEventListener('error',function(e){var t=e.target,src=t&&t.tagName===
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape'&&!$('#sure').hidden){$('#sure').hidden=true;askSure.yes=null;return}
   if(e.key==='Escape'&&!$('#sheet').hidden){sheetBack();return}
+  // Left and right arrows step to the previous and next bird while a bird page is open.
+  if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&!$('#sheet').hidden&&sheetKind==='species'&&!(typeof pv!=='undefined'&&pv)&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName||'')){if(spNavGo(e.key==='ArrowLeft'?'p':'n'))e.preventDefault();return}
   if(e.target.id==='f-bird'&&form&&form.list.length){
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();form.act=(form.act+(e.key==='ArrowDown'?1:-1)+form.list.length)%form.list.length;drawSugg()}
     else if(e.key==='Enter'){e.preventDefault();pick(form.list[form.act].id)}
