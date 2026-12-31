@@ -110,6 +110,10 @@ ol.log p{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
 .prev p{margin:0 0 14px}.prev .kick{font-size:12.5px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px;color:var(--muted)}.prev .pmeta{color:var(--muted);font-weight:600;font-size:14.5px}.prev .plead{font-size:18px}
 .prev figure{margin:0 0 16px}.prev img{display:block;max-width:100%;height:auto;border-radius:10px;background:var(--line)}.prev figcaption{font-size:13px;color:var(--muted);margin-top:5px}
 .prev ul,.prev ol{margin:0 0 14px;padding-left:22px}.prev blockquote{margin:0 0 14px;padding-left:14px;border-left:4px solid var(--accent,#f58220);font-size:18px}.prev blockquote p{margin:0}
+.ai{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 16px;background:var(--surface)}
+.aiout{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}.aiout h3{font-size:15.5px;margin:0 0 6px}.aiout:focus{outline:none}
+.aif{margin:10px 0}.aif b{display:block;font-size:13.5px;margin-bottom:4px}.aif del,.aif ins{display:block;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px;padding:8px 10px;font-size:14.5px;line-height:1.5;text-decoration:none;max-height:220px;overflow:auto}
+.aif del{background:rgba(190,60,40,.10);color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(190,60,40,.45);margin-bottom:4px}.aif ins{background:rgba(60,140,70,.14)}
 </style>
 </head>
 <body>
@@ -331,7 +335,7 @@ var PG={places:null,base:null,items:{},posts:[],published:'',waiting:0,canPublis
 var SITE='https://lifer.africa',PLACESURL=location.protocol==='file:'?SITE+'/places.json':'/places.json';
 function pgLoad(){say('gmsg2','');say('fmsg','');var need=PG.places?Promise.resolve():fetch(PLACESURL,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){PG.places=(j.places||[]).filter(function(p){return p.st==='Published'}).sort(function(a,b){return a.n<b.n?-1:1})},function(){throw new Error('The list of hotspots could not be loaded.')})
     .then(function(){return fetch(PLACESURL.replace('places.json','data/places.base.json'),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){PG.base={};((j||{}).places||PG.places).forEach(function(p){PG.base[p.slug]=p})},function(){PG.base={};PG.places.forEach(function(p){PG.base[p.slug]=p})})});
-  return need.then(function(){return call('GET','/admin/content')}).then(function(j){PG.items=j.items||{};PG.posts=j.posts||[];PG.published=j.published||'';PG.waiting=j.waiting||0;PG.canPublish=!!j.canPublish;pgDraw()},function(e){var m=e.status===404?'The server does not have the page editor yet. Its code needs updating first.':e.message;say('gmsg2',m,true);say('fmsg',m,true)})}
+  return need.then(function(){return call('GET','/admin/content')}).then(function(j){PG.items=j.items||{};PG.posts=j.posts||[];PG.canAssist=!!j.canAssist;PG.published=j.published||'';PG.waiting=j.waiting||0;PG.canPublish=!!j.canPublish;pgDraw()},function(e){var m=e.status===404?'The server does not have the page editor yet. Its code needs updating first.':e.message;say('gmsg2',m,true);say('fmsg',m,true)})}
 function pgState(p){var it=PG.items[p.slug];return !it?'auto':it.upd>PG.published?'waiting':'edited'}
 function pgDraw(){
   var line=function(on,t){return '<div><i class="dot'+(on?' on':'')+'"></i><span>'+t+'</span></div>'};
@@ -353,6 +357,25 @@ function pubClick(ev){var b=ev.target.closest('[data-pub]');if(!b)return;var id=
   call('POST','/admin/content/publish',{}).then(function(j){return pgLoad().then(function(){say(m,'Published. The website is rebuilding its pages; allow a few minutes.',false)})},function(e){pgDraw();say(m,e.message,true)})}
 $('gstate').addEventListener('click',pubClick);$('fstate').addEventListener('click',pubClick);
 $('gtree').addEventListener('click',function(ev){if(ev.target.closest('#gofn'))tab('fn')});
+/* ----- the writing assistant: ask for a change in plain words, review what it suggests, then save as usual ----- */
+var AILAB={title:'Search title',desc:'Search description',sum:'Summary',key:'Key birds',best:'Best time to visit',hab:'Habitat',town:'Nearest town or suburb',fac:'What is there',acc:'Getting there and where to look',cost:'Costs and opening hours',safe:'Safety'},AILABN={title:'Title',summary:'Summary',body:'The note',cat:'Category',alt:'What the cover shows'};
+function aiCur(o){var f={};if(o.kind==='note'){['title','summary','body','cat','alt'].forEach(function(k){f[k]=o[k]||''})}else{PARTS.forEach(function(x){f[x[0]]=o.vals[x[0]]||''});f.title=o.title||'';f.desc=o.desc||''}return f}
+function aiBlock(o,eg){var lab=o.kind==='note'?AILABN:AILAB,pr=o.prop,keys=pr?Object.keys(pr.fields):[];
+  return '<section class="ai"><label class="f" for="ai-ask" style="margin-top:0">Ask for a change</label><textarea class="inp" id="ai-ask" maxlength="1500" style="min-height:72px" placeholder="For example: '+esc(eg)+'">'+esc(o.ask||'')+'</textarea>'+
+    (PG.canAssist?'':'<p class="hint">The writing assistant is not set up yet. It needs an Anthropic API key saved in Cloudflare as ANTHROPIC_API_KEY.</p>')+
+    '<div class="acts" style="margin-top:8px"><button class="btn" data-ai="go"'+(o.aiBusy||!PG.canAssist?' disabled':'')+'>'+(o.aiBusy?'Thinking\u2026':'Suggest changes')+'</button></div>'+
+    (o.aiMsg?'<p class="msg'+(o.aiBad?' bad':'')+'" role="status">'+esc(o.aiMsg)+'</p>':'')+
+    (pr?'<div class="aiout" id="ai-out"><h3>Suggested changes</h3>'+(pr.note?'<p>'+esc(pr.note)+'</p>':'')+
+      (keys.length?keys.map(function(k){var was=aiCur(o)[k]||'';return '<div class="aif"><b>'+esc(lab[k]||k)+'</b>'+(was?'<del>'+esc(was)+'</del>':'')+'<ins>'+(esc(pr.fields[k])||'<i>(emptied)</i>')+'</ins></div>'}).join('')+
+        '<div class="acts"><button class="btn primary" data-ai="use">Use these changes</button><button class="btn" data-ai="drop">Discard</button></div><p class="hint">Using them fills in the form. Nothing is saved until you press Save. Check any facts yourself.</p>'
+      :'<p class="hint">It suggested no changes.</p><div class="acts"><button class="btn" data-ai="drop">Close</button></div>')+'</div>':'')+'</section>'}
+$('panel').addEventListener('click',function(ev){var b=ev.target.closest('[data-ai]');if(!b||!OPEN||(OPEN.kind!=='page'&&OPEN.kind!=='note'))return;var o=OPEN,a=b.dataset.ai;if(o.kind==='note')fnRead();else pgRead();o.aiMsg='';
+  if(a==='drop'){o.prop=null;panel();var t=$('ai-ask');if(t)t.focus();return}
+  if(a==='use'){var f=o.prop.fields;Object.keys(f).forEach(function(k){if(o.kind==='note')o[k]=f[k];else if(k==='title'||k==='desc')o[k]=f[k];else o.vals[k]=f[k]});o.prop=null;o.ask='';o.force=false;o.aiMsg='The changes are in the form below. Check them, then save.';o.aiBad=false;if(o.kind==='page'&&!('sum' in f||PARTS.some(function(x){return x[0] in f})))o.tab='search';panel();return}
+  if(!(o.ask||'').trim()){o.aiMsg='Say what you would like changed.';o.aiBad=true;panel();var t2=$('ai-ask');if(t2)t2.focus();return}
+  o.aiBusy=true;o.prop=null;panel();
+  call('POST','/admin/content/assist',{kind:o.kind,ask:o.ask,fields:aiCur(o)}).then(function(j){if(OPEN!==o)return;o.aiBusy=false;o.prop={fields:j.fields||{},note:j.note||''};panel();var out=$('ai-out');if(out){out.tabIndex=-1;out.focus();out.scrollIntoView({block:'nearest'})}},
+    function(e){if(OPEN!==o)return;o.aiBusy=false;o.aiMsg=e.status===404?'The server does not have the writing assistant yet. Its code needs updating first.':e.message;o.aiBad=true;panel()})});
 /* ----- Field Notes ----- */
 function fnState(n){var ch=n.upd>PG.published;return n.state==='live'?(ch||!n.onsite?'<span class="pill wait">Live, waiting to publish</span>':'<span class="pill paid">On the website</span>'):(n.onsite?'<span class="pill wait">Draft. Still on the website until you publish</span>':'Draft')}
 function fnDraw(){var L=PG.posts;$('frows').innerHTML=L.map(function(n){return '<tr tabindex="0" data-note="'+esc(n.slug)+'"><td class="who"><b>'+esc(n.title)+'</b><span>/field-notes/'+esc(n.slug)+'/</span></td><td>'+esc(day(n.day))+'</td><td>'+fnState(n)+'</td></tr>'}).join('');$('fnone').hidden=L.length>0;$('fcount').textContent=L.length?L.length+(L.length===1?' note':' notes'):''}
@@ -360,7 +383,7 @@ function fnOpen(n,from){BACKTO=from;BACKUID=null;OPEN={kind:'note',isNew:!n,slug
 $('fnew').addEventListener('click',function(){fnOpen(null,$('fnew'))});
 function fnRow(ev){var tr=ev.target.closest('tr[data-note]');if(!tr)return;if(ev.type==='keydown'&&ev.key!=='Enter'&&ev.key!==' ')return;ev.preventDefault();var n=PG.posts.filter(function(x){return x.slug===tr.dataset.note})[0];if(n)fnOpen(n,tr)}
 $('frows').addEventListener('click',fnRow);$('frows').addEventListener('keydown',fnRow);
-function fnRead(){var o=OPEN;if($('n-title')){o.title=$('n-title').value;o.summary=$('n-sum').value;o.day=$('n-day').value;o.cat=$('n-cat').value;o.author=$('n-who').value;if($('n-alt'))o.alt=$('n-alt').value}if($('n-body'))o.body=$('n-body').value}
+function fnRead(){var o=OPEN;if($('ai-ask'))o.ask=$('ai-ask').value;if($('n-title')){o.title=$('n-title').value;o.summary=$('n-sum').value;o.day=$('n-day').value;o.cat=$('n-cat').value;o.author=$('n-who').value;if($('n-alt'))o.alt=$('n-alt').value}if($('n-body'))o.body=$('n-body').value}
 function fnWho(){try{return localStorage.getItem('lifer.crm.author')||''}catch(e){return ''}}
 var PICRE='\\/media\\/notes\\/[a-z0-9-]{1,60}\\.(?:jpg|png|webp)',LOCALPIC={};
 function fnSrc(path){return LOCALPIC[path]||SITE+path}
@@ -396,7 +419,7 @@ function fnPanel(){var o=OPEN,el=$('panel'),cats=FNCATS.concat(PG.posts.map(func
   var tools=[['h2','Heading'],['h3','Subheading'],['b','Bold'],['i','Italic'],['link','Link'],['q','Quote'],['ul','List'],['ol','Numbered list'],['pic','Picture']];
   el.innerHTML='<header><h2 id="p-name">'+(o.isNew?'New note':esc(o.title||'Note'))+'</h2><button class="btn small" data-p="close">Close</button></header>'+
     (o.isNew?'<p class="sub">Its web address is made from the title when you first save, and stays the same after that.</p>':'<p class="sub">lifer.africa/field-notes/'+esc(o.slug)+'/'+(o.onsite?' \u00b7 <a href="'+SITE+'/field-notes/'+esc(o.slug)+'/" target="_blank" rel="noopener" style="color:inherit">View the page</a>':'')+'</p>')+
-    (o.msg?'<p class="msg'+(o.bad?' bad':'')+'" role="status">'+esc(o.msg)+'</p>':'')+
+    (o.msg?'<p class="msg'+(o.bad?' bad':'')+'" role="status">'+esc(o.msg)+'</p>':'')+aiBlock(o,'Tighten the opening and add a heading before the list of birds')+
     '<label class="f" for="n-title">Title</label><input class="inp" id="n-title" maxlength="110" value="'+esc(o.title)+'">'+
     '<label class="f" for="n-sum">Summary</label><textarea class="inp" id="n-sum" maxlength="300" style="min-height:84px">'+esc(o.summary)+'</textarea><p class="hint">One or two sentences. Shown under the title, on the Field Notes page and in search results.</p>'+
     '<div class="two"><div><label class="f" for="n-cat">Category</label><input class="inp" id="n-cat" maxlength="40" list="n-cats" value="'+esc(o.cat)+'" placeholder="Trip reports"><datalist id="n-cats">'+cats.map(function(c){return '<option value="'+esc(c)+'">'}).join('')+'</datalist></div>'+
@@ -445,7 +468,7 @@ function pgOpen(ev){var tr=ev.target.closest('tr[data-slug]');if(!tr)return;if(e
   BACKTO=tr;BACKUID=null;OPEN={kind:'page',slug:slug,place:p,title:it.title,desc:it.desc,faq:it.faq.map(function(f){return {q:f.q,a:f.a}}),vals:vals,tab:'content',msg:'',bad:false};$('shade').hidden=false;$('panel').hidden=false;panel();var cb=$('panel').querySelector('[data-p=close]');if(cb)cb.focus()}
 $('grows').addEventListener('click',pgOpen);$('grows').addEventListener('keydown',pgOpen);
 function pgAuto(p){return {t:p.n+' birding guide | LIFER.AFRICA',d:(OPEN&&OPEN.vals&&OPEN.vals.sum)||p.sum||''}}
-function pgRead(){var o=OPEN;if($('g-title')){o.title=$('g-title').value;o.desc=$('g-desc').value;o.faq=[].map.call($('panel').querySelectorAll('.qa'),function(d){return {q:d.querySelector('.g-q').value,a:d.querySelector('.g-a').value}})}
+function pgRead(){var o=OPEN;if($('ai-ask'))o.ask=$('ai-ask').value;if($('g-title')){o.title=$('g-title').value;o.desc=$('g-desc').value;o.faq=[].map.call($('panel').querySelectorAll('.qa'),function(d){return {q:d.querySelector('.g-q').value,a:d.querySelector('.g-a').value}})}
   PARTS.forEach(function(f){var el=$('c-'+f[0]);if(el)o.vals[f[0]]=el.value})}
 function pgNorm(v){return String(v||'').replace(/\r/g,'').split('\n').map(function(x){return x.trim()}).join('\n').trim()}
 function pgChanged(o){var c={};PARTS.forEach(function(f){var k=f[0];if(pgNorm(o.vals[k])!==pgNorm(pgBase(o.place,k)))c[k]=k==='key'?pgNorm(o.vals[k]).split('\n').filter(Boolean):pgNorm(o.vals[k])});return c}
@@ -454,7 +477,7 @@ function pgPreview(){var o=OPEN,a=pgAuto(o.place),t=o.title.trim()||a.t,d=o.desc
 function pgPanel(){var o=OPEN,p=o.place,a=pgAuto(p),el=$('panel'),ch=pgChanged(o),nch=Object.keys(ch).length;
   var head='<header><h2 id="p-name">'+esc(p.n)+'</h2><button class="btn small" data-p="close">Close</button></header><p class="sub"><a href="'+SITE+'/birding-hotspots/'+esc(p.slug)+'/" target="_blank" rel="noopener" style="color:inherit">View the page</a></p>'+
     '<div class="tabs" role="tablist" style="margin-bottom:10px"><button class="tab" role="tab" data-g="tab" data-t="content" aria-selected="'+(o.tab==='content')+'">Content</button><button class="tab" role="tab" data-g="tab" data-t="search" aria-selected="'+(o.tab==='search')+'">Search and questions</button></div>'+
-    (o.msg?'<p class="msg'+(o.bad?' bad':'')+'" role="status">'+esc(o.msg)+'</p>':'');
+    (o.msg?'<p class="msg'+(o.bad?' bad':'')+'" role="status">'+esc(o.msg)+'</p>':'')+aiBlock(o,'Make the summary shorter and mention the bird hide');
   var body=o.tab==='content'?
     '<p class="hint" style="margin-top:0">This is the wording on the page and in the app. Change what you want and save. A part you leave alone keeps the original wording.</p>'+
     PARTS.map(function(f){var k=f[0],v=o.vals[k],edited=k in ch,long=k!=='hab'&&k!=='town';
