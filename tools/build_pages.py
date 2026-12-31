@@ -231,7 +231,7 @@ def main():
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         '  <url><loc>%s%s</loc>%s</url>\n' % (SITE, e(u), '<lastmod>%s</lastmod>' % e(d) if re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(d or '')) else '') for u, d in urls) + '</urlset>\n'
     open(os.path.join(a.out, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)
-    open(os.path.join(a.out, 'robots.txt'), 'w', encoding='utf-8').write('User-agent: *\nAllow: /\nDisallow: /crm/\n\nSitemap: %s/sitemap.xml\n' % SITE)
+    open(os.path.join(a.out, 'robots.txt'), 'w', encoding='utf-8').write('User-agent: *\nAllow: /\nDisallow: /manage/\nDisallow: /crm/\n\nSitemap: %s/sitemap.xml\n' % SITE)
     print('%d hotspot pages, 1 list page, sitemap with %d addresses' % (len(places), len(urls)))
 
 if __name__ == '__main__':
