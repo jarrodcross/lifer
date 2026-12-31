@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' https://liferapi.jarrod-cross.workers.dev; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>LIFER.AFRICA CRM</title>
 <style>
 :root{--bg:#f3f3f0;--surface:#fff;--ink:#151614;--muted:#6a6c64;--line:#e2e3dd;--olive:#b9c28c;--olive-deep:#5a672a;--accent:#f58220;--warn:#b3261e;--ok:#2f6b3a;--body:"Figtree","Segoe UI",system-ui,sans-serif;--display:"Gabarito","Trebuchet MS","Segoe UI",sans-serif}
@@ -54,7 +55,8 @@ textarea.inp{min-height:76px;resize:vertical}
 table{border-collapse:collapse;width:100%;min-width:760px}
 th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
 th{font-size:12.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:700}
-th button{all:unset;cursor:pointer;font:inherit;color:inherit;letter-spacing:inherit}
+th button{all:unset;cursor:pointer;font:inherit;color:inherit;letter-spacing:inherit;display:inline-block;padding:10px 0;min-height:18px}
+th{padding-top:2px;padding-bottom:2px}
 th button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 tbody tr{cursor:pointer}
 tbody tr:hover{background:color-mix(in srgb,var(--olive) 18%,transparent)}
@@ -131,7 +133,7 @@ ol.log p{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
     <div class="tools">
       <input class="inp" id="q" type="search" placeholder="Search name or email" aria-label="Search name or email">
       <select class="inp" id="flt" aria-label="Show" style="max-width:220px">
-        <option value="all">Everyone</option><option value="free">In free year</option><option value="paid">Paid</option><option value="lapsed">Lapsed</option><option value="soon">Ending within 30 days</option><option value="news">Wants news emails</option>
+        <option value="all">Everyone</option><option value="free">In free period</option><option value="paid">Paid</option><option value="lapsed">Lapsed</option><option value="soon">Ending within 30 days</option><option value="news">Wants news emails</option>
       </select>
       <span class="count" id="count" aria-live="polite"></span>
     </div>
@@ -151,7 +153,7 @@ ol.log p{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
     <div class="tools"><h2 style="font-size:18px;margin-right:auto">Due a reminder now</h2><button class="btn small" id="rcheck">Check again</button><button class="btn small go" id="rsend" hidden>Send these now</button></div>
     <p class="msg" id="rmsg" role="status" hidden></p>
     <div class="card tablewrap"><table><thead><tr><th>Person</th><th>Reminder</th><th>Ends</th></tr></thead><tbody id="rrows"></tbody></table><div class="empty" id="rnone" hidden>Nobody is due a reminder today.</div></div>
-    <p class="hint" style="max-width:70ch;margin-top:14px">Reminders are account messages, not newsletters, so they go to every member who is due one: 30 days and 7 days before a free year ends, and 7 days before a paid period runs out. Each is sent once. The server sends them itself once a day when it is switched on; this page only shows what is due and lets you send early.</p>
+    <p class="hint" style="max-width:70ch;margin-top:14px">Reminders are account messages, not newsletters, so they go to every member who is due one: 30 days and 7 days before a free period ends, and 7 days before a paid period runs out. Each is sent once. The server sends them itself once a day when it is switched on; this page only shows what is due and lets you send early.</p>
   </section>
 </div>
 </div>
@@ -170,7 +172,7 @@ var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'
 function day(s){if(!s)return '';var m=String(s).match(/^(\d{4})-(\d{2})-(\d{2})/);return m?(+m[3])+' '+MON[+m[2]-1]+' '+m[1]:''}
 function when(s){if(!s)return '';var d=new Date(s);if(isNaN(d))return day(s);return d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()+', '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
 function rand(n){return 'R'+Number(n||0).toLocaleString('en-ZA',{minimumFractionDigits:2,maximumFractionDigits:2})}
-var STATUS={free:'Free year',paid:'Paid',lapsed:'Lapsed'},PLAN={monthly:'Monthly',yearly:'Yearly','':'None'},WAY={google:'Google',microsoft:'Microsoft',email:'Email code'};
+var STATUS={free:'Free period',paid:'Paid',lapsed:'Lapsed'},PLAN={monthly:'Monthly',yearly:'Yearly','':'None'},WAY={google:'Google',microsoft:'Microsoft',email:'Email code'};
 function ends(p){return p.status==='paid'?p.paidUntil:p.freeEnd}
 function left(p){var n=p.daysLeft;if(p.status==='lapsed')return 'ended '+(-n)+(n===-1?' day':' days')+' ago';return n===0?'today':n+(n===1?' day':' days')+' left'}
 function soon(p){return p.status!=='lapsed'&&p.daysLeft<=30}
@@ -199,7 +201,7 @@ $('refresh').addEventListener('click',function(){load(false).then(function(){if(
 function tiles(){
   var n={all:PEOPLE.length,free:0,paid:0,lapsed:0,soon:0};
   PEOPLE.forEach(function(p){n[p.status]++;if(soon(p))n.soon++});
-  var t=[['all','People'],['free','In free year'],['paid','Paid'],['lapsed','Lapsed'],['soon','Ending within 30 days']];
+  var t=[['all','People'],['free','In free period'],['paid','Paid'],['lapsed','Lapsed'],['soon','Ending within 30 days']];
   $('tiles').innerHTML=t.map(function(x){return '<button class="card tile" data-tile="'+x[0]+'" aria-pressed="'+(TILE===x[0])+'"><b>'+n[x[0]]+'</b><span>'+x[1]+'</span></button>'}).join('')+
     '<div class="card tile nolink"><b>'+esc(rand(DATA.payments.total))+'</b><span>'+DATA.payments.count+(DATA.payments.count===1?' payment':' payments')+' recorded</span></div>';
 }
@@ -229,15 +231,18 @@ $('rrows').addEventListener('click',rowOpen);$('rrows').addEventListener('keydow
 
 function csvCell(v){v=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
 $('csv').addEventListener('click',function(){
-  var rows=[['Name','Email','Signs in with','Status','Plan','Free year ends','Paid up to','Days left','Joined','Last seen','Wants news','Note']].concat(shown().map(function(p){return [p.name,p.email,WAY[p.prov]||p.prov,STATUS[p.status],PLAN[p.plan],p.freeEnd,p.paidUntil,p.daysLeft,String(p.joined).slice(0,10),String(p.seen).slice(0,10),p.news?'Yes':'No',p.note]}));
+  var rows=[['Name','Email','Signs in with','Status','Plan','Free period ends','Paid up to','Days left','Joined','Last seen','Wants news','Note']].concat(shown().map(function(p){return [p.name,p.email,WAY[p.prov]||p.prov,STATUS[p.status],PLAN[p.plan],p.freeEnd,p.paidUntil,p.daysLeft,String(p.joined).slice(0,10),String(p.seen).slice(0,10),p.news?'Yes':'No',p.note]}));
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(function(r){return r.map(csvCell).join(',')}).join('\r\n')],{type:'text/csv'}));a.download='lifer-africa-members-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)});
 
 /* ----- one person ----- */
-var BACKTO=null;
-function closePanel(){OPEN=null;$('panel').hidden=true;$('shade').hidden=true;$('panel').innerHTML='';if(BACKTO&&document.body.contains(BACKTO))try{BACKTO.focus()}catch(e){}BACKTO=null}
+var BACKTO=null,BACKUID=null;
+function closePanel(){OPEN=null;$('panel').hidden=true;$('shade').hidden=true;$('panel').innerHTML='';var back=BACKTO&&document.body.contains(BACKTO)?BACKTO:(BACKUID!=null?document.querySelector('#v-people:not([hidden]) #rows tr[data-uid="'+BACKUID+'"],#v-rem:not([hidden]) #rrows tr[data-uid="'+BACKUID+'"]'):null);if(back)try{back.focus()}catch(e){}BACKTO=null;BACKUID=null}
 $('shade').addEventListener('click',closePanel);
-document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&OPEN)closePanel()});
-function openPanel(uid,from){BACKTO=from||null;OPEN={uid:uid,person:PEOPLE.filter(function(p){return p.uid===uid})[0]||null,log:null,msg:'',bad:false};$('shade').hidden=false;$('panel').hidden=false;panel();
+document.addEventListener('keydown',function(ev){if(!OPEN)return;if(ev.key==='Escape'){closePanel();return}
+  if(ev.key!=='Tab')return;var f=[].filter.call($('panel').querySelectorAll('button,a[href],input,select,textarea'),function(e){return !e.disabled&&e.offsetParent!==null});if(!f.length)return;
+  var first=f[0],last=f[f.length-1],inside=$('panel').contains(document.activeElement);
+  if(!inside){ev.preventDefault();first.focus()}else if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last.focus()}else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus()}});
+function openPanel(uid,from){BACKTO=from||null;BACKUID=uid;OPEN={uid:uid,person:PEOPLE.filter(function(p){return p.uid===uid})[0]||null,log:null,msg:'',bad:false};$('shade').hidden=false;$('panel').hidden=false;panel();var cb=$('panel').querySelector('[data-p=close]');if(cb)cb.focus();
   call('GET','/admin/crm/person/'+uid).then(got,function(e){if(OPEN&&OPEN.uid===uid){OPEN.msg=e.message;OPEN.bad=true;OPEN.log=[];panel()}})}
 function got(j){if(!OPEN||OPEN.uid!==j.person.uid)return;OPEN.person=j.person;OPEN.log=j.log||[];PEOPLE=PEOPLE.map(function(p){return p.uid===j.person.uid?j.person:p});draw();panel()}
 function panel(){
@@ -247,14 +252,15 @@ function panel(){
     '<p class="sub">'+(p.email?'<a href="mailto:'+esc(encodeURIComponent(p.email).replace(/%40/g,'@'))+'" style="color:inherit">'+esc(p.email)+'</a>':'No email address')+'</p>'+
     '<span class="pill '+p.status+'">'+STATUS[p.status]+'</span> <span class="'+(soon(p)?'soon':'')+'">'+esc(left(p))+'</span>'+
     (OPEN.msg?'<p class="msg'+(OPEN.bad?' bad':'')+'" role="status">'+esc(OPEN.msg)+'</p>':'')+
-    '<dl class="facts"><div><dt>Joined</dt><dd>'+esc(day(p.joined))+'</dd></div><div><dt>Last seen</dt><dd>'+esc(day(p.seen))+'</dd></div><div><dt>Signs in with</dt><dd>'+esc(WAY[p.prov]||p.prov)+'</dd></div><div><dt>News emails</dt><dd>'+(p.news?'Yes, opted in':'No')+'</dd></div><div><dt>Free year ends</dt><dd>'+esc(day(p.freeEnd))+'</dd></div><div><dt>Lists last saved</dt><dd>'+esc(p.saved?day(p.saved):'Never')+'</dd></div></dl>'+
-    '<section class="blk"><h3>Record a payment</h3><div class="row2"><div><label class="f" for="pay-plan">Plan</label><select class="inp" id="pay-plan"><option value="yearly">Yearly, '+esc(rand(price.year))+'</option><option value="monthly">Monthly, '+esc(rand(price.month))+'</option></select></div><div><label class="f" for="pay-amt">Amount received (R)</label><input class="inp" id="pay-amt" inputmode="decimal" value="'+price.year+'"></div></div><label class="f" for="pay-ref">Reference (optional)</label><input class="inp" id="pay-ref" maxlength="120" placeholder="Bank reference or how they paid"><div class="acts"><button class="btn go" data-p="pay">Record payment</button></div><p class="hint">Moves \u201cpaid up to\u201d on by a month or a year, starting after their free year or their current paid date, whichever is later.</p></section>'+
-    '<section class="blk"><h3>Membership</h3><div class="row2"><div><label class="f" for="m-plan">Plan</label><select class="inp" id="m-plan"><option value="">None</option><option value="monthly"'+(p.plan==='monthly'?' selected':'')+'>Monthly</option><option value="yearly"'+(p.plan==='yearly'?' selected':'')+'>Yearly</option></select></div><div><label class="f" for="m-paid">Paid up to</label><input class="inp" id="m-paid" type="date" value="'+esc(p.paidUntil)+'"></div></div><label class="f" for="m-free">Free year ends</label><input class="inp" id="m-free" type="date" value="'+esc(p.freeEnd)+'" style="max-width:220px"><label class="f" for="m-note">Pinned note</label><textarea class="inp" id="m-note" maxlength="2000" placeholder="Anything worth remembering about this person">'+esc(p.note)+'</textarea><div class="acts"><button class="btn primary" data-p="save">Save changes</button></div></section>'+
+    '<dl class="facts"><div><dt>Joined</dt><dd>'+esc(day(p.joined))+'</dd></div><div><dt>Last seen</dt><dd>'+esc(day(p.seen))+'</dd></div><div><dt>Signs in with</dt><dd>'+esc(WAY[p.prov]||p.prov)+'</dd></div><div><dt>News emails</dt><dd>'+(p.news?'Yes, opted in':'No')+'</dd></div><div><dt>Free period ends</dt><dd>'+esc(day(p.freeEnd))+'</dd></div><div><dt>Lists last saved</dt><dd>'+esc(p.saved?day(p.saved):'Never')+'</dd></div></dl>'+
+    '<section class="blk"><h3>Record a payment</h3><div class="row2"><div><label class="f" for="pay-plan">Plan</label><select class="inp" id="pay-plan"><option value="yearly">Yearly, '+esc(rand(price.year))+'</option><option value="monthly">Monthly, '+esc(rand(price.month))+'</option></select></div><div><label class="f" for="pay-amt">Amount received (R)</label><input class="inp" id="pay-amt" inputmode="decimal" value="'+Number(price.year).toFixed(2)+'"></div></div><label class="f" for="pay-ref">Reference (optional)</label><input class="inp" id="pay-ref" maxlength="120" placeholder="Bank reference or how they paid"><div class="acts"><button class="btn go" data-p="pay">Record payment</button></div><p class="hint">Moves \u201cpaid up to\u201d on by a month or a year, starting after their free period or their current paid date, whichever is later.</p></section>'+
+    '<section class="blk"><h3>Membership</h3><div class="row2"><div><label class="f" for="m-plan">Plan</label><select class="inp" id="m-plan"><option value="">None</option><option value="monthly"'+(p.plan==='monthly'?' selected':'')+'>Monthly</option><option value="yearly"'+(p.plan==='yearly'?' selected':'')+'>Yearly</option></select></div><div><label class="f" for="m-paid">Paid up to</label><input class="inp" id="m-paid" type="date" value="'+esc(p.paidUntil)+'"></div></div><label class="f" for="m-free">Free period ends</label><input class="inp" id="m-free" type="date" value="'+esc(p.freeEnd)+'" style="max-width:220px"><label class="f" for="m-note">Pinned note</label><textarea class="inp" id="m-note" maxlength="2000" placeholder="Anything worth remembering about this person">'+esc(p.note)+'</textarea><div class="acts"><button class="btn primary" data-p="save">Save changes</button></div></section>'+
     '<section class="blk"><h3>Timeline</h3><label class="f" for="n-body">Add a note</label><textarea class="inp" id="n-body" maxlength="2000"></textarea><div class="acts"><button class="btn" data-p="note">Add note</button></div>'+
     (log===null?'<p class="hint">Loading\u2026</p>':log.length?'<ol class="log">'+log.map(function(l){return '<li class="'+esc(l.kind)+'"><time>'+esc(when(l.at))+' \u00b7 '+esc({note:'Note',payment:'Payment',reminder:'Reminder sent',change:'Change'}[l.kind]||l.kind)+(l.amount!=null?' \u00b7 '+esc(rand(l.amount)):'')+'</time><p>'+esc(l.body)+'</p></li>'}).join('')+'</ol>':'<p class="hint">Nothing yet.</p>')+'</section>';
+  if(!el.contains(document.activeElement)){var c=el.querySelector('[data-p=close]');if(c)c.focus()}
 }
 function busy(b,on){b.disabled=on}
-$('panel').addEventListener('change',function(ev){if(ev.target.id==='pay-plan')$('pay-amt').value=DATA.prices[ev.target.value==='monthly'?'month':'year']});
+$('panel').addEventListener('change',function(ev){if(ev.target.id==='pay-plan')$('pay-amt').value=Number(DATA.prices[ev.target.value==='monthly'?'month':'year']).toFixed(2)});
 $('panel').addEventListener('click',function(ev){
   var b=ev.target.closest('[data-p]');if(!b||!OPEN)return;var a=b.dataset.p,uid=OPEN.uid,base='/admin/crm/person/'+uid;
   if(a==='close'){closePanel();return}
@@ -267,7 +273,7 @@ $('panel').addEventListener('click',function(ev){
 });
 
 /* ----- reminders ----- */
-var KIND={free30:'Free year ends in 30 days',free7:'Free year ends in 7 days',paid7:'Paid period ends in 7 days'},ARMED=false;
+var KIND={free30:'Free period ends in 30 days',free7:'Free period ends in 7 days',paid7:'Paid period ends in 7 days'},ARMED=false;
 function tab(w){var pe=w==='people';$('t-people').setAttribute('aria-selected',pe);$('t-rem').setAttribute('aria-selected',!pe);$('v-people').hidden=!pe;$('v-rem').hidden=pe;if(!pe)remCheck()}
 $('t-people').addEventListener('click',function(){tab('people')});$('t-rem').addEventListener('click',function(){tab('rem')});
 function remDraw(j){

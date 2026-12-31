@@ -3,9 +3,11 @@ var C='lifer-v3',T='lifer-tiles',P='lifer-pics',S='lifer-sounds',LEAF=['https://
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){
   return Promise.all(['./','species.json','ranges.json','rates.json','changes.json','pics.json','sounds.json','basemap.json','months.json','pentads.json','af.json','where.json','bird.png','splash.jpg?v=2','splash-wide.jpg?v=1'].map(function(u){return c.add(u).catch(function(){})})
     .concat(LEAF.map(function(u){return fetch(u,{mode:'cors',credentials:'omit'}).then(function(r){if(r.ok)return c.put(u,r)}).catch(function(){})})))}))});
-self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n!==C&&n!==T&&n!==P&&n!==S}).map(function(n){return caches.delete(n)}))}).then(function(){return self.clients.claim()}))});
+self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n!==C&&n!==T&&n!==P&&n!==S}).map(function(n){return caches.delete(n)}))}).then(function(){return caches.open(C).then(function(c){return c.keys().then(function(ks){return Promise.all(ks.filter(function(q){var u=new URL(q.url);return u.hostname==='liferapi.jarrod-cross.workers.dev'&&!/^\/(rare)?$/.test(u.pathname)}).map(function(q){return c.delete(q)}))})})}).then(function(){return self.clients.claim()}))});
 function trim(){caches.open(T).then(function(c){c.keys().then(function(k){if(k.length>900)k.slice(0,300).forEach(function(r){c.delete(r)})})})}
 self.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);
+  // Anything private is never kept on the device: replies that needed a sign-in or the owner's passphrase go straight to the network.
+  if(r.headers.get('authorization')||(u.hostname==='liferapi.jarrod-cross.workers.dev'&&!/^\/(rare)?$/.test(u.pathname)))return;
   // Map tiles you have looked at are kept, so the same area shows again with no signal.
   if(u.hostname==='tile.openstreetmap.org'){e.respondWith(caches.open(T).then(function(c){return c.match(r.url).then(function(m){return m||fetch(r.url,{mode:'cors',credentials:'omit'}).then(function(res){if(res.ok){c.put(r.url,res.clone());trim()}return res})})}));return}
   if(LEAF.indexOf(r.url)>=0){e.respondWith(caches.match(r.url).then(function(m){return m||fetch(r.url,{mode:'cors',credentials:'omit'}).then(function(res){if(res.ok){var cp=res.clone();caches.open(C).then(function(c){c.put(r.url,cp)})}return res})}));return}
