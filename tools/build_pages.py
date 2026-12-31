@@ -74,7 +74,27 @@ ul.spots b{display:block;font:750 18.5px/1.25 var(--display)}
 ul.spots span{display:block;color:var(--muted);font-size:14.5px;font-weight:600;margin:2px 0 4px}
 ul.spots i{font-style:normal;font-size:15.5px}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.kick{font:750 13.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--olive-deep);margin:0 0 6px}
+figure.pic img{aspect-ratio:auto;object-fit:contain;max-height:80vh;width:100%}
+figure.hero{margin:4px 0 24px}figure.hero img{aspect-ratio:16/9;object-fit:cover}
+.prose{font-size:18px;line-height:1.7;max-width:68ch}
+.prose p{margin:0 0 18px}.prose h2{margin:36px 0 10px}.prose h3{margin:26px 0 8px}
+.prose ul,.prose ol{margin:0 0 18px;padding-left:24px}.prose li{margin:0 0 6px}
+.prose a{color:var(--olive-deep);font-weight:600;text-underline-offset:3px}
+.prose blockquote{margin:0 0 18px;padding:4px 0 4px 18px;border-left:4px solid var(--accent);font:500 20px/1.5 var(--display)}.prose blockquote p{margin:0}
+.prose figure.pic{margin:26px 0}
+ul.notes{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+ul.notes li{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+ul.notes a{display:block;text-decoration:none;height:100%}
+ul.notes img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--line)}
+ul.notes div{padding:14px 16px 16px}
+ul.notes em{display:block;font:750 12.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--olive-deep);margin-bottom:4px}
+ul.notes b{display:block;font:750 19px/1.25 var(--display)}
+ul.notes span{display:block;color:var(--muted);font-size:14px;font-weight:600;margin:3px 0 6px}
+ul.notes i{font-style:normal;font-size:15.5px}
 """.strip()
+
+HAS_NOTES = False   # set once the owner has a note live; adds Field Notes to every page's menu
 
 def shell(title, desc, path, body, ld, image=None):
     url = SITE + path
@@ -102,7 +122,7 @@ def shell(title, desc, path, body, ld, image=None):
 <footer class="foot"><div><span>LIFER.AFRICA: Southern African Birding</span><a href="/birding-hotspots/">All birding hotspots</a>%s<a href="/privacy-policy">Privacy</a><a href="/terms-and-conditions">Terms</a></div></footer>
 </body>
 </html>
-""" % (e(title), e(desc), e(url), e(title), e(desc), e(url), og, 'summary_large_image' if image else 'summary', CSS,
+""" % (e(title), e(desc), e(url), e(title), e(desc), e(url), og, 'summary_large_image' if image else 'summary', CSS + ('@media(max-width:480px){.top div{flex-wrap:wrap;row-gap:0;padding-bottom:4px}.brand{width:100%;padding:12px 0 0}}' if HAS_NOTES else ''),
        json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026'),
        '<a class="nav" href="/field-notes/">Field Notes</a>' if HAS_NOTES else '', body, '<a href="/field-notes/">Field Notes</a>' if HAS_NOTES else '')
 
@@ -182,36 +202,65 @@ def hotspot(p, out, seo=None):
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(shell(title, desc, path, '\n'.join(b), ld, image))
     return path
 
-HAS_NOTES = False   # set once the owner has a note live; adds Field Notes to every page's menu
+
+PIC = r'/media/notes/[a-z0-9-]{1,60}\.(?:jpg|png|webp)'   # the only pictures a note may show: ones uploaded through Manage
+
+def inline(t):
+    """Bold, italic and links inside a line. The text is escaped first, so nothing typed can become markup."""
+    t = e(t)
+    t = re.sub(r'\[([^\[\]]{1,200})\]\((https?://[^\s()]{1,500}|/[^\s()]{0,300})\)',
+               lambda m: '<a href="%s"%s>%s</a>' % (m.group(2), '' if m.group(2).startswith('/') or m.group(2).startswith(SITE + '/') else ' rel="nofollow noopener"', m.group(1)), t)
+    t = re.sub(r'\*\*(?!\s)([^*\n]{1,400}?)(?<!\s)\*\*', r'<strong>\1</strong>', t)
+    return re.sub(r'(?<![*\w])\*(?!\s)([^*\n]{1,400}?)(?<!\s)\*(?![*\w])', r'<em>\1</em>', t)
 
 def rich(s):
-    """The owner's plain writing as page markup. Blank lines part paragraphs, a line starting '## ' is a heading,
-    lines starting '- ' are a list. Everything is escaped: nothing the owner types can become markup or script."""
-    out, para, items = [], [], []
+    """The owner's writing as page markup. An empty line parts paragraphs. A line starting '## ' is a heading, '### ' a smaller one,
+    '- ' a list item, '1. ' a numbered item, '> ' a quotation. A line holding only ![description](picture "caption") is a picture.
+    Everything is escaped; only these marks become markup, and only pictures uploaded through Manage are shown."""
+    out, buf, kind = [], [], [None]
     def flush():
-        if para:
-            out.append('<p>%s</p>' % '<br>'.join(e(x) for x in para)); para[:] = []
-        if items:
-            out.append('<ul class="birds">%s</ul>' % ''.join('<li>%s</li>' % e(x) for x in items)); items[:] = []
+        if buf:
+            k = kind[0]
+            if k == 'p':
+                out.append('<p>%s</p>' % '<br>'.join(buf))
+            elif k == 'q':
+                out.append('<blockquote><p>%s</p></blockquote>' % '<br>'.join(buf))
+            else:
+                out.append('<%s>%s</%s>' % (k, ''.join('<li>%s</li>' % x for x in buf), k))
+        buf[:] = []; kind[0] = None
+    def add(k, x):
+        if kind[0] != k:
+            flush(); kind[0] = k
+        buf.append(inline(x))
     for line in str(s or '').replace('\r', '').split('\n'):
         t = line.strip()
+        pic = re.fullmatch(r'!\[([^\[\]]{0,200})\]\((%s)(?:\s+"([^"]{0,300})")?\)' % PIC, t)
+        num = re.match(r'\d{1,3}[.)]\s+(\S.*)', t)
         if not t:
             flush()
+        elif pic:
+            flush(); out.append('<figure class="pic"><img src="%s" alt="%s" loading="lazy">%s</figure>' % (pic.group(2), e(pic.group(1)), '<figcaption>%s</figcaption>' % inline(pic.group(3)) if pic.group(3) else ''))
+        elif t.startswith('### ') and t[4:].strip():
+            flush(); out.append('<h3>%s</h3>' % inline(t[4:].strip()))
         elif t.startswith('## ') and t[3:].strip():
-            flush(); out.append('<h2>%s</h2>' % e(t[3:].strip()))
+            flush(); out.append('<h2>%s</h2>' % inline(t[3:].strip()))
         elif t.startswith('- ') and t[2:].strip():
-            if para:
-                flush()
-            items.append(t[2:].strip())
+            add('ul', t[2:].strip())
+        elif num:
+            add('ol', num.group(1))
+        elif t.startswith('> ') and t[2:].strip():
+            add('q', t[2:].strip())
         else:
-            if items:
-                flush()
-            para.append(t)
+            add('p', t)
     flush()
     return ''.join(out)
 
+def note_card(n):
+    return '<li><a href="/field-notes/%s/">%s<div>%s<b>%s</b><span>%s</span><i>%s</i></div></a></li>' % (
+        e(n['slug']), '<img src="%s" alt="" loading="lazy">' % n['cover'] if n['cover'] else '', '<em>%s</em>' % e(n['cat']) if n['cat'] else '', e(n['title']), e(nice_date(n['day'])), e(clip(n['summary'], 170)))
+
 def field_notes(notes, out):
-    """Writes /field-notes/ and one page per note. Returns their sitemap entries."""
+    """Writes /field-notes/ and one article page per note. Returns their sitemap entries."""
     root = os.path.join(out, 'field-notes')
     if os.path.isdir(root):
         shutil.rmtree(root)   # so a note the owner removes loses its page
@@ -221,20 +270,40 @@ def field_notes(notes, out):
     urls = [('/field-notes/', max(n['upd'] or n['day'] for n in notes))]
     for n in notes:
         path = '/field-notes/%s/' % n['slug']
-        b = ['<nav class="crumbs"><a href="/">LIFER.AFRICA</a> \u203a <a href="/field-notes/">Field Notes</a></nav>',
-             '<h1>%s</h1>' % e(n['title']), '<p class="where">%s</p>' % e(nice_date(n['day'])), '<p class="intro">%s</p>' % e(n['summary']), rich(n['body']),
+        mins = max(1, round(len(re.findall(r'\w+', n['body'])) / 220))
+        meta = ' \u00b7 '.join(x for x in [nice_date(n['day']), 'By ' + n['author'] if n['author'] else '', '%d min read' % mins] if x)
+        more = [x for x in notes if x['slug'] != n['slug']]
+        more = ([x for x in more if n['cat'] and x['cat'] == n['cat']] + [x for x in more if not (n['cat'] and x['cat'] == n['cat'])])[:3]
+        b = ['<article>', '<nav class="crumb"><a href="/">LIFER.AFRICA</a> \u203a <a href="/field-notes/">Field Notes</a></nav>',
+             '<p class="kick">%s</p>' % e(n['cat']) if n['cat'] else '', '<h1>%s</h1>' % e(n['title']), '<p class="where">%s</p>' % e(meta), '<p class="lead">%s</p>' % e(n['summary']),
+             '<figure class="pic hero"><img src="%s" alt="%s"></figure>' % (n['cover'], e(n['alt'])) if n['cover'] else '',
+             '<div class="prose">%s</div>' % rich(n['body']), '</article>',
              '<section class="cta"><h2>Keep your own list</h2><p>LIFER.AFRICA lists the birds of southern Africa and keeps your sightings, photos and life list. Try it free for a year.</p><p><a class="btn" href="/">Open LIFER.AFRICA</a></p></section>',
-             '<p class="upd"><a href="/field-notes/">More Field Notes</a></p>']
+             '<section><h2>More Field Notes</h2><ul class="notes">%s</ul></section>' % ''.join(note_card(x) for x in more) if more else '']
+        who = {'@type': 'Person', 'name': n['author']} if n['author'] else {'@type': 'Organization', 'name': 'LIFER.AFRICA', 'url': SITE + '/'}
         ld = {'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': n['title'], 'description': n['summary'], 'datePublished': n['day'], 'dateModified': n['upd'] or n['day'],
-              'mainEntityOfPage': SITE + path, 'author': {'@type': 'Organization', 'name': 'LIFER.AFRICA', 'url': SITE + '/'}, 'publisher': {'@type': 'Organization', 'name': 'LIFER.AFRICA', 'url': SITE + '/'}}
+              'mainEntityOfPage': SITE + path, 'author': who, 'publisher': {'@type': 'Organization', 'name': 'LIFER.AFRICA', 'url': SITE + '/'}}
+        if n['cover']:
+            ld['image'] = SITE + n['cover']
+        if n['cat']:
+            ld['articleSection'] = n['cat']
         os.makedirs(os.path.join(root, n['slug']))
-        open(os.path.join(root, n['slug'], 'index.html'), 'w', encoding='utf-8').write(shell(clip(n['title'], 48) + ' | LIFER.AFRICA', clip(n['summary'], 155), path, '\n'.join(b), ld))
+        open(os.path.join(root, n['slug'], 'index.html'), 'w', encoding='utf-8').write(shell(clip(n['title'], 48) + ' | LIFER.AFRICA', clip(n['summary'], 155), path, '\n'.join(x for x in b if x), ld, SITE + n['cover'] if n['cover'] else None))
         urls.append((path, n['upd'] or n['day']))
+    cats = []
+    for n in notes:
+        if n['cat'] and n['cat'] not in cats:
+            cats.append(n['cat'])
+    anchor = lambda g: re.sub(r'[^a-z0-9]+', '-', g.lower()).strip('-') or 'topic'
     b = ['<h1>Field Notes</h1>', '<p class="intro">Stories, trip reports and birding advice from southern Africa, by LIFER.AFRICA.</p>',
-         '<ul class="spots">%s</ul>' % ''.join('<li><a href="/field-notes/%s/"><b>%s</b><span>%s</span><i>%s</i></a></li>' % (e(n['slug']), e(n['title']), e(nice_date(n['day'])), e(clip(n['summary'], 200))) for n in notes)]
+         '<ul class="jump">%s</ul>' % ''.join('<li><a href="#%s">%s</a></li>' % (anchor(c), e(c)) for c in cats) if len(cats) > 1 else '',
+         '<ul class="notes">%s</ul>' % ''.join(note_card(n) for n in notes)]
+    if len(cats) > 1:
+        for c in cats:
+            b.append('<h2 id="%s">%s</h2><ul class="notes">%s</ul>' % (anchor(c), e(c), ''.join(note_card(n) for n in notes if n['cat'] == c)))
     ld = {'@context': 'https://schema.org', '@type': 'Blog', 'name': 'LIFER.AFRICA Field Notes', 'url': SITE + '/field-notes/',
           'blogPost': [{'@type': 'BlogPosting', 'headline': n['title'], 'url': SITE + '/field-notes/%s/' % n['slug'], 'datePublished': n['day']} for n in notes]}
-    open(os.path.join(root, 'index.html'), 'w', encoding='utf-8').write(shell('Field Notes: birding stories from southern Africa | LIFER.AFRICA', 'Stories, trip reports and birding advice from southern Africa, written by LIFER.AFRICA.', '/field-notes/', '\n'.join(b), ld))
+    open(os.path.join(root, 'index.html'), 'w', encoding='utf-8').write(shell('Field Notes: birding stories from southern Africa | LIFER.AFRICA', 'Stories, trip reports and birding advice from southern Africa, written by LIFER.AFRICA.', '/field-notes/', '\n'.join(x for x in b if x), ld))
     return urls
 
 def index(places, out):
@@ -286,7 +355,8 @@ def main():
                 continue
             t, sm, bd = (str(n.get(k) or '').strip() for k in ('title', 'summary', 'body'))
             if t and sm and bd and re.fullmatch(D, str(n.get('day') or '')):
-                notes.append({'slug': n['slug'], 'title': t[:110], 'summary': sm[:300], 'body': bd[:20000], 'day': n['day'], 'upd': n['upd'] if re.fullmatch(D, str(n.get('upd') or '')) else ''})
+                notes.append({'slug': n['slug'], 'title': t[:110], 'summary': sm[:300], 'body': bd[:20000], 'day': n['day'], 'upd': n['upd'] if re.fullmatch(D, str(n.get('upd') or '')) else '',
+                              'cover': n['cover'] if re.fullmatch(PIC, str(n.get('cover') or '')) else '', 'alt': str(n.get('alt') or '').strip()[:200], 'cat': str(n.get('cat') or '').strip()[:40], 'author': str(n.get('author') or '').strip()[:60]})
         notes.sort(key=lambda n: (n['day'], n['upd']), reverse=True)
     if a.base:
         # lay the owner's wording over the hotspots, then write the file the app reads

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' https://liferapi.jarrod-cross.workers.dev https://lifer.africa; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' https://liferapi.jarrod-cross.workers.dev https://lifer.africa; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob: https://lifer.africa; base-uri 'none'; form-action 'none'">
 <title>LIFER.AFRICA Manage</title>
 <style>
 :root{--bg:#f3f3f0;--surface:#fff;--ink:#151614;--muted:#6a6c64;--line:#e2e3dd;--olive:#b9c28c;--olive-deep:#5a672a;--accent:#f58220;--warn:#b3261e;--ok:#2f6b3a;--body:"Figtree","Segoe UI",system-ui,sans-serif;--display:"Gabarito","Trebuchet MS","Segoe UI",sans-serif}
@@ -31,7 +31,7 @@ header.top h1 span{color:var(--muted);font-weight:600}
 #gate{max-width:420px;margin:12vh auto 0;padding:26px}
 #gate h1{font-size:26px;margin-bottom:6px}
 #gate p{color:var(--muted);margin:0 0 16px}
-label.f{display:block;font-weight:700;font-size:13.5px;margin:12px 0 5px}
+label.f,span.f{display:block;font-weight:700;font-size:13.5px;margin:12px 0 5px}
 .inp{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:44px}
 textarea.inp{min-height:76px;resize:vertical}
 .msg{font-weight:650;margin:12px 0 0}
@@ -102,6 +102,14 @@ ol.log p{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
 [hidden]{display:none!important}
 @media (max-width:560px){.row2,.facts{grid-template-columns:1fr}header.top h1{flex-basis:100%}}
 @media (prefers-reduced-motion:no-preference){#panel{animation:in .16s ease-out}@keyframes in{from{transform:translateX(24px);opacity:0}}}
+.two{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px}@media(max-width:560px){.two{grid-template-columns:1fr}}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.bar .btn{min-height:40px}
+.cover img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--line)}
+.prev{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--surface);font-size:16.5px;line-height:1.65;overflow-wrap:anywhere}
+.prev h2{font-size:26px;line-height:1.15;margin:0 0 6px}.prev h3{font-size:20px;margin:24px 0 8px}.prev h4{font-size:17px;margin:18px 0 6px}
+.prev p{margin:0 0 14px}.prev .kick{font-size:12.5px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px;color:var(--muted)}.prev .pmeta{color:var(--muted);font-weight:600;font-size:14.5px}.prev .plead{font-size:18px}
+.prev figure{margin:0 0 16px}.prev img{display:block;max-width:100%;height:auto;border-radius:10px;background:var(--line)}.prev figcaption{font-size:13px;color:var(--muted);margin-top:5px}
+.prev ul,.prev ol{margin:0 0 14px;padding-left:22px}.prev blockquote{margin:0 0 14px;padding-left:14px;border-left:4px solid var(--accent,#f58220);font-size:18px}.prev blockquote p{margin:0}
 </style>
 </head>
 <body>
@@ -260,7 +268,7 @@ $('csv').addEventListener('click',function(){
 
 /* ----- one person ----- */
 var BACKTO=null,BACKUID=null;
-function fnSnap(o){return [o.title,o.summary,o.body,o.day].join('\u0001')}
+function fnSnap(o){return [o.title,o.summary,o.body,o.day,o.cover,o.alt,o.cat,o.author].join('\u0001')}
 function closePanel(){if(OPEN&&OPEN.kind==='note'&&!OPEN.force&&$('n-title')){fnRead();if(fnSnap(OPEN)!==OPEN.saved){OPEN.force=true;OPEN.msg='You have changes that are not saved. Save them, or close again to discard them.';OPEN.bad=true;panel();var sb=$('panel').querySelector('[data-n]');if(sb)sb.focus();return}}
   var ps=OPEN&&OPEN.kind==='page'?OPEN.slug:null;OPEN=null;$('panel').hidden=true;$('shade').hidden=true;$('panel').innerHTML='';var back=BACKTO&&document.body.contains(BACKTO)?BACKTO:ps?document.querySelector('#grows tr[data-slug="'+ps+'"]'):(BACKUID!=null?document.querySelector('#v-people:not([hidden]) #rows tr[data-uid="'+BACKUID+'"],#v-rem:not([hidden]) #rrows tr[data-uid="'+BACKUID+'"]'):null);if(back)try{back.focus()}catch(e){}BACKTO=null;BACKUID=null}
 $('shade').addEventListener('click',closePanel);
@@ -348,30 +356,88 @@ $('gtree').addEventListener('click',function(ev){if(ev.target.closest('#gofn'))t
 /* ----- Field Notes ----- */
 function fnState(n){var ch=n.upd>PG.published;return n.state==='live'?(ch||!n.onsite?'<span class="pill wait">Live, waiting to publish</span>':'<span class="pill paid">On the website</span>'):(n.onsite?'<span class="pill wait">Draft. Still on the website until you publish</span>':'Draft')}
 function fnDraw(){var L=PG.posts;$('frows').innerHTML=L.map(function(n){return '<tr tabindex="0" data-note="'+esc(n.slug)+'"><td class="who"><b>'+esc(n.title)+'</b><span>/field-notes/'+esc(n.slug)+'/</span></td><td>'+esc(day(n.day))+'</td><td>'+fnState(n)+'</td></tr>'}).join('');$('fnone').hidden=L.length>0;$('fcount').textContent=L.length?L.length+(L.length===1?' note':' notes'):''}
-function fnOpen(n,from){BACKTO=from;BACKUID=null;OPEN={kind:'note',isNew:!n,slug:n?n.slug:'',title:n?n.title:'',summary:n?n.summary:'',body:n?n.body:'',day:n?n.day:'',state:n?n.state:'draft',onsite:!!(n&&n.onsite),msg:'',bad:false,arm:false};OPEN.saved=fnSnap(OPEN);$('shade').hidden=false;$('panel').hidden=false;panel();var t=$('n-title');if(t&&!n)t.focus();else{var cb=$('panel').querySelector('[data-p=close]');if(cb)cb.focus()}}
+function fnOpen(n,from){BACKTO=from;BACKUID=null;OPEN={kind:'note',isNew:!n,slug:n?n.slug:'',title:n?n.title:'',summary:n?n.summary:'',body:n?n.body:'',day:n?n.day:'',state:n?n.state:'draft',onsite:!!(n&&n.onsite),cover:n?n.cover||'':'',alt:n?n.alt||'':'',cat:n?n.cat||'':'',author:n?n.author||'':fnWho(),view:'write',busy:'',msg:'',bad:false,arm:false};OPEN.saved=fnSnap(OPEN);$('shade').hidden=false;$('panel').hidden=false;panel();var t=$('n-title');if(t&&!n)t.focus();else{var cb=$('panel').querySelector('[data-p=close]');if(cb)cb.focus()}}
 $('fnew').addEventListener('click',function(){fnOpen(null,$('fnew'))});
 function fnRow(ev){var tr=ev.target.closest('tr[data-note]');if(!tr)return;if(ev.type==='keydown'&&ev.key!=='Enter'&&ev.key!==' ')return;ev.preventDefault();var n=PG.posts.filter(function(x){return x.slug===tr.dataset.note})[0];if(n)fnOpen(n,tr)}
 $('frows').addEventListener('click',fnRow);$('frows').addEventListener('keydown',fnRow);
-function fnRead(){var o=OPEN;if($('n-title')){o.title=$('n-title').value;o.summary=$('n-sum').value;o.body=$('n-body').value;o.day=$('n-day').value}}
-function fnPanel(){var o=OPEN,el=$('panel');
+function fnRead(){var o=OPEN;if($('n-title')){o.title=$('n-title').value;o.summary=$('n-sum').value;o.day=$('n-day').value;o.cat=$('n-cat').value;o.author=$('n-who').value;if($('n-alt'))o.alt=$('n-alt').value}if($('n-body'))o.body=$('n-body').value}
+function fnWho(){try{return localStorage.getItem('lifer.crm.author')||''}catch(e){return ''}}
+var PICRE='\\/media\\/notes\\/[a-z0-9-]{1,60}\\.(?:jpg|png|webp)',LOCALPIC={};
+function fnSrc(path){return LOCALPIC[path]||SITE+path}
+/* the same marks the website understands: see rich() in the page builder */
+function fnInline(t){t=esc(t).replace(/'/g,'&#x27;');
+  t=t.replace(/\[([^\[\]]{1,200})\]\((https?:\/\/[^\s()]{1,500}|\/[^\s()]{0,300})\)/g,function(m,a,u){return '<a href="'+(u.charAt(0)==='/'?SITE+u:u)+'" target="_blank" rel="noopener">'+a+'</a>'});
+  t=t.replace(/\*\*(?!\s)([^*\n]{1,400}?)\*\*/g,function(m,a){return /\s$/.test(a)?m:'<strong>'+a+'</strong>'});
+  return t.replace(/(^|[^*\w])\*(?!\s)([^*\n]{1,400}?)\*(?![*\w])/g,function(m,pre,a){return /\s$/.test(a)?m:pre+'<em>'+a+'</em>'})}
+function fnRich(s){var out=[],buf=[],kind=null;
+  function flush(){if(buf.length){if(kind==='p')out.push('<p>'+buf.join('<br>')+'</p>');else if(kind==='q')out.push('<blockquote><p>'+buf.join('<br>')+'</p></blockquote>');else out.push('<'+kind+'>'+buf.map(function(x){return '<li>'+x+'</li>'}).join('')+'</'+kind+'>')}buf=[];kind=null}
+  function add(k,x){if(kind!==k){flush();kind=k}buf.push(fnInline(x))}
+  String(s||'').replace(/\r/g,'').split('\n').forEach(function(line){var t=line.trim(),pic=t.match(new RegExp('^!\\[([^\\[\\]]{0,200})\\]\\(('+PICRE+')(?:\\s+"([^"]{0,300})")?\\)$')),num=t.match(/^\d{1,3}[.)]\s+(\S.*)$/);
+    if(!t)flush();
+    else if(pic){flush();out.push('<figure><img src="'+esc(fnSrc(pic[2]))+'" alt="'+esc(pic[1])+'">'+(pic[3]?'<figcaption>'+fnInline(pic[3])+'</figcaption>':'')+'</figure>')}
+    else if(t.indexOf('### ')===0&&t.slice(4).trim()){flush();out.push('<h4>'+fnInline(t.slice(4).trim())+'</h4>')}
+    else if(t.indexOf('## ')===0&&t.slice(3).trim()){flush();out.push('<h3>'+fnInline(t.slice(3).trim())+'</h3>')}
+    else if(t.indexOf('- ')===0&&t.slice(2).trim())add('ul',t.slice(2).trim());
+    else if(num)add('ol',num[1]);
+    else if(t.indexOf('> ')===0&&t.slice(2).trim())add('q',t.slice(2).trim());
+    else add('p',t)});
+  flush();return out.join('')}
+/* shrink a chosen photo in the browser: at most 1600px wide, JPEG, under about 600 KB. Redrawing it also drops the camera's hidden details, such as where it was taken. */
+function fnShrink(file){return new Promise(function(ok,no){if(!/^image\//.test(file.type||''))return no(new Error('Choose a photo (JPEG, PNG or WebP).'));
+  var url=URL.createObjectURL(file),im=new Image();im.onerror=function(){URL.revokeObjectURL(url);no(new Error('That picture could not be opened.'))};
+  im.onload=function(){var w=im.naturalWidth,h=im.naturalHeight,max=1600,q=.84;URL.revokeObjectURL(url);if(!w||!h)return no(new Error('That picture could not be opened.'));
+    (function go(){var k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+      c.toBlob(function(b){if(!b)return no(new Error('That picture could not be prepared.'));if(b.size>600000&&(q>.6||max>900)){if(q>.6)q-=.08;else max=Math.round(max*.8);return go()}if(b.size>680000)return no(new Error('That picture is too detailed to shrink enough. Try a smaller one.'));
+        var fr=new FileReader();fr.onerror=function(){no(new Error('That picture could not be prepared.'))};fr.onload=function(){ok({data:String(fr.result).split(',')[1],blob:b})};fr.readAsDataURL(b)},'image/jpeg',q)})()};
+  im.src=url})}
+function fnUpload(file){return fnShrink(file).then(function(r){return call('POST','/admin/content/image',{data:r.data}).then(function(j){LOCALPIC[j.path]=URL.createObjectURL(r.blob);return j.path})})}
+var FNCATS=['Trip reports','Bird ID','Places','Gear','News'];
+function fnPanel(){var o=OPEN,el=$('panel'),cats=FNCATS.concat(PG.posts.map(function(n){return n.cat}).filter(function(c,i,a){return c&&FNCATS.indexOf(c)<0&&a.indexOf(c)===i}));
+  var tools=[['h2','Heading'],['h3','Subheading'],['b','Bold'],['i','Italic'],['link','Link'],['q','Quote'],['ul','List'],['ol','Numbered list'],['pic','Picture']];
   el.innerHTML='<header><h2 id="p-name">'+(o.isNew?'New note':esc(o.title||'Note'))+'</h2><button class="btn small" data-p="close">Close</button></header>'+
     (o.isNew?'<p class="sub">Its web address is made from the title when you first save, and stays the same after that.</p>':'<p class="sub">lifer.africa/field-notes/'+esc(o.slug)+'/'+(o.onsite?' \u00b7 <a href="'+SITE+'/field-notes/'+esc(o.slug)+'/" target="_blank" rel="noopener" style="color:inherit">View the page</a>':'')+'</p>')+
     (o.msg?'<p class="msg'+(o.bad?' bad':'')+'" role="status">'+esc(o.msg)+'</p>':'')+
     '<label class="f" for="n-title">Title</label><input class="inp" id="n-title" maxlength="110" value="'+esc(o.title)+'">'+
-    '<label class="f" for="n-sum">Summary</label><textarea class="inp" id="n-sum" maxlength="300" style="min-height:84px">'+esc(o.summary)+'</textarea><p class="hint">One or two sentences. Shown under the title, in the list of notes and in search results.</p>'+
-    '<label class="f" for="n-day">Date</label><input class="inp" id="n-day" type="date" value="'+esc(o.day)+'" style="max-width:200px"><p class="hint">Leave empty for today.</p>'+
-    '<label class="f" for="n-body">The note</label><textarea class="inp" id="n-body" maxlength="20000" style="min-height:340px">'+esc(o.body)+'</textarea><p class="hint">Leave an empty line between paragraphs. Start a line with ## to make it a heading, or with - to make it a list item.</p>'+
+    '<label class="f" for="n-sum">Summary</label><textarea class="inp" id="n-sum" maxlength="300" style="min-height:84px">'+esc(o.summary)+'</textarea><p class="hint">One or two sentences. Shown under the title, on the Field Notes page and in search results.</p>'+
+    '<div class="two"><div><label class="f" for="n-cat">Category</label><input class="inp" id="n-cat" maxlength="40" list="n-cats" value="'+esc(o.cat)+'" placeholder="Trip reports"><datalist id="n-cats">'+cats.map(function(c){return '<option value="'+esc(c)+'">'}).join('')+'</datalist></div>'+
+    '<div><label class="f" for="n-who">Written by</label><input class="inp" id="n-who" maxlength="60" value="'+esc(o.author)+'" placeholder="LIFER.AFRICA"></div>'+
+    '<div><label class="f" for="n-day">Date</label><input class="inp" id="n-day" type="date" value="'+esc(o.day)+'"></div></div><p class="hint">Leave the date empty for today.</p>'+
+    '<span class="f" id="n-covl">Cover picture</span>'+(o.cover?'<div class="cover"><img src="'+esc(fnSrc(o.cover))+'" alt=""></div><label class="f" for="n-alt">What the cover shows</label><input class="inp" id="n-alt" maxlength="200" value="'+esc(o.alt)+'" placeholder="An African Finfoot swimming under overhanging figs"><p class="hint">Read out to people who cannot see the picture, and used by search engines.</p>':'<p class="hint" style="margin-top:0">Shown wide at the top of the note and on its card. A landscape photo works best.</p>')+
+    '<div class="acts" style="margin-top:6px"><button class="btn" data-n="cover"'+(o.busy?' disabled':'')+'>'+(o.busy==='cover'?'Adding\u2026':o.cover?'Change the cover':'Choose a cover picture')+'</button>'+(o.cover?'<button class="btn" data-n="nocover">Remove the cover</button>':'')+'</div>'+
+    '<div class="tabs" role="tablist" style="margin:22px 0 8px"><button class="tab" role="tab" data-n="write" aria-selected="'+(o.view==='write')+'">Write</button><button class="tab" role="tab" data-n="preview" aria-selected="'+(o.view==='preview')+'">Preview</button></div>'+
+    (o.view==='write'?'<div class="bar" role="toolbar" aria-label="Formatting">'+tools.map(function(t){return '<button class="btn small" data-fmt="'+t[0]+'"'+(o.busy&&t[0]==='pic'?' disabled':'')+'>'+(o.busy==='pic'&&t[0]==='pic'?'Adding\u2026':t[1])+'</button>'}).join('')+'</div>'+
+      '<textarea class="inp" id="n-body" aria-label="The note" maxlength="20000" style="min-height:380px">'+esc(o.body)+'</textarea><p class="hint">Select some words and press a button, or press a button and type. Leave an empty line between paragraphs. Use only photos that are yours or that you are allowed to use.</p>'
+    :'<div class="prev" id="n-prev">'+(o.cat?'<p class="kick">'+esc(o.cat)+'</p>':'')+'<h2>'+esc(o.title||'Untitled')+'</h2><p class="pmeta">'+esc([o.day?day(o.day):'Today',o.author?'By '+o.author:''].filter(Boolean).join(' \u00b7 '))+'</p>'+(o.summary?'<p class="plead">'+esc(o.summary)+'</p>':'')+(o.cover?'<figure><img src="'+esc(fnSrc(o.cover))+'" alt="'+esc(o.alt)+'"></figure>':'')+(fnRich(o.body)||'<p class="hint">Nothing written yet.</p>')+'</div>')+
+    '<input type="file" id="n-file" accept="image/jpeg,image/png,image/webp" hidden>'+
     '<section class="blk"><p class="hint" style="margin-top:0">'+(o.state==='live'?'This note is marked live.':'This note is a draft.')+'</p><div class="acts" style="margin-top:0">'+
       (o.state==='live'?'<button class="btn primary" data-n="live">Save</button><button class="btn" data-n="draft">Save and take back to draft</button>':'<button class="btn primary" data-n="draft">Save draft</button><button class="btn" data-n="live">Save and mark live</button>')+'</div>'+
     '<p class="hint">Nothing changes on the website until you press Publish on the Field Notes tab.</p></section>'+
     (o.isNew?'':'<section class="blk"><div class="acts" style="margin-top:0"><button class="btn" data-n="remove">'+(o.arm?'Yes, remove this note':'Remove this note')+'</button></div></section>')}
+function fnWrap(kind){var ta=$('n-body');if(!ta)return;var v=ta.value,a=ta.selectionStart,b=ta.selectionEnd,sel=v.slice(a,b),ins,s0,s1;
+  var line=function(pre,ph){var ls=v.lastIndexOf('\n',a-1)+1,le=v.indexOf('\n',b);if(le<0)le=v.length;var block=v.slice(ls,le)||ph,n=0;ins=block.split('\n').map(function(x){n++;return (pre==='1. '?n+'. ':pre)+x.replace(/^(#{2,3} |- |> |\d{1,3}[.)] )/,'')}).join('\n');a=ls;b=le;s0=ls+(pre==='1. '?3:pre.length);s1=ls+ins.length};
+  if(kind==='b'){ins='**'+(sel||'bold words')+'**';s0=a+2;s1=a+ins.length-2}
+  else if(kind==='i'){ins='*'+(sel||'slanted words')+'*';s0=a+1;s1=a+ins.length-1}
+  else if(kind==='link'){var t=sel||'words to click';ins='['+t+'](https://)';s0=a+t.length+3;s1=a+ins.length-1}
+  else if(kind==='h2')line('## ','Heading');else if(kind==='h3')line('### ','Subheading');else if(kind==='q')line('> ','Quoted words');else if(kind==='ul')line('- ','List item');else if(kind==='ol')line('1. ','List item');
+  ta.value=v.slice(0,a)+ins+v.slice(b);ta.focus();ta.setSelectionRange(s0,s1);OPEN.body=ta.value}
+$('panel').addEventListener('click',function(ev){var b=ev.target.closest('[data-fmt]');if(!b||!OPEN||OPEN.kind!=='note')return;if(b.dataset.fmt==='pic'){fnRead();OPEN.want='pic';OPEN.at=$('n-body').selectionStart;$('n-file').click();return}fnWrap(b.dataset.fmt)});
+$('panel').addEventListener('change',function(ev){if(ev.target.id!=='n-file'||!OPEN||OPEN.kind!=='note')return;var o=OPEN,f=ev.target.files&&ev.target.files[0],want=o.want;if(!f)return;fnRead();o.busy=want;o.msg='';panel();
+  fnUpload(f).then(function(path){if(OPEN!==o)return;o.busy='';if(want==='cover'){o.cover=path;o.msg='Cover added. Describe what it shows, then save.';o.bad=false;panel();var al=$('n-alt');if(al)al.focus()}
+    else{var at=Math.min(o.at||0,o.body.length),ph='Describe the picture',ins=(at&&o.body.charAt(at-1)!=='\n'?'\n\n':at&&o.body.slice(at-2,at)!=='\n\n'?'\n':'')+'!['+ph+']('+path+' "Caption")\n\n';o.body=o.body.slice(0,at)+ins+o.body.slice(at);o.view='write';o.msg='Picture added. Replace the description and the caption with your own words.';o.bad=false;panel();var ta=$('n-body'),k=o.body.indexOf(ph,at);if(ta){ta.focus();ta.setSelectionRange(k,k+ph.length)}}},
+    function(e){if(OPEN!==o)return;o.busy='';o.msg=e.message;o.bad=true;panel()})});
 $('panel').addEventListener('click',function(ev){var b=ev.target.closest('[data-n]');if(!b||!OPEN||OPEN.kind!=='note')return;var o=OPEN,a=b.dataset.n;fnRead();o.force=false;
+  if(a==='write'||a==='preview'){o.view=a;o.msg='';panel();var vt=$('panel').querySelector('[data-n='+a+']');if(vt)vt.focus();return}
+  if(a==='cover'){o.want='cover';$('n-file').click();return}
+  if(a==='nocover'){o.cover='';o.alt='';o.msg='';panel();return}
   if(a==='remove'){if(!o.arm){o.arm=true;o.msg='';panel();var rb=$('panel').querySelector('[data-n=remove]');if(rb)rb.focus();return}
     b.disabled=true;call('POST','/admin/content/post/remove',{slug:o.slug}).then(function(){o.force=true;closePanel();return pgLoad().then(function(){say('fmsg',o.onsite?'Removed. It comes off the website when you publish.':'Removed.',false)})},function(e){o.msg=e.message;o.bad=true;o.arm=false;panel()});return}
   o.arm=false;
   if(!o.title.trim()){o.msg='The note needs a title.';o.bad=true;panel();return}
   if(a==='live'&&(!o.summary.trim()||o.body.trim().length<50)){o.msg='Before a note can go live it needs a summary and some text.';o.bad=true;panel();return}
-  b.disabled=true;call('POST','/admin/content/post',{isNew:o.isNew,slug:o.slug,title:o.title,summary:o.summary,body:o.body,day:o.day,state:a}).then(function(j){if(OPEN!==o)return pgLoad();var n=j.post;o.isNew=false;o.slug=n.slug;o.title=n.title;o.summary=n.summary;o.body=n.body;o.day=n.day;o.state=n.state;o.saved=fnSnap(o);o.msg=a==='live'?'Saved and marked live. It goes to the website when you publish.':'Draft saved.';o.bad=false;panel();return pgLoad()},function(e){o.msg=e.message;o.bad=true;panel()})});
+  if(a==='live'&&o.cover&&!o.alt.trim()){o.msg='Say in a few words what the cover picture shows.';o.bad=true;panel();var al=$('n-alt');if(al)al.focus();return}
+  if(/!\[Describe the picture\]|"Caption"\)/.test(o.body)&&a==='live'){o.msg='A picture still has the placeholder description or caption. Replace them with your own words (or delete "Caption").';o.bad=true;o.view='write';panel();return}
+  try{if(o.author.trim())localStorage.setItem('lifer.crm.author',o.author.trim())}catch(e){}
+  b.disabled=true;call('POST','/admin/content/post',{isNew:o.isNew,slug:o.slug,title:o.title,summary:o.summary,body:o.body,day:o.day,state:a,cover:o.cover,alt:o.alt,cat:o.cat,author:o.author}).then(function(j){if(OPEN!==o)return pgLoad();var n=j.post;o.isNew=false;o.slug=n.slug;o.title=n.title;o.summary=n.summary;o.body=n.body;o.day=n.day;o.state=n.state;o.cover=n.cover||'';o.alt=n.alt||'';o.cat=n.cat||'';o.author=n.author||'';o.saved=fnSnap(o);o.msg=a==='live'?'Saved and marked live. It goes to the website when you publish.':'Draft saved.';o.bad=false;panel();return pgLoad()},function(e){o.msg=e.message;o.bad=true;panel()})});
 var PARTS=[['sum','Summary','The one or two sentences at the top of the page.',400],['key','Key birds','One bird per line.',0],['best','Best time to visit','',300],['hab','Habitat','',80],['town','Nearest town or suburb','',120],['fac','What is there','Hides, paths, toilets, parking and the like.',1500],['acc','Getting there and where to look','',2500],['cost','Costs and opening hours','',1500],['safe','Safety','',1200]];
 function pgBase(p,k){var b=(PG.base&&PG.base[p.slug])||p;if(k==='key')return (b.key||[]).join('\n');if(k==='cost'){var v=b.vr;return v&&v.text?[v.text,v.retained].filter(Boolean).join('\n'):(b.cost||'')}return b[k]||''}
 function pgOpen(ev){var tr=ev.target.closest('tr[data-slug]');if(!tr)return;if(ev.type==='keydown'&&ev.key!=='Enter'&&ev.key!==' ')return;ev.preventDefault();var slug=tr.dataset.slug,p=PG.places.filter(function(x){return x.slug===slug})[0];if(!p)return;
