@@ -95,15 +95,16 @@ def shell(title, desc, path, body, ld, image=None):
 <script type="application/ld+json">%s</script>
 </head>
 <body>
-<header class="top"><div><a class="brand" href="/">LIFER.AFRICA</a><a class="nav" href="/birding-hotspots/">Hotspots</a><a class="nav" href="/">Open app</a></div></header>
+<header class="top"><div><a class="brand" href="/">LIFER.AFRICA</a><a class="nav" href="/birding-hotspots/">Hotspots</a>%s<a class="nav" href="/">Open app</a></div></header>
 <main class="wrap">
 %s
 </main>
-<footer class="foot"><div><span>LIFER.AFRICA: Southern African Birding</span><a href="/birding-hotspots/">All birding hotspots</a><a href="/privacy-policy">Privacy</a><a href="/terms-and-conditions">Terms</a></div></footer>
+<footer class="foot"><div><span>LIFER.AFRICA: Southern African Birding</span><a href="/birding-hotspots/">All birding hotspots</a>%s<a href="/privacy-policy">Privacy</a><a href="/terms-and-conditions">Terms</a></div></footer>
 </body>
 </html>
 """ % (e(title), e(desc), e(url), e(title), e(desc), e(url), og, 'summary_large_image' if image else 'summary', CSS,
-       json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026'), body)
+       json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026'),
+       '<a class="nav" href="/field-notes/">Field Notes</a>' if HAS_NOTES else '', body, '<a href="/field-notes/">Field Notes</a>' if HAS_NOTES else '')
 
 def credit(p):
     h = p.get('ph')
@@ -181,6 +182,61 @@ def hotspot(p, out, seo=None):
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(shell(title, desc, path, '\n'.join(b), ld, image))
     return path
 
+HAS_NOTES = False   # set once the owner has a note live; adds Field Notes to every page's menu
+
+def rich(s):
+    """The owner's plain writing as page markup. Blank lines part paragraphs, a line starting '## ' is a heading,
+    lines starting '- ' are a list. Everything is escaped: nothing the owner types can become markup or script."""
+    out, para, items = [], [], []
+    def flush():
+        if para:
+            out.append('<p>%s</p>' % '<br>'.join(e(x) for x in para)); para[:] = []
+        if items:
+            out.append('<ul class="birds">%s</ul>' % ''.join('<li>%s</li>' % e(x) for x in items)); items[:] = []
+    for line in str(s or '').replace('\r', '').split('\n'):
+        t = line.strip()
+        if not t:
+            flush()
+        elif t.startswith('## ') and t[3:].strip():
+            flush(); out.append('<h2>%s</h2>' % e(t[3:].strip()))
+        elif t.startswith('- ') and t[2:].strip():
+            if para:
+                flush()
+            items.append(t[2:].strip())
+        else:
+            if items:
+                flush()
+            para.append(t)
+    flush()
+    return ''.join(out)
+
+def field_notes(notes, out):
+    """Writes /field-notes/ and one page per note. Returns their sitemap entries."""
+    root = os.path.join(out, 'field-notes')
+    if os.path.isdir(root):
+        shutil.rmtree(root)   # so a note the owner removes loses its page
+    if not notes:
+        return []
+    os.makedirs(root)
+    urls = [('/field-notes/', max(n['upd'] or n['day'] for n in notes))]
+    for n in notes:
+        path = '/field-notes/%s/' % n['slug']
+        b = ['<nav class="crumbs"><a href="/">LIFER.AFRICA</a> \u203a <a href="/field-notes/">Field Notes</a></nav>',
+             '<h1>%s</h1>' % e(n['title']), '<p class="where">%s</p>' % e(nice_date(n['day'])), '<p class="intro">%s</p>' % e(n['summary']), rich(n['body']),
+             '<section class="cta"><h2>Keep your own list</h2><p>LIFER.AFRICA lists the birds of southern Africa and keeps your sightings, photos and life list. Try it free for a year.</p><p><a class="btn" href="/">Open LIFER.AFRICA</a></p></section>',
+             '<p class="upd"><a href="/field-notes/">More Field Notes</a></p>']
+        ld = {'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': n['title'], 'description': n['summary'], 'datePublished': n['day'], 'dateModified': n['upd'] or n['day'],
+              'mainEntityOfPage': SITE + path, 'author': {'@type': 'Organization', 'name': 'LIFER.AFRICA', 'url': SITE + '/'}, 'publisher': {'@type': 'Organization', 'name': 'LIFER.AFRICA', 'url': SITE + '/'}}
+        os.makedirs(os.path.join(root, n['slug']))
+        open(os.path.join(root, n['slug'], 'index.html'), 'w', encoding='utf-8').write(shell(clip(n['title'], 48) + ' | LIFER.AFRICA', clip(n['summary'], 155), path, '\n'.join(b), ld))
+        urls.append((path, n['upd'] or n['day']))
+    b = ['<h1>Field Notes</h1>', '<p class="intro">Stories, trip reports and birding advice from southern Africa, by LIFER.AFRICA.</p>',
+         '<ul class="spots">%s</ul>' % ''.join('<li><a href="/field-notes/%s/"><b>%s</b><span>%s</span><i>%s</i></a></li>' % (e(n['slug']), e(n['title']), e(nice_date(n['day'])), e(clip(n['summary'], 200))) for n in notes)]
+    ld = {'@context': 'https://schema.org', '@type': 'Blog', 'name': 'LIFER.AFRICA Field Notes', 'url': SITE + '/field-notes/',
+          'blogPost': [{'@type': 'BlogPosting', 'headline': n['title'], 'url': SITE + '/field-notes/%s/' % n['slug'], 'datePublished': n['day']} for n in notes]}
+    open(os.path.join(root, 'index.html'), 'w', encoding='utf-8').write(shell('Field Notes: birding stories from southern Africa | LIFER.AFRICA', 'Stories, trip reports and birding advice from southern Africa, written by LIFER.AFRICA.', '/field-notes/', '\n'.join(b), ld))
+    return urls
+
 def index(places, out):
     groups = {}
     for p in places:
@@ -213,15 +269,25 @@ def main():
         sys.exit('give --places or --base')
     data = json.load(open(a.base or a.places, encoding='utf-8'))
     places = data['places']
-    seo = {}
+    seo, notes = {}, []
     cmsfile = a.cms or a.seo
     if cmsfile and os.path.isfile(cmsfile):
         try:
-            seo = json.load(open(cmsfile, encoding='utf-8')).get('pages') or {}
+            cms = json.load(open(cmsfile, encoding='utf-8'))
+            seo = cms.get('pages') or {}
+            raw = cms.get('notes') or []
         except Exception as x:
             sys.exit('refusing: the edits file could not be read: %s' % x)
-        if not isinstance(seo, dict):
+        if not isinstance(seo, dict) or not isinstance(raw, list):
             sys.exit('refusing: the edits file is not in the expected shape')
+        D = r'\d{4}-\d{2}-\d{2}'
+        for n in raw[:500]:
+            if not isinstance(n, dict) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', str(n.get('slug') or '')) or len(n['slug']) > 80 or n['slug'] in [x['slug'] for x in notes]:
+                continue
+            t, sm, bd = (str(n.get(k) or '').strip() for k in ('title', 'summary', 'body'))
+            if t and sm and bd and re.fullmatch(D, str(n.get('day') or '')):
+                notes.append({'slug': n['slug'], 'title': t[:110], 'summary': sm[:300], 'body': bd[:20000], 'day': n['day'], 'upd': n['upd'] if re.fullmatch(D, str(n.get('upd') or '')) else ''})
+        notes.sort(key=lambda n: (n['day'], n['upd']), reverse=True)
     if a.base:
         # lay the owner's wording over the hotspots, then write the file the app reads
         LIMIT = {'sum': 400, 'best': 300, 'hab': 80, 'town': 120, 'fac': 1500, 'acc': 2500, 'cost': 1500, 'safe': 1200}
@@ -248,16 +314,18 @@ def main():
     if a.base:
         os.makedirs(a.out, exist_ok=True)
         json.dump(data, open(os.path.join(a.out, 'places.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    global HAS_NOTES
+    HAS_NOTES = bool(notes)
     root = os.path.join(a.out, 'birding-hotspots')
     if os.path.isdir(root):
         shutil.rmtree(root)   # so a hotspot that is unpublished later loses its page
     index(places, a.out)
-    urls = [('/', data.get('made')), ('/birding-hotspots/', data.get('made'))] + [(hotspot(p, a.out, seo.get(p['slug']) if isinstance(seo.get(p['slug']), dict) else None), p.get('upd')) for p in places] + [('/privacy-policy', None), ('/terms-and-conditions', None)]
+    urls = [('/', data.get('made')), ('/birding-hotspots/', data.get('made'))] + [(hotspot(p, a.out, seo.get(p['slug']) if isinstance(seo.get(p['slug']), dict) else None), p.get('upd')) for p in places] + field_notes(notes, a.out) + [('/privacy-policy', None), ('/terms-and-conditions', None)]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         '  <url><loc>%s%s</loc>%s</url>\n' % (SITE, e(u), '<lastmod>%s</lastmod>' % e(d) if re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(d or '')) else '') for u, d in urls) + '</urlset>\n'
     open(os.path.join(a.out, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)
     open(os.path.join(a.out, 'robots.txt'), 'w', encoding='utf-8').write('User-agent: *\nAllow: /\nDisallow: /manage/\nDisallow: /crm/\n\nSitemap: %s/sitemap.xml\n' % SITE)
-    print('%d hotspot pages, 1 list page, sitemap with %d addresses' % (len(places), len(urls)))
+    print('%d hotspot pages, 1 list page, %d field notes, sitemap with %d addresses' % (len(places), len(notes), len(urls)))
 
 if __name__ == '__main__':
     main()

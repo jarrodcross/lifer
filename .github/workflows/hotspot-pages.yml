@@ -1,6 +1,6 @@
-# Rebuilds the hotspot pages and the app's hotspot file whenever the owner's edits (cms.json) or the hotspots themselves change.
+# Rebuilds the hotspot pages, Field Notes and the app's hotspot file whenever the owner's edits (cms.json) or the hotspots themselves change.
 # Manage saves cms.json; this lays those edits over data/places.base.json and writes the pages and places.json.
-name: Rebuild hotspot pages
+name: Rebuild site pages
 on:
   push:
     branches: [main]
@@ -22,5 +22,6 @@ jobs:
         run: |
           git config user.name "LIFER.AFRICA pages"
           git config user.email "noreply@lifer.africa"
-          git add places.json birding-hotspots sitemap.xml robots.txt
-          if git diff --cached --quiet; then echo "Nothing changed."; else git commit -m "Rebuilt hotspot pages" && git push; fi
+          git add -A places.json birding-hotspots sitemap.xml robots.txt
+          if [ -d field-notes ]; then git add -A field-notes; else git rm -r -q --ignore-unmatch field-notes; fi
+          if git diff --cached --quiet; then echo "Nothing changed."; else git commit -m "Rebuilt site pages" && git push; fi

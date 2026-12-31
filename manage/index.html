@@ -44,7 +44,7 @@ textarea.inp{min-height:76px;resize:vertical}
 .tile[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .tile.nolink{cursor:default}
 /* tabs and tools */
-.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:0 0 14px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:0 0 14px;overflow-x:auto;scrollbar-width:none}.tabs .tab{flex:none;white-space:nowrap}
 .tab{border:0;background:none;padding:10px 14px;font-weight:700;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer;min-height:44px}
 .tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
@@ -131,6 +131,7 @@ ol.log p{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
     <button class="tab" role="tab" id="t-people" aria-selected="true" aria-controls="v-people">Members</button>
     <button class="tab" role="tab" id="t-rem" aria-selected="false" aria-controls="v-rem">Reminders</button>
     <button class="tab" role="tab" id="t-pg" aria-selected="false" aria-controls="v-pg">Pages</button>
+    <button class="tab" role="tab" id="t-fn" aria-selected="false" aria-controls="v-fn">Field Notes</button>
   </div>
 
   <section id="v-people" role="tabpanel" aria-labelledby="t-people">
@@ -163,9 +164,19 @@ ol.log p{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
   <section id="v-pg" role="tabpanel" aria-labelledby="t-pg" hidden>
     <div class="card state" id="gstate"></div>
     <p class="msg" id="gmsg2" role="status" hidden></p>
+    <div class="card tablewrap" style="margin-bottom:18px"><table><thead><tr><th>Site page</th><th>What it is</th></tr></thead><tbody id="gtree"></tbody></table></div>
+    <h2 style="font-size:16px;margin:0 0 10px">Birding hotspots: the pages under it</h2>
     <div class="tools"><input class="inp" id="gq" type="search" placeholder="Search hotspots" aria-label="Search hotspots"><select class="inp" id="gflt" aria-label="Show" style="max-width:220px"><option value="all">All pages</option><option value="edited">Edited by you</option><option value="waiting">Waiting to publish</option><option value="auto">Original wording</option></select><span class="count" id="gcount" aria-live="polite"></span></div>
     <div class="card tablewrap"><table><thead><tr><th>Hotspot page</th><th>Province</th><th>Wording</th><th>Questions</th></tr></thead><tbody id="grows"></tbody></table><div class="empty" id="gnone" hidden>No pages match that.</div></div>
     <p class="hint" style="max-width:70ch;margin-top:14px">Each hotspot has its own page for search engines and AI assistants. Here you edit what each page says, set the title and description search engines show, and add questions and answers. Saving keeps your wording here. Publish sends everything waiting to the website, which rebuilds its pages in a few minutes.</p>
+  </section>
+
+  <section id="v-fn" role="tabpanel" aria-labelledby="t-fn" hidden>
+    <div class="card state" id="fstate"></div>
+    <p class="msg" id="fmsg" role="status" hidden></p>
+    <div class="tools"><button class="btn primary" id="fnew">Write a note</button><span class="count" id="fcount" aria-live="polite"></span></div>
+    <div class="card tablewrap"><table><thead><tr><th>Note</th><th>Date</th><th>Status</th></tr></thead><tbody id="frows"></tbody></table><div class="empty" id="fnone" hidden>No notes yet. Write the first one.</div></div>
+    <p class="hint" style="max-width:70ch;margin-top:14px">Field Notes are your articles: trip reports, stories and birding advice. Each gets its own page at lifer.africa/field-notes/. A draft stays here only. A note marked live goes to the website the next time you publish.</p>
   </section>
 </div>
 </div>
@@ -249,7 +260,9 @@ $('csv').addEventListener('click',function(){
 
 /* ----- one person ----- */
 var BACKTO=null,BACKUID=null;
-function closePanel(){var ps=OPEN&&OPEN.kind==='page'?OPEN.slug:null;OPEN=null;$('panel').hidden=true;$('shade').hidden=true;$('panel').innerHTML='';var back=BACKTO&&document.body.contains(BACKTO)?BACKTO:ps?document.querySelector('#grows tr[data-slug="'+ps+'"]'):(BACKUID!=null?document.querySelector('#v-people:not([hidden]) #rows tr[data-uid="'+BACKUID+'"],#v-rem:not([hidden]) #rrows tr[data-uid="'+BACKUID+'"]'):null);if(back)try{back.focus()}catch(e){}BACKTO=null;BACKUID=null}
+function fnSnap(o){return [o.title,o.summary,o.body,o.day].join('\u0001')}
+function closePanel(){if(OPEN&&OPEN.kind==='note'&&!OPEN.force&&$('n-title')){fnRead();if(fnSnap(OPEN)!==OPEN.saved){OPEN.force=true;OPEN.msg='You have changes that are not saved. Save them, or close again to discard them.';OPEN.bad=true;panel();var sb=$('panel').querySelector('[data-n]');if(sb)sb.focus();return}}
+  var ps=OPEN&&OPEN.kind==='page'?OPEN.slug:null;OPEN=null;$('panel').hidden=true;$('shade').hidden=true;$('panel').innerHTML='';var back=BACKTO&&document.body.contains(BACKTO)?BACKTO:ps?document.querySelector('#grows tr[data-slug="'+ps+'"]'):(BACKUID!=null?document.querySelector('#v-people:not([hidden]) #rows tr[data-uid="'+BACKUID+'"],#v-rem:not([hidden]) #rrows tr[data-uid="'+BACKUID+'"]'):null);if(back)try{back.focus()}catch(e){}BACKTO=null;BACKUID=null}
 $('shade').addEventListener('click',closePanel);
 document.addEventListener('keydown',function(ev){if(!OPEN)return;if(ev.key==='Escape'){closePanel();return}
   if(ev.key!=='Tab')return;var f=[].filter.call($('panel').querySelectorAll('button,a[href],input,select,textarea'),function(e){return !e.disabled&&e.offsetParent!==null});if(!f.length)return;
@@ -260,6 +273,7 @@ function openPanel(uid,from){BACKTO=from||null;BACKUID=uid;OPEN={uid:uid,person:
 function got(j){if(!OPEN||OPEN.uid!==j.person.uid)return;OPEN.person=j.person;OPEN.log=j.log||[];PEOPLE=PEOPLE.map(function(p){return p.uid===j.person.uid?j.person:p});draw();panel()}
 function panel(){
   if(OPEN.kind==='page'){pgPanel();return}
+  if(OPEN.kind==='note'){fnPanel();return}
   var p=OPEN.person,el=$('panel');if(!p){el.innerHTML='<header><h2 id="p-name">Loading\u2026</h2><button class="btn small" data-p="close">Close</button></header>';return}
   var price=DATA.prices,log=OPEN.log;
   el.innerHTML='<header><h2 id="p-name">'+esc(p.name||'(no name)')+'</h2><button class="btn small" data-p="close">Close</button></header>'+
@@ -289,8 +303,8 @@ $('panel').addEventListener('click',function(ev){
 
 /* ----- reminders ----- */
 var KIND={free30:'Free period ends in 30 days',free7:'Free period ends in 7 days',paid7:'Paid period ends in 7 days'},ARMED=false;
-function tab(w){[['people','t-people','v-people'],['rem','t-rem','v-rem'],['pg','t-pg','v-pg']].forEach(function(x){$(x[1]).setAttribute('aria-selected',x[0]===w);$(x[2]).hidden=x[0]!==w});if(w==='rem')remCheck();if(w==='pg')pgLoad()}
-$('t-people').addEventListener('click',function(){tab('people')});$('t-rem').addEventListener('click',function(){tab('rem')});$('t-pg').addEventListener('click',function(){tab('pg')});
+function tab(w){[['people','t-people','v-people'],['rem','t-rem','v-rem'],['pg','t-pg','v-pg'],['fn','t-fn','v-fn']].forEach(function(x){$(x[1]).setAttribute('aria-selected',x[0]===w);$(x[2]).hidden=x[0]!==w});if(w==='rem')remCheck();if(w==='pg'||w==='fn')pgLoad()}
+$('t-people').addEventListener('click',function(){tab('people')});$('t-rem').addEventListener('click',function(){tab('rem')});$('t-pg').addEventListener('click',function(){tab('pg')});$('t-fn').addEventListener('click',function(){tab('fn')});
 function remDraw(j){
   var line=function(on,yes,no){return '<div><i class="dot'+(on?' on':'')+'"></i><span>'+(on?yes:no)+'</span></div>'};
   $('rstate').innerHTML=line(j.on,'<b>Automatic reminders are on.</b> The server sends them once a day.','<b>Automatic reminders are off.</b> Nothing is being sent. They switch on in Cloudflare, with a setting named REMINDERS set to <code>on</code>.')+
@@ -305,23 +319,59 @@ $('rsend').addEventListener('click',function(){var b=this;if(!ARMED){ARMED=true;
   call('POST','/admin/crm/reminders',{}).then(function(j){return call('GET','/admin/crm/reminders').then(function(n){remDraw(n);return j},function(){return j})}).then(function(j){say('rmsg',j.sent+(j.sent===1?' reminder':' reminders')+' sent'+(j.failed?', '+j.failed+' could not be sent':'')+'.',j.failed>0)},function(e){say('rmsg',e.message,true)}).then(function(){b.disabled=false})});
 
 /* ----- pages: the search title, description and questions for each hotspot page ----- */
-var PG={places:null,base:null,items:{},published:'',waiting:0,canPublish:false,armed:false};
+var PG={places:null,base:null,items:{},posts:[],published:'',waiting:0,canPublish:false,armed:false};
 var SITE='https://lifer.africa',PLACESURL=location.protocol==='file:'?SITE+'/places.json':'/places.json';
-function pgLoad(){say('gmsg2','');var need=PG.places?Promise.resolve():fetch(PLACESURL,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){PG.places=(j.places||[]).filter(function(p){return p.st==='Published'}).sort(function(a,b){return a.n<b.n?-1:1})},function(){throw new Error('The list of hotspots could not be loaded.')})
+function pgLoad(){say('gmsg2','');say('fmsg','');var need=PG.places?Promise.resolve():fetch(PLACESURL,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){PG.places=(j.places||[]).filter(function(p){return p.st==='Published'}).sort(function(a,b){return a.n<b.n?-1:1})},function(){throw new Error('The list of hotspots could not be loaded.')})
     .then(function(){return fetch(PLACESURL.replace('places.json','data/places.base.json'),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){PG.base={};((j||{}).places||PG.places).forEach(function(p){PG.base[p.slug]=p})},function(){PG.base={};PG.places.forEach(function(p){PG.base[p.slug]=p})})});
-  return need.then(function(){return call('GET','/admin/content')}).then(function(j){PG.items=j.items||{};PG.published=j.published||'';PG.waiting=j.waiting||0;PG.canPublish=!!j.canPublish;pgDraw()},function(e){say('gmsg2',e.status===404?'The server does not have the page editor yet. Its code needs updating first.':e.message,true)})}
+  return need.then(function(){return call('GET','/admin/content')}).then(function(j){PG.items=j.items||{};PG.posts=j.posts||[];PG.published=j.published||'';PG.waiting=j.waiting||0;PG.canPublish=!!j.canPublish;pgDraw()},function(e){var m=e.status===404?'The server does not have the page editor yet. Its code needs updating first.':e.message;say('gmsg2',m,true);say('fmsg',m,true)})}
 function pgState(p){var it=PG.items[p.slug];return !it?'auto':it.upd>PG.published?'waiting':'edited'}
 function pgDraw(){
   var line=function(on,t){return '<div><i class="dot'+(on?' on':'')+'"></i><span>'+t+'</span></div>'};
-  $('gstate').innerHTML=line(!PG.waiting,PG.waiting?'<b>'+PG.waiting+(PG.waiting===1?' page has':' pages have')+' changes waiting to publish.</b>':'<b>Everything you have written is published.</b>'+(PG.published?' Last published '+esc(when(PG.published))+'.':''))+
+  var st=function(id){return line(!PG.waiting,PG.waiting?'<b>'+PG.waiting+(PG.waiting===1?' change is':' changes are')+' waiting to publish.</b>':'<b>Everything you have written is published.</b>'+(PG.published?' Last published '+esc(when(PG.published))+'.':''))+
     (PG.canPublish?'':line(false,'Publishing is not set up yet. It needs a GitHub key saved in Cloudflare as GITHUB_TOKEN. You can still write and save.'))+
-    (PG.waiting&&PG.canPublish?'<div><button class="btn go" id="gpub">'+(PG.armed?'Yes, publish to the website':'Publish '+PG.waiting+(PG.waiting===1?' page':' pages'))+'</button></div>':'');
+    (PG.waiting&&PG.canPublish?'<div><button class="btn go" id="'+id+'" data-pub="1">'+(PG.armed?'Yes, publish to the website':'Publish '+PG.waiting+(PG.waiting===1?' change':' changes'))+'</button></div>':'')};
+  $('gstate').innerHTML=st('gpub');$('fstate').innerHTML=st('fpub');
+  var live=PG.posts.filter(function(n){return n.onsite}).length,row=function(a,b,c){return '<tr><td class="who"><b>'+a+'</b><span>'+b+'</span></td><td>'+c+'</td></tr>'};
+  $('gtree').innerHTML=row('Home','lifer.africa/','The app opens here for now. A designed home page is the next step.')+
+    row('Birding hotspots','/birding-hotspots/','The list of all hotspots, made automatically. Its '+(PG.places||[]).length+' pages are below.')+
+    row('Field Notes','/field-notes/',(live?live+(live===1?' note':' notes')+' on the website.':'Appears on the website once your first note is published.')+' <button class="btn small" id="gofn">Open Field Notes</button>')+
+    row('Privacy policy','/privacy-policy','Legal page. Not edited here.')+row('Terms and conditions','/terms-and-conditions','Legal page. Not edited here.');
+  fnDraw();
   var q=$('gq').value.trim().toLowerCase(),f=$('gflt').value,L=(PG.places||[]).filter(function(p){var st=pgState(p);return (!q||(p.n+' '+(p.prov||'')+' '+(p.town||'')).toLowerCase().indexOf(q)>=0)&&(f==='all'||(f==='edited'?st!=='auto':f===st))});
   $('grows').innerHTML=L.map(function(p){var it=PG.items[p.slug],st=pgState(p);return '<tr tabindex="0" data-slug="'+esc(p.slug)+'"><td class="who"><b>'+esc(p.n)+'</b><span>/birding-hotspots/'+esc(p.slug)+'/</span></td><td>'+esc(p.prov||'')+'</td><td>'+(st==='auto'?'Original':st==='waiting'?'<span class="pill wait">Edited, waiting to publish</span>':'<span class="pill paid">Edited, published</span>')+'</td><td class="num">'+(it&&it.faq.length?it.faq.length:'')+'</td></tr>'}).join('');
   $('gnone').hidden=L.length>0;$('gcount').textContent=L.length+' of '+(PG.places||[]).length}
 $('gq').addEventListener('input',pgDraw);$('gflt').addEventListener('change',pgDraw);
-$('gstate').addEventListener('click',function(ev){var b=ev.target.closest('#gpub');if(!b)return;if(!PG.armed){PG.armed=true;pgDraw();var nb=$('gpub');if(nb)nb.focus();return}b.disabled=true;PG.armed=false;
-  call('POST','/admin/content/publish',{}).then(function(j){return pgLoad().then(function(){say('gmsg2','Published. The website is rebuilding its pages; allow a few minutes.',false)})},function(e){pgDraw();say('gmsg2',e.message,true)})});
+function pubClick(ev){var b=ev.target.closest('[data-pub]');if(!b)return;var id=b.id,m=id==='fpub'?'fmsg':'gmsg2';if(!PG.armed){PG.armed=true;pgDraw();var nb=$(id);if(nb)nb.focus();return}b.disabled=true;PG.armed=false;
+  call('POST','/admin/content/publish',{}).then(function(j){return pgLoad().then(function(){say(m,'Published. The website is rebuilding its pages; allow a few minutes.',false)})},function(e){pgDraw();say(m,e.message,true)})}
+$('gstate').addEventListener('click',pubClick);$('fstate').addEventListener('click',pubClick);
+$('gtree').addEventListener('click',function(ev){if(ev.target.closest('#gofn'))tab('fn')});
+/* ----- Field Notes ----- */
+function fnState(n){var ch=n.upd>PG.published;return n.state==='live'?(ch||!n.onsite?'<span class="pill wait">Live, waiting to publish</span>':'<span class="pill paid">On the website</span>'):(n.onsite?'<span class="pill wait">Draft. Still on the website until you publish</span>':'Draft')}
+function fnDraw(){var L=PG.posts;$('frows').innerHTML=L.map(function(n){return '<tr tabindex="0" data-note="'+esc(n.slug)+'"><td class="who"><b>'+esc(n.title)+'</b><span>/field-notes/'+esc(n.slug)+'/</span></td><td>'+esc(day(n.day))+'</td><td>'+fnState(n)+'</td></tr>'}).join('');$('fnone').hidden=L.length>0;$('fcount').textContent=L.length?L.length+(L.length===1?' note':' notes'):''}
+function fnOpen(n,from){BACKTO=from;BACKUID=null;OPEN={kind:'note',isNew:!n,slug:n?n.slug:'',title:n?n.title:'',summary:n?n.summary:'',body:n?n.body:'',day:n?n.day:'',state:n?n.state:'draft',onsite:!!(n&&n.onsite),msg:'',bad:false,arm:false};OPEN.saved=fnSnap(OPEN);$('shade').hidden=false;$('panel').hidden=false;panel();var t=$('n-title');if(t&&!n)t.focus();else{var cb=$('panel').querySelector('[data-p=close]');if(cb)cb.focus()}}
+$('fnew').addEventListener('click',function(){fnOpen(null,$('fnew'))});
+function fnRow(ev){var tr=ev.target.closest('tr[data-note]');if(!tr)return;if(ev.type==='keydown'&&ev.key!=='Enter'&&ev.key!==' ')return;ev.preventDefault();var n=PG.posts.filter(function(x){return x.slug===tr.dataset.note})[0];if(n)fnOpen(n,tr)}
+$('frows').addEventListener('click',fnRow);$('frows').addEventListener('keydown',fnRow);
+function fnRead(){var o=OPEN;if($('n-title')){o.title=$('n-title').value;o.summary=$('n-sum').value;o.body=$('n-body').value;o.day=$('n-day').value}}
+function fnPanel(){var o=OPEN,el=$('panel');
+  el.innerHTML='<header><h2 id="p-name">'+(o.isNew?'New note':esc(o.title||'Note'))+'</h2><button class="btn small" data-p="close">Close</button></header>'+
+    (o.isNew?'<p class="sub">Its web address is made from the title when you first save, and stays the same after that.</p>':'<p class="sub">lifer.africa/field-notes/'+esc(o.slug)+'/'+(o.onsite?' \u00b7 <a href="'+SITE+'/field-notes/'+esc(o.slug)+'/" target="_blank" rel="noopener" style="color:inherit">View the page</a>':'')+'</p>')+
+    (o.msg?'<p class="msg'+(o.bad?' bad':'')+'" role="status">'+esc(o.msg)+'</p>':'')+
+    '<label class="f" for="n-title">Title</label><input class="inp" id="n-title" maxlength="110" value="'+esc(o.title)+'">'+
+    '<label class="f" for="n-sum">Summary</label><textarea class="inp" id="n-sum" maxlength="300" style="min-height:84px">'+esc(o.summary)+'</textarea><p class="hint">One or two sentences. Shown under the title, in the list of notes and in search results.</p>'+
+    '<label class="f" for="n-day">Date</label><input class="inp" id="n-day" type="date" value="'+esc(o.day)+'" style="max-width:200px"><p class="hint">Leave empty for today.</p>'+
+    '<label class="f" for="n-body">The note</label><textarea class="inp" id="n-body" maxlength="20000" style="min-height:340px">'+esc(o.body)+'</textarea><p class="hint">Leave an empty line between paragraphs. Start a line with ## to make it a heading, or with - to make it a list item.</p>'+
+    '<section class="blk"><p class="hint" style="margin-top:0">'+(o.state==='live'?'This note is marked live.':'This note is a draft.')+'</p><div class="acts" style="margin-top:0">'+
+      (o.state==='live'?'<button class="btn primary" data-n="live">Save</button><button class="btn" data-n="draft">Save and take back to draft</button>':'<button class="btn primary" data-n="draft">Save draft</button><button class="btn" data-n="live">Save and mark live</button>')+'</div>'+
+    '<p class="hint">Nothing changes on the website until you press Publish on the Field Notes tab.</p></section>'+
+    (o.isNew?'':'<section class="blk"><div class="acts" style="margin-top:0"><button class="btn" data-n="remove">'+(o.arm?'Yes, remove this note':'Remove this note')+'</button></div></section>')}
+$('panel').addEventListener('click',function(ev){var b=ev.target.closest('[data-n]');if(!b||!OPEN||OPEN.kind!=='note')return;var o=OPEN,a=b.dataset.n;fnRead();o.force=false;
+  if(a==='remove'){if(!o.arm){o.arm=true;o.msg='';panel();var rb=$('panel').querySelector('[data-n=remove]');if(rb)rb.focus();return}
+    b.disabled=true;call('POST','/admin/content/post/remove',{slug:o.slug}).then(function(){o.force=true;closePanel();return pgLoad().then(function(){say('fmsg',o.onsite?'Removed. It comes off the website when you publish.':'Removed.',false)})},function(e){o.msg=e.message;o.bad=true;o.arm=false;panel()});return}
+  o.arm=false;
+  if(!o.title.trim()){o.msg='The note needs a title.';o.bad=true;panel();return}
+  if(a==='live'&&(!o.summary.trim()||o.body.trim().length<50)){o.msg='Before a note can go live it needs a summary and some text.';o.bad=true;panel();return}
+  b.disabled=true;call('POST','/admin/content/post',{isNew:o.isNew,slug:o.slug,title:o.title,summary:o.summary,body:o.body,day:o.day,state:a}).then(function(j){if(OPEN!==o)return pgLoad();var n=j.post;o.isNew=false;o.slug=n.slug;o.title=n.title;o.summary=n.summary;o.body=n.body;o.day=n.day;o.state=n.state;o.saved=fnSnap(o);o.msg=a==='live'?'Saved and marked live. It goes to the website when you publish.':'Draft saved.';o.bad=false;panel();return pgLoad()},function(e){o.msg=e.message;o.bad=true;panel()})});
 var PARTS=[['sum','Summary','The one or two sentences at the top of the page.',400],['key','Key birds','One bird per line.',0],['best','Best time to visit','',300],['hab','Habitat','',80],['town','Nearest town or suburb','',120],['fac','What is there','Hides, paths, toilets, parking and the like.',1500],['acc','Getting there and where to look','',2500],['cost','Costs and opening hours','',1500],['safe','Safety','',1200]];
 function pgBase(p,k){var b=(PG.base&&PG.base[p.slug])||p;if(k==='key')return (b.key||[]).join('\n');if(k==='cost'){var v=b.vr;return v&&v.text?[v.text,v.retained].filter(Boolean).join('\n'):(b.cost||'')}return b[k]||''}
 function pgOpen(ev){var tr=ev.target.closest('tr[data-slug]');if(!tr)return;if(ev.type==='keydown'&&ev.key!=='Enter'&&ev.key!==' ')return;ev.preventDefault();var slug=tr.dataset.slug,p=PG.places.filter(function(x){return x.slug===slug})[0];if(!p)return;
