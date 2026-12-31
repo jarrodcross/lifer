@@ -1,0 +1,26 @@
+# Rebuilds the hotspot pages whenever the page wording (seo.json) or the hotspots (places.json) change.
+# The content editor in the owner area saves seo.json; this turns it into the pages on lifer.africa.
+name: Rebuild hotspot pages
+on:
+  push:
+    branches: [main]
+    paths: ['seo.json', 'places.json', 'tools/build_pages.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: hotspot-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the pages
+        run: python3 -I tools/build_pages.py --places places.json --seo seo.json --out .
+      - name: Save the pages
+        run: |
+          git config user.name "LIFER.AFRICA pages"
+          git config user.email "noreply@lifer.africa"
+          git add birding-hotspots sitemap.xml robots.txt
+          if git diff --cached --quiet; then echo "Nothing changed."; else git commit -m "Rebuilt hotspot pages" && git push; fi
