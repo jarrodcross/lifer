@@ -86,7 +86,9 @@ figure.hero{margin:4px 0 24px}figure.hero img{aspect-ratio:16/9;object-fit:cover
 .prose a{color:var(--olive-deep);font-weight:600;text-underline-offset:3px}
 .prose blockquote{margin:0 0 18px;padding:4px 0 4px 18px;border-left:4px solid var(--accent);font:500 20px/1.5 var(--display)}.prose blockquote p{margin:0}
 .prose figure.pic{margin:26px 0}
-.prose figure.side{float:right;width:min(42%,260px);margin:6px 0 14px 22px}.prose figure.side img{aspect-ratio:4/5;object-fit:cover;border-radius:14px}figure.pic.hero img{border-radius:14px;aspect-ratio:2/1}@media(max-width:520px){.prose figure.side{display:none}figure.pic.hero img{aspect-ratio:3/2}}
+figure.pic.hero img{border-radius:14px;aspect-ratio:16/9}
+svg.ic{width:26px;height:26px;flex:none;fill:none;stroke:var(--olive-deep);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.prose ul.icons{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:2px}.prose ul.icons li{display:flex;gap:14px;align-items:flex-start;margin:0;padding:12px 0;border-top:1px solid var(--line)}.prose ul.icons li:last-child{border-bottom:1px solid var(--line)}.prose ul.icons svg.ic{margin-top:2px}
 ul.notes{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 ul.notes li{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 ul.notes a{display:block;text-decoration:none;height:100%}
@@ -100,10 +102,14 @@ ul.notes i{font-style:normal;font-size:15.5px}
 
 HAS_NOTES = False   # set once the owner has a note live; adds Field Notes to every page's menu
 
+APP = '/'   # where the app opens. It becomes '/app/' once the app has moved there, which is known by out/app/index.html existing.
+
 def shell(title, desc, path, body, ld, image=None):
     url = SITE + path
     og = ('<meta property="og:image" content="%s">' % e(image)) if image else ''
-    return """<!DOCTYPE html>
+    if APP != '/':
+        body = body.replace('class="btn" href="/">', 'class="btn" href="%s">' % APP).replace('href="/?hotspot=', 'href="%s?hotspot=' % APP)
+    return ("""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -119,7 +125,7 @@ def shell(title, desc, path, body, ld, image=None):
 <script type="application/ld+json">%s</script>
 </head>
 <body>
-<header class="top"><div><a class="brand" href="/">LIFER.AFRICA</a><a class="nav" href="/birding-hotspots/">Hotspots</a>%s<a class="nav" href="/">Open app</a></div></header>
+<header class="top"><div><a class="brand" href="/">LIFER.AFRICA</a><a class="nav" href="/birding-hotspots/">Hotspots</a>%s<a class="nav" href="@APP@">Open app</a></div></header>
 <main class="wrap">
 %s
 </main>
@@ -128,7 +134,7 @@ def shell(title, desc, path, body, ld, image=None):
 </html>
 """ % (e(title), e(desc), e(url), e(title), e(desc), e(url), og, 'summary_large_image' if image else 'summary', CSS + ('@media(max-width:480px){.top div{flex-wrap:wrap;row-gap:0;padding-bottom:4px}.brand{width:100%;padding:12px 0 0}}' if HAS_NOTES else ''),
        json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026'),
-       '<a class="nav" href="/field-notes/">Field Notes</a>' if HAS_NOTES else '', body, '<a href="/field-notes/">Field Notes</a>' if HAS_NOTES else '')
+       ('<a class="nav" href="/field-notes/">Field Notes</a>' if HAS_NOTES else ''), body, '<a href="/field-notes/">Field Notes</a>' if HAS_NOTES else '')).replace('@APP@', APP)
 
 def credit(p):
     h = p.get('ph')
@@ -158,10 +164,11 @@ def hotspot(p, out, seo=None):
         desc = clip(seo['desc'], 170)
     faq = [(str(f.get('q') or '').strip(), str(f.get('a') or '').strip()) for f in (seo.get('faq') or []) if isinstance(f, dict)]
     faq = [f for f in faq if f[0] and f[1]][:8]
-    image = SITE + '/' + p['cover'] if p.get('cover') else None
+    pre = APP   # hotspot photographs live with the app's files
+    image = SITE + pre + p['cover'] if p.get('cover') else None
     b = ['<p class="crumb"><a href="/birding-hotspots/">Birding hotspots</a> \u203a %s</p>' % e(prov or country), '<h1>%s</h1>' % e(name), '<p class="where">%s</p>' % e(where)]
     if p.get('cover'):
-        b.append('<figure><img src="/%s" alt="%s" width="1200" height="800" fetchpriority="high"><figcaption>%s</figcaption></figure>' % (e(p['cover']), e((p.get('ph') or {}).get('caption') or name), credit(p)))
+        b.append('<figure><img src="%s%s" alt="%s" width="1200" height="800" fetchpriority="high"><figcaption>%s</figcaption></figure>' % (pre, e(p['cover']), e((p.get('ph') or {}).get('caption') or name), credit(p)))
     b.append('<p class="lead">%s</p>' % e(p.get('sum')))
     if p.get('aka'):
         b.append('<p class="small">Also known as: %s.</p>' % e('; '.join(x.strip() for x in p['aka'].split(';') if x.strip())))
@@ -323,6 +330,36 @@ def cap(f):
     who = str(ph.get('credit') or '').strip()
     return what, '. '.join(x for x in [what.rstrip('.'), 'Photo: ' + who if who else ''] if x)
 
+# Line icons drawn for this site: one weight, round ends, 24 by 24. Chosen by a word in the heading they sit beside.
+ICONS = [
+    (r'know|identif|bird', '<circle cx="7" cy="15" r="4"/><circle cx="17" cy="15" r="4"/><path d="M4.6 11.8 6.6 5h3l1 4.2M19.4 11.8 17.4 5h-3l-1 4.2M11 14.5h2"/>'),
+    (r'rarit|alert|hear', '<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2.2h-15z"/><path d="M10 20.5a2.1 2.1 0 0 0 4 0"/>'),
+    (r'photo|picture', '<path d="M4 8h3.2l1.9-2.5h5.8L16.8 8H20v11H4z"/><circle cx="12" cy="13.2" r="3.4"/>'),
+    (r'log|sighting|record', '<path d="M4 20l1-4.2L16.2 4.6l3.2 3.2L8.2 19z"/><path d="M13.8 7l3.2 3.2"/>'),
+    (r'guide', '<circle cx="12" cy="8" r="3.4"/><path d="M5 20c.9-3.9 3.7-6 7-6s6.1 2.1 7 6"/>'),
+    (r'plan|trip|where|hotspot|go\b', '<path d="M12 21s-6.5-5.7-6.5-10.6a6.5 6.5 0 0 1 13 0C18.5 15.3 12 21 12 21z"/><circle cx="12" cy="10.4" r="2.3"/>'),
+    (r'find|next|lifer|grow', '<circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/>'),
+    (r'list|keep', '<path d="M9.5 6H20M9.5 12H20M9.5 18H20"/><path d="M3.6 6l1.3 1.3L7.2 5M3.6 12l1.3 1.3L7.2 11M3.6 18l1.3 1.3L7.2 17"/>'),
+]
+def icon(words):
+    w = re.sub(r'<[^>]+>', ' ', str(words or '')).lower()
+    for pat, d in ICONS:
+        if re.search(pat, w):
+            return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % d
+    return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.3l2.4 2.4 4.8-5"/></svg>'
+
+# A drawn landscape for the hotspots section: koppies, thorn trees and a low sun, in the site's own colours. Not a picture of any real place.
+def veld():
+    tree = lambda x, y, s: '<g transform="translate(%d %d) scale(%s)"><path d="M0 0v-26M0-14l-9-9M0-18l8-8" stroke="#3d4720" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M-24-27q24-15 48 0q-24 5-48 0z" fill="#3d4720"/></g>' % (x, y, s)
+    return ('<svg class="veld" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
+            '<circle cx="1090" cy="150" r="46" fill="#f58220" opacity=".85"/>'
+            '<path d="M0 214l120-40 90 26 130-62 110 50 140-34 120 44 150-70 130 58 160-42 150 50 140-30v236H0z" fill="#d5dab2"/>'
+            '<path d="M0 262l150-52 130 36 170-58 150 48 190-44 170 54 200-62 280 70v146H0z" fill="#b3bd82"/>'
+            '<path d="M0 300l210-40 190 30 240-46 220 44 260-38 320 52v98H0z" fill="#8a9755"/>'
+            '<path d="M0 334l300-26 300 20 340-28 500 30v70H0z" fill="#5f6c33"/>'
+            + tree(250, 306, '1') + tree(1010, 300, '1.25') + tree(1300, 318, '.8') + tree(640, 322, '.7') +
+            '<path d="M820 84q9-9 18 0q9-9 18 0M880 112q7-7 14 0q7-7 14 0M770 124q6-6 12 0q6-6 12 0" stroke="#3d4720" stroke-width="2" fill="none" stroke-linecap="round"/></svg>')
+
 def site_page(key, cms):
     d = dict(SITE_PAGES.get(key) or {})
     it = cms.get(key) if isinstance(cms.get(key), dict) else {}
@@ -347,9 +384,8 @@ def about(cms, out):
     ld = {'@context': 'https://schema.org', '@type': 'AboutPage', 'name': d['h1'], 'url': SITE + '/about/', 'about': {'@type': 'Organization', 'name': 'LIFER.AFRICA', 'url': SITE + '/', 'email': 'hello@lifer.africa'}}
     fq, ld = faq_block(d, ld)
     have = lambda f: os.path.isfile(os.path.join(out, 'media', 'site', f))
-    body = rich(d['body'])
-    if have('about-side.jpg'):
-        body = body.replace('<h2>', '<figure class="side"><img src="/media/site/about-side.jpg" alt="%s" width="760" height="761" loading="lazy"><figcaption>%s</figcaption></figure><h2>' % (e(cap('about-side.jpg')[0]), e(cap('about-side.jpg')[1])), 1)
+    # the first list becomes an icon list: each line's icon is chosen from its opening words
+    body = re.sub(r'<ul>(.*?)</ul>', lambda m: '<ul class="icons">%s</ul>' % re.sub(r'<li>(.*?)</li>', lambda li: '<li>%s<span>%s</span></li>' % (icon(re.split(r'</strong>', li.group(1))[0]), li.group(1)), m.group(1), flags=re.S), rich(d['body']), count=1, flags=re.S)
     b = ['<h1>%s</h1>' % e(d['h1']), '<p class="lead">%s</p>' % e(d['intro']), '<figure class="pic hero"><img src="/media/site/about.jpg" alt="%s" width="1600" height="902"><figcaption>%s</figcaption></figure>' % (e(cap('about.jpg')[0]), e(cap('about.jpg')[1])) if have('about.jpg') else '', '<div class="prose">%s</div>' % body, fq,
          '<section class="cta"><h2>Try it</h2><p>Look up a bird, start your list, or plan a day out. Try it free for a year.</p><p><a class="btn" href="/">Open LIFER.AFRICA</a></p></section>']
     os.makedirs(os.path.join(out, 'about'), exist_ok=True)
@@ -371,61 +407,71 @@ def home(cms, places, notes, out):
         if not have(f):
             return ''
         return '<figure class="ph %s"><img src="/media/site/%s" alt="%s" width="%d" height="%d"%s><figcaption>%s</figcaption></figure>' % (cls, f, e(cap(f)[0]), w, h, ' fetchpriority="high"' if eager else ' loading="lazy"', e(cap(f)[1]))
-    rows = ['row-know.jpg', 'row-list.jpg', 'row-find.jpg', 'row-plan.jpg']
     feats = [x for x in re.split(r'(?=<h2>)', rich(d['body'])) if x]
     hero = fig('hero.jpg', 890, 1115, 'tall', True)
     b = ['<section class="h-hero%s"><div class="h-say"><h1>%s</h1><p class="lead">%s</p><p class="acts"><a class="btn" href="/">Open the app</a><a class="btn ghost" href="/birding-hotspots/">Browse birding hotspots</a></p><p class="small">Try it free for a year. No card needed.</p></div>%s</section>' % ('' if hero else ' solo', e(d['h1']), e(d['intro']), hero),
-         '<div class="h-rows">%s</div>' % ''.join('<section class="h-row%s">%s<div class="prose">%s</div></section>' % ('' if (i < len(rows) and x.startswith('<h2>') and have(rows[i])) else ' plain', fig(rows[i], 1400, 933) if i < len(rows) and x.startswith('<h2>') else '', x) for i, x in enumerate(feats)) if feats else '',
-         '<section class="h-band%s"><div><h2>%d birding hotspots %s</h2><p>Each one has its key birds, directions, costs, opening hours and a plain note on safety.%s</p><ul class="jump">%s</ul><p><a class="btn" href="/birding-hotspots/">See all hotspots</a></p>%s</div></section>' % (' pic' if have('band.jpg') else '', len(places), 'in South Africa' if all((p.get('prov') or '') in SA for p in places) else 'across southern Africa', ' Namibia, Botswana and the other neighbouring countries will follow.' if all((p.get('prov') or '') in SA for p in places) else '', ''.join('<li><a href="/birding-hotspots/#%s">%s (%d)</a></li>' % (anchor(g), e(g), len(groups[g])) for g in order), '<small class="cap">%s</small>' % e(cap('band.jpg')[1]) if have('band.jpg') else ''),
+         '<section class="h-feats">%s</section>' % ''.join('<div class="h-feat">%s<div class="prose">%s</div></div>' % (icon(re.match(r'<h2>(.*?)</h2>', x).group(1)) if x.startswith('<h2>') else '', x) for x in feats) if feats else '',
+         '<section class="h-band"><div><h2>%d birding hotspots %s</h2><p>Each one has its key birds, directions, costs, opening hours and a plain note on safety.%s</p><ul class="jump">%s</ul><p><a class="btn" href="/birding-hotspots/">See all hotspots</a></p></div>%s</section>' % (len(places), 'in South Africa' if all((p.get('prov') or '') in SA for p in places) else 'across southern Africa', ' Namibia, Botswana and the other neighbouring countries will follow.' if all((p.get('prov') or '') in SA for p in places) else '', ''.join('<li><a href="/birding-hotspots/#%s">%s (%d)</a></li>' % (anchor(g), e(g), len(groups[g])) for g in order), veld()),
          '<section class="h-notes"><h2>Latest Field Notes</h2><ul class="notes">%s</ul><p class="upd"><a href="/field-notes/">All Field Notes</a></p></section>' % ''.join(note_card(n) for n in notes[:3]) if notes else '', fq,
          '<section class="cta"><h2>Start your list today</h2><p>Use it in your browser or add it to your phone like an app. It works offline.</p><p><a class="btn" href="/">Open LIFER.AFRICA</a></p></section>']
+    front = APP != '/'
     os.makedirs(os.path.join(out, 'home'), exist_ok=True)
-    page = shell(d['title'] or 'LIFER.AFRICA: southern African birding app, life list and hotspot guides', d['desc'] or clip(d['intro'], 155), '/home/', '\n'.join(x for x in b if x), ld)
+    page = shell(d['title'] or 'LIFER.AFRICA: southern African birding app, life list and hotspot guides', d['desc'] or clip(d['intro'], 155), '/' if front else '/home/', '\n'.join(x for x in b if x), ld)
     page = page.replace('</style>', HOME_CSS + '</style>', 1)
     if hero:
         page = page.replace('<link rel="icon"', '<link rel="preload" as="image" href="/media/site/hero.jpg">\n<link rel="icon"', 1).replace('<meta name="twitter:card" content="summary">', '<meta property="og:image" content="%s/media/site/hero.jpg">\n<meta name="twitter:card" content="summary_large_image">' % SITE, 1)
-    open(os.path.join(out, 'home', 'index.html'), 'w', encoding='utf-8').write(page.replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"', 1))
+    if front:
+        # People who use the app are sent straight on: an installed app, a browser that has used the app before (unless they came from another page of this site),
+        # an old link to a hotspot inside the app, and anyone returning from signing in.
+        page = page.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<script>' + FRONT_JS + '</script>', 1)
+        open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page)
+        open(os.path.join(out, 'home', 'index.html'), 'w', encoding='utf-8').write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>LIFER.AFRICA</title><meta name="robots" content="noindex"><link rel="canonical" href="%s/"><meta http-equiv="refresh" content="0; url=/"></head><body><p><a href="/">LIFER.AFRICA</a></p></body></html>\n' % SITE)
+    else:
+        open(os.path.join(out, 'home', 'index.html'), 'w', encoding='utf-8').write(page.replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"', 1))
+
+FRONT_JS = """(function(){try{var q=location.search,h=location.hash,app=false,i;
+if(/[?&]site(=|&|$)/.test(q))return;
+if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true)app=true;
+if(/[?&](hotspot|code|state|error)=/.test(q)||/(^#|&)(id_token|access_token|state|error|code)=/.test(h)||/^#(mod|home|birds|logbook|stats|updates|about)\\b/.test(h))app=true;
+if(!app&&(!document.referrer||document.referrer.indexOf(location.origin+'/')!==0)){for(i=0;i<localStorage.length;i++){if(String(localStorage.key(i)).indexOf('sabirds.')===0){app=true;break}}}
+if(app){location.replace('/app/'+q+h);return}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){})}catch(e){}})();"""
 
 # The home page's own layout. One wide measure (1120px) instead of the reading column; a bird, not a banner, opens the page.
 HOME_CSS = """
 body{overflow-x:clip}
 .top div,.foot div{max-width:1156px}
-.wrap>.h-hero,.wrap>.h-rows,.wrap>.h-notes,.wrap>.cta{width:min(1120px,100vw - 36px);margin-left:50%;transform:translateX(-50%)}
-figure.ph{margin:0}figure.ph img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px;background:var(--line)}
+.wrap>.h-hero,.wrap>.h-feats,.wrap>.h-notes,.wrap>.cta{width:min(1120px,100vw - 36px);margin-left:50%;transform:translateX(-50%)}
+figure.ph{margin:0}figure.ph img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:14px;background:var(--line)}
 figure.ph figcaption{font-size:12.5px;color:var(--muted);margin-top:7px}
-.h-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(18px,4vw,56px) 0 clamp(36px,6vw,84px)}
+.h-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(18px,4vw,56px) 0 clamp(40px,6vw,88px)}
 .h-hero.solo{grid-template-columns:1fr}
 .h-hero h1{font-size:clamp(38px,5.6vw,72px);line-height:1.02;letter-spacing:-.025em;margin:0 0 22px;max-width:13ch}
 .h-hero .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.55;max-width:44ch;margin:0 0 26px}
 .h-hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
-.h-hero figure.tall img{aspect-ratio:4/5;object-position:50% 30%}
+.h-hero figure.tall{max-width:440px;justify-self:end;width:100%}
 .btn.ghost{background:transparent;border:2px solid currentColor;color:inherit;padding:11px 18px}
-.h-rows{display:grid;gap:clamp(44px,7vw,104px);padding-bottom:clamp(44px,7vw,96px)}
-.h-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(22px,4.5vw,64px);align-items:center}
-.h-row:nth-child(even)>figure{order:2}.h-row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
-.h-row.plain{grid-template-columns:1fr}
-.h-row .prose{max-width:38ch;font-size:19px;line-height:1.6}
-.h-row .prose h2{font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-.015em;margin:0 0 14px}
-.h-row .prose p{margin:0 0 14px}
-.h-band{margin:0 calc(50% - 50vw);padding:clamp(44px,7vw,88px) 18px;background:color-mix(in srgb,var(--olive) 38%,var(--bg))}
-.h-band>div{max-width:1120px;margin:0 auto;position:relative}
+.h-feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,72px);padding-bottom:clamp(44px,7vw,96px)}
+.h-feat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;padding:26px 0;border-top:1px solid var(--line)}
+.h-feat svg.ic{width:40px;height:40px;stroke-width:1.4;padding:9px;box-sizing:content-box;border-radius:50%;background:color-mix(in srgb,var(--olive) 42%,var(--bg))}
+.h-feat .prose{max-width:40ch;font-size:17.5px;line-height:1.6}
+.h-feat .prose h2{font-size:clamp(22px,2.2vw,27px);line-height:1.15;letter-spacing:-.01em;margin:6px 0 8px}
+.h-feat .prose p{margin:0 0 10px}
+.h-band{position:relative;margin:0 calc(50% - 50vw);padding:clamp(40px,6vw,76px) 18px clamp(200px,24vw,330px);background:#efe9d6;color:#151614;overflow:hidden}
+.h-band>div{max-width:1120px;margin:0 auto;position:relative;z-index:1}
 .h-band h2{font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;max-width:18ch}
 .h-band p{max-width:52ch;font-size:18px}
-.h-band .jump{margin:22px 0 26px}
-.h-band.pic{background:#17140f url(/media/site/band.jpg) center 58%/cover;color:#fff;position:relative}
-.h-band.pic::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,10,8,.82),rgba(12,10,8,.55) 55%,rgba(12,10,8,.15))}
-.h-band.pic .jump a{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.45);color:#fff;backdrop-filter:blur(3px)}
-.h-band.pic .cap{position:absolute;right:0;bottom:-34px;font-size:12.5px;color:#eee6da}
+.h-band .jump{margin:20px 0 24px;max-width:760px}
+.h-band .jump a{background:rgba(255,255,255,.72);border-color:rgba(21,22,20,.16);color:#151614}
+.h-band svg.veld{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(190px,25vw,360px);display:block}
 .h-notes{padding-top:clamp(36px,6vw,72px)}.h-notes h2{font-size:clamp(26px,3vw,36px);margin:0 0 18px}
 .wrap>.cta{margin-top:clamp(36px,6vw,72px)}
 @media(max-width:760px){
-.h-hero{grid-template-columns:1fr;gap:22px;padding-top:6px}
-.h-hero figure.tall{order:-1}.h-hero figure.tall img{aspect-ratio:3/2;object-position:50% 20%}
+.h-hero{grid-template-columns:1fr;gap:26px;padding-top:6px}
+.h-hero figure.tall{max-width:none;justify-self:stretch}
 .h-hero .acts .btn{flex:1 1 100%;text-align:center}
-.h-row,.h-row:nth-child(even){grid-template-columns:1fr;gap:16px}.h-row:nth-child(even)>figure{order:0}
-.h-row .prose{max-width:none;font-size:18px}
-.h-band.pic::before{background:linear-gradient(180deg,rgba(12,10,8,.72),rgba(12,10,8,.6))}
-.h-band.pic .cap{position:static;display:block;margin-top:8px}
+.h-feats{grid-template-columns:1fr}
+.h-feat{padding:20px 0;gap:14px}.h-feat svg.ic{width:30px;height:30px;padding:8px}
 }
 """
 
@@ -512,9 +558,12 @@ def main():
     slugs = [p['slug'] for p in places]
     if len(set(slugs)) != len(slugs) or any(not re.fullmatch(r'[a-z0-9-]+', s) for s in slugs):
         sys.exit('refusing: a hotspot address is repeated or not plain letters, digits and dashes')
+    global APP
+    moved = os.path.isfile(os.path.join(a.out, 'app', 'index.html'))   # the app has moved to /app/
+    APP = '/app/' if moved else '/'
     if a.base:
         os.makedirs(a.out, exist_ok=True)
-        json.dump(data, open(os.path.join(a.out, 'places.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        json.dump(data, open(os.path.join(a.out, 'app' if moved else '', 'places.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     global HAS_NOTES
     HAS_NOTES = bool(notes)
     root = os.path.join(a.out, 'birding-hotspots')

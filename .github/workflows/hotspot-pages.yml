@@ -22,6 +22,7 @@ jobs:
         run: |
           git config user.name "LIFER.AFRICA pages"
           git config user.email "noreply@lifer.africa"
-          git add -A places.json birding-hotspots about home sitemap.xml robots.txt
+          git add -A birding-hotspots about home sitemap.xml robots.txt
+          if [ -f app/index.html ]; then git add -A app/places.json index.html; else git add -A places.json; fi
           if [ -d field-notes ]; then git add -A field-notes; else git rm -r -q --ignore-unmatch field-notes; fi
           if git diff --cached --quiet; then echo "Nothing changed."; else git commit -m "Rebuilt site pages" && git push; fi
