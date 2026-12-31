@@ -1,0 +1,43 @@
+{
+ "_home": {
+  "name": "Home",
+  "path": "/home/",
+  "h1": "Every bird in southern Africa, and where to find it",
+  "intro": "LIFER.AFRICA is a birding app and guide for southern Africa. Look up any bird, keep your life list, and plan a day out with guides to the region's best birding hotspots.",
+  "body": "## Know the bird\nEvery species in the region has its own illustration, the features that separate it from look-alikes, and where and when it occurs. Many have calls you can play in the field.\n\n## Keep your list\nRecord what you see, add your own photos, and watch your life list grow. It works offline, so it is with you where there is no signal.\n\n## Find the next one\nSee which birds near you would be lifers and which destinations are most likely to give you new ones. Follow rare bird alerts, and find a local guide who knows the area.\n\n## Plan the trip\nEach birding hotspot has its key birds, directions, costs, opening hours and a plain note on safety."
+ },
+ "_about": {
+  "name": "About",
+  "path": "/about/",
+  "h1": "About LIFER.AFRICA",
+  "intro": "LIFER.AFRICA is a birding app for the everyday birder in southern Africa. It uses plain language instead of scientific shorthand, and it is built to help you know your birds better, grow your life list, find your next lifer and keep your records with as little admin as possible.",
+  "body": "## Made for the everyday birder\nYou do not need to be an ornithologist to use LIFER.AFRICA. Each bird is described in ordinary words: what to look for, and what separates it from the birds it is most often confused with.\n\n## What it helps you do\n- **Know your birds.** Look up any bird in the region, see what it looks like, and check where and when it occurs. Many have calls you can play.\n- **Grow your life list.** See which birds near you would be lifers, and which destinations are most likely to give you new ones.\n- **Hear about rarities.** Rare bird alerts tell you when something unusual turns up, and where.\n- **Plan where to go.** Guides to birding hotspots cover the key birds, directions, costs, opening hours and safety.\n- **Find a local guide.** A directory of bird guides who know their area.\n- **Log sightings and lists.** Record what you saw on the day or afterwards. It works offline, so it is with you where there is no signal.\n- **Keep your photos with your records.** Link your own photos to the birds you have seen.\n\nAll of it is designed to take as little admin as possible, so more of your time goes to birding.\n\n## The illustrations\nThe bird plates are AI-generated illustrations designed by LIFER.AFRICA. Each one is assessed for ornithological accuracy, in both anatomy and plumage.\n\nIf you find a fault in a plate, please let us know at hello@lifer.africa and we will correct it.\n\n## Your photos stay yours\nAny photo you link to your sightings remains your property. We will only ever show one of your photos in the app with your permission, and with credit to you.\n\n## Sounds and hotspot photos\nBird calls and hotspot photos come from contributors who allow their work to be reused. Each is credited where it appears.\n\n## Tell us what you think\nCorrections, suggestions and feature requests are welcome at hello@lifer.africa."
+ },
+ "_hotspots": {
+  "name": "Birding hotspots",
+  "path": "/birding-hotspots/",
+  "h1": "Birding hotspots in southern Africa",
+  "intro": "{n} birding sites, each with its key birds, how to get there, what it costs, opening hours and a plain note on safety. Written for birders planning a day out or a trip.",
+  "body": ""
+ },
+ "_notes": {
+  "name": "Field Notes",
+  "path": "/field-notes/",
+  "h1": "Field Notes",
+  "intro": "Stories, trip reports and birding advice from southern Africa, by LIFER.AFRICA.",
+  "body": ""
+ },
+ "_photos": {
+  "credit": "Jarrod Cross",
+  "captions": {
+   "hero.jpg": "White-throated Bee-eater, Vrolijkheid, December 2026",
+   "row-know.jpg": "Crested Barbet, Pilanesberg, September 2021",
+   "row-list.jpg": "African Grass Owl, Agulhas Plains, October 2026",
+   "row-find.jpg": "",
+   "row-plan.jpg": "Pilanesberg National Park",
+   "band.jpg": "Namibia",
+   "about.jpg": "Rüppell’s Parrot, Waterberg Plateau, Namibia, 2026",
+   "about-side.jpg": ""
+  }
+ }
+}

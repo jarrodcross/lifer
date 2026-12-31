@@ -73,6 +73,9 @@ ul.spots a{display:block;padding:14px 16px;text-decoration:none}
 ul.spots b{display:block;font:750 18.5px/1.25 var(--display)}
 ul.spots span{display:block;color:var(--muted);font-size:14.5px;font-weight:600;margin:2px 0 4px}
 ul.spots i{font-style:normal;font-size:15.5px}
+.hero{padding:26px 0 10px}.hero h1{font-size:clamp(32px,6.4vw,52px);max-width:16ch}.hero .lead{font-size:20px;max-width:56ch}.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+.btn.ghost{background:transparent;border:2px solid var(--ink);color:var(--ink);padding:11px 18px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:22px 0 6px}.feat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px 6px;font-size:16.5px;max-width:none}.feat{overflow:hidden}.feat .cap{display:block;font-size:12.5px;color:var(--muted);margin:-8px 0 10px}.feat img{display:block;width:calc(100% + 40px);height:auto;max-width:none;margin:-18px -20px 16px;aspect-ratio:4/3;object-fit:cover;background:var(--line)}.feat.prose h2{margin:0 0 8px;font-size:20px}.feat.prose p{margin:0 0 12px;line-height:1.6}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .kick{font:750 13.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--olive-deep);margin:0 0 6px}
 figure.pic img{aspect-ratio:auto;object-fit:contain;max-height:80vh;width:100%}
@@ -83,8 +86,9 @@ figure.hero{margin:4px 0 24px}figure.hero img{aspect-ratio:16/9;object-fit:cover
 .prose a{color:var(--olive-deep);font-weight:600;text-underline-offset:3px}
 .prose blockquote{margin:0 0 18px;padding:4px 0 4px 18px;border-left:4px solid var(--accent);font:500 20px/1.5 var(--display)}.prose blockquote p{margin:0}
 .prose figure.pic{margin:26px 0}
+.prose figure.side{float:right;width:min(42%,260px);margin:6px 0 14px 22px}.prose figure.side img{aspect-ratio:4/5;object-fit:cover;border-radius:14px}figure.pic.hero img{border-radius:14px;aspect-ratio:2/1}@media(max-width:520px){.prose figure.side{display:none}figure.pic.hero img{aspect-ratio:3/2}}
 ul.notes{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
-ul.notes li{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+ul.notes li{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 ul.notes a{display:block;text-decoration:none;height:100%}
 ul.notes img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--line)}
 ul.notes div{padding:14px 16px 16px}
@@ -119,7 +123,7 @@ def shell(title, desc, path, body, ld, image=None):
 <main class="wrap">
 %s
 </main>
-<footer class="foot"><div><span>LIFER.AFRICA: Southern African Birding</span><a href="/birding-hotspots/">All birding hotspots</a>%s<a href="/privacy-policy">Privacy</a><a href="/terms-and-conditions">Terms</a></div></footer>
+<footer class="foot"><div><span>LIFER.AFRICA: Southern African Birding</span><a href="/birding-hotspots/">All birding hotspots</a>%s<a href="/about/">About</a><a href="/privacy-policy">Privacy</a><a href="/terms-and-conditions">Terms</a></div></footer>
 </body>
 </html>
 """ % (e(title), e(desc), e(url), e(title), e(desc), e(url), og, 'summary_large_image' if image else 'summary', CSS + ('@media(max-width:480px){.top div{flex-wrap:wrap;row-gap:0;padding-bottom:4px}.brand{width:100%;padding:12px 0 0}}' if HAS_NOTES else ''),
@@ -259,7 +263,7 @@ def note_card(n):
     return '<li><a href="/field-notes/%s/">%s<div>%s<b>%s</b><span>%s</span><i>%s</i></div></a></li>' % (
         e(n['slug']), '<img src="%s" alt="" loading="lazy">' % n['cover'] if n['cover'] else '', '<em>%s</em>' % e(n['cat']) if n['cat'] else '', e(n['title']), e(nice_date(n['day'])), e(clip(n['summary'], 170)))
 
-def field_notes(notes, out):
+def field_notes(notes, out, cms=None):
     """Writes /field-notes/ and one article page per note. Returns their sitemap entries."""
     root = os.path.join(out, 'field-notes')
     if os.path.isdir(root):
@@ -298,7 +302,8 @@ def field_notes(notes, out):
         if n['cat'] and n['cat'] not in cats:
             cats.append(n['cat'])
     anchor = lambda g: re.sub(r'[^a-z0-9]+', '-', g.lower()).strip('-') or 'topic'
-    b = ['<h1>Field Notes</h1>', '<p class="intro">Stories, trip reports and birding advice from southern Africa, by LIFER.AFRICA.</p>',
+    d = site_page('_notes', cms or {})
+    b = ['<h1>%s</h1>' % e(d.get('h1') or 'Field Notes'), '<p class="intro">%s</p>' % e(d.get('intro') or ''),
          '<ul class="jump">%s</ul>' % ''.join('<li><a href="#%s">%s</a></li>' % (anchor(c), e(c)) for c in cats) if len(cats) > 1 else '',
          '<ul class="notes">%s</ul>' % ''.join(note_card(n) for n in notes)]
     if len(cats) > 1:
@@ -306,28 +311,149 @@ def field_notes(notes, out):
             b.append('<h2 id="%s">%s</h2><ul class="notes">%s</ul>' % (anchor(c), e(c), ''.join(note_card(n) for n in notes if n['cat'] == c)))
     ld = {'@context': 'https://schema.org', '@type': 'Blog', 'name': 'LIFER.AFRICA Field Notes', 'url': SITE + '/field-notes/',
           'blogPost': [{'@type': 'BlogPosting', 'headline': n['title'], 'url': SITE + '/field-notes/%s/' % n['slug'], 'datePublished': n['day']} for n in notes]}
-    open(os.path.join(root, 'index.html'), 'w', encoding='utf-8').write(shell('Field Notes: birding stories from southern Africa | LIFER.AFRICA', 'Stories, trip reports and birding advice from southern Africa, written by LIFER.AFRICA.', '/field-notes/', '\n'.join(x for x in b if x), ld))
+    open(os.path.join(root, 'index.html'), 'w', encoding='utf-8').write(shell(d.get('title') or 'Field Notes: birding stories from southern Africa | LIFER.AFRICA', d.get('desc') or 'Stories, trip reports and birding advice from southern Africa, written by LIFER.AFRICA.', '/field-notes/', '\n'.join(x for x in b if x), ld))
     return urls
 
-def index(places, out):
+SITE_PAGES = {}   # the site's own pages: the wording LIFER.AFRICA wrote, with the owner's edits from Manage laid over it
+
+def cap(f):
+    """What a site photograph shows, then who took it: ('Crested Barbet', 'Crested Barbet. Photo: Jarrod Cross')."""
+    ph = SITE_PAGES.get('_photos') or {}
+    what = str((ph.get('captions') or {}).get(f) or '').strip()
+    who = str(ph.get('credit') or '').strip()
+    return what, '. '.join(x for x in [what.rstrip('.'), 'Photo: ' + who if who else ''] if x)
+
+def site_page(key, cms):
+    d = dict(SITE_PAGES.get(key) or {})
+    it = cms.get(key) if isinstance(cms.get(key), dict) else {}
+    c = it.get('content') if isinstance(it.get('content'), dict) else {}
+    for k, n in (('h1', 110), ('intro', 400), ('body', 12000)):
+        if isinstance(c.get(k), str):
+            d[k] = c[k].strip()[:n]
+    d['title'] = clip(it.get('title'), 70) if str(it.get('title') or '').strip() else ''
+    d['desc'] = clip(it.get('desc'), 170) if str(it.get('desc') or '').strip() else ''
+    faq = [(str(f.get('q') or '').strip()[:140], str(f.get('a') or '').strip()[:600]) for f in (it.get('faq') if isinstance(it.get('faq'), list) else []) if isinstance(f, dict)]
+    d['faq'] = [f for f in faq if f[0] and f[1]][:8]
+    return d
+
+def faq_block(d, ld):
+    if not d['faq']:
+        return '', ld
+    return ('<h2>Questions</h2>' + ''.join('<h3>%s</h3>%s' % (e(q), paras(a)) for q, a in d['faq']),
+            [ld, {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in d['faq']]}])
+
+def about(cms, out):
+    d = site_page('_about', cms)
+    ld = {'@context': 'https://schema.org', '@type': 'AboutPage', 'name': d['h1'], 'url': SITE + '/about/', 'about': {'@type': 'Organization', 'name': 'LIFER.AFRICA', 'url': SITE + '/', 'email': 'hello@lifer.africa'}}
+    fq, ld = faq_block(d, ld)
+    have = lambda f: os.path.isfile(os.path.join(out, 'media', 'site', f))
+    body = rich(d['body'])
+    if have('about-side.jpg'):
+        body = body.replace('<h2>', '<figure class="side"><img src="/media/site/about-side.jpg" alt="%s" width="760" height="761" loading="lazy"><figcaption>%s</figcaption></figure><h2>' % (e(cap('about-side.jpg')[0]), e(cap('about-side.jpg')[1])), 1)
+    b = ['<h1>%s</h1>' % e(d['h1']), '<p class="lead">%s</p>' % e(d['intro']), '<figure class="pic hero"><img src="/media/site/about.jpg" alt="%s" width="1600" height="902"><figcaption>%s</figcaption></figure>' % (e(cap('about.jpg')[0]), e(cap('about.jpg')[1])) if have('about.jpg') else '', '<div class="prose">%s</div>' % body, fq,
+         '<section class="cta"><h2>Try it</h2><p>Look up a bird, start your list, or plan a day out. Try it free for a year.</p><p><a class="btn" href="/">Open LIFER.AFRICA</a></p></section>']
+    os.makedirs(os.path.join(out, 'about'), exist_ok=True)
+    open(os.path.join(out, 'about', 'index.html'), 'w', encoding='utf-8').write(shell(d['title'] or 'About LIFER.AFRICA: the southern African birding app', d['desc'] or clip(d['intro'], 155), '/about/', '\n'.join(x for x in b if x), ld, SITE + '/media/site/about.jpg' if have('about.jpg') else None))
+    return [('/about/', None)]
+
+def home(cms, places, notes, out):
+    """The designed home page. Until the app moves to /app it is written to /home/ as a preview and kept out of search engines."""
+    d = site_page('_home', cms)
     groups = {}
     for p in places:
         groups.setdefault(p.get('prov') or 'Other', []).append(p)
     order = [g for g in PROV_ORDER if g in groups] + sorted(g for g in groups if g not in SA)
     anchor = lambda g: re.sub(r'[^a-z0-9]+', '-', g.lower()).strip('-')
-    b = ['<h1>Birding hotspots in southern Africa</h1>',
-         '<p class="intro">%d birding sites, each with its key birds, how to get there, what it costs, opening hours and a plain note on safety. Written for birders planning a day out or a trip.</p>' % len(places),
+    ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'LIFER.AFRICA', 'url': SITE + '/', 'description': d['intro']}
+    fq, ld = faq_block(d, ld)
+    have = lambda f: os.path.isfile(os.path.join(out, 'media', 'site', f))   # the owner's own photographs, when they are in the site's files
+    def fig(f, w, h, cls='', eager=False):
+        if not have(f):
+            return ''
+        return '<figure class="ph %s"><img src="/media/site/%s" alt="%s" width="%d" height="%d"%s><figcaption>%s</figcaption></figure>' % (cls, f, e(cap(f)[0]), w, h, ' fetchpriority="high"' if eager else ' loading="lazy"', e(cap(f)[1]))
+    rows = ['row-know.jpg', 'row-list.jpg', 'row-find.jpg', 'row-plan.jpg']
+    feats = [x for x in re.split(r'(?=<h2>)', rich(d['body'])) if x]
+    hero = fig('hero.jpg', 890, 1115, 'tall', True)
+    b = ['<section class="h-hero%s"><div class="h-say"><h1>%s</h1><p class="lead">%s</p><p class="acts"><a class="btn" href="/">Open the app</a><a class="btn ghost" href="/birding-hotspots/">Browse birding hotspots</a></p><p class="small">Try it free for a year. No card needed.</p></div>%s</section>' % ('' if hero else ' solo', e(d['h1']), e(d['intro']), hero),
+         '<div class="h-rows">%s</div>' % ''.join('<section class="h-row%s">%s<div class="prose">%s</div></section>' % ('' if (i < len(rows) and x.startswith('<h2>') and have(rows[i])) else ' plain', fig(rows[i], 1400, 933) if i < len(rows) and x.startswith('<h2>') else '', x) for i, x in enumerate(feats)) if feats else '',
+         '<section class="h-band%s"><div><h2>%d birding hotspots %s</h2><p>Each one has its key birds, directions, costs, opening hours and a plain note on safety.%s</p><ul class="jump">%s</ul><p><a class="btn" href="/birding-hotspots/">See all hotspots</a></p>%s</div></section>' % (' pic' if have('band.jpg') else '', len(places), 'in South Africa' if all((p.get('prov') or '') in SA for p in places) else 'across southern Africa', ' Namibia, Botswana and the other neighbouring countries will follow.' if all((p.get('prov') or '') in SA for p in places) else '', ''.join('<li><a href="/birding-hotspots/#%s">%s (%d)</a></li>' % (anchor(g), e(g), len(groups[g])) for g in order), '<small class="cap">%s</small>' % e(cap('band.jpg')[1]) if have('band.jpg') else ''),
+         '<section class="h-notes"><h2>Latest Field Notes</h2><ul class="notes">%s</ul><p class="upd"><a href="/field-notes/">All Field Notes</a></p></section>' % ''.join(note_card(n) for n in notes[:3]) if notes else '', fq,
+         '<section class="cta"><h2>Start your list today</h2><p>Use it in your browser or add it to your phone like an app. It works offline.</p><p><a class="btn" href="/">Open LIFER.AFRICA</a></p></section>']
+    os.makedirs(os.path.join(out, 'home'), exist_ok=True)
+    page = shell(d['title'] or 'LIFER.AFRICA: southern African birding app, life list and hotspot guides', d['desc'] or clip(d['intro'], 155), '/home/', '\n'.join(x for x in b if x), ld)
+    page = page.replace('</style>', HOME_CSS + '</style>', 1)
+    if hero:
+        page = page.replace('<link rel="icon"', '<link rel="preload" as="image" href="/media/site/hero.jpg">\n<link rel="icon"', 1).replace('<meta name="twitter:card" content="summary">', '<meta property="og:image" content="%s/media/site/hero.jpg">\n<meta name="twitter:card" content="summary_large_image">' % SITE, 1)
+    open(os.path.join(out, 'home', 'index.html'), 'w', encoding='utf-8').write(page.replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"', 1))
+
+# The home page's own layout. One wide measure (1120px) instead of the reading column; a bird, not a banner, opens the page.
+HOME_CSS = """
+body{overflow-x:clip}
+.top div,.foot div{max-width:1156px}
+.wrap>.h-hero,.wrap>.h-rows,.wrap>.h-notes,.wrap>.cta{width:min(1120px,100vw - 36px);margin-left:50%;transform:translateX(-50%)}
+figure.ph{margin:0}figure.ph img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px;background:var(--line)}
+figure.ph figcaption{font-size:12.5px;color:var(--muted);margin-top:7px}
+.h-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(18px,4vw,56px) 0 clamp(36px,6vw,84px)}
+.h-hero.solo{grid-template-columns:1fr}
+.h-hero h1{font-size:clamp(38px,5.6vw,72px);line-height:1.02;letter-spacing:-.025em;margin:0 0 22px;max-width:13ch}
+.h-hero .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.55;max-width:44ch;margin:0 0 26px}
+.h-hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
+.h-hero figure.tall img{aspect-ratio:4/5;object-position:50% 30%}
+.btn.ghost{background:transparent;border:2px solid currentColor;color:inherit;padding:11px 18px}
+.h-rows{display:grid;gap:clamp(44px,7vw,104px);padding-bottom:clamp(44px,7vw,96px)}
+.h-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(22px,4.5vw,64px);align-items:center}
+.h-row:nth-child(even)>figure{order:2}.h-row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.h-row.plain{grid-template-columns:1fr}
+.h-row .prose{max-width:38ch;font-size:19px;line-height:1.6}
+.h-row .prose h2{font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-.015em;margin:0 0 14px}
+.h-row .prose p{margin:0 0 14px}
+.h-band{margin:0 calc(50% - 50vw);padding:clamp(44px,7vw,88px) 18px;background:color-mix(in srgb,var(--olive) 38%,var(--bg))}
+.h-band>div{max-width:1120px;margin:0 auto;position:relative}
+.h-band h2{font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;max-width:18ch}
+.h-band p{max-width:52ch;font-size:18px}
+.h-band .jump{margin:22px 0 26px}
+.h-band.pic{background:#17140f url(/media/site/band.jpg) center 58%/cover;color:#fff;position:relative}
+.h-band.pic::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,10,8,.82),rgba(12,10,8,.55) 55%,rgba(12,10,8,.15))}
+.h-band.pic .jump a{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.45);color:#fff;backdrop-filter:blur(3px)}
+.h-band.pic .cap{position:absolute;right:0;bottom:-34px;font-size:12.5px;color:#eee6da}
+.h-notes{padding-top:clamp(36px,6vw,72px)}.h-notes h2{font-size:clamp(26px,3vw,36px);margin:0 0 18px}
+.wrap>.cta{margin-top:clamp(36px,6vw,72px)}
+@media(max-width:760px){
+.h-hero{grid-template-columns:1fr;gap:22px;padding-top:6px}
+.h-hero figure.tall{order:-1}.h-hero figure.tall img{aspect-ratio:3/2;object-position:50% 20%}
+.h-hero .acts .btn{flex:1 1 100%;text-align:center}
+.h-row,.h-row:nth-child(even){grid-template-columns:1fr;gap:16px}.h-row:nth-child(even)>figure{order:0}
+.h-row .prose{max-width:none;font-size:18px}
+.h-band.pic::before{background:linear-gradient(180deg,rgba(12,10,8,.72),rgba(12,10,8,.6))}
+.h-band.pic .cap{position:static;display:block;margin-top:8px}
+}
+"""
+
+def index(places, out, cms=None):
+    d = site_page('_hotspots', cms or {})
+    groups = {}
+    for p in places:
+        groups.setdefault(p.get('prov') or 'Other', []).append(p)
+    order = [g for g in PROV_ORDER if g in groups] + sorted(g for g in groups if g not in SA)
+    anchor = lambda g: re.sub(r'[^a-z0-9]+', '-', g.lower()).strip('-')
+    b = ['<h1>%s</h1>' % e(d.get('h1') or 'Birding hotspots in southern Africa'),
+         '<p class="intro">%s</p>' % e((d.get('intro') or '').replace('{n}', str(len(places)))),
          '<ul class="jump">%s</ul>' % ''.join('<li><a href="#%s">%s (%d)</a></li>' % (anchor(g), e(g), len(groups[g])) for g in order)]
     for g in order:
         b.append('<h2 id="%s">%s</h2><ul class="spots">%s</ul>' % (anchor(g), e(g), ''.join(
             '<li><a href="/birding-hotspots/%s/"><b>%s</b><span>%s</span><i>%s</i></a></li>' % (e(p['slug']), e(p['n']), e(' \u00b7 '.join(x for x in [p.get('town'), p.get('hab')] if x)), e(clip(p.get('sum'), 150)))
             for p in sorted(groups[g], key=lambda x: x['n']))))
+    fq, _ = faq_block(d, None) if d.get('faq') else ('', None)
+    if fq:
+        b.append(fq)
     b.append('<section class="cta"><h2>Take them with you</h2><p>Every hotspot here is also in the LIFER.AFRICA app, where you can log your sightings and keep your life list. Try it free for a year.</p><p><a class="btn" href="/">Open LIFER.AFRICA</a></p></section>')
     ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Birding hotspots in southern Africa', 'numberOfItems': len(places),
           'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': p['n'], 'url': SITE + '/birding-hotspots/%s/' % p['slug']} for i, p in enumerate(sorted(places, key=lambda x: x['n']))]}
+    if d.get('faq'):
+        ld = faq_block(d, ld)[1]
     os.makedirs(os.path.join(out, 'birding-hotspots'), exist_ok=True)
     open(os.path.join(out, 'birding-hotspots', 'index.html'), 'w', encoding='utf-8').write(
-        shell('Birding hotspots in southern Africa: %d site guides | LIFER.AFRICA' % len(places), 'Guides to %d birding hotspots across South Africa and its neighbours: key birds, directions, costs, opening hours and safety notes for each site.' % len(places), '/birding-hotspots/', '\n'.join(b), ld))
+        shell(d.get('title') or 'Birding hotspots in southern Africa: %d site guides | LIFER.AFRICA' % len(places), d.get('desc') or 'Guides to %d birding hotspots across South Africa and its neighbours: key birds, directions, costs, opening hours and safety notes for each site.' % len(places), '/birding-hotspots/', '\n'.join(b), ld))
 
 def main():
     ap = argparse.ArgumentParser()
@@ -394,8 +520,12 @@ def main():
     root = os.path.join(a.out, 'birding-hotspots')
     if os.path.isdir(root):
         shutil.rmtree(root)   # so a hotspot that is unpublished later loses its page
-    index(places, a.out)
-    urls = [('/', data.get('made')), ('/birding-hotspots/', data.get('made'))] + [(hotspot(p, a.out, seo.get(p['slug']) if isinstance(seo.get(p['slug']), dict) else None), p.get('upd')) for p in places] + field_notes(notes, a.out) + [('/privacy-policy', None), ('/terms-and-conditions', None)]
+    global SITE_PAGES
+    sb = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'site.base.json')
+    SITE_PAGES = json.load(open(sb, encoding='utf-8')) if os.path.isfile(sb) else {}
+    index(places, a.out, seo)
+    home(seo, places, notes, a.out)
+    urls = [('/', data.get('made')), ('/birding-hotspots/', data.get('made'))] + [(hotspot(p, a.out, seo.get(p['slug']) if isinstance(seo.get(p['slug']), dict) else None), p.get('upd')) for p in places] + field_notes(notes, a.out, seo) + about(seo, a.out) + [('/privacy-policy', None), ('/terms-and-conditions', None)]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         '  <url><loc>%s%s</loc>%s</url>\n' % (SITE, e(u), '<lastmod>%s</lastmod>' % e(d) if re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(d or '')) else '') for u, d in urls) + '</urlset>\n'
     open(os.path.join(a.out, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)
