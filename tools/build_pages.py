@@ -203,26 +203,51 @@ def index(places, out):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--places', required=True)
+    ap.add_argument('--places', help='a finished public places file to build pages from')
+    ap.add_argument('--base', help='the hotspots as LIFER.AFRICA wrote them; with --cms, the owner\'s edits are laid over them and <out>/places.json is written for the app')
+    ap.add_argument('--cms', help='what the owner wrote in Manage (cms.json); optional')
     ap.add_argument('--out', required=True)
     ap.add_argument('--seo', help='titles, descriptions and questions written in the content editor (seo.json); optional')
     a = ap.parse_args()
-    data = json.load(open(a.places, encoding='utf-8'))
+    if not (a.places or a.base):
+        sys.exit('give --places or --base')
+    data = json.load(open(a.base or a.places, encoding='utf-8'))
     places = data['places']
     seo = {}
-    if a.seo and os.path.isfile(a.seo):
+    cmsfile = a.cms or a.seo
+    if cmsfile and os.path.isfile(cmsfile):
         try:
-            seo = json.load(open(a.seo, encoding='utf-8')).get('pages') or {}
+            seo = json.load(open(cmsfile, encoding='utf-8')).get('pages') or {}
         except Exception as x:
-            sys.exit('refusing: seo.json could not be read: %s' % x)
+            sys.exit('refusing: the edits file could not be read: %s' % x)
         if not isinstance(seo, dict):
-            sys.exit('refusing: seo.json is not in the expected shape')
+            sys.exit('refusing: the edits file is not in the expected shape')
+    if a.base:
+        # lay the owner's wording over the hotspots, then write the file the app reads
+        LIMIT = {'sum': 400, 'best': 300, 'hab': 80, 'town': 120, 'fac': 1500, 'acc': 2500, 'cost': 1500, 'safe': 1200}
+        for p in places:
+            it = seo.get(p['slug'])
+            c = it.get('content') if isinstance(it, dict) else None
+            if not isinstance(c, dict) or not c:
+                continue
+            for k, n in LIMIT.items():
+                if isinstance(c.get(k), str):
+                    p[k] = c[k].strip()[:n]
+            if isinstance(c.get('key'), list):
+                p['key'] = [str(x).strip()[:60] for x in c['key'] if str(x).strip()][:16]
+            if isinstance(c.get('cost'), str):
+                p.pop('vr', None)      # the checked visitor note gives way to the owner's own wording
+            if re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(it.get('upd') or '')):
+                p['upd'] = max(str(p.get('upd') or ''), it['upd'])
     bad = [p['slug'] for p in places if p.get('st') != 'Published']
     if bad:
         sys.exit('refusing: unpublished hotspots in the input: ' + ', '.join(bad[:5]))
     slugs = [p['slug'] for p in places]
     if len(set(slugs)) != len(slugs) or any(not re.fullmatch(r'[a-z0-9-]+', s) for s in slugs):
         sys.exit('refusing: a hotspot address is repeated or not plain letters, digits and dashes')
+    if a.base:
+        os.makedirs(a.out, exist_ok=True)
+        json.dump(data, open(os.path.join(a.out, 'places.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     root = os.path.join(a.out, 'birding-hotspots')
     if os.path.isdir(root):
         shutil.rmtree(root)   # so a hotspot that is unpublished later loses its page
