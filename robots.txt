@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /crm/
+
+Sitemap: https://lifer.africa/sitemap.xml

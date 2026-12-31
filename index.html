@@ -915,8 +915,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-31 16:34';
-var NEWS='Moderators can correct every detail of a published rare sighting'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2026-12-31 17:28';
+var NEWS='Hotspot links open the right hotspot'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -961,6 +961,9 @@ window.addEventListener('appinstalled',function(){lsSet('sabirds.inst','1');var 
 setTimeout(instOffer,9000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-lastUpd>120000){lastUpd=Date.now();checkUpdate()}});
 document.addEventListener('DOMContentLoaded',function(){var v=document.getElementById('ver');if(v)v.textContent='App version: '+verText();[].forEach.call(document.querySelectorAll('[data-ver]'),function(n){n.textContent='Version '+VER})});
+// A link from a hotspot's own page (lifer.africa/?hotspot=its-name) opens that hotspot in the app.
+try{var hq=new URLSearchParams(location.search).get('hotspot');if(hq&&/^[a-z0-9-]{1,80}$/.test(hq)){try{history.replaceState(null,'',location.pathname+location.hash)}catch(x){}
+  var hgo=function(n){placesLoad().then(function(){if(PLACES&&PLACES.places.some(function(p){return p.slug===hq}))openPlace(hq)},function(){if(n>0)setTimeout(function(){hgo(n-1)},1500)})};setTimeout(function(){hgo(2)},900)}}catch(x){}
 // Outside Claude, make the site installable ("Install app" / "Add to Home screen") and usable offline.
 if(SOLO){try{var mf=document.createElement('link');mf.rel='manifest';mf.href='manifest.webmanifest';document.head.appendChild(mf);
   var ai=document.createElement('link');ai.rel='apple-touch-icon';ai.href='icon-192.png';document.head.appendChild(ai);
