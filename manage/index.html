@@ -109,11 +109,15 @@ ol.log p{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
 .prev h2{font-size:26px;line-height:1.15;margin:0 0 6px}.prev h3{font-size:20px;margin:24px 0 8px}.prev h4{font-size:17px;margin:18px 0 6px}
 .prev p{margin:0 0 14px}.prev .kick{font-size:12.5px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px;color:var(--muted)}.prev .pmeta{color:var(--muted);font-weight:600;font-size:14.5px}.prev .plead{font-size:18px}
 .prev figure{margin:0 0 16px}.prev img{display:block;max-width:100%;height:auto;border-radius:10px;background:var(--line)}.prev figcaption{font-size:13px;color:var(--muted);margin-top:5px}
-.prev ul,.prev ol{margin:0 0 14px;padding-left:22px}.prev blockquote{margin:0 0 14px;padding-left:14px;border-left:4px solid var(--accent,#f58220);font-size:18px}.prev blockquote p{margin:0}
+.prev a{color:inherit}.prev ul,.prev ol{margin:0 0 14px;padding-left:22px}.prev blockquote{margin:0 0 14px;padding-left:14px;border-left:4px solid var(--accent,#f58220);font-size:18px}.prev blockquote p{margin:0}
 .ai{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 16px;background:var(--surface)}
 .aiout{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}.aiout h3{font-size:15.5px;margin:0 0 6px}.aiout:focus{outline:none}
 .aif{margin:10px 0}.aif b{display:block;font-size:13.5px;margin-bottom:4px}.aif del,.aif ins{display:block;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px;padding:8px 10px;font-size:14.5px;line-height:1.5;text-decoration:none;max-height:220px;overflow:auto}
 .aif del{background:rgba(190,60,40,.10);color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(190,60,40,.45);margin-bottom:4px}.aif ins{background:rgba(60,140,70,.14)}
+.xw{display:none}@media(min-width:900px){.xw{display:inline-flex}
+#panel.wide{left:0;width:100%;border-left:0;padding:22px max(28px,calc((100% - 860px)/2)) 60px}
+#panel.wide:has(.split){padding:22px max(28px,calc((100% - 1320px)/2)) 60px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}.split .side{position:sticky;top:0;max-height:calc(100vh - 44px);overflow:auto;padding-bottom:8px}}
 </style>
 </head>
 <body>
@@ -272,9 +276,9 @@ $('csv').addEventListener('click',function(){
 
 /* ----- one person ----- */
 var BACKTO=null,BACKUID=null;
-function fnSnap(o){return [o.title,o.summary,o.body,o.day,o.cover,o.alt,o.cat,o.author].join('\u0001')}
+function fnSnap(o){return [o.title,o.summary,o.body,o.day,o.cover,o.alt,o.cat,o.author,o.seot,o.seod,JSON.stringify(o.faq)].join('\u0001')}
 function closePanel(){if(OPEN&&OPEN.kind==='note'&&!OPEN.force&&$('n-title')){fnRead();if(fnSnap(OPEN)!==OPEN.saved){OPEN.force=true;OPEN.msg='You have changes that are not saved. Save them, or close again to discard them.';OPEN.bad=true;panel();var sb=$('panel').querySelector('[data-n]');if(sb)sb.focus();return}}
-  var ps=OPEN&&OPEN.kind==='page'?OPEN.slug:null;OPEN=null;$('panel').hidden=true;$('shade').hidden=true;$('panel').innerHTML='';var back=BACKTO&&document.body.contains(BACKTO)?BACKTO:ps?document.querySelector('#grows tr[data-slug="'+ps+'"]'):(BACKUID!=null?document.querySelector('#v-people:not([hidden]) #rows tr[data-uid="'+BACKUID+'"],#v-rem:not([hidden]) #rrows tr[data-uid="'+BACKUID+'"]'):null);if(back)try{back.focus()}catch(e){}BACKTO=null;BACKUID=null}
+  var ps=OPEN&&OPEN.kind==='page'?OPEN.slug:null;OPEN=null;$('panel').classList.remove('wide');$('panel').hidden=true;$('shade').hidden=true;$('panel').innerHTML='';var back=BACKTO&&document.body.contains(BACKTO)?BACKTO:ps?document.querySelector('#grows tr[data-slug="'+ps+'"]'):(BACKUID!=null?document.querySelector('#v-people:not([hidden]) #rows tr[data-uid="'+BACKUID+'"],#v-rem:not([hidden]) #rrows tr[data-uid="'+BACKUID+'"]'):null);if(back)try{back.focus()}catch(e){}BACKTO=null;BACKUID=null}
 $('shade').addEventListener('click',closePanel);
 document.addEventListener('keydown',function(ev){if(!OPEN)return;if(ev.key==='Escape'){closePanel();return}
   if(ev.key!=='Tab')return;var f=[].filter.call($('panel').querySelectorAll('button,a[href],input,select,textarea'),function(e){return !e.disabled&&e.offsetParent!==null});if(!f.length)return;
@@ -358,8 +362,8 @@ function pubClick(ev){var b=ev.target.closest('[data-pub]');if(!b)return;var id=
 $('gstate').addEventListener('click',pubClick);$('fstate').addEventListener('click',pubClick);
 $('gtree').addEventListener('click',function(ev){if(ev.target.closest('#gofn'))tab('fn')});
 /* ----- the writing assistant: ask for a change in plain words, review what it suggests, then save as usual ----- */
-var AILAB={title:'Search title',desc:'Search description',sum:'Summary',key:'Key birds',best:'Best time to visit',hab:'Habitat',town:'Nearest town or suburb',fac:'What is there',acc:'Getting there and where to look',cost:'Costs and opening hours',safe:'Safety'},AILABN={title:'Title',summary:'Summary',body:'The note',cat:'Category',alt:'What the cover shows'};
-function aiCur(o){var f={};if(o.kind==='note'){['title','summary','body','cat','alt'].forEach(function(k){f[k]=o[k]||''})}else{PARTS.forEach(function(x){f[x[0]]=o.vals[x[0]]||''});f.title=o.title||'';f.desc=o.desc||''}return f}
+var AILAB={title:'Search title',desc:'Search description',sum:'Summary',key:'Key birds',best:'Best time to visit',hab:'Habitat',town:'Nearest town or suburb',fac:'What is there',acc:'Getting there and where to look',cost:'Costs and opening hours',safe:'Safety'},AILABN={title:'Title',summary:'Summary',body:'The note',cat:'Category',alt:'What the cover shows',seot:'Search title',seod:'Search description'};
+function aiCur(o){var f={};if(o.kind==='note'){['title','summary','body','cat','alt','seot','seod'].forEach(function(k){f[k]=o[k]||''})}else{PARTS.forEach(function(x){f[x[0]]=o.vals[x[0]]||''});f.title=o.title||'';f.desc=o.desc||''}return f}
 function aiBlock(o,eg){var lab=o.kind==='note'?AILABN:AILAB,pr=o.prop,keys=pr?Object.keys(pr.fields):[];
   return '<section class="ai"><label class="f" for="ai-ask" style="margin-top:0">Ask for a change</label><textarea class="inp" id="ai-ask" maxlength="1500" style="min-height:72px" placeholder="For example: '+esc(eg)+'">'+esc(o.ask||'')+'</textarea>'+
     (PG.canAssist?'':'<p class="hint">The writing assistant is not set up yet. It needs an Anthropic API key saved in Cloudflare as ANTHROPIC_API_KEY.</p>')+
@@ -379,11 +383,11 @@ $('panel').addEventListener('click',function(ev){var b=ev.target.closest('[data-
 /* ----- Field Notes ----- */
 function fnState(n){var ch=n.upd>PG.published;return n.state==='live'?(ch||!n.onsite?'<span class="pill wait">Live, waiting to publish</span>':'<span class="pill paid">On the website</span>'):(n.onsite?'<span class="pill wait">Draft. Still on the website until you publish</span>':'Draft')}
 function fnDraw(){var L=PG.posts;$('frows').innerHTML=L.map(function(n){return '<tr tabindex="0" data-note="'+esc(n.slug)+'"><td class="who"><b>'+esc(n.title)+'</b><span>/field-notes/'+esc(n.slug)+'/</span></td><td>'+esc(day(n.day))+'</td><td>'+fnState(n)+'</td></tr>'}).join('');$('fnone').hidden=L.length>0;$('fcount').textContent=L.length?L.length+(L.length===1?' note':' notes'):''}
-function fnOpen(n,from){BACKTO=from;BACKUID=null;OPEN={kind:'note',isNew:!n,slug:n?n.slug:'',title:n?n.title:'',summary:n?n.summary:'',body:n?n.body:'',day:n?n.day:'',state:n?n.state:'draft',onsite:!!(n&&n.onsite),cover:n?n.cover||'':'',alt:n?n.alt||'':'',cat:n?n.cat||'':'',author:n?n.author||'':fnWho(),view:'write',busy:'',msg:'',bad:false,arm:false};OPEN.saved=fnSnap(OPEN);$('shade').hidden=false;$('panel').hidden=false;panel();var t=$('n-title');if(t&&!n)t.focus();else{var cb=$('panel').querySelector('[data-p=close]');if(cb)cb.focus()}}
+function fnOpen(n,from){BACKTO=from;BACKUID=null;OPEN={kind:'note',isNew:!n,slug:n?n.slug:'',title:n?n.title:'',summary:n?n.summary:'',body:n?n.body:'',day:n?n.day:'',state:n?n.state:'draft',onsite:!!(n&&n.onsite),cover:n?n.cover||'':'',alt:n?n.alt||'':'',cat:n?n.cat||'':'',author:n?n.author||'':fnWho(),seot:n?n.seot||'':'',seod:n?n.seod||'':'',faq:n&&n.faq?n.faq.map(function(f){return {q:f.q,a:f.a}}):[],view:'write',busy:'',msg:'',bad:false,arm:false};OPEN.saved=fnSnap(OPEN);$('shade').hidden=false;$('panel').hidden=false;panel();var t=$('n-title');if(t&&!n)t.focus();else{var cb=$('panel').querySelector('[data-p=close]');if(cb)cb.focus()}}
 $('fnew').addEventListener('click',function(){fnOpen(null,$('fnew'))});
 function fnRow(ev){var tr=ev.target.closest('tr[data-note]');if(!tr)return;if(ev.type==='keydown'&&ev.key!=='Enter'&&ev.key!==' ')return;ev.preventDefault();var n=PG.posts.filter(function(x){return x.slug===tr.dataset.note})[0];if(n)fnOpen(n,tr)}
 $('frows').addEventListener('click',fnRow);$('frows').addEventListener('keydown',fnRow);
-function fnRead(){var o=OPEN;if($('ai-ask'))o.ask=$('ai-ask').value;if($('n-title')){o.title=$('n-title').value;o.summary=$('n-sum').value;o.day=$('n-day').value;o.cat=$('n-cat').value;o.author=$('n-who').value;if($('n-alt'))o.alt=$('n-alt').value}if($('n-body'))o.body=$('n-body').value}
+function fnRead(){var o=OPEN;if($('ai-ask'))o.ask=$('ai-ask').value;if($('n-title')){o.title=$('n-title').value;o.summary=$('n-sum').value;o.day=$('n-day').value;o.cat=$('n-cat').value;o.author=$('n-who').value;if($('n-alt'))o.alt=$('n-alt').value;o.seot=$('n-seot').value;o.seod=$('n-seod').value;o.faq=[].map.call($('panel').querySelectorAll('.qa'),function(d){return {q:d.querySelector('.g-q').value,a:d.querySelector('.g-a').value}})}if($('n-body'))o.body=$('n-body').value}
 function fnWho(){try{return localStorage.getItem('lifer.crm.author')||''}catch(e){return ''}}
 var PICRE='\\/media\\/notes\\/[a-z0-9-]{1,60}\\.(?:jpg|png|webp)',LOCALPIC={};
 function fnSrc(path){return LOCALPIC[path]||SITE+path}
@@ -415,27 +419,46 @@ function fnShrink(file){return new Promise(function(ok,no){if(!/^image\//.test(f
   im.src=url})}
 function fnUpload(file){return fnShrink(file).then(function(r){return call('POST','/admin/content/image',{data:r.data}).then(function(j){LOCALPIC[j.path]=URL.createObjectURL(r.blob);return j.path})})}
 var FNCATS=['Trip reports','Bird ID','Places','Gear','News'];
-function fnPanel(){var o=OPEN,el=$('panel'),cats=FNCATS.concat(PG.posts.map(function(n){return n.cat}).filter(function(c,i,a){return c&&FNCATS.indexOf(c)<0&&a.indexOf(c)===i}));
+/* wide editing on a big screen: the panel fills the window, and a note shows its preview beside the writing */
+var WIDE=false;try{WIDE=localStorage.getItem('lifer.crm.wide')==='1'}catch(e){}
+function wideOn(){return WIDE&&window.innerWidth>=900}
+function wideBtn(){return '<button class="btn small xw" data-w="1" aria-pressed="'+WIDE+'">'+(WIDE?'Narrow':'Expand')+'</button>'}
+$('panel').addEventListener('click',function(ev){if(!ev.target.closest('[data-w]')||!OPEN)return;if(OPEN.kind==='note')fnRead();else if(OPEN.kind==='page')pgRead();WIDE=!WIDE;try{localStorage.setItem('lifer.crm.wide',WIDE?'1':'0')}catch(e){}panel();var b=$('panel').querySelector('[data-w]');if(b)b.focus()});
+function fnPrevHTML(o){return (o.cat?'<p class="kick">'+esc(o.cat)+'</p>':'')+'<h2>'+esc(o.title||'Untitled')+'</h2><p class="pmeta">'+esc([o.day?day(o.day):'Today',o.author?'By '+o.author:''].filter(Boolean).join(' \u00b7 '))+'</p>'+(o.summary?'<p class="plead">'+esc(o.summary)+'</p>':'')+(o.cover?'<figure><img src="'+esc(fnSrc(o.cover))+'" alt="'+esc(o.alt)+'"></figure>':'')+(fnRich(o.body)||'<p class="hint">Nothing written yet.</p>')+
+  (o.faq.some(function(f){return f.q.trim()&&f.a.trim()})?'<h3>Questions</h3>'+o.faq.filter(function(f){return f.q.trim()&&f.a.trim()}).map(function(f){return '<h4>'+esc(f.q)+'</h4><p>'+esc(f.a)+'</p>'}).join(''):'')}
+function fnSerp(){var o=OPEN,t=(o.seot||'').trim()||((o.title||'Untitled')+' | LIFER.AFRICA'),d=(o.seod||'').trim()||o.summary||'',pv=$('n-serp');if(pv)pv.innerHTML='<small>lifer.africa \u203a field-notes \u203a '+esc(o.slug||'your-title')+'</small><b>'+esc(t.length>62?t.slice(0,60)+'\u2026':t)+'</b><p>'+esc(d.length>160?d.slice(0,158)+'\u2026':d)+'</p>';
+  var c1=$('n-tc'),c2=$('n-dc');if(c1){c1.textContent=(o.seot||'').length+' of 60';c1.classList.toggle('over',(o.seot||'').length>60)}if(c2){c2.textContent=(o.seod||'').length+' of 155';c2.classList.toggle('over',(o.seod||'').length>155)}}
+function fnPanel(){var o=OPEN,el=$('panel'),wide=wideOn(),cats=FNCATS.concat(PG.posts.map(function(n){return n.cat}).filter(function(c,i,a){return c&&FNCATS.indexOf(c)<0&&a.indexOf(c)===i}));
   var tools=[['h2','Heading'],['h3','Subheading'],['b','Bold'],['i','Italic'],['link','Link'],['q','Quote'],['ul','List'],['ol','Numbered list'],['pic','Picture']];
-  el.innerHTML='<header><h2 id="p-name">'+(o.isNew?'New note':esc(o.title||'Note'))+'</h2><button class="btn small" data-p="close">Close</button></header>'+
+  var head='<header><h2 id="p-name">'+(o.isNew?'New note':esc(o.title||'Note'))+'</h2>'+wideBtn()+'<button class="btn small" data-p="close">Close</button></header>'+
     (o.isNew?'<p class="sub">Its web address is made from the title when you first save, and stays the same after that.</p>':'<p class="sub">lifer.africa/field-notes/'+esc(o.slug)+'/'+(o.onsite?' \u00b7 <a href="'+SITE+'/field-notes/'+esc(o.slug)+'/" target="_blank" rel="noopener" style="color:inherit">View the page</a>':'')+'</p>')+
-    (o.msg?'<p class="msg'+(o.bad?' bad':'')+'" role="status">'+esc(o.msg)+'</p>':'')+aiBlock(o,'Tighten the opening and add a heading before the list of birds')+
-    '<label class="f" for="n-title">Title</label><input class="inp" id="n-title" maxlength="110" value="'+esc(o.title)+'">'+
+    (o.msg?'<p class="msg'+(o.bad?' bad':'')+'" role="status">'+esc(o.msg)+'</p>':'');
+  var fields='<label class="f" for="n-title">Title</label><input class="inp" id="n-title" maxlength="110" value="'+esc(o.title)+'">'+
     '<label class="f" for="n-sum">Summary</label><textarea class="inp" id="n-sum" maxlength="300" style="min-height:84px">'+esc(o.summary)+'</textarea><p class="hint">One or two sentences. Shown under the title, on the Field Notes page and in search results.</p>'+
     '<div class="two"><div><label class="f" for="n-cat">Category</label><input class="inp" id="n-cat" maxlength="40" list="n-cats" value="'+esc(o.cat)+'" placeholder="Trip reports"><datalist id="n-cats">'+cats.map(function(c){return '<option value="'+esc(c)+'">'}).join('')+'</datalist></div>'+
     '<div><label class="f" for="n-who">Written by</label><input class="inp" id="n-who" maxlength="60" value="'+esc(o.author)+'" placeholder="LIFER.AFRICA"></div>'+
     '<div><label class="f" for="n-day">Date</label><input class="inp" id="n-day" type="date" value="'+esc(o.day)+'"></div></div><p class="hint">Leave the date empty for today.</p>'+
     '<span class="f" id="n-covl">Cover picture</span>'+(o.cover?'<div class="cover"><img src="'+esc(fnSrc(o.cover))+'" alt=""></div><label class="f" for="n-alt">What the cover shows</label><input class="inp" id="n-alt" maxlength="200" value="'+esc(o.alt)+'" placeholder="An African Finfoot swimming under overhanging figs"><p class="hint">Read out to people who cannot see the picture, and used by search engines.</p>':'<p class="hint" style="margin-top:0">Shown wide at the top of the note and on its card. A landscape photo works best.</p>')+
-    '<div class="acts" style="margin-top:6px"><button class="btn" data-n="cover"'+(o.busy?' disabled':'')+'>'+(o.busy==='cover'?'Adding\u2026':o.cover?'Change the cover':'Choose a cover picture')+'</button>'+(o.cover?'<button class="btn" data-n="nocover">Remove the cover</button>':'')+'</div>'+
-    '<div class="tabs" role="tablist" style="margin:22px 0 8px"><button class="tab" role="tab" data-n="write" aria-selected="'+(o.view==='write')+'">Write</button><button class="tab" role="tab" data-n="preview" aria-selected="'+(o.view==='preview')+'">Preview</button></div>'+
-    (o.view==='write'?'<div class="bar" role="toolbar" aria-label="Formatting">'+tools.map(function(t){return '<button class="btn small" data-fmt="'+t[0]+'"'+(o.busy&&t[0]==='pic'?' disabled':'')+'>'+(o.busy==='pic'&&t[0]==='pic'?'Adding\u2026':t[1])+'</button>'}).join('')+'</div>'+
-      '<textarea class="inp" id="n-body" aria-label="The note" maxlength="20000" style="min-height:380px">'+esc(o.body)+'</textarea><p class="hint">Select some words and press a button, or press a button and type. Leave an empty line between paragraphs. Use only photos that are yours or that you are allowed to use.</p>'
-    :'<div class="prev" id="n-prev">'+(o.cat?'<p class="kick">'+esc(o.cat)+'</p>':'')+'<h2>'+esc(o.title||'Untitled')+'</h2><p class="pmeta">'+esc([o.day?day(o.day):'Today',o.author?'By '+o.author:''].filter(Boolean).join(' \u00b7 '))+'</p>'+(o.summary?'<p class="plead">'+esc(o.summary)+'</p>':'')+(o.cover?'<figure><img src="'+esc(fnSrc(o.cover))+'" alt="'+esc(o.alt)+'"></figure>':'')+(fnRich(o.body)||'<p class="hint">Nothing written yet.</p>')+'</div>')+
-    '<input type="file" id="n-file" accept="image/jpeg,image/png,image/webp" hidden>'+
-    '<section class="blk"><p class="hint" style="margin-top:0">'+(o.state==='live'?'This note is marked live.':'This note is a draft.')+'</p><div class="acts" style="margin-top:0">'+
+    '<div class="acts" style="margin-top:6px"><button class="btn" data-n="cover"'+(o.busy?' disabled':'')+'>'+(o.busy==='cover'?'Adding\u2026':o.cover?'Change the cover':'Choose a cover picture')+'</button>'+(o.cover?'<button class="btn" data-n="nocover">Remove the cover</button>':'')+'</div>';
+  var write='<div class="bar" role="toolbar" aria-label="Formatting">'+tools.map(function(t){return '<button class="btn small" data-fmt="'+t[0]+'"'+(o.busy&&t[0]==='pic'?' disabled':'')+'>'+(o.busy==='pic'&&t[0]==='pic'?'Adding\u2026':t[1])+'</button>'}).join('')+'</div>'+
+      '<textarea class="inp" id="n-body" aria-label="The note" maxlength="20000" style="min-height:'+(wide?520:380)+'px">'+esc(o.body)+'</textarea><p class="hint">Select some words and press a button, or press a button and type. Leave an empty line between paragraphs. Use only photos that are yours or that you are allowed to use.</p>';
+  var prev='<div class="prev" id="n-prev">'+fnPrevHTML(o)+'</div>';
+  var seo='<section class="blk"><h3>Search and AI answers</h3><p class="hint" style="margin-top:0">How this note appears in Google, and questions that search engines and AI assistants can quote. All optional.</p><div class="serp" id="n-serp"></div>'+
+    '<label class="f" for="n-seot">Search title <span class="cnt" id="n-tc"></span></label><input class="inp" id="n-seot" maxlength="70" value="'+esc(o.seot)+'"><p class="hint">Leave empty to use the note\u2019s title. About 60 characters show in Google.</p>'+
+    '<label class="f" for="n-seod">Search description <span class="cnt" id="n-dc"></span></label><textarea class="inp" id="n-seod" maxlength="170">'+esc(o.seod)+'</textarea><p class="hint">Leave empty to use the summary. About 155 characters show.</p>'+
+    '<h3 style="margin-top:16px">Questions and answers</h3><p class="hint" style="margin-top:0">Shown at the end of the note under \u201cQuestions\u201d. Write them the way a birder would ask. Up to 8.</p>'+
+    o.faq.map(function(f,i){return '<div class="qa"><label class="f" style="margin-top:0" for="n-q'+i+'">Question '+(i+1)+'</label><input class="inp g-q" id="n-q'+i+'" maxlength="140" value="'+esc(f.q)+'"><label class="f" for="n-a'+i+'">Answer</label><textarea class="inp g-a" id="n-a'+i+'" maxlength="600">'+esc(f.a)+'</textarea><div class="acts"><button class="btn small" data-n="qdel" data-i="'+i+'">Remove this question</button></div></div>'}).join('')+
+    (o.faq.length<8?'<div class="acts"><button class="btn" data-n="qadd">Add a question</button></div>':'')+'</section>';
+  var save='<section class="blk"><p class="hint" style="margin-top:0">'+(o.state==='live'?'This note is marked live.':'This note is a draft.')+'</p><div class="acts" style="margin-top:0">'+
       (o.state==='live'?'<button class="btn primary" data-n="live">Save</button><button class="btn" data-n="draft">Save and take back to draft</button>':'<button class="btn primary" data-n="draft">Save draft</button><button class="btn" data-n="live">Save and mark live</button>')+'</div>'+
     '<p class="hint">Nothing changes on the website until you press Publish on the Field Notes tab.</p></section>'+
-    (o.isNew?'':'<section class="blk"><div class="acts" style="margin-top:0"><button class="btn" data-n="remove">'+(o.arm?'Yes, remove this note':'Remove this note')+'</button></div></section>')}
+    (o.isNew?'':'<section class="blk"><div class="acts" style="margin-top:0"><button class="btn" data-n="remove">'+(o.arm?'Yes, remove this note':'Remove this note')+'</button></div></section>');
+  var file='<input type="file" id="n-file" accept="image/jpeg,image/png,image/webp" hidden>',ai=aiBlock(o,'Tighten the opening and add a heading before the list of birds');
+  el.classList.toggle('wide',wide);
+  el.innerHTML=wide?head+'<div class="split"><div>'+ai+fields+'<span class="f" style="margin-top:20px">The note</span>'+write+seo+save+'</div><div class="side"><span class="f" style="margin-top:0">Preview</span>'+prev+'</div></div>'+file
+    :head+ai+fields+'<div class="tabs" role="tablist" style="margin:22px 0 8px"><button class="tab" role="tab" data-n="write" aria-selected="'+(o.view==='write')+'">Write</button><button class="tab" role="tab" data-n="preview" aria-selected="'+(o.view==='preview')+'">Preview</button></div>'+(o.view==='write'?write:prev)+file+seo+save;
+  fnSerp()}
+$('panel').addEventListener('input',function(ev){if(!OPEN||OPEN.kind!=='note')return;fnRead();if(ev.target.id==='n-seot'||ev.target.id==='n-seod'||ev.target.id==='n-title'||ev.target.id==='n-sum')fnSerp();var pv=$('n-prev');if(pv&&wideOn()){clearTimeout(fnPanel.t);fnPanel.t=setTimeout(function(){if(OPEN&&OPEN.kind==='note'&&$('n-prev'))$('n-prev').innerHTML=fnPrevHTML(OPEN)},180)}});
 function fnWrap(kind){var ta=$('n-body');if(!ta)return;var v=ta.value,a=ta.selectionStart,b=ta.selectionEnd,sel=v.slice(a,b),ins,s0,s1;
   var line=function(pre,ph){var ls=v.lastIndexOf('\n',a-1)+1,le=v.indexOf('\n',b);if(le<0)le=v.length;var block=v.slice(ls,le)||ph,n=0;ins=block.split('\n').map(function(x){n++;return (pre==='1. '?n+'. ':pre)+x.replace(/^(#{2,3} |- |> |\d{1,3}[.)] )/,'')}).join('\n');a=ls;b=le;s0=ls+(pre==='1. '?3:pre.length);s1=ls+ins.length};
   if(kind==='b'){ins='**'+(sel||'bold words')+'**';s0=a+2;s1=a+ins.length-2}
@@ -450,6 +473,8 @@ $('panel').addEventListener('change',function(ev){if(ev.target.id!=='n-file'||!O
     function(e){if(OPEN!==o)return;o.busy='';o.msg=e.message;o.bad=true;panel()})});
 $('panel').addEventListener('click',function(ev){var b=ev.target.closest('[data-n]');if(!b||!OPEN||OPEN.kind!=='note')return;var o=OPEN,a=b.dataset.n;fnRead();o.force=false;
   if(a==='write'||a==='preview'){o.view=a;o.msg='';panel();var vt=$('panel').querySelector('[data-n='+a+']');if(vt)vt.focus();return}
+  if(a==='qadd'){o.faq.push({q:'',a:''});o.msg='';panel();var nq=$('n-q'+(o.faq.length-1));if(nq)nq.focus();return}
+  if(a==='qdel'){o.faq.splice(+b.dataset.i,1);o.msg='';panel();return}
   if(a==='cover'){o.want='cover';$('n-file').click();return}
   if(a==='nocover'){o.cover='';o.alt='';o.msg='';panel();return}
   if(a==='remove'){if(!o.arm){o.arm=true;o.msg='';panel();var rb=$('panel').querySelector('[data-n=remove]');if(rb)rb.focus();return}
@@ -459,8 +484,9 @@ $('panel').addEventListener('click',function(ev){var b=ev.target.closest('[data-
   if(a==='live'&&(!o.summary.trim()||o.body.trim().length<50)){o.msg='Before a note can go live it needs a summary and some text.';o.bad=true;panel();return}
   if(a==='live'&&o.cover&&!o.alt.trim()){o.msg='Say in a few words what the cover picture shows.';o.bad=true;panel();var al=$('n-alt');if(al)al.focus();return}
   if(/!\[Describe the picture\]|"Caption"\)/.test(o.body)&&a==='live'){o.msg='A picture still has the placeholder description or caption. Replace them with your own words (or delete "Caption").';o.bad=true;o.view='write';panel();return}
+  if(o.faq.some(function(f){return (f.q.trim()&&!f.a.trim())||(!f.q.trim()&&f.a.trim())})){o.msg='Each question needs an answer, and each answer a question.';o.bad=true;panel();return}
   try{if(o.author.trim())localStorage.setItem('lifer.crm.author',o.author.trim())}catch(e){}
-  b.disabled=true;call('POST','/admin/content/post',{isNew:o.isNew,slug:o.slug,title:o.title,summary:o.summary,body:o.body,day:o.day,state:a,cover:o.cover,alt:o.alt,cat:o.cat,author:o.author}).then(function(j){if(OPEN!==o)return pgLoad();var n=j.post;o.isNew=false;o.slug=n.slug;o.title=n.title;o.summary=n.summary;o.body=n.body;o.day=n.day;o.state=n.state;o.cover=n.cover||'';o.alt=n.alt||'';o.cat=n.cat||'';o.author=n.author||'';o.saved=fnSnap(o);o.msg=a==='live'?'Saved and marked live. It goes to the website when you publish.':'Draft saved.';o.bad=false;panel();return pgLoad()},function(e){o.msg=e.message;o.bad=true;panel()})});
+  b.disabled=true;call('POST','/admin/content/post',{isNew:o.isNew,slug:o.slug,title:o.title,summary:o.summary,body:o.body,day:o.day,state:a,cover:o.cover,alt:o.alt,cat:o.cat,author:o.author,seot:o.seot,seod:o.seod,faq:o.faq}).then(function(j){if(OPEN!==o)return pgLoad();var n=j.post;o.isNew=false;o.slug=n.slug;o.title=n.title;o.summary=n.summary;o.body=n.body;o.day=n.day;o.state=n.state;o.cover=n.cover||'';o.alt=n.alt||'';o.cat=n.cat||'';o.author=n.author||'';o.seot=n.seot||'';o.seod=n.seod||'';o.faq=n.faq||[];o.saved=fnSnap(o);o.msg=a==='live'?'Saved and marked live. It goes to the website when you publish.':'Draft saved.';o.bad=false;panel();return pgLoad()},function(e){o.msg=e.message;o.bad=true;panel()})});
 var PARTS=[['sum','Summary','The one or two sentences at the top of the page.',400],['key','Key birds','One bird per line.',0],['best','Best time to visit','',300],['hab','Habitat','',80],['town','Nearest town or suburb','',120],['fac','What is there','Hides, paths, toilets, parking and the like.',1500],['acc','Getting there and where to look','',2500],['cost','Costs and opening hours','',1500],['safe','Safety','',1200]];
 function pgBase(p,k){var b=(PG.base&&PG.base[p.slug])||p;if(k==='key')return (b.key||[]).join('\n');if(k==='cost'){var v=b.vr;return v&&v.text?[v.text,v.retained].filter(Boolean).join('\n'):(b.cost||'')}return b[k]||''}
 function pgOpen(ev){var tr=ev.target.closest('tr[data-slug]');if(!tr)return;if(ev.type==='keydown'&&ev.key!=='Enter'&&ev.key!==' ')return;ev.preventDefault();var slug=tr.dataset.slug,p=PG.places.filter(function(x){return x.slug===slug})[0];if(!p)return;
@@ -475,7 +501,8 @@ function pgChanged(o){var c={};PARTS.forEach(function(f){var k=f[0];if(pgNorm(o.
 function pgPreview(){var o=OPEN,a=pgAuto(o.place),t=o.title.trim()||a.t,d=o.desc.trim()||a.d;var pv=$('g-prev');if(pv)pv.innerHTML='<small>lifer.africa \u203a birding-hotspots \u203a '+esc(o.slug)+'</small><b>'+esc(t.length>62?t.slice(0,60)+'\u2026':t)+'</b><p>'+esc(d.length>160?d.slice(0,158)+'\u2026':d)+'</p>';
   var c1=$('g-tc'),c2=$('g-dc');if(c1){c1.textContent=o.title.length+' of 60';c1.classList.toggle('over',o.title.length>60)}if(c2){c2.textContent=o.desc.length+' of 155';c2.classList.toggle('over',o.desc.length>155)}}
 function pgPanel(){var o=OPEN,p=o.place,a=pgAuto(p),el=$('panel'),ch=pgChanged(o),nch=Object.keys(ch).length;
-  var head='<header><h2 id="p-name">'+esc(p.n)+'</h2><button class="btn small" data-p="close">Close</button></header><p class="sub"><a href="'+SITE+'/birding-hotspots/'+esc(p.slug)+'/" target="_blank" rel="noopener" style="color:inherit">View the page</a></p>'+
+  el.classList.toggle('wide',wideOn());
+  var head='<header><h2 id="p-name">'+esc(p.n)+'</h2>'+wideBtn()+'<button class="btn small" data-p="close">Close</button></header><p class="sub"><a href=""'+SITE+'/birding-hotspots/'+esc(p.slug)+'/" target="_blank" rel="noopener" style="color:inherit">View the page</a></p>'+
     '<div class="tabs" role="tablist" style="margin-bottom:10px"><button class="tab" role="tab" data-g="tab" data-t="content" aria-selected="'+(o.tab==='content')+'">Content</button><button class="tab" role="tab" data-g="tab" data-t="search" aria-selected="'+(o.tab==='search')+'">Search and questions</button></div>'+
     (o.msg?'<p class="msg'+(o.bad?' bad':'')+'" role="status">'+esc(o.msg)+'</p>':'')+aiBlock(o,'Make the summary shorter and mention the bird hide');
   var body=o.tab==='content'?

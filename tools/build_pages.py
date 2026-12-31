@@ -277,7 +277,8 @@ def field_notes(notes, out):
         b = ['<article>', '<nav class="crumb"><a href="/">LIFER.AFRICA</a> \u203a <a href="/field-notes/">Field Notes</a></nav>',
              '<p class="kick">%s</p>' % e(n['cat']) if n['cat'] else '', '<h1>%s</h1>' % e(n['title']), '<p class="where">%s</p>' % e(meta), '<p class="lead">%s</p>' % e(n['summary']),
              '<figure class="pic hero"><img src="%s" alt="%s"></figure>' % (n['cover'], e(n['alt'])) if n['cover'] else '',
-             '<div class="prose">%s</div>' % rich(n['body']), '</article>',
+             '<div class="prose">%s</div>' % rich(n['body']),
+             '<h2>Questions</h2>' + ''.join('<h3>%s</h3>%s' % (e(q), paras(a2)) for q, a2 in n['faq']) if n['faq'] else '', '</article>',
              '<section class="cta"><h2>Keep your own list</h2><p>LIFER.AFRICA lists the birds of southern Africa and keeps your sightings, photos and life list. Try it free for a year.</p><p><a class="btn" href="/">Open LIFER.AFRICA</a></p></section>',
              '<section><h2>More Field Notes</h2><ul class="notes">%s</ul></section>' % ''.join(note_card(x) for x in more) if more else '']
         who = {'@type': 'Person', 'name': n['author']} if n['author'] else {'@type': 'Organization', 'name': 'LIFER.AFRICA', 'url': SITE + '/'}
@@ -287,8 +288,10 @@ def field_notes(notes, out):
             ld['image'] = SITE + n['cover']
         if n['cat']:
             ld['articleSection'] = n['cat']
+        if n['faq']:
+            ld = [ld, {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a2}} for q, a2 in n['faq']]}]
         os.makedirs(os.path.join(root, n['slug']))
-        open(os.path.join(root, n['slug'], 'index.html'), 'w', encoding='utf-8').write(shell(clip(n['title'], 48) + ' | LIFER.AFRICA', clip(n['summary'], 155), path, '\n'.join(x for x in b if x), ld, SITE + n['cover'] if n['cover'] else None))
+        open(os.path.join(root, n['slug'], 'index.html'), 'w', encoding='utf-8').write(shell(n['seot'] or clip(n['title'], 48) + ' | LIFER.AFRICA', n['seod'] or clip(n['summary'], 155), path, '\n'.join(x for x in b if x), ld, SITE + n['cover'] if n['cover'] else None))
         urls.append((path, n['upd'] or n['day']))
     cats = []
     for n in notes:
@@ -356,7 +359,9 @@ def main():
             t, sm, bd = (str(n.get(k) or '').strip() for k in ('title', 'summary', 'body'))
             if t and sm and bd and re.fullmatch(D, str(n.get('day') or '')):
                 notes.append({'slug': n['slug'], 'title': t[:110], 'summary': sm[:300], 'body': bd[:20000], 'day': n['day'], 'upd': n['upd'] if re.fullmatch(D, str(n.get('upd') or '')) else '',
-                              'cover': n['cover'] if re.fullmatch(PIC, str(n.get('cover') or '')) else '', 'alt': str(n.get('alt') or '').strip()[:200], 'cat': str(n.get('cat') or '').strip()[:40], 'author': str(n.get('author') or '').strip()[:60]})
+                              'cover': n['cover'] if re.fullmatch(PIC, str(n.get('cover') or '')) else '', 'alt': str(n.get('alt') or '').strip()[:200], 'cat': str(n.get('cat') or '').strip()[:40], 'author': str(n.get('author') or '').strip()[:60],
+                              'seot': str(n.get('seot') or '').strip()[:70], 'seod': str(n.get('seod') or '').strip()[:170],
+                              'faq': [(q, a2) for q, a2 in ((str(f.get('q') or '').strip()[:140], str(f.get('a') or '').strip()[:600]) for f in (n.get('faq') if isinstance(n.get('faq'), list) else []) if isinstance(f, dict)) if q and a2][:8]})
         notes.sort(key=lambda n: (n['day'], n['upd']), reverse=True)
     if a.base:
         # lay the owner's wording over the hotspots, then write the file the app reads
