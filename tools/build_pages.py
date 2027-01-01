@@ -8,7 +8,7 @@ Writes  <out>/birding-hotspots/index.html, one <out>/birding-hotspots/<slug>/ind
 <out>/sitemap.xml and <out>/robots.txt. Pages carry no links off the site except the photo credit,
 which a Creative Commons licence requires.
 """
-import argparse, datetime, html, json, os, re, shutil, sys
+import argparse, datetime, html, html.parser, json, os, re, shutil, sys
 
 SITE = 'https://lifer.africa'
 PROV_ORDER = ['Western Cape', 'Eastern Cape', 'Northern Cape', 'KwaZulu-Natal', 'Free State', 'Gauteng', 'North West', 'Mpumalanga', 'Limpopo']
@@ -165,6 +165,98 @@ def dims(url):
     w, h = img_size(url)
     return ' width="%d" height="%d"' % (w, h) if w and h else ''
 
+# ----- the owner's tags (Google, Meta, their own code), written in Manage under Tracking -----
+TRACK_HEAD = ''   # site-ownership tags: they collect nothing, so they go straight into every page
+TRACK_JS = ''     # everything else: a small script that asks the visitor first, and loads nothing until they agree
+TRACK_IDS = {'gtm': r'GTM-[A-Z0-9]{4,12}', 'ga4': r'G-[A-Z0-9]{6,14}', 'ads': r'AW-\d{6,14}(?:/[\w-]{4,40})?', 'pixel': r'\d{10,20}'}
+TRACK_OWN = {'gsc': ('google-site-verification', r'[\w-]{20,100}'), 'bing': ('msvalidate.01', r'[A-Fa-f0-9]{16,64}'), 'fbv': ('facebook-domain-verification', r'[A-Za-z0-9]{16,64}')}
+NO_TRACKING = 'no visitor tracking or analytics'   # while the privacy policy says this, no tracking goes on the site
+
+TRACK_CSS = """
+.ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;max-width:560px;margin:0 auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.22);padding:16px 18px;font-size:15.5px}
+.ck p{margin:0 0 12px}.ck a{display:inline-block;padding:4px 0}.ck div{display:flex;gap:10px;flex-wrap:wrap}.ck button{flex:1 1 130px;font:700 15.5px var(--body);min-height:46px;border-radius:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.ckl{font:inherit;color:inherit;background:none;border:0;padding:0 6px;min-height:44px;text-decoration:underline;cursor:pointer}
+.ck button:focus-visible,.ckl:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+"""
+
+# The Tag Manager part follows the snippet Google gives now (gtm.js, then gtag('js', date)), not the older one with gtm.start.
+# T holds the owner's settings. Nothing here contacts anyone before go(), and go() runs only on a stored or fresh yes.
+TRACK_SCRIPT = r"""(function(){var T=@T@,K='lifer.consent',d=document,w=window,box=null,on=false;
+function said(){try{var v=(localStorage.getItem(K)||'').split(':');return Date.now()-Number(v[1])<31536e6?v[0]:''}catch(e){return ''}}
+function keep(v){try{localStorage.setItem(K,v+':'+Date.now())}catch(e){}}
+function add(src,done){var s=d.createElement('script');s.async=true;s.src=src;if(done)s.onload=s.onerror=done;d.head.appendChild(s)}
+function safe(f){try{f()}catch(e){if(w.console)console.error(e)}}
+function gtag(){w.dataLayer.push(arguments)}
+function cookie(n){var m=d.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?m[1]:''}
+function id(){return Date.now().toString(36)+'.'+Math.random().toString(36).slice(2,12)}
+function server(name,eid){if(!T.capi)return;safe(function(){fetch(T.api,{method:'POST',keepalive:true,credentials:'omit',body:JSON.stringify({name:name,id:eid,path:location.pathname,fbp:cookie('_fbp'),fbc:cookie('_fbc')})}).catch(function(){})})}
+function paste(code,where){var r=d.createRange();r.selectNode(d.body);var L=[].slice.call(r.createContextualFragment(code).childNodes),mark=where==='body'?d.body.firstChild:null,home=where==='head'?d.head:d.body;
+(function next(){var n=L.shift();if(!n)return;var wait=n.nodeName==='SCRIPT'&&n.src&&!n.hasAttribute('async')&&!n.hasAttribute('defer');if(wait)n.onload=n.onerror=next;safe(function(){home.insertBefore(n,mark)});if(!wait)next()})()}
+function go(){if(on)return;on=true;
+if(T.gtm||T.ga4||T.ads){w.dataLayer=w.dataLayer||[];w.gtag=w.gtag||gtag;gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});gtag('js',new Date())}
+if(T.gtm)safe(function(){add('https://www.googletagmanager.com/gtm.js?id='+T.gtm)});
+if(T.ga4||T.ads)safe(function(){var a=(T.ads||'').split('/')[0];add('https://www.googletagmanager.com/gtag/js?id='+(T.ga4||a));if(T.ga4)gtag('config',T.ga4);if(a)gtag('config',a)});
+if(T.pixel)safe(function(){var e=id(),sent=false,f=w.fbq;function tell(){if(!sent){sent=true;server('PageView',e)}}
+if(!f){f=w.fbq=function(){f.callMethod?f.callMethod.apply(f,arguments):f.queue.push(arguments)};w._fbq=w._fbq||f;f.push=f;f.loaded=true;f.version='2.0';f.queue=[];add('https://connect.facebook.net/en_US/fbevents.js',function(){setTimeout(tell,300)})}
+f('init',T.pixel);f('track','PageView',{},{eventID:e});setTimeout(tell,3000)});
+if(T.head)safe(function(){paste(T.head,'head')});if(T.body)safe(function(){paste(T.body,'body')});if(T.foot)safe(function(){paste(T.foot,'foot')});
+d.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href]');if(!a||a.origin!==location.origin||a.pathname.indexOf(T.app)!==0)return;var e=id();
+if(T.gtm)safe(function(){w.dataLayer.push({event:'open_app'})});if(T.ga4)safe(function(){gtag('event','open_app',{send_to:T.ga4})});if((T.ads||'').indexOf('/')>0)safe(function(){gtag('event','conversion',{send_to:T.ads})});
+if(T.pixel){safe(function(){w.fbq('trackCustom','OpenApp',{},{eventID:e})});server('OpenApp',e)}},true)}
+function close(){if(box){box.remove();box=null}}
+function forget(){d.cookie.split('; ').forEach(function(c){var n=c.split('=')[0];if(/^(_ga|_gid|_gcl|_gat|_fb)/.test(n))['','; domain='+location.hostname,'; domain=.'+location.hostname].forEach(function(x){d.cookie=n+'=; max-age=0; path=/'+x})})}
+function ask(focus){if(box)return;box=d.createElement('section');box.className='ck';box.setAttribute('aria-label','Cookie choices');
+box.innerHTML='<p>May we use cookies to count visits and see which adverts work? Google, Meta or similar services would receive details of your visit. Nothing loads unless you say yes. <a href="/privacy-policy">Privacy policy</a></p><div><button type="button">No thanks</button><button type="button">Yes, that is fine</button></div>';
+var b=box.querySelectorAll('button');b[0].onclick=function(){keep('no');close();if(on){forget();location.reload()}};b[1].onclick=function(){keep('yes');close();go()};d.body.appendChild(box);if(focus)b[0].focus()}
+var f=d.querySelector('.foot .fine');if(f){var l=d.createElement('button');l.type='button';l.className='ckl';l.textContent='Cookie choices';l.onclick=function(){ask(true)};f.appendChild(l)}
+var s=said();if(s==='yes')go();else if(s!=='no')ask()})();"""
+
+def split_metas(code):
+    """Plain <meta name content> tags in the header code say who owns the site and collect nothing, so they need no consent. Returns (those tags, the rest)."""
+    tags = []
+    def take(m):
+        got = []
+        class P(html.parser.HTMLParser):
+            def handle_starttag(s, t, a):
+                got.append(dict(a))
+        P().feed(m.group(0))
+        a = got[0] if got else {}
+        k = 'name' if a.get('name') else 'property'
+        if set(a) - {'name', 'property', 'content'} or not a.get(k) or not a.get('content'):
+            return ''   # anything cleverer, such as http-equiv, could redirect the page: left out
+        tags.append('<meta %s="%s" content="%s">' % (k, e(a[k]), e(a['content'])))
+        return ''
+    parts = re.split(r'(<script\b.*?</script\s*>)', code, flags=re.S | re.I)   # never look inside a script
+    rest = ''.join(x if i % 2 else re.sub(r'<meta\b(?:"[^"]*"|\'[^\']*\'|[^>"\'])*>', take, x, flags=re.I) for i, x in enumerate(parts))
+    return tags, re.sub(r'<!--.*?-->', '', rest, flags=re.S).strip() and rest.strip()
+
+def set_tracking(t, policy):
+    """Works out what the owner's tags add to each page. t is cms.json's tracking part; policy is the privacy policy's text."""
+    global TRACK_HEAD, TRACK_JS
+    TRACK_HEAD = TRACK_JS = ''
+    if not isinstance(t, dict):
+        return
+    own = ['<meta name="%s" content="%s">' % (n, e(t[k])) for k, (n, rx) in TRACK_OWN.items() if re.fullmatch(rx, str(t.get(k) or ''))]
+    c = {k: t[k] for k, rx in TRACK_IDS.items() if re.fullmatch(rx, str(t.get(k) or ''))}
+    for k in ('head', 'body', 'foot'):
+        code = str(t.get(k) or '')[:8000].strip()
+        if k == 'head':
+            more, code = split_metas(code)
+            own += more
+        if code:
+            c[k] = code
+    TRACK_HEAD = ''.join('\n' + x for x in own)
+    if not c:
+        return
+    if not policy or NO_TRACKING in policy:
+        print('tracking is held back: the privacy policy still says the site has none')
+        return
+    if c.get('pixel') and t.get('capi') is True:
+        c['capi'] = True
+        c['api'] = 'https://liferapi.jarrod-cross.workers.dev/event'
+    c['app'] = '/app/'
+    TRACK_JS = '<script>' + TRACK_SCRIPT.replace('@T@', json.dumps(c).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')) + '</script>\n'
+
 def shell(title, desc, path, body, ld, image=None):
     image = image or OG_DEFAULT or None
     url = SITE + path
@@ -198,6 +290,10 @@ def shell(title, desc, path, body, ld, image=None):
 """ % (e(title), e(desc), e(url), e(title), e(desc), e(url), og, 'summary_large_image' if image else 'summary', CSS,
        json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026'),
        ('<a class="nav opt" href="/field-notes/">Field Notes</a>' if HAS_NOTES else ''), body)).replace('@FOOT@', footer()).replace('@APP@', APP)
+    if TRACK_HEAD:
+        page = page.replace('<link rel="icon"', TRACK_HEAD.strip() + '\n<link rel="icon"', 1)
+    if TRACK_JS:
+        page = page.replace('</style>', TRACK_CSS.strip() + '</style>', 1).replace('</body>\n</html>', TRACK_JS + '</body>\n</html>')
     sect = '/birding-hotspots/' if path.startswith('/birding-hotspots') else '/field-notes/' if path.startswith('/field-notes') else '/about/' if path.startswith('/about') else ''
     if sect:   # show which section this page belongs to
         page = page.replace('<a class="nav" href="%s">' % sect, '<a class="nav" href="%s" aria-current="page">' % sect, 1).replace('<a class="nav opt" href="%s">' % sect, '<a class="nav opt" href="%s" aria-current="page">' % sect, 1)
@@ -665,13 +761,14 @@ def main():
         sys.exit('give --places or --base')
     data = json.load(open(a.base or a.places, encoding='utf-8'))
     places = data['places']
-    seo, notes = {}, []
+    seo, notes, track = {}, [], None
     cmsfile = a.cms or a.seo
     if cmsfile and os.path.isfile(cmsfile):
         try:
             cms = json.load(open(cmsfile, encoding='utf-8'))
             seo = cms.get('pages') or {}
             raw = cms.get('notes') or []
+            track = cms.get('tracking')
         except Exception as x:
             sys.exit('refusing: the edits file could not be read: %s' % x)
         if not isinstance(seo, dict) or not isinstance(raw, list):
@@ -716,6 +813,8 @@ def main():
     if a.base:
         os.makedirs(a.out, exist_ok=True)
         json.dump(data, open(os.path.join(a.out, 'app' if moved else '', 'places.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    pol = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'legal', 'privacy-policy.html')
+    set_tracking(track, open(pol, encoding='utf-8').read() if os.path.isfile(pol) else '')
     global HAS_NOTES, FOOT_PROV, OUT, OG_DEFAULT, ALL_PLACES
     OUT = a.out; ALL_PLACES = places
     OG_DEFAULT = SITE + '/media/site/hero.jpg' if os.path.isfile(os.path.join(a.out, 'media', 'site', 'hero.jpg')) else ''

@@ -102,6 +102,7 @@ ol.log p{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
 [hidden]{display:none!important}
 @media (max-width:560px){.row2,.facts{grid-template-columns:1fr}header.top h1{flex-basis:100%}}
 @media (prefers-reduced-motion:no-preference){#panel{animation:in .16s ease-out}@keyframes in{from{transform:translateX(24px);opacity:0}}}
+.trc{padding:16px 18px 18px;margin:0 0 14px}.trc h2{font-size:18px}.trc .inp{max-width:640px}.trc .hint{max-width:70ch}.trc .code{max-width:none;min-height:120px;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace}.trk{display:flex;gap:10px;align-items:center;font-weight:700;font-size:14px;margin:16px 0 0;min-height:44px}.trk input{width:22px;height:22px;flex:none}
 .two{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px}@media(max-width:560px){.two{grid-template-columns:1fr}}
 .bar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.bar .btn{min-height:40px}
 .cover img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--line)}
@@ -148,6 +149,7 @@ ol.log p{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
     <button class="tab" role="tab" id="t-rem" aria-selected="false" aria-controls="v-rem">Reminders</button>
     <button class="tab" role="tab" id="t-pg" aria-selected="false" aria-controls="v-pg">Pages</button>
     <button class="tab" role="tab" id="t-fn" aria-selected="false" aria-controls="v-fn">Field Notes</button>
+    <button class="tab" role="tab" id="t-tr" aria-selected="false" aria-controls="v-tr">Tracking</button>
   </div>
 
   <section id="v-people" role="tabpanel" aria-labelledby="t-people">
@@ -194,6 +196,12 @@ ol.log p{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
     <div class="card tablewrap"><table><thead><tr><th>Note</th><th>Date</th><th>Status</th></tr></thead><tbody id="frows"></tbody></table><div class="empty" id="fnone" hidden>No notes yet. Write the first one.</div></div>
     <p class="hint" style="max-width:70ch;margin-top:14px">Field Notes are your articles: trip reports, stories and birding advice. Each gets its own page at lifer.africa/field-notes/. A draft stays here only. A note marked live goes to the website the next time you publish.</p>
   </section>
+
+  <section id="v-tr" role="tabpanel" aria-labelledby="t-tr" hidden>
+    <div class="card state" id="tstate"></div>
+    <p class="msg" id="tmsg" role="status" hidden></p>
+    <form id="tform" autocomplete="off"></form>
+  </section>
 </div>
 </div>
 
@@ -225,7 +233,7 @@ function call(method,path,body){
 function say(id,m,bad){var el=$(id);el.textContent=m||'';el.hidden=!m;if(bad!==undefined)el.classList.toggle('bad',!!bad)}
 
 /* ----- opening and locking ----- */
-function lock(){KEY='';DATA=null;PEOPLE=[];try{sessionStorage.removeItem('lifer.crm.k')}catch(e){}closePanel();$('app').hidden=true;$('gate').hidden=false;$('gkey').value='';$('gkey').focus()}
+function lock(){TR.dirty=false;TR.drawn='';KEY='';DATA=null;PEOPLE=[];try{sessionStorage.removeItem('lifer.crm.k')}catch(e){}closePanel();$('app').hidden=true;$('gate').hidden=false;$('gkey').value='';$('gkey').focus()}
 function load(first){
   say('amsg','');$('refresh').disabled=true;
   return call('GET','/admin/crm').then(function(j){DATA=j;PEOPLE=j.people||[];$('gate').hidden=true;$('app').hidden=false;try{sessionStorage.setItem('lifer.crm.k',KEY)}catch(e){}draw();return true},
@@ -320,8 +328,8 @@ $('panel').addEventListener('click',function(ev){
 
 /* ----- reminders ----- */
 var KIND={free30:'Free period ends in 30 days',free7:'Free period ends in 7 days',paid7:'Paid period ends in 7 days'},ARMED=false;
-function tab(w){[['people','t-people','v-people'],['rem','t-rem','v-rem'],['pg','t-pg','v-pg'],['fn','t-fn','v-fn']].forEach(function(x){$(x[1]).setAttribute('aria-selected',x[0]===w);$(x[2]).hidden=x[0]!==w});if(w==='rem')remCheck();if(w==='pg'||w==='fn')pgLoad()}
-$('t-people').addEventListener('click',function(){tab('people')});$('t-rem').addEventListener('click',function(){tab('rem')});$('t-pg').addEventListener('click',function(){tab('pg')});$('t-fn').addEventListener('click',function(){tab('fn')});
+function tab(w){[['people','t-people','v-people'],['rem','t-rem','v-rem'],['pg','t-pg','v-pg'],['fn','t-fn','v-fn'],['tr','t-tr','v-tr']].forEach(function(x){$(x[1]).setAttribute('aria-selected',x[0]===w);$(x[2]).hidden=x[0]!==w});if(w==='rem')remCheck();if(w==='pg'||w==='fn'||w==='tr')pgLoad()}
+$('t-people').addEventListener('click',function(){tab('people')});$('t-rem').addEventListener('click',function(){tab('rem')});$('t-pg').addEventListener('click',function(){tab('pg')});$('t-fn').addEventListener('click',function(){tab('fn')});$('t-tr').addEventListener('click',function(){tab('tr')});
 function remDraw(j){
   var line=function(on,yes,no){return '<div><i class="dot'+(on?' on':'')+'"></i><span>'+(on?yes:no)+'</span></div>'};
   $('rstate').innerHTML=line(j.on,'<b>Automatic reminders are on.</b> The server sends them once a day.','<b>Automatic reminders are off.</b> Nothing is being sent. They switch on in Cloudflare, with a setting named REMINDERS set to <code>on</code>.')+
@@ -338,17 +346,17 @@ $('rsend').addEventListener('click',function(){var b=this;if(!ARMED){ARMED=true;
 /* ----- pages: the search title, description and questions for each hotspot page ----- */
 var PG={site:{},places:null,base:null,items:{},posts:[],published:'',waiting:0,canPublish:false,armed:false};
 var SITE='https://lifer.africa',PLACESURL=location.protocol==='file:'?SITE+'/places.json':'/places.json',PLACESAPP=PLACESURL.replace('places.json','app/places.json');   // the app's files, hotspots included, live under /app/ once it has moved
-function pgLoad(){say('gmsg2','');say('fmsg','');var need=PG.places?Promise.resolve():fetch(PLACESAPP,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||!j.places)throw 0;return j},function(){return fetch(PLACESURL,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}).then(function(j){PG.places=(j.places||[]).filter(function(p){return p.st==='Published'}).sort(function(a,b){return a.n<b.n?-1:1})},function(){throw new Error('The list of hotspots could not be loaded.')})
+function pgLoad(){say('gmsg2','');say('fmsg','');say('tmsg','');var need=PG.places?Promise.resolve():fetch(PLACESAPP,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||!j.places)throw 0;return j},function(){return fetch(PLACESURL,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}).then(function(j){PG.places=(j.places||[]).filter(function(p){return p.st==='Published'}).sort(function(a,b){return a.n<b.n?-1:1})},function(){throw new Error('The list of hotspots could not be loaded.')})
     .then(function(){return fetch(PLACESURL.replace('places.json','data/site.base.json'),{cache:'no-store'}).then(function(r){return r.ok?r.json():{}}).then(function(j){PG.site=j||{}},function(){PG.site={}})})
     .then(function(){return fetch(PLACESURL.replace('places.json','data/places.base.json'),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){PG.base={};((j||{}).places||PG.places).forEach(function(p){PG.base[p.slug]=p})},function(){PG.base={};PG.places.forEach(function(p){PG.base[p.slug]=p})})});
-  return need.then(function(){return call('GET','/admin/content')}).then(function(j){PG.items=j.items||{};PG.posts=j.posts||[];PG.canAssist=!!j.canAssist;PG.published=j.published||'';PG.waiting=j.waiting||0;PG.canPublish=!!j.canPublish;pgDraw()},function(e){var m=e.status===404?'The server does not have the page editor yet. Its code needs updating first.':e.message;say('gmsg2',m,true);say('fmsg',m,true)})}
+  return need.then(trPolicy).then(function(){return call('GET','/admin/content')}).then(function(j){TR.can=!!j.canTrack;TR.key=!!j.capiKey;PG.items=j.items||{};PG.posts=j.posts||[];PG.canAssist=!!j.canAssist;PG.published=j.published||'';PG.waiting=j.waiting||0;PG.canPublish=!!j.canPublish;pgDraw()},function(e){var m=e.status===404?'The server does not have the page editor yet. Its code needs updating first.':e.message;say('gmsg2',m,true);say('fmsg',m,true);say('tmsg',m,true)})}
 function pgState(p){var it=PG.items[p.slug];return !it?'auto':it.upd>PG.published?'waiting':'edited'}
 function pgDraw(){
   var line=function(on,t){return '<div><i class="dot'+(on?' on':'')+'"></i><span>'+t+'</span></div>'};
   var st=function(id){return line(!PG.waiting,PG.waiting?'<b>'+PG.waiting+(PG.waiting===1?' change is':' changes are')+' waiting to publish.</b>':'<b>Everything you have written is published.</b>'+(PG.published?' Last published '+esc(when(PG.published))+'.':''))+
     (PG.canPublish?'':line(false,'Publishing is not set up yet. It needs a GitHub key saved in Cloudflare as GITHUB_TOKEN. You can still write and save.'))+
     (PG.waiting&&PG.canPublish?'<div><button class="btn go" id="'+id+'" data-pub="1">'+(PG.armed?'Yes, publish to the website':'Publish '+PG.waiting+(PG.waiting===1?' change':' changes'))+'</button></div>':'')};
-  $('gstate').innerHTML=st('gpub');$('fstate').innerHTML=st('fpub');
+  $('gstate').innerHTML=st('gpub');$('fstate').innerHTML=st('fpub');trDraw(line,st('tpub'));
   var live=PG.posts.filter(function(n){return n.onsite}).length,row=function(a,b,c){return '<tr><td class="who"><b>'+a+'</b><span>'+b+'</span></td><td>'+c+'</td></tr>'};
   var srow=function(key,fallback,extra){var b=PG.site[key],it=PG.items[key],stt=!it?'':it.upd>PG.published?' <span class="pill wait">Edited, waiting to publish</span>':' <span class="pill paid">Edited, published</span>';
     return b?'<tr tabindex="0" data-site="'+key+'"><td class="who"><b>'+esc(b.name)+'</b><span>'+esc(key==='_home'?'lifer.africa/ (preview at /home/)':b.path)+'</span></td><td>'+extra+stt+'</td></tr>':row(fallback[0],fallback[1],'The page editor for this is not on the website yet.')};
@@ -362,9 +370,9 @@ function pgDraw(){
   $('grows').innerHTML=L.map(function(p){var it=PG.items[p.slug],st=pgState(p);return '<tr tabindex="0" data-slug="'+esc(p.slug)+'"><td class="who"><b>'+esc(p.n)+'</b><span>/birding-hotspots/'+esc(p.slug)+'/</span></td><td>'+esc(p.prov||'')+'</td><td>'+(st==='auto'?'Original':st==='waiting'?'<span class="pill wait">Edited, waiting to publish</span>':'<span class="pill paid">Edited, published</span>')+'</td><td class="num">'+(it&&it.faq.length?it.faq.length:'')+'</td></tr>'}).join('');
   $('gnone').hidden=L.length>0;$('gcount').textContent=L.length+' of '+(PG.places||[]).length}
 $('gq').addEventListener('input',pgDraw);$('gflt').addEventListener('change',pgDraw);
-function pubClick(ev){var b=ev.target.closest('[data-pub]');if(!b)return;var id=b.id,m=id==='fpub'?'fmsg':'gmsg2';if(!PG.armed){PG.armed=true;pgDraw();var nb=$(id);if(nb)nb.focus();return}b.disabled=true;PG.armed=false;
+function pubClick(ev){var b=ev.target.closest('[data-pub]');if(!b)return;var id=b.id,m=id==='fpub'?'fmsg':id==='tpub'?'tmsg':'gmsg2';if(!PG.armed){PG.armed=true;pgDraw();var nb=$(id);if(nb)nb.focus();return}b.disabled=true;PG.armed=false;
   call('POST','/admin/content/publish',{}).then(function(j){return pgLoad().then(function(){say(m,'Published. The website is rebuilding its pages; allow a few minutes.',false)})},function(e){pgDraw();say(m,e.message,true)})}
-$('gstate').addEventListener('click',pubClick);$('fstate').addEventListener('click',pubClick);
+$('gstate').addEventListener('click',pubClick);$('fstate').addEventListener('click',pubClick);$('tstate').addEventListener('click',pubClick);
 $('gtree').addEventListener('click',function(ev){if(ev.target.closest('#gofn')){tab('fn');return}siOpen(ev)});$('gtree').addEventListener('keydown',siOpen);
 /* ----- the site's own pages: home, about and the two list pages ----- */
 var SIP=[['h1','Heading',110],['intro','Introduction',400],['body','Main text',12000]];
@@ -422,6 +430,31 @@ $('panel').addEventListener('click',function(ev){var b=ev.target.closest('[data-
   o.aiBusy=true;o.prop=null;panel();
   call('POST','/admin/content/assist',{kind:o.kind,page:o.kind==='site'?o.base.name:undefined,ask:o.ask,fields:aiCur(o)}).then(function(j){if(OPEN!==o)return;o.aiBusy=false;var ok=aiCur(o),got={};Object.keys(j.fields||{}).forEach(function(k){if(k in ok)got[k]=j.fields[k]});o.prop={fields:got,note:j.note||''};panel();var out=$('ai-out');if(out){out.tabIndex=-1;out.focus();out.scrollIntoView({block:'nearest'})}},
     function(e){if(OPEN!==o)return;o.aiBusy=false;o.aiMsg=e.status===404?'The server does not have the writing assistant yet. Its code needs updating first.':e.message;o.aiBad=true;panel()})});
+/* ----- tracking: Google and Meta tags, site-ownership tags and the owner's own code. Everything here becomes public on the website ----- */
+var TR={can:false,key:false,hold:false,dirty:false,drawn:''};
+var TRF=[['gtm','Google Tag Manager','GTM-XXXXXXX','The container ID. Use this to manage other tags from Tag Manager.'],['ga4','Google Analytics','G-XXXXXXXXXX','The measurement ID. Leave it empty if Tag Manager already loads Analytics, or visits count twice.'],['ads','Google Ads','AW-123456789/AbCdEfGh','The conversion ID. Add a slash and the conversion label to count \u201cOpen the app\u201d as a conversion.'],['pixel','Meta Pixel','123456789012345','The Pixel (dataset) ID, for Facebook and Instagram adverts.']],
+  TRV=[['gsc','Google Search Console','Choose \u201cHTML tag\u201d in Search Console, paste the tag here, publish, wait a few minutes, then press Verify there.'],['bing','Bing Webmaster Tools','Choose \u201cHTML Meta Tag\u201d.'],['fbv','Meta domain verification','Choose \u201cAdd a meta-tag\u201d in Meta Business settings, under Domains.']],
+  TRC=[['head','Header','Goes inside the page\u2019s head.'],['body','Start of the page','Goes just after the page opens.'],['foot','Footer','Goes at the very end of the page.']];
+function trPolicy(){return fetch(PLACESURL.replace('places.json','data/legal/privacy-policy.html'),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){TR.hold=t.indexOf('no visitor tracking or analytics')>=0},function(){TR.hold=false})}
+function trSaved(){return (PG.items._tracking||{}).content||{}}
+function trDraw(line,st){var v=trSaved(),tags=TRF.concat(TRC).some(function(f){return v[f[0]]});
+  $('tstate').innerHTML=(TR.can?st:line(false,'The server does not have Tracking yet. Its code needs updating first.'))+
+    (TR.hold?line(false,'<b>Tags are held back for now.</b> The privacy policy on the website says there is no visitor tracking, so tags that track stay off until it is changed. Ask Claude to do that. Ownership tags, such as Search Console, work already.'):tags?line(true,'Tags are saved. They load only for visitors who agree to cookies.'):'')+
+    (v.capi?line(TR.key,TR.key?'Meta\u2019s access token is in Cloudflare.':'Meta\u2019s access token is not in Cloudflare yet, so nothing is sent from the server. Add it there as a secret named META_CAPI_TOKEN.'):'');
+  var key=JSON.stringify([v,TR.can,TR.key]);if(!TR.dirty&&TR.drawn!==key){TR.drawn=key;trForm(v)}}
+function trForm(v){var inp=function(f,ph){return '<label class="f" for="tr-'+f[0]+'">'+f[1]+'</label><input class="inp" id="tr-'+f[0]+'" maxlength="5000" spellcheck="false" placeholder="'+esc(ph)+'" value="'+esc(v[f[0]]||'')+'"><p class="hint">'+f[ph===f[2]?3:2]+'</p>'};
+  $('tform').innerHTML='<div class="card trc"><h2>Google and Meta</h2><p class="hint">Paste the ID, or the whole piece of code you were given. Only the ID is kept. These cover the website only, not the app.</p>'+TRF.map(function(f){return inp(f,f[2])}).join('')+
+      '<label class="trk"><input type="checkbox" id="tr-capi"'+(v.capi?' checked':'')+'> Also send visits to Meta from the server (Conversions API)</label><p class="hint">Helps when a browser blocks the Pixel. It needs the Pixel ID above, and Meta\u2019s access token saved in Cloudflare as a secret named META_CAPI_TOKEN. Never paste that token here.</p>'+
+      (v.capi&&TR.key?'<label class="f" for="tr-test">Test code from Meta\u2019s Events Manager</label><div class="acts" style="margin-top:0"><input class="inp" id="tr-test" maxlength="40" placeholder="TEST12345" style="max-width:220px"><button class="btn" type="button" id="tr-try">Send a test</button></div><p class="msg" id="tr-tmsg" role="status" hidden></p>':'')+'</div>'+
+    '<div class="card trc"><h2>Prove the website is yours</h2><p class="hint">These collect nothing about visitors, so they go on without asking anyone.</p>'+TRV.map(function(f){return inp(f,'<meta name=\u2026 content=\u2026>')}).join('')+'</div>'+
+    '<div class="card trc"><h2>Your own code</h2><p class="hint">For any other service. Paste only code from a company you trust: it runs on every page of the website, and could read what the app keeps in the same browser. Anything you paste is public, so never paste a password or secret key.</p>'+
+      TRC.map(function(f){return '<label class="f" for="tr-'+f[0]+'">'+f[1]+'</label><textarea class="inp code" id="tr-'+f[0]+'" maxlength="8000" spellcheck="false">'+esc(v[f[0]]||'')+'</textarea><p class="hint">'+f[2]+'</p>'}).join('')+'</div>'+
+    '<div class="acts"><button class="btn primary" id="tr-save"'+(TR.can?'':' disabled')+'>Save</button></div><p class="hint" style="max-width:70ch">Saving does not change the website. Use Publish at the top of this tab when you are ready; it sends everything that is waiting, including pages and notes. Visitors are asked before any tag loads, and can change their mind with \u201cCookie choices\u201d at the foot of each page.</p>'}
+$('tform').addEventListener('input',function(ev){if(ev.target.id!=='tr-test')TR.dirty=true});
+$('tform').addEventListener('submit',function(ev){ev.preventDefault();var b=$('tr-save'),o={capi:$('tr-capi').checked};if(b.disabled)return;TRF.concat(TRV,TRC).forEach(function(f){o[f[0]]=$('tr-'+f[0]).value});
+  if(o.capi&&!o.pixel.trim()){say('tmsg','To send visits from the server, fill in the Meta Pixel ID too.',true);$('tmsg').scrollIntoView({block:'center'});return}
+  b.disabled=true;call('POST','/admin/content/tracking',o).then(function(){TR.dirty=false;TR.drawn='';return pgLoad().then(function(){say('tmsg',PG.waiting?'Saved. It will go to the website when you publish.':'Saved.',false)})},function(e){b.disabled=false;say('tmsg',e.message,true)}).then(function(){$('tmsg').scrollIntoView({block:'center'})})});
+$('tform').addEventListener('click',function(ev){if(ev.target.id!=='tr-try')return;var b=ev.target;b.disabled=true;call('POST','/admin/content/tracking/test',{code:$('tr-test').value.trim()}).then(function(){say('tr-tmsg','Sent. It should appear in Events Manager, under Test events, within a minute.',false)},function(e){say('tr-tmsg',e.message,true)}).then(function(){b.disabled=false})});
 /* ----- Field Notes ----- */
 function fnState(n){var ch=n.upd>PG.published;return n.state==='live'?(ch||!n.onsite?'<span class="pill wait">Live, waiting to publish</span>':'<span class="pill paid">On the website</span>'):(n.onsite?'<span class="pill wait">Draft. Still on the website until you publish</span>':'Draft')}
 function fnDraw(){var L=PG.posts;$('frows').innerHTML=L.map(function(n){return '<tr tabindex="0" data-note="'+esc(n.slug)+'"><td class="who"><b>'+esc(n.title)+'</b><span>/field-notes/'+esc(n.slug)+'/</span></td><td>'+esc(day(n.day))+'</td><td>'+fnState(n)+'</td></tr>'}).join('');$('fnone').hidden=L.length>0;$('fcount').textContent=L.length?L.length+(L.length===1?' note':' notes'):''}
