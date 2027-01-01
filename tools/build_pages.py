@@ -75,6 +75,10 @@ ul.birds li{background:color-mix(in srgb,var(--olive) 45%,var(--surface));border
 @media(max-width:820px){.foot .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.foot .fabout{grid-column:1/-1}}
 .intro{font-size:18.5px;max-width:62ch}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;padding:0;list-style:none}
+.jump a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filt .back{font:650 15px var(--body);background:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px 9px 12px;min-height:44px;cursor:pointer;color:inherit;display:inline-flex;align-items:center;gap:6px}.filt .back::before{content:"";width:8px;height:8px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-left:4px}
+.filt .fback{margin:14px 0 0}.filt .fnow{margin:12px 0 0;font-weight:650}
+section.prov[hidden],ul.spots li[hidden]{display:none}
 .jump a{display:inline-block;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:650;font-size:15px;text-decoration:none}
 ul.spots{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 ul.spots li{background:var(--surface);border:1px solid var(--line);border-radius:14px}
@@ -496,6 +500,31 @@ figure.ph figcaption{font-size:12.5px;color:var(--muted);margin-top:7px}
 }
 """
 
+# The hotspots list narrows in steps: all provinces, then one province, then one region of it, with a Back button at each step.
+# The address keeps the step (#western-cape, #western-cape/overberg-and-cape-whale-coast), so links, the browser's Back button and reloads all work.
+# With scripts off, the province links simply jump down the full list.
+FILTER_JS = """(function(){var nav=document.querySelector('.filt');if(!nav)return;var jump=nav.querySelector('.jump'),back=nav.querySelector('.back'),bw=nav.querySelector('.fback'),now=nav.querySelector('.fnow'),none=document.querySelector('.fnone'),
+secs=[].slice.call(document.querySelectorAll('section.prov')),home=jump.innerHTML,first=true;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function draw(){var h=decodeURIComponent(location.hash.slice(1)).split('/'),pk=h[0]||'',rk=h[1]||'',sec=null,i;
+for(i=0;i<secs.length;i++)if(secs[i].id===pk)sec=secs[i];
+if(!sec){secs.forEach(function(s){s.hidden=false;[].forEach.call(s.querySelectorAll('li'),function(li){li.hidden=false})});jump.innerHTML=home;bw.hidden=true;now.hidden=true;none.hidden=true;first=false;return}
+var lis=[].slice.call(sec.querySelectorAll('li')),regs={},names=[],shown=0,rname='';
+lis.forEach(function(li){var k=li.getAttribute('data-rk'),n=li.getAttribute('data-reg');if(!k)return;if(!regs[k]){regs[k]={n:n,c:0};names.push(k)}regs[k].c++});
+if(rk&&!regs[rk])rk='';
+secs.forEach(function(s){s.hidden=s!==sec});
+lis.forEach(function(li){var on=!rk||li.getAttribute('data-rk')===rk;li.hidden=!on;if(on)shown++});
+names.sort(function(a,b){return regs[a].n<regs[b].n?-1:1});if(rk)rname=regs[rk].n;
+var pname=sec.getAttribute('data-name');
+jump.innerHTML=names.length>1?names.map(function(k){return '<li><a href="#'+pk+'/'+k+'"'+(k===rk?' aria-current="true"':'')+'>'+esc(regs[k].n)+' ('+regs[k].c+')</a></li>'}).join(''):'';
+bw.hidden=false;back.textContent=rk?'Back to '+pname:'Back to all provinces';back.setAttribute('data-to',rk?'#'+pk:'#');
+now.hidden=false;now.textContent=shown+(shown===1?' hotspot in ':' hotspots in ')+(rk?rname+', ':'')+pname+(rk||names.length<2?'':'. Choose a region to narrow it down.');
+none.hidden=shown>0;
+if(!first||location.hash){var top=nav.getBoundingClientRect().top+window.pageYOffset-90;window.scrollTo(0,Math.max(0,top))}first=false}
+back.addEventListener('click',function(){var to=back.getAttribute('data-to');if(to==='#'){history.pushState(null,'',location.pathname+location.search);draw()}else location.hash=to;back.focus()});
+document.querySelector('.fnone a').addEventListener('click',function(ev){ev.preventDefault();history.pushState(null,'',location.pathname+location.search);draw()});
+window.addEventListener('hashchange',draw);window.addEventListener('popstate',draw);draw()})();"""
+
 def index(places, out, cms=None):
     d = site_page('_hotspots', cms or {})
     groups = {}
@@ -505,11 +534,14 @@ def index(places, out, cms=None):
     anchor = lambda g: re.sub(r'[^a-z0-9]+', '-', g.lower()).strip('-')
     b = ['<h1>%s</h1>' % e(d.get('h1') or 'Birding hotspots in southern Africa'),
          '<p class="intro">%s</p>' % e((d.get('intro') or '').replace('{n}', str(len(places)))),
-         '<ul class="jump">%s</ul>' % ''.join('<li><a href="#%s">%s (%d)</a></li>' % (anchor(g), e(g), len(groups[g])) for g in order)]
+         '<nav class="filt" aria-label="Filter hotspots"><p class="fback" hidden><button type="button" class="back"></button></p><p class="fnow" aria-live="polite" hidden></p><ul class="jump">%s</ul></nav>' % ''.join('<li><a href="#%s">%s (%d)</a></li>' % (anchor(g), e(g), len(groups[g])) for g in order)]
     for g in order:
-        b.append('<h2 id="%s">%s</h2><ul class="spots">%s</ul>' % (anchor(g), e(g), ''.join(
-            '<li><a href="/birding-hotspots/%s/"><b>%s</b><span>%s</span><i>%s</i></a></li>' % (e(p['slug']), e(p['n']), e(' \u00b7 '.join(x for x in [p.get('town'), p.get('hab')] if x)), e(clip(p.get('sum'), 150)))
+        # one section per province (or country); each hotspot carries its region so the page can narrow the list without reloading
+        b.append('<section class="prov" id="%s" data-name="%s"><h2>%s</h2><ul class="spots">%s</ul></section>' % (anchor(g), e(g), e(g), ''.join(
+            '<li data-reg="%s" data-rk="%s"><a href="/birding-hotspots/%s/"><b>%s</b><span>%s</span><i>%s</i></a></li>' % (e(p.get('reg') or ''), anchor(p.get('reg') or ''), e(p['slug']), e(p['n']), e(' \u00b7 '.join(x for x in [p.get('town'), p.get('hab')] if x)), e(clip(p.get('sum'), 150)))
             for p in sorted(groups[g], key=lambda x: x['n']))))
+    b.append('<p class="fnone" hidden>No hotspots match. <a href="#">Show all hotspots</a></p>')
+    b.append('<script>' + FILTER_JS + '</script>')
     fq, _ = faq_block(d, None) if d.get('faq') else ('', None)
     if fq:
         b.append(fq)
