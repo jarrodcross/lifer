@@ -40,13 +40,20 @@ CSS = """
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
 a{color:inherit}
 html{scroll-padding-top:84px}
+.skip{position:absolute;left:-999px;top:8px;z-index:30;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;font-weight:700}.skip:focus{left:8px}
+.top a.nav[aria-current]{text-decoration-thickness:3px;text-decoration-color:var(--accent);text-underline-offset:6px}
+.top a.nav.go{background:var(--accent);color:#151614;text-decoration:none;border-radius:10px;padding:0 14px;min-height:44px;display:inline-flex;align-items:center}
 .top{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--surface) 92%,transparent);position:sticky;top:0;z-index:20;backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px)}
 .top div,.wrap{max-width:820px;margin:0 auto;padding:0 18px}
 .top div{display:flex;align-items:center;gap:14px;min-height:60px}
-.brand{font:800 20px var(--display);text-decoration:none;letter-spacing:.2px;margin-right:auto;display:inline-flex;align-items:center;gap:9px;padding:10px 0;color:inherit}.brand img{width:36px;height:36px;display:block}
+.brand{font:800 20px var(--display);text-decoration:none;letter-spacing:.2px;margin-right:auto;display:inline-flex;align-items:center;gap:9px;padding:10px 0;color:inherit}.brand img{width:36px;height:36px;display:block}.top .brand{min-height:48px}
+.find{display:block;width:100%;max-width:420px;font:inherit;font-size:16px;padding:11px 14px;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:inherit;margin:14px 0 0}
+.find:focus-visible,.back:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.more{margin-top:34px}.more h2{margin-bottom:12px}
+.feat-go{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--olive-deep);text-underline-offset:4px}
 .top a.nav{font-weight:650;font-size:15px;padding:12px 0;display:inline-block;white-space:nowrap}
 .wrap{padding-top:22px;padding-bottom:40px}
-.crumb{font-size:14.5px;color:var(--muted);margin:0 0 10px}
+.crumb{font-size:14.5px;color:var(--muted);margin:0 0 10px}.crumb a{display:inline-block;padding:11px 0}
 h1{font:800 clamp(28px,5.2vw,40px)/1.12 var(--display);margin:0 0 8px;text-wrap:balance}
 h2{font:750 22px/1.25 var(--display);margin:30px 0 8px}
 h3{font:700 18px/1.3 var(--display);margin:18px 0 4px}
@@ -67,19 +74,20 @@ ul.birds li{background:color-mix(in srgb,var(--olive) 45%,var(--surface));border
 .foot .fgrid{max-width:820px;margin:0 auto;padding:36px 18px 10px;display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:28px 36px;font-size:15px}
 .foot h2{font:750 13.5px var(--body);margin:6px 0 10px;color:var(--muted)}
 .foot ul{list-style:none;margin:0;padding:0}.foot li{margin:0}
-.foot nav a{display:inline-block;padding:7px 0;color:inherit;text-decoration:none}.foot nav a:hover{text-decoration:underline}
-.foot .fabout p{margin:6px 0 14px;color:var(--muted);max-width:30ch}.foot .fabout .brand{padding:0}
+.foot nav a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}.foot nav a:hover{text-decoration:underline}
+.foot .fabout p{margin:6px 0 14px;color:var(--muted);max-width:30ch}.foot .fabout .brand{padding:0;min-height:44px}
 .foot .fabout{max-width:none;margin:0;padding:0}
-@media(max-width:480px){.top a.nav.opt{display:none}.brand{font-size:17px}.top div{gap:12px}}@media(max-width:370px){.brand{font-size:15.5px;gap:7px}.brand img{width:30px;height:30px}.top a.nav{font-size:14px}.top div{gap:10px}}
+@media(max-width:640px){.top a.nav:not(.go):not([href="/birding-hotspots/"]){display:none}}@media(max-width:480px){.brand{font-size:16px;gap:7px}.top div{gap:10px}.top a.nav{font-size:14px}.top a.nav.go{padding:0 11px}}@media(max-width:380px){.top a.nav[href="/birding-hotspots/"]{display:none}}
 .foot .fine{max-width:820px;margin:0 auto;padding:14px 18px 28px;font-size:13.5px;color:var(--muted)}
 @media(max-width:820px){.foot .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.foot .fabout{grid-column:1/-1}}
 .intro{font-size:18.5px;max-width:62ch}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;padding:0;list-style:none}
 .jump a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .filt .back{font:650 15px var(--body);background:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px 9px 12px;min-height:44px;cursor:pointer;color:inherit;display:inline-flex;align-items:center;gap:6px}.filt .back::before{content:"";width:8px;height:8px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-left:4px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .filt .fback{margin:14px 0 0}.filt .fnow{margin:12px 0 0;font-weight:650}
 section.prov[hidden],ul.spots li[hidden]{display:none}
-.jump a{display:inline-block;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:650;font-size:15px;text-decoration:none}
+.jump a{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-weight:650;font-size:15px;text-decoration:none}
 ul.spots{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 ul.spots li{background:var(--surface);border:1px solid var(--line);border-radius:14px}
 ul.spots a{display:block;padding:14px 16px;text-decoration:none}
@@ -99,6 +107,7 @@ figure.hero{margin:4px 0 24px}figure.hero img{aspect-ratio:16/9;object-fit:cover
 .prose a{color:var(--olive-deep);font-weight:600;text-underline-offset:3px}
 .prose blockquote{margin:0 0 18px;padding:4px 0 4px 18px;border-left:4px solid var(--accent);font:500 20px/1.5 var(--display)}.prose blockquote p{margin:0}
 .prose figure.pic{margin:26px 0}
+.prose.legal{font-size:17px}.prose.legal h2{font-size:20px;margin:28px 0 8px}
 figure.pic.hero img{border-radius:14px;aspect-ratio:16/9}
 svg.ic{width:26px;height:26px;flex:none;fill:none;stroke:var(--olive-deep);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .prose ul.icons{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:2px}.prose ul.icons li{display:flex;gap:14px;align-items:flex-start;margin:0;padding:12px 0;border-top:1px solid var(--line)}.prose ul.icons li:last-child{border-bottom:1px solid var(--line)}.prose ul.icons svg.ic{margin-top:2px}
@@ -129,12 +138,40 @@ def footer():
 
 APP = '/'   # where the app opens. It becomes '/app/' once the app has moved there, which is known by out/app/index.html existing.
 
+OUT = ''          # the folder being written, so picture sizes can be read
+OG_DEFAULT = ''   # the picture shown when a page with none of its own is shared
+ALL_PLACES = []
+
+def img_size(url):
+    """Width and height of a picture in the site's files, read from the file itself. (0, 0) if it cannot be told."""
+    try:
+        f = open(os.path.join(OUT, url.lstrip('/')), 'rb'); d = f.read(200000); f.close()
+        if d[:8] == b'\x89PNG\r\n\x1a\n':
+            return int.from_bytes(d[16:20], 'big'), int.from_bytes(d[20:24], 'big')
+        if d[:2] == b'\xff\xd8':
+            i = 2
+            while i + 9 < len(d):
+                if d[i] != 0xff:
+                    i += 1; continue
+                m = d[i + 1]
+                if m in (0xc0, 0xc1, 0xc2):
+                    return int.from_bytes(d[i + 7:i + 9], 'big'), int.from_bytes(d[i + 5:i + 7], 'big')
+                i += 2 + int.from_bytes(d[i + 2:i + 4], 'big')
+    except Exception:
+        pass
+    return 0, 0
+
+def dims(url):
+    w, h = img_size(url)
+    return ' width="%d" height="%d"' % (w, h) if w and h else ''
+
 def shell(title, desc, path, body, ld, image=None):
+    image = image or OG_DEFAULT or None
     url = SITE + path
     og = ('<meta property="og:image" content="%s">' % e(image)) if image else ''
     if APP != '/':
         body = body.replace('class="btn" href="/">', 'class="btn" href="%s">' % APP).replace('href="/?hotspot=', 'href="%s?hotspot=' % APP)
-    return ("""<!DOCTYPE html>
+    page = ("""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -150,8 +187,9 @@ def shell(title, desc, path, body, ld, image=None):
 <script type="application/ld+json">%s</script>
 </head>
 <body>
-<header class="top"><div><a class="brand" href="/"><img src="@APP@bird.png" alt="" width="36" height="36">LIFER.AFRICA</a><a class="nav" href="/birding-hotspots/">Hotspots</a>%s<a class="nav" href="@APP@">Open app</a></div></header>
-<main class="wrap">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div><a class="brand" href="/"><img src="@APP@bird.png" alt="" width="36" height="36">LIFER.AFRICA</a><a class="nav" href="/birding-hotspots/">Hotspots</a>%s<a class="nav" href="/about/">About</a><a class="nav go" href="@APP@">Open the app</a></div></header>
+<main class="wrap" id="main">
 %s
 </main>
 @FOOT@
@@ -160,6 +198,10 @@ def shell(title, desc, path, body, ld, image=None):
 """ % (e(title), e(desc), e(url), e(title), e(desc), e(url), og, 'summary_large_image' if image else 'summary', CSS,
        json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026'),
        ('<a class="nav opt" href="/field-notes/">Field Notes</a>' if HAS_NOTES else ''), body)).replace('@FOOT@', footer()).replace('@APP@', APP)
+    sect = '/birding-hotspots/' if path.startswith('/birding-hotspots') else '/field-notes/' if path.startswith('/field-notes') else '/about/' if path.startswith('/about') else ''
+    if sect:   # show which section this page belongs to
+        page = page.replace('<a class="nav" href="%s">' % sect, '<a class="nav" href="%s" aria-current="page">' % sect, 1).replace('<a class="nav opt" href="%s">' % sect, '<a class="nav opt" href="%s" aria-current="page">' % sect, 1)
+    return page
 
 def credit(p):
     h = p.get('ph')
@@ -218,6 +260,13 @@ def hotspot(p, out, seo=None):
         b.append('<h2>Safety</h2><div class="note">%s</div><p class="small">Safety notes are general guidance, not a guarantee. Conditions change.</p>' % paras(p['safe']))
     if faq:
         b.append('<h2>Questions about %s</h2>' % e(name) + ''.join('<h3>%s</h3>%s' % (e(q), paras(a)) for q, a in faq))
+    near = [x for x in ALL_PLACES if x['slug'] != slug and x.get('reg') and x.get('reg') == p.get('reg')]
+    where_more = p.get('reg') if len(near) >= 2 else prov
+    if len(near) < 2:
+        near = [x for x in ALL_PLACES if x['slug'] != slug and x.get('prov') == prov]
+    if near:
+        pa = re.sub(r'[^a-z0-9]+', '-', prov.lower()).strip('-')
+        b.append('<section class="more"><h2>More hotspots in %s</h2><ul class="spots">%s</ul><p class="upd"><a href="/birding-hotspots/#%s">All hotspots in %s</a></p></section>' % (e(where_more), ''.join('<li><a href="/birding-hotspots/%s/"><b>%s</b><span>%s</span></a></li>' % (e(x['slug']), e(x['n']), e(' \u00b7 '.join(y for y in [x.get('town'), x.get('hab')] if y))) for x in sorted(near, key=lambda x: x['n'])[:6]), pa, e(prov)))
     upd = nice_date(p.get('upd'))
     b.append('<section class="cta"><h2>Keep your list for %s</h2><p>LIFER.AFRICA is a birding app for southern Africa. Log what you see here, keep your life list, and see which of these birds you still need. Try it free for a year.</p><p><a class="btn" href="/?hotspot=%s">Open %s in LIFER.AFRICA</a></p></section>' % (e(name), e(slug), e(name)))
     if upd:
@@ -275,7 +324,7 @@ def rich(s):
         if not t:
             flush()
         elif pic:
-            flush(); out.append('<figure class="pic"><img src="%s" alt="%s" loading="lazy">%s</figure>' % (pic.group(2), e(pic.group(1)), '<figcaption>%s</figcaption>' % inline(pic.group(3)) if pic.group(3) else ''))
+            flush(); out.append('<figure class="pic"><img src="%s" alt="%s"%s loading="lazy">%s</figure>' % (pic.group(2), e(pic.group(1)), dims(pic.group(2)), '<figcaption>%s</figcaption>' % inline(pic.group(3)) if pic.group(3) else ''))
         elif t.startswith('### ') and t[4:].strip():
             flush(); out.append('<h3>%s</h3>' % inline(t[4:].strip()))
         elif t.startswith('## ') and t[3:].strip():
@@ -291,9 +340,14 @@ def rich(s):
     flush()
     return ''.join(out)
 
+def small(url):
+    """The small copy of an uploaded picture, when Manage saved one beside it; otherwise the picture itself."""
+    s = re.sub(r'\.(jpg|png|webp)$', r'-s.jpg', url)
+    return s if s != url and os.path.isfile(os.path.join(OUT, s.lstrip('/'))) else url
+
 def note_card(n):
     return '<li><a href="/field-notes/%s/">%s<div>%s<b>%s</b><span>%s</span><i>%s</i></div></a></li>' % (
-        e(n['slug']), '<img src="%s" alt="" loading="lazy">' % n['cover'] if n['cover'] else '', '<em>%s</em>' % e(n['cat']) if n['cat'] else '', e(n['title']), e(nice_date(n['day'])), e(clip(n['summary'], 170)))
+        e(n['slug']), '<img src="%s" alt=""%s loading="lazy">' % (small(n['cover']), dims(small(n['cover']))) if n['cover'] else '', '<em>%s</em>' % e(n['cat']) if n['cat'] else '', e(n['title']), e(nice_date(n['day'])), e(clip(n['summary'], 170)))
 
 def field_notes(notes, out, cms=None):
     """Writes /field-notes/ and one article page per note. Returns their sitemap entries."""
@@ -312,10 +366,10 @@ def field_notes(notes, out, cms=None):
         more = ([x for x in more if n['cat'] and x['cat'] == n['cat']] + [x for x in more if not (n['cat'] and x['cat'] == n['cat'])])[:3]
         b = ['<article>', '<nav class="crumb"><a href="/">LIFER.AFRICA</a> \u203a <a href="/field-notes/">Field Notes</a></nav>',
              '<p class="kick">%s</p>' % e(n['cat']) if n['cat'] else '', '<h1>%s</h1>' % e(n['title']), '<p class="where">%s</p>' % e(meta), '<p class="lead">%s</p>' % e(n['summary']),
-             '<figure class="pic hero"><img src="%s" alt="%s"></figure>' % (n['cover'], e(n['alt'])) if n['cover'] else '',
+             '<figure class="pic hero"><img src="%s" alt="%s"%s></figure>' % (n['cover'], e(n['alt']), dims(n['cover'])) if n['cover'] else '',
              '<div class="prose">%s</div>' % rich(n['body']),
              '<h2>Questions</h2>' + ''.join('<h3>%s</h3>%s' % (e(q), paras(a2)) for q, a2 in n['faq']) if n['faq'] else '', '</article>',
-             '<section class="cta"><h2>Keep your own list</h2><p>LIFER.AFRICA lists the birds of southern Africa and keeps your sightings, photos and life list. Try it free for a year.</p><p><a class="btn" href="/">Open LIFER.AFRICA</a></p></section>',
+             '<section class="cta"><h2>Keep your own list</h2><p>LIFER.AFRICA lists the birds of southern Africa and keeps your sightings, photos and life list. Try it free for a year.</p><p><a class="btn" href="/">Open the app</a></p></section>',
              '<section><h2>More Field Notes</h2><ul class="notes">%s</ul></section>' % ''.join(note_card(x) for x in more) if more else '']
         who = {'@type': 'Person', 'name': n['author']} if n['author'] else {'@type': 'Organization', 'name': 'LIFER.AFRICA', 'url': SITE + '/'}
         ld = {'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': n['title'], 'description': n['summary'], 'datePublished': n['day'], 'dateModified': n['upd'] or n['day'],
@@ -374,6 +428,14 @@ def icon(words):
     return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.3l2.4 2.4 4.8-5"/></svg>'
 
 # A drawn landscape for the hotspots section: koppies, thorn trees and a low sun, in the site's own colours. Not a picture of any real place.
+def feat_link(words):
+    """Where a feature on the home page leads, chosen from its heading."""
+    w = re.sub(r'<[^>]+>', ' ', str(words or '')).lower()
+    for pat, label, href in ((r'plan|trip|hotspot|where', 'Browse the hotspots', '/birding-hotspots/'), (r'know|identif|bird', 'Open the checklist', '@APP@#birds'), (r'list|keep|log', 'Open your logbook', '@APP@#logbook'), (r'find|next|lifer|rarit', 'See what is near you', '@APP@')):
+        if re.search(pat, w):
+            return '<p><a class="feat-go" href="%s">%s</a></p>' % (href, label)
+    return ''
+
 def veld():
     tree = lambda x, y, s: '<g transform="translate(%d %d) scale(%s)"><path d="M0 0v-26M0-14l-9-9M0-18l8-8" stroke="#3d4720" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M-24-27q24-15 48 0q-24 5-48 0z" fill="#3d4720"/></g>' % (x, y, s)
     return ('<svg class="veld" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
@@ -404,6 +466,40 @@ def faq_block(d, ld):
     return ('<h2>Questions</h2>' + ''.join('<h3>%s</h3>%s' % (e(q), paras(a)) for q, a in d['faq']),
             [ld, {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in d['faq']]}])
 
+def legal(out):
+    """The two legal pages in the site's own layout. Their wording comes, unchanged, from data/legal/, which tools/legal_pages.py writes from the app's own text."""
+    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'legal')
+    for name, title, desc in (('privacy-policy', 'Privacy policy', 'What LIFER.AFRICA collects when you sign in, why, who can see it, and how to have it removed.'),
+                              ('terms-and-conditions', 'Terms and conditions', 'The terms for using LIFER.AFRICA: your account, the free first year, what you may and may not do, and who owns what.')):
+        f = os.path.join(src, name + '.html')
+        if not os.path.isfile(f):
+            continue
+        raw = open(f, encoding='utf-8').read()
+        m = re.search(r'<h1>.*?</h1>(.*?)<footer>', raw, re.S)
+        if not m:
+            sys.exit('refusing: %s is not in the expected shape' % f)
+        inner = re.sub(r'<p><b>(.*?)</b></p>', r'<h2>\1</h2>', m.group(1))   # the section names become real headings
+        body = '<h1>%s</h1><div class="prose legal">%s</div>' % (title, inner)
+        open(os.path.join(out, name + '.html'), 'w', encoding='utf-8').write(shell('%s | LIFER.AFRICA' % title, desc, '/' + name, body, {'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': SITE + '/' + name}))
+
+def notfound(out):
+    """The page for an address that does not exist, in birders' terms: you came for it and it was not there."""
+    # the nought in 404 is a binocular lens, looking at an empty perch with a feather drifting down
+    art = ('<svg class="nf-art" viewBox="0 0 560 220" role="img" aria-label="404: an empty perch seen through binoculars">'
+           '<text x="96" y="168" text-anchor="middle" class="nf-n">4</text><text x="464" y="168" text-anchor="middle" class="nf-n">4</text>'
+           '<circle cx="280" cy="110" r="92" fill="#dfe9ee"/><clipPath id="nf-lens"><circle cx="280" cy="110" r="92"/></clipPath>'
+           '<g clip-path="url(#nf-lens)"><path d="M150 150c60-14 110-6 150 6s70 10 120-4" fill="none" stroke="#6b5a45" stroke-width="9" stroke-linecap="round"/><path d="M318 158l34-30M352 128l22-4M352 128l6-20" fill="none" stroke="#6b5a45" stroke-width="5" stroke-linecap="round"/>'
+           '<path d="M262 146c-16-30 2-62 30-60 14 1 22 12 21 24l13 5-14 4c-3 18-20 30-50 27z" fill="none" stroke="#4f5b24" stroke-width="3" stroke-dasharray="5 7" stroke-linecap="round"/>'
+           '<g transform="translate(214 58) rotate(28)"><path d="M0 0c10 6 15 18 13 34-11-5-16-17-13-34z" fill="#f58220"/><path d="M1 2l11 31" stroke="#fff" stroke-width="1.4"/></g></g>'
+           '<circle cx="280" cy="110" r="92" fill="none" stroke="currentColor" stroke-width="12"/></svg>')
+    body = ('<section class="nf">' + art + '<h1>Dipped.</h1><p class="lead">You came for this page and it was not here. Every birder knows the feeling.</p>'
+            '<p>It may have flown, it may have been a vagrant that has moved on, or the address may be a misidentification. Check the spelling, or try one of these more reliable spots.</p></section>'
+            '<ul class="spots"><li><a href="/"><b>Home</b><span>Start again from the hide</span></a></li><li><a href="/birding-hotspots/"><b>Birding hotspots</b><span>%d places where the birds do turn up</span></a></li><li><a href="/about/"><b>About</b><span>What LIFER.AFRICA is</span></a></li></ul>'
+            '<section class="cta"><h2>Your list is safe</h2><p>Nothing has happened to your sightings. They are in the app, where you left them.</p><p><a class="btn" href="/">Open the app</a></p></section>') % len(ALL_PLACES)
+    page = shell('Dipped: page not found | LIFER.AFRICA', 'That page could not be found on LIFER.AFRICA.', '/404', body, {'@context': 'https://schema.org', '@type': 'WebPage', 'name': 'Page not found'})
+    page = page.replace('</style>', '.nf{text-align:center;padding:10px 0 8px}.nf-art{display:block;width:min(100%,460px);height:auto;margin:0 auto 6px;color:var(--ink)}.nf-n{font:800 190px var(--display);fill:currentColor;letter-spacing:-.04em}.nf h1{font-size:clamp(40px,8vw,64px);letter-spacing:-.02em;margin:0 0 8px}.nf p{max-width:46ch;margin-left:auto;margin-right:auto}.nf+.spots{margin-top:22px}</style>', 1)
+    open(os.path.join(out, '404.html'), 'w', encoding='utf-8').write(page.replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"', 1))
+
 def about(cms, out):
     d = site_page('_about', cms)
     ld = {'@context': 'https://schema.org', '@type': 'AboutPage', 'name': d['h1'], 'url': SITE + '/about/', 'about': {'@type': 'Organization', 'name': 'LIFER.AFRICA', 'url': SITE + '/', 'email': 'hello@lifer.africa'}}
@@ -412,7 +508,7 @@ def about(cms, out):
     # the first list becomes an icon list: each line's icon is chosen from its opening words
     body = re.sub(r'<ul>(.*?)</ul>', lambda m: '<ul class="icons">%s</ul>' % re.sub(r'<li>(.*?)</li>', lambda li: '<li>%s<span>%s</span></li>' % (icon(re.split(r'</strong>', li.group(1))[0]), li.group(1)), m.group(1), flags=re.S), rich(d['body']), count=1, flags=re.S)
     b = ['<h1>%s</h1>' % e(d['h1']), '<p class="lead">%s</p>' % e(d['intro']), '<figure class="pic hero"><img src="/media/site/about.jpg" alt="%s" width="1600" height="902"><figcaption>%s</figcaption></figure>' % (e(cap('about.jpg')[0]), e(cap('about.jpg')[1])) if have('about.jpg') else '', '<div class="prose">%s</div>' % body, fq,
-         '<section class="cta"><h2>Try it</h2><p>Look up a bird, start your list, or plan a day out. Try it free for a year.</p><p><a class="btn" href="/">Open LIFER.AFRICA</a></p></section>']
+         '<section class="cta"><h2>Try it</h2><p>Look up a bird, start your list, or plan a day out. Try it free for a year.</p><p><a class="btn" href="/">Open the app</a></p></section>']
     os.makedirs(os.path.join(out, 'about'), exist_ok=True)
     open(os.path.join(out, 'about', 'index.html'), 'w', encoding='utf-8').write(shell(d['title'] or 'About LIFER.AFRICA: the southern African birding app', d['desc'] or clip(d['intro'], 155), '/about/', '\n'.join(x for x in b if x), ld, SITE + '/media/site/about.jpg' if have('about.jpg') else None))
     return [('/about/', None)]
@@ -435,13 +531,13 @@ def home(cms, places, notes, out):
     feats = [x for x in re.split(r'(?=<h2>)', rich(d['body'])) if x]
     hero = fig('hero.jpg', 890, 1115, 'tall', True)
     b = ['<section class="h-hero%s"><div class="h-say"><h1>%s</h1><p class="lead">%s</p><p class="acts"><a class="btn" href="/">Open the app</a><a class="btn ghost" href="/birding-hotspots/">Browse birding hotspots</a></p><p class="small">Try it free for a year. No card needed.</p></div>%s</section>' % ('' if hero else ' solo', e(d['h1']), e(d['intro']), hero),
-         '<section class="h-feats">%s</section>' % ''.join('<div class="h-feat">%s<div class="prose">%s</div></div>' % (icon(re.match(r'<h2>(.*?)</h2>', x).group(1)) if x.startswith('<h2>') else '', x) for x in feats) if feats else '',
+         '<section class="h-feats">%s</section>' % ''.join('<div class="h-feat">%s<div class="prose">%s%s</div></div>' % (icon(re.match(r'<h2>(.*?)</h2>', x).group(1)) if x.startswith('<h2>') else '', x, feat_link(re.match(r'<h2>(.*?)</h2>', x).group(1)) if x.startswith('<h2>') else '') for x in feats) if feats else '',
          '<section class="h-band"><div><h2>%d birding hotspots %s</h2><p>Each one has its key birds, directions, costs, opening hours and a plain note on safety.%s</p><ul class="jump">%s</ul><p><a class="btn" href="/birding-hotspots/">See all hotspots</a></p></div>%s</section>' % (len(places), 'in South Africa' if all((p.get('prov') or '') in SA for p in places) else 'across southern Africa', ' Namibia, Botswana and the other neighbouring countries will follow.' if all((p.get('prov') or '') in SA for p in places) else '', ''.join('<li><a href="/birding-hotspots/#%s">%s (%d)</a></li>' % (anchor(g), e(g), len(groups[g])) for g in order), veld()),
          '<section class="h-notes"><h2>Latest Field Notes</h2><ul class="notes">%s</ul><p class="upd"><a href="/field-notes/">All Field Notes</a></p></section>' % ''.join(note_card(n) for n in notes[:3]) if notes else '', fq,
-         '<section class="cta"><h2>Start your list today</h2><p>Use it in your browser or add it to your phone like an app. It works offline.</p><p><a class="btn" href="/">Open LIFER.AFRICA</a></p></section>']
+         '<section class="cta"><h2>Start your list today</h2><p>Use it in your browser or add it to your phone like an app. It works offline.</p><p><a class="btn" href="/">Open the app</a></p></section>']
     front = APP != '/'
     os.makedirs(os.path.join(out, 'home'), exist_ok=True)
-    page = shell(d['title'] or 'LIFER.AFRICA: southern African birding app, life list and hotspot guides', d['desc'] or clip(d['intro'], 155), '/' if front else '/home/', '\n'.join(x for x in b if x), ld)
+    page = shell(d['title'] or 'LIFER.AFRICA: southern African birding app and hotspot guides', d['desc'] or clip(d['intro'], 155), '/' if front else '/home/', '\n'.join(x for x in b if x), ld)
     page = page.replace('</style>', HOME_CSS + '</style>', 1)
     if hero:
         page = page.replace('<link rel="icon"', '<link rel="preload" as="image" href="/media/site/hero.jpg">\n<link rel="icon"', 1).replace('<meta name="twitter:card" content="summary">', '<meta property="og:image" content="%s/media/site/hero.jpg">\n<meta name="twitter:card" content="summary_large_image">' % SITE, 1)
@@ -503,26 +599,29 @@ figure.ph figcaption{font-size:12.5px;color:var(--muted);margin-top:7px}
 # The hotspots list narrows in steps: all provinces, then one province, then one region of it, with a Back button at each step.
 # The address keeps the step (#western-cape, #western-cape/overberg-and-cape-whale-coast), so links, the browser's Back button and reloads all work.
 # With scripts off, the province links simply jump down the full list.
-FILTER_JS = """(function(){var nav=document.querySelector('.filt');if(!nav)return;var jump=nav.querySelector('.jump'),back=nav.querySelector('.back'),bw=nav.querySelector('.fback'),now=nav.querySelector('.fnow'),none=document.querySelector('.fnone'),
+FILTER_JS = """(function(){var nav=document.querySelector('.filt');if(!nav)return;var jump=nav.querySelector('.jump'),back=nav.querySelector('.back'),bw=nav.querySelector('.fback'),now=nav.querySelector('.fnow'),none=document.querySelector('.fnone'),find=nav.querySelector('.find'),
 secs=[].slice.call(document.querySelectorAll('section.prov')),home=jump.innerHTML,first=true;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function draw(){var h=decodeURIComponent(location.hash.slice(1)).split('/'),pk=h[0]||'',rk=h[1]||'',sec=null,i;
+function hit(li,q){return !q||(li.querySelector('b').textContent+' '+li.querySelector('span').textContent).toLowerCase().indexOf(q)>=0}
+function draw(ev){var h=decodeURIComponent(location.hash.slice(1)).split('/'),pk=h[0]||'',rk=h[1]||'',sec=null,i,q=find.value.trim().toLowerCase(),typing=ev&&ev.type==='input';
 for(i=0;i<secs.length;i++)if(secs[i].id===pk)sec=secs[i];
-if(!sec){secs.forEach(function(s){s.hidden=false;[].forEach.call(s.querySelectorAll('li'),function(li){li.hidden=false})});jump.innerHTML=home;bw.hidden=true;now.hidden=true;none.hidden=true;first=false;return}
+if(!sec){var all=0;secs.forEach(function(s){var n=0;[].forEach.call(s.querySelectorAll('li'),function(li){var on=hit(li,q);li.hidden=!on;if(on)n++});s.hidden=!n;all+=n});jump.innerHTML=home;bw.hidden=true;now.hidden=!q;now.textContent=all+(all===1?' hotspot matches':' hotspots match');none.hidden=all>0;first=false;return}
 var lis=[].slice.call(sec.querySelectorAll('li')),regs={},names=[],shown=0,rname='';
 lis.forEach(function(li){var k=li.getAttribute('data-rk'),n=li.getAttribute('data-reg');if(!k)return;if(!regs[k]){regs[k]={n:n,c:0};names.push(k)}regs[k].c++});
 if(rk&&!regs[rk])rk='';
 secs.forEach(function(s){s.hidden=s!==sec});
-lis.forEach(function(li){var on=!rk||li.getAttribute('data-rk')===rk;li.hidden=!on;if(on)shown++});
+lis.forEach(function(li){var on=(!rk||li.getAttribute('data-rk')===rk)&&hit(li,q);li.hidden=!on;if(on)shown++});
 names.sort(function(a,b){return regs[a].n<regs[b].n?-1:1});if(rk)rname=regs[rk].n;
 var pname=sec.getAttribute('data-name');
 jump.innerHTML=names.length>1?names.map(function(k){return '<li><a href="#'+pk+'/'+k+'"'+(k===rk?' aria-current="true"':'')+'>'+esc(regs[k].n)+' ('+regs[k].c+')</a></li>'}).join(''):'';
 bw.hidden=false;back.textContent=rk?'Back to '+pname:'Back to all provinces';back.setAttribute('data-to',rk?'#'+pk:'#');
-now.hidden=false;now.textContent=shown+(shown===1?' hotspot in ':' hotspots in ')+(rk?rname+', ':'')+pname+(rk||names.length<2?'':'. Choose a region to narrow it down.');
+now.hidden=false;now.textContent=shown+(shown===1?' hotspot':' hotspots')+(q?' matching in ':' in ')+(rk?rname+', ':'')+pname+(rk||q||names.length<2?'':'. Choose a region to narrow it down.');
 none.hidden=shown>0;
-if(!first||location.hash){var top=nav.getBoundingClientRect().top+window.pageYOffset-90;window.scrollTo(0,Math.max(0,top))}first=false}
-back.addEventListener('click',function(){var to=back.getAttribute('data-to');if(to==='#'){history.pushState(null,'',location.pathname+location.search);draw()}else location.hash=to;back.focus()});
-document.querySelector('.fnone a').addEventListener('click',function(ev){ev.preventDefault();history.pushState(null,'',location.pathname+location.search);draw()});
+if(!typing&&(!first||location.hash)){var top=nav.getBoundingClientRect().top+window.pageYOffset-90;window.scrollTo(0,Math.max(0,top))}first=false}
+function all(){find.value='';history.pushState(null,'',location.pathname+location.search);draw()}
+back.addEventListener('click',function(){var to=back.getAttribute('data-to');if(to==='#')all();else location.hash=to;back.focus()});
+document.querySelector('.fnone a').addEventListener('click',function(ev){ev.preventDefault();all();find.focus()});
+find.hidden=false;find.addEventListener('input',draw);
 window.addEventListener('hashchange',draw);window.addEventListener('popstate',draw);draw()})();"""
 
 def index(places, out, cms=None):
@@ -534,7 +633,7 @@ def index(places, out, cms=None):
     anchor = lambda g: re.sub(r'[^a-z0-9]+', '-', g.lower()).strip('-')
     b = ['<h1>%s</h1>' % e(d.get('h1') or 'Birding hotspots in southern Africa'),
          '<p class="intro">%s</p>' % e((d.get('intro') or '').replace('{n}', str(len(places)))),
-         '<nav class="filt" aria-label="Filter hotspots"><p class="fback" hidden><button type="button" class="back"></button></p><p class="fnow" aria-live="polite" hidden></p><ul class="jump">%s</ul></nav>' % ''.join('<li><a href="#%s">%s (%d)</a></li>' % (anchor(g), e(g), len(groups[g])) for g in order)]
+         '<nav class="filt" aria-label="Filter hotspots"><label class="vh" for="find">Search hotspots by name or town</label><input class="find" id="find" type="search" placeholder="Search hotspots by name or town" autocomplete="off" hidden><p class="fback" hidden><button type="button" class="back"></button></p><p class="fnow" aria-live="polite" hidden></p><ul class="jump">%s</ul></nav>' % ''.join('<li><a href="#%s">%s (%d)</a></li>' % (anchor(g), e(g), len(groups[g])) for g in order)]
     for g in order:
         # one section per province (or country); each hotspot carries its region so the page can narrow the list without reloading
         b.append('<section class="prov" id="%s" data-name="%s"><h2>%s</h2><ul class="spots">%s</ul></section>' % (anchor(g), e(g), e(g), ''.join(
@@ -545,14 +644,14 @@ def index(places, out, cms=None):
     fq, _ = faq_block(d, None) if d.get('faq') else ('', None)
     if fq:
         b.append(fq)
-    b.append('<section class="cta"><h2>Take them with you</h2><p>Every hotspot here is also in the LIFER.AFRICA app, where you can log your sightings and keep your life list. Try it free for a year.</p><p><a class="btn" href="/">Open LIFER.AFRICA</a></p></section>')
+    b.append('<section class="cta"><h2>Take them with you</h2><p>Every hotspot here is also in the LIFER.AFRICA app, where you can log your sightings and keep your life list. Try it free for a year.</p><p><a class="btn" href="/">Open the app</a></p></section>')
     ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Birding hotspots in southern Africa', 'numberOfItems': len(places),
           'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': p['n'], 'url': SITE + '/birding-hotspots/%s/' % p['slug']} for i, p in enumerate(sorted(places, key=lambda x: x['n']))]}
     if d.get('faq'):
         ld = faq_block(d, ld)[1]
     os.makedirs(os.path.join(out, 'birding-hotspots'), exist_ok=True)
     open(os.path.join(out, 'birding-hotspots', 'index.html'), 'w', encoding='utf-8').write(
-        shell(d.get('title') or 'Birding hotspots in southern Africa: %d site guides | LIFER.AFRICA' % len(places), d.get('desc') or 'Guides to %d birding hotspots across South Africa and its neighbours: key birds, directions, costs, opening hours and safety notes for each site.' % len(places), '/birding-hotspots/', '\n'.join(b), ld))
+        shell(d.get('title') or 'Birding hotspots in %s: %d guides | LIFER.AFRICA' % ('South Africa' if all((p.get('prov') or '') in SA for p in places) else 'southern Africa', len(places)), d.get('desc') or 'Guides to %d birding hotspots across South Africa and its neighbours: key birds, directions, costs, opening hours and safety notes for each site.' % len(places), '/birding-hotspots/', '\n'.join(b), ld))
 
 def main():
     ap = argparse.ArgumentParser()
@@ -617,7 +716,9 @@ def main():
     if a.base:
         os.makedirs(a.out, exist_ok=True)
         json.dump(data, open(os.path.join(a.out, 'app' if moved else '', 'places.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    global HAS_NOTES, FOOT_PROV
+    global HAS_NOTES, FOOT_PROV, OUT, OG_DEFAULT, ALL_PLACES
+    OUT = a.out; ALL_PLACES = places
+    OG_DEFAULT = SITE + '/media/site/hero.jpg' if os.path.isfile(os.path.join(a.out, 'media', 'site', 'hero.jpg')) else ''
     HAS_NOTES = bool(notes)
     by = {}
     for p in places:
@@ -631,6 +732,9 @@ def main():
     SITE_PAGES = json.load(open(sb, encoding='utf-8')) if os.path.isfile(sb) else {}
     index(places, a.out, seo)
     home(seo, places, notes, a.out)
+    if a.base:   # only when building the website itself
+        legal(a.out)
+        notfound(a.out)
     urls = [('/', data.get('made')), ('/birding-hotspots/', data.get('made'))] + [(hotspot(p, a.out, seo.get(p['slug']) if isinstance(seo.get(p['slug']), dict) else None), p.get('upd')) for p in places] + field_notes(notes, a.out, seo) + about(seo, a.out) + [('/privacy-policy', None), ('/terms-and-conditions', None)]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         '  <url><loc>%s%s</loc>%s</url>\n' % (SITE, e(u), '<lastmod>%s</lastmod>' % e(d) if re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(d or '')) else '') for u, d in urls) + '</urlset>\n'
