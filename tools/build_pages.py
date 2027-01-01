@@ -618,6 +618,30 @@ def about(cms, out):
     open(os.path.join(out, 'about', 'index.html'), 'w', encoding='utf-8').write(shell(d['title'] or 'About LIFER.AFRICA: the southern African birding app', d['desc'] or clip(d['intro'], 155), '/about/', '\n'.join(x for x in b if x), ld, SITE + '/media/site/about.jpg' if have('about.jpg') else None))
     return [('/about/', None)]
 
+# The owner's photographs on Home: file, bird, month taken, and the hotspot to name first. The number of hotspots is counted from the guides,
+# and a hotspot is named only while its published guide lists the bird as a key bird. Order matters: birds at the edges face into the page.
+HOME_BIRDS = [
+    ('home-malachite-kingfisher.jpg', 'Malachite Kingfisher', 'April 2019', 'intaka-island'),
+    ('home-crimson-breasted-shrike.jpg', 'Crimson-breasted Shrike', 'August 2018', 'mokala-national-park'),
+    ('home-southern-bald-ibis.jpg', 'Southern Bald Ibis', 'September 2018', 'golden-gate-highlands-national-park'),
+    ('home-cape-rock-thrush.jpg', 'Cape Rock Thrush', 'April 2025', 'rooi-els'),
+    ('home-northern-black-korhaan.jpg', 'Northern Black Korhaan', 'August 2018', 'rietvlei-nature-reserve'),
+    ('home-secretarybird.jpg', 'Secretarybird', 'August 2018', 'addo-elephant-national-park-main-section'),
+]
+
+def home_birds(places, have):
+    cards = []
+    for f, bird, when, slug in HOME_BIRDS:
+        at = [p for p in places if bird in (p.get('key') or [])]
+        if not at or not have(f):
+            continue
+        p = next((x for x in at if x['slug'] == slug), at[0])
+        more = len(at) - 1
+        name = re.split(r' \u2013 |: ', p['n'])[0]
+        cards.append('<li><a href="/birding-hotspots/%s/"><img src="/media/site/%s" alt="%s" width="720" height="480" loading="lazy"><b>%s</b><span>Look for it at <u>%s</u>%s</span></a><small>Photo: Jarrod Cross, %s</small></li>' % (
+            p['slug'], f, e(bird), e(bird), e(name), ' and %d other hotspot%s' % (more, '' if more == 1 else 's') if more else '', when))
+    return '<section class="h-birds"><h2>Birds to look for, and where</h2><p>Each of these is a key bird at the hotspot named below it.</p><ul>%s</ul></section>' % ''.join(cards) if len(cards) >= 3 else ''
+
 def home(cms, places, notes, out):
     """The designed home page. Until the app moves to /app it is written to /home/ as a preview and kept out of search engines."""
     d = site_page('_home', cms)
@@ -637,6 +661,7 @@ def home(cms, places, notes, out):
     hero = fig('hero.jpg', 890, 1115, 'tall', True)
     b = ['<section class="h-hero%s"><div class="h-say"><h1>%s</h1><p class="lead">%s</p><p class="acts"><a class="btn" href="/">Open the app</a><a class="btn ghost" href="/birding-hotspots/">Browse birding hotspots</a></p><p class="small">Try it free for a year. No card needed.</p></div>%s</section>' % ('' if hero else ' solo', e(d['h1']), e(d['intro']), hero),
          '<section class="h-feats">%s</section>' % ''.join('<div class="h-feat">%s<div class="prose">%s%s</div></div>' % (icon(re.match(r'<h2>(.*?)</h2>', x).group(1)) if x.startswith('<h2>') else '', x, feat_link(re.match(r'<h2>(.*?)</h2>', x).group(1)) if x.startswith('<h2>') else '') for x in feats) if feats else '',
+         home_birds(places, have),
          '<section class="h-band"><div><h2>%d birding hotspots %s</h2><p>Each one has its key birds, directions, costs, opening hours and a plain note on safety.%s</p><ul class="jump">%s</ul><p><a class="btn" href="/birding-hotspots/">See all hotspots</a></p></div>%s</section>' % (len(places), 'in South Africa' if all((p.get('prov') or '') in SA for p in places) else 'across southern Africa', ' Namibia, Botswana and the other neighbouring countries will follow.' if all((p.get('prov') or '') in SA for p in places) else '', ''.join('<li><a href="/birding-hotspots/#%s">%s (%d)</a></li>' % (anchor(g), e(g), len(groups[g])) for g in order), veld()),
          '<section class="h-notes"><h2>Latest Field Notes</h2><ul class="notes">%s</ul><p class="upd"><a href="/field-notes/">All Field Notes</a></p></section>' % ''.join(note_card(n) for n in notes[:3]) if notes else '', fq,
          '<section class="cta"><h2>Start your list today</h2><p>Use it in your browser or add it to your phone like an app. It works offline.</p><p><a class="btn" href="/">Open the app</a></p></section>']
@@ -667,7 +692,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch
 HOME_CSS = """
 body{overflow-x:clip}
 .top div,.foot .fgrid,.foot .fine{max-width:1156px}
-.wrap>.h-hero,.wrap>.h-feats,.wrap>.h-notes,.wrap>.cta{width:min(1120px,100vw - 36px);margin-left:50%;transform:translateX(-50%)}
+.wrap>.h-hero,.wrap>.h-feats,.wrap>.h-birds,.wrap>.h-notes,.wrap>.cta{width:min(1120px,100vw - 36px);margin-left:50%;transform:translateX(-50%)}
 figure.ph{margin:0}figure.ph img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:14px;background:var(--line)}
 figure.ph figcaption{font-size:12.5px;color:var(--muted);margin-top:7px}
 .h-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(18px,4vw,56px) 0 clamp(40px,6vw,88px)}
@@ -683,6 +708,11 @@ figure.ph figcaption{font-size:12.5px;color:var(--muted);margin-top:7px}
 .h-feat .prose{max-width:40ch;font-size:17.5px;line-height:1.6}
 .h-feat .prose h2{font-size:clamp(22px,2.2vw,27px);line-height:1.15;letter-spacing:-.01em;margin:6px 0 8px}
 .h-feat .prose p{margin:0 0 10px}
+.h-birds{padding-bottom:clamp(44px,7vw,96px)}.h-birds h2{font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px}.h-birds>p{font-size:18px;margin:0 0 24px}
+.h-birds ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 22px}
+.h-birds a{display:block;text-decoration:none;border-radius:14px}.h-birds img{display:block;width:100%;height:auto;aspect-ratio:3/2;border-radius:14px;background:var(--line)}
+.h-birds b{display:block;font:750 20px/1.25 var(--display);margin:12px 0 2px}.h-birds span{display:block;font-size:16px;line-height:1.45}.h-birds u{text-underline-offset:3px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.h-birds small{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
 .h-band{position:relative;margin:0 calc(50% - 50vw);padding:clamp(40px,6vw,76px) 18px clamp(200px,24vw,330px);background:#efe9d6;color:#151614;overflow:hidden}
 .h-band>div{max-width:1120px;margin:0 auto;position:relative;z-index:1}
 .h-band h2{font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;max-width:18ch}
@@ -693,6 +723,7 @@ figure.ph figcaption{font-size:12.5px;color:var(--muted);margin-top:7px}
 .h-notes{padding-top:clamp(36px,6vw,72px)}.h-notes h2{font-size:clamp(26px,3vw,36px);margin:0 0 18px}
 .wrap>.cta{margin-top:clamp(36px,6vw,72px)}
 @media(max-width:760px){
+.wrap>.h-birds{width:100vw;padding-left:18px}.h-birds ul{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:3px;padding:3px 18px 10px 3px;margin-left:-3px}.h-birds li{flex:0 0 min(78vw,340px);scroll-snap-align:start}.h-birds>p{padding-right:18px}
 .h-hero{grid-template-columns:1fr;gap:26px;padding-top:6px}
 .h-hero figure.tall{max-width:none;justify-self:stretch}
 .h-hero .acts .btn{flex:1 1 100%;text-align:center}
