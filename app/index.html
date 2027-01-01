@@ -915,8 +915,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2026-12-31 21:26';
-var NEWS='New: the opening screen is now called Dashboard, and the app has its own address at lifer.africa/app.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2027-01-01 05:56';
+var NEWS='New: bigger buttons and tick boxes, and easier-to-read small text.'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -3132,7 +3132,7 @@ function openSettings(){function row(h,n,b){return '<div style="padding:14px 0;b
     row('Bird names','',setSeg('names',[['en','English'],['af','Afrikaans'],['both','Both']]))+
     row('Appearance','',setSeg('theme',[['auto','Match my device'],['light','Light'],['dark','Dark']]))+
     row('Text size','',setSeg('text',[['n','Normal'],['l','Large']]))+
-    row('Home province','Used as the starting province when you log a sighting.','<select id="set-prov"><option value="">Not set</option>'+PROV.map(function(o){return '<option'+(o===SET.prov?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>')+
+    row('Home province','Used as the starting province when you log a sighting.','<select id="set-prov" aria-label="Home province"><option value="">Not set</option>'+PROV.map(function(o){return '<option'+(o===SET.prov?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>')+
     row('Home screen','Your life list total always shows. Switch the other parts on or off.',hsecRow())+
     row('Year target',t?'Your target for '+CY+' is '+t+' species.':'No target set for '+CY+'.','<button class="btn" type="button" id="set-goal">'+(t?'Change target':'Set a target')+'</button>')+
     row('Rare Bird Alerts',k?'Your eBird key is saved on this device.':'Needs a free eBird key, entered once.','<button class="btn" type="button" data-rare>'+(k?'Open Rare Bird Alerts':'Add eBird key')+'</button>')+
@@ -3732,5 +3732,17 @@ Promise.all([fetch('species.json').then(function(r){return r.json()}),fetch('cha
 });
 })();
 document.addEventListener('click',function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute('data-arxdone')){var d=document.getElementById('sp-areas');if(d)d.open=false}});</script>
+<style id="ux-audit">
+/* from the 1 Jan 2027 audit: bigger tap areas and no text under 12px */
+.top .ibtn{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+input[type="checkbox"]{width:24px!important;height:24px!important;flex:none}
+label.acctn,label.check,label:has(>input[type="checkbox"]){min-height:44px;cursor:pointer}
+.linkbtn[data-plfb]{min-height:44px;display:inline-flex;align-items:center}
+.b,.meta,.ainote,.tyhd span,.pic .cred,.hseg span{font-size:12px}
+.top h1 small{font-size:12px}
+.fbtn,.chip,.ylink,.linkbtn{min-height:44px}
+.spver{font-size:12px}
+@media(max-width:899px){.tabs a,.logbtn{font-size:12px}}
+</style>
 </body>
 </html>
