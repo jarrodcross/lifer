@@ -924,8 +924,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2027-01-01 08:44';
-var NEWS='New: clearer privacy policy, bigger buttons and text, and a tidier footer on computers'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2027-01-01 09:43';
+var NEWS='New: a calmer first visit, with the install tip kept for later'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -935,7 +935,7 @@ function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElemen
     var ib=document.getElementById('inst');if(ib)ib.remove();
     b.querySelector('.go').onclick=function(){this.textContent='Updating…';location.reload()};b.querySelector('.no').onclick=function(){try{sessionStorage.setItem('sabirds.updno',m[1])}catch(x){}b.remove()};document.body.appendChild(b)}).catch(function(){})}
 setTimeout(checkUpdate,4000);var lastUpd=Date.now();
-/* ---------- Offer to install: once, to people using the site in a browser who have not installed it or said no ---------- */
+/* ---------- Offer to install: to people using the site in a browser who have not installed it or said no in the last 30 days ---------- */
 var instEvt=null;
 function isInstalled(){try{return (window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: minimal-ui)').matches||matchMedia('(display-mode: fullscreen)').matches))||navigator.standalone===true||lsGet('sabirds.inst','')==='1'}catch(e){return false}}
 function isPhone(){var ua=navigator.userAgent||'';return /iPhone|iPad|iPod|Android/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)}
@@ -959,7 +959,14 @@ function tutStandalone(){try{return (window.matchMedia&&(matchMedia('(display-mo
 function tutOffer(){if(!SOLO||lsGet('sabirds.tut','')==='1'||navigator.onLine===false||document.getElementById('upd'))return;if(tutStandalone()||window.__tutTest)tutShow()}
 
 document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('tut-open');if(b){b.hidden=true}});
-function instOffer(){if(!SOLO||(location.protocol!=='https:'&&!window.__instTest)||isInstalled()||document.getElementById('upd')||document.getElementById('inst'))return;
+// A first visit stays quiet: the offer waits until someone has logged a bird or comes back on another day, and never
+// comes on the day they answered the website's cookie question. Keys start with lifer. because the front door sends
+// any browser holding a sabirds. key straight to the app.
+function instReady(){try{var t=iso(new Date()),f=localStorage.getItem('lifer.first'),c=+(localStorage.getItem('lifer.consent')||'').split(':')[1]||0;
+  if(!f){localStorage.setItem('lifer.first',t);f=t}
+  if(c&&iso(new Date(c))===t)return false;
+  return f<t||!!(D&&(D.all.length||D.life.size))}catch(e){return false}}
+function instOffer(){if(!SOLO||(location.protocol!=='https:'&&!window.__instTest)||isInstalled()||document.getElementById('upd')||document.getElementById('inst')||!instReady())return;
   var no=+lsGet('sabirds.instno',0)||0;if(no&&Date.now()-no<30*864e5)return;if(!$('#sheet').hidden)return;
   var b=document.createElement('div');b.id='inst';b.className='updcard';b.setAttribute('role','dialog');b.setAttribute('aria-label','Install LIFER.AFRICA');
   b.innerHTML='<img src="bird.png" alt=""><span><strong>'+(isPhone()?'Install LIFER.AFRICA?':'Install LIFER.AFRICA on this computer?')+'</strong><small>'+(isPhone()?'Use it like an app. It works offline.':(/Macintosh|Mac OS X/.test(navigator.userAgent||'')?'Get its own window and an icon in your Dock. It works offline.':'Get a desktop shortcut and its own window. It works offline.'))+'</small></span><button class="go" type="button">'+(instEvt?'Install':'Show me how')+'</button><button class="no" type="button" aria-label="Not now">×</button>';
@@ -1328,8 +1335,8 @@ function renderSync(){
 function initStore(){
   if(!(window.claude&&typeof window.claude.use==='function')){
     mode='local';$('#dl-csv').hidden=false;$('#bk-dl').hidden=false;renderSync();
-    // ask the browser not to clear this app's data by itself when the device runs short of space
-    try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){})}catch(x){}
+    // ask the browser not to clear this app's data by itself when the device runs short of space; only once there is data, because Firefox shows a question of its own
+    try{if(outbox.length&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){})}catch(x){}
     return}
   window.claude.use('downloads').then(function(d){dl=d;$('#dl-csv').hidden=!d;$('#bk-dl').hidden=!d},function(){});
   Promise.all([window.claude.use('db'),window.claude.use('user')]).then(function(r){
