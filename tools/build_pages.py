@@ -8,7 +8,7 @@ Writes  <out>/birding-hotspots/index.html, one <out>/birding-hotspots/<slug>/ind
 <out>/sitemap.xml and <out>/robots.txt. Pages carry no links off the site except the photo credit,
 which a Creative Commons licence requires.
 """
-import argparse, html, json, os, re, shutil, sys
+import argparse, datetime, html, json, os, re, shutil, sys
 
 SITE = 'https://lifer.africa'
 PROV_ORDER = ['Western Cape', 'Eastern Cape', 'Northern Cape', 'KwaZulu-Natal', 'Free State', 'Gauteng', 'North West', 'Mpumalanga', 'Limpopo']
@@ -39,10 +39,11 @@ CSS = """
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
 a{color:inherit}
-.top{border-bottom:1px solid var(--line);background:var(--surface)}
-.top div,.wrap,.foot div{max-width:820px;margin:0 auto;padding:0 18px}
+html{scroll-padding-top:84px}
+.top{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--surface) 92%,transparent);position:sticky;top:0;z-index:20;backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px)}
+.top div,.wrap{max-width:820px;margin:0 auto;padding:0 18px}
 .top div{display:flex;align-items:center;gap:14px;min-height:60px}
-.brand{font:800 20px var(--display);text-decoration:none;letter-spacing:.2px;margin-right:auto;display:inline-block;padding:16px 0}
+.brand{font:800 20px var(--display);text-decoration:none;letter-spacing:.2px;margin-right:auto;display:inline-flex;align-items:center;gap:9px;padding:10px 0;color:inherit}.brand img{width:36px;height:36px;display:block}
 .top a.nav{font-weight:650;font-size:15px;padding:12px 0;display:inline-block;white-space:nowrap}
 .wrap{padding-top:22px;padding-bottom:40px}
 .crumb{font-size:14.5px;color:var(--muted);margin:0 0 10px}
@@ -62,8 +63,16 @@ ul.birds li{background:color-mix(in srgb,var(--olive) 45%,var(--surface));border
 .cta h2{margin-top:0}
 .btn{display:inline-block;background:var(--accent);color:#151614;font-weight:750;text-decoration:none;border-radius:12px;padding:13px 20px;min-height:48px}
 .small{font-size:14px;color:var(--muted)}
-.foot{border-top:1px solid var(--line);margin-top:20px}
-.foot div{padding-top:18px;padding-bottom:28px;font-size:14.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px}
+.foot{border-top:1px solid var(--line);margin-top:36px;background:var(--surface)}
+.foot .fgrid{max-width:820px;margin:0 auto;padding:36px 18px 10px;display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:28px 36px;font-size:15px}
+.foot h2{font:750 13.5px var(--body);margin:6px 0 10px;color:var(--muted)}
+.foot ul{list-style:none;margin:0;padding:0}.foot li{margin:0}
+.foot nav a{display:inline-block;padding:7px 0;color:inherit;text-decoration:none}.foot nav a:hover{text-decoration:underline}
+.foot .fabout p{margin:6px 0 14px;color:var(--muted);max-width:30ch}.foot .fabout .brand{padding:0}
+.foot .fabout{max-width:none;margin:0;padding:0}
+@media(max-width:480px){.top a.nav.opt{display:none}.brand{font-size:17px}.top div{gap:12px}}@media(max-width:370px){.brand{font-size:15.5px;gap:7px}.brand img{width:30px;height:30px}.top a.nav{font-size:14px}.top div{gap:10px}}
+.foot .fine{max-width:820px;margin:0 auto;padding:14px 18px 28px;font-size:13.5px;color:var(--muted)}
+@media(max-width:820px){.foot .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.foot .fabout{grid-column:1/-1}}
 .intro{font-size:18.5px;max-width:62ch}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;padding:0;list-style:none}
 .jump a{display:inline-block;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:650;font-size:15px;text-decoration:none}
@@ -102,6 +111,18 @@ ul.notes i{font-style:normal;font-size:15.5px}
 
 HAS_NOTES = False   # set once the owner has a note live; adds Field Notes to every page's menu
 
+FOOT_PROV = []   # (province, number of hotspots) for the footer's site map
+
+def footer():
+    """The site map at the foot of every page: the same on all of them, so people and search engines can reach every part of the site."""
+    anchor = lambda g: re.sub(r'[^a-z0-9]+', '-', g.lower()).strip('-')
+    col = lambda head, links: '<nav aria-label="%s"><h2>%s</h2><ul>%s</ul></nav>' % (e(head), e(head), ''.join('<li><a href="%s">%s</a></li>' % (h, e(x)) for x, h in links))
+    return ('<footer class="foot"><div class="fgrid"><div class="fabout"><a class="brand" href="/"><img src="@APP@bird.png" alt="" width="36" height="36">LIFER.AFRICA</a><p>A birding app and guide for southern Africa. Try it free for a year.</p><p><a class="btn" href="@APP@">Open the app</a></p></div>'
+            + col('Explore', [('Home', '/'), ('Birding hotspots', '/birding-hotspots/')] + ([('Field Notes', '/field-notes/')] if HAS_NOTES else []) + [('About', '/about/')])
+            + (col('Hotspots by province', [('%s (%d)' % (g, n), '/birding-hotspots/#' + anchor(g)) for g, n in FOOT_PROV]) if FOOT_PROV else '')
+            + col('LIFER.AFRICA', [('Open the app', '@APP@'), ('Privacy policy', '/privacy-policy'), ('Terms and conditions', '/terms-and-conditions'), ('hello@lifer.africa', 'mailto:hello@lifer.africa')])
+            + '</div><p class="fine">\u00a9 %s LIFER.AFRICA. Southern African birding.</p></footer>' % datetime.date.today().year)
+
 APP = '/'   # where the app opens. It becomes '/app/' once the app has moved there, which is known by out/app/index.html existing.
 
 def shell(title, desc, path, body, ld, image=None):
@@ -125,16 +146,16 @@ def shell(title, desc, path, body, ld, image=None):
 <script type="application/ld+json">%s</script>
 </head>
 <body>
-<header class="top"><div><a class="brand" href="/">LIFER.AFRICA</a><a class="nav" href="/birding-hotspots/">Hotspots</a>%s<a class="nav" href="@APP@">Open app</a></div></header>
+<header class="top"><div><a class="brand" href="/"><img src="@APP@bird.png" alt="" width="36" height="36">LIFER.AFRICA</a><a class="nav" href="/birding-hotspots/">Hotspots</a>%s<a class="nav" href="@APP@">Open app</a></div></header>
 <main class="wrap">
 %s
 </main>
-<footer class="foot"><div><span>LIFER.AFRICA: Southern African Birding</span><a href="/birding-hotspots/">All birding hotspots</a>%s<a href="/about/">About</a><a href="/privacy-policy">Privacy</a><a href="/terms-and-conditions">Terms</a></div></footer>
+@FOOT@
 </body>
 </html>
-""" % (e(title), e(desc), e(url), e(title), e(desc), e(url), og, 'summary_large_image' if image else 'summary', CSS + ('@media(max-width:480px){.top div{flex-wrap:wrap;row-gap:0;padding-bottom:4px}.brand{width:100%;padding:12px 0 0}}' if HAS_NOTES else ''),
+""" % (e(title), e(desc), e(url), e(title), e(desc), e(url), og, 'summary_large_image' if image else 'summary', CSS,
        json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026'),
-       ('<a class="nav" href="/field-notes/">Field Notes</a>' if HAS_NOTES else ''), body, '<a href="/field-notes/">Field Notes</a>' if HAS_NOTES else '')).replace('@APP@', APP)
+       ('<a class="nav opt" href="/field-notes/">Field Notes</a>' if HAS_NOTES else ''), body)).replace('@FOOT@', footer()).replace('@APP@', APP)
 
 def credit(p):
     h = p.get('ph')
@@ -440,7 +461,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch
 # The home page's own layout. One wide measure (1120px) instead of the reading column; a bird, not a banner, opens the page.
 HOME_CSS = """
 body{overflow-x:clip}
-.top div,.foot div{max-width:1156px}
+.top div,.foot .fgrid,.foot .fine{max-width:1156px}
 .wrap>.h-hero,.wrap>.h-feats,.wrap>.h-notes,.wrap>.cta{width:min(1120px,100vw - 36px);margin-left:50%;transform:translateX(-50%)}
 figure.ph{margin:0}figure.ph img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:14px;background:var(--line)}
 figure.ph figcaption{font-size:12.5px;color:var(--muted);margin-top:7px}
@@ -564,8 +585,12 @@ def main():
     if a.base:
         os.makedirs(a.out, exist_ok=True)
         json.dump(data, open(os.path.join(a.out, 'app' if moved else '', 'places.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    global HAS_NOTES
+    global HAS_NOTES, FOOT_PROV
     HAS_NOTES = bool(notes)
+    by = {}
+    for p in places:
+        by[p.get('prov') or 'Other'] = by.get(p.get('prov') or 'Other', 0) + 1
+    FOOT_PROV = [(g, by[g]) for g in PROV_ORDER if g in by] + [(g, by[g]) for g in sorted(by) if g not in PROV_ORDER]
     root = os.path.join(a.out, 'birding-hotspots')
     if os.path.isdir(root):
         shutil.rmtree(root)   # so a hotspot that is unpublished later loses its page
