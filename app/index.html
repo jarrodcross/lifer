@@ -924,8 +924,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2027-01-01 17:15';
-var NEWS='New: help for Outlook and Hotmail when a sign-in code lands in Junk'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2027-01-02 05:13';
+var NEWS='New: illustrations for 85 more birds, and new ones for 9 others'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(!m||m[1]===BUILD||m[1]==='dev')return;
@@ -1035,7 +1035,14 @@ function refsHtml(sp){var w=IDENT.w[sp.id],f=IDENT.f[sp.id],t=IDENT.t[sp.id],ln=
   r.push('Names, status in South Africa, endemism and Red Data categories: BirdLife South Africa Checklist 2026'+(sp.x?', with the national lists of Namibia, Botswana, Zimbabwe and Mozambique':'')+'.');
   if(RNG||RATES)r.push('Distribution map, rarity grades and atlas figures: Southern African Bird Atlas Project 2 (SABAP2), all years since 2007.');
   if(SOLO)r.push('General, habitat and breeding text: Wikipedia, article on this species (CC BY-SA). Photos, where shown: Wikimedia Commons or iNaturalist, credited on the picture.');
-  return '<details class="blk refs"><summary>References</summary><ul>'+r.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></details>'}
+  return '<details class="blk refs"><summary>References</summary><ul>'+r.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+(PREF[sp.id]?'<li>Reference photographs: '+PREF[sp.id].map(prefCredit).join('; ')+'. The illustration is a new work. The photographers have not endorsed it.</li>':'')+'</ul></details>'}
+// Photographs looked at for a bird's illustration, where the licence asks for credit (refs.json): photographer, title, licence, licence address, page.
+var PREF={};try{fetch('refs.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){PREF=j||{}}).catch(function(){})}catch(x){}
+function prefCredit(o){return esc(o[0])+', <a href="'+esc(o[4])+'" target="_blank" rel="noopener">'+esc(o[1])+'</a>, <a href="'+esc(o[3])+'" target="_blank" rel="noopener">'+esc(o[2])+'</a>'}
+function openPrefCredits(){var ids=Object.keys(PREF).filter(function(i){return byId.get(+i)}).sort(function(x,y){return byId.get(+x).n<byId.get(+y).n?-1:1});
+  openSheet('prefcred',null,'Illustration photo credits','<div class="form"><p class="muted small" style="margin:0 0 10px">These photographs from Wikimedia Commons were used as references for the birds\u2019 illustrations. Each illustration is a new work, and the photographers have not endorsed it. LIFER.AFRICA thanks every photographer.</p><ul class="sndlist">'+
+    ids.map(function(i){return '<li><b>'+esc(byId.get(+i).n)+'</b>'+PREF[i].map(function(o){return '<span>'+prefCredit(o)+'</span>'}).join('')+'</li>'}).join('')+'</ul><p class="muted small">If a photograph is yours and something here is wrong, write to hello@lifer.africa and it will be corrected or removed.</p></div>')}
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-prefcred]'))openPrefCredits()});
 
 /* ---------- Bird sounds: one recording per bird (sounds.json, files in sounds/). Every recording is CC0 or CC BY; its credit is shown beside the player and in the full credits list. ---------- */
 var SND={},SNDLIC={},SNDC='lifer-sounds';
@@ -1929,8 +1936,8 @@ function fact(k,v){return v?'<dt>'+k+'</dt><dd>'+v+'</dd>':''}
 var PLK={ad:'Adult',br:'Breeding',nb:'Non-breeding',im:'Immature',m:'Male',f:'Female',dk:'Dark form',pa:'Pale form',yf:'Yellow form',gn:'Green-backed',gj:'Green-backed juvenile',gy:'Grey-backed',gz:'Grey-backed juvenile',bb:'Black-billed',yb:'Yellow-billed',yi:'Yellow-billed immature',jv:'Juvenile',nm:'Non-breeding male',fl:'In flight',cp:'Compare'},PLG={m:'\u2642',f:'\u2640'};
 var MAGSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 8v5M8 10.5h5"/></svg>';
 function picSlides(sp){var p=PLATES[sp.id];if(p&&p.length)return p.map(function(x){return {k:x[0],u:x[1],plate:1}});var pic=PICS[sp.id];if(!pic)return [];return FEMPIC[sp.id]?[{k:'m',u:pic},{k:'f',u:FEMPIC[sp.id]}]:[{k:'',u:pic}]}
-function picHero(sp){var s=picSlides(sp);if(!s.length)return '';var one=s.length===1;
-  function alt(x){return 'Illustration of '+(x.k==='m'?'a male ':x.k==='f'?'a female ':'')+sp.n+(x.k==='br'||x.k==='nb'?', '+PLK[x.k].toLowerCase()+' plumage':x.k==='im'?', immature':x.k==='jv'?', juvenile':x.k==='nm'?', non-breeding male':x.k==='dk'||x.k==='pa'||x.k==='yf'||x.k==='gn'||x.k==='gj'||x.k==='gy'||x.k==='gz'||x.k==='bb'||x.k==='yb'||x.k==='yi'?', '+PLK[x.k].toLowerCase():x.k==='ad'&&!one?', adult':'')}
+function picHero(sp){var s=picSlides(sp);if(!s.length)return '';var fl=MORPH[sp.id]&&s.length===3&&s[2].k==='fl'?s.pop():null,one=s.length===1;   // a plumage slider keeps its In flight plate underneath
+  function alt(x){return 'Illustration of '+(x.k==='m'?'a male ':x.k==='f'?'a female ':'')+sp.n+(x.k==='br'||x.k==='nb'?', '+PLK[x.k].toLowerCase()+' plumage':x.k==='im'?', immature':x.k==='jv'?', juvenile':x.k==='nm'?', non-breeding male':x.k==='fl'?', in flight':x.k==='dk'||x.k==='pa'||x.k==='yf'||x.k==='gn'||x.k==='gj'||x.k==='gy'||x.k==='gz'||x.k==='bb'||x.k==='yb'||x.k==='yi'?', '+PLK[x.k].toLowerCase():x.k==='ad'&&!one?', adult':'')}
   function slide(x,i){return '<div class="pic'+(x.plate?' plate':'')+'"><div class="picw"><img src="'+esc(x.u)+'" alt="'+esc(alt(x))+'"'+(i?' loading="lazy"':'')+' draggable="false"><button type="button" class="magb" data-mag aria-label="Open this illustration full screen to zoom in" title="Zoom in">'+MAGSVG+'</button></div></div>'}
   // Sliders are for breeding and non-breeding plumage only; adult and young birds use the two buttons.
   // A plumage slider: two plates drawn in the same pose fade from one to the other. Only the birds fade; the labels and the small pictures change over at the halfway mark.
@@ -1938,7 +1945,7 @@ function picHero(sp){var s=picSlides(sp);if(!s.length)return '';var one=s.length
     return '<div class="picsl plates morph" id="picsl" data-morph="'+sp.id+'" style="--mk:url(data:image/png;base64,'+MORPH[sp.id]+')"><div class="pic plate"><div class="picw"><img src="'+esc(s[0].u)+'" alt="'+esc(alt(s[0]))+'" draggable="false">'+mag+'</div></div>'+
       '<div class="pic plate"><div class="picw"><img class="mfull" src="'+esc(s[1].u)+'" alt="'+esc(alt(s[1]))+'" draggable="false">'+mi(s[0],'mk')+'<canvas class="mk mkc" aria-hidden="true"></canvas>'+mag+'</div></div></div>'+
       '<div class="morphsl"><span class="on" id="morph-a">'+PLK[s[0].k]+'</span><input type="range" min="0" max="100" value="0" step="1" id="morph-r" aria-label="Plumage, from '+PLK[s[0].k].toLowerCase()+' to '+PLK[s[1].k].toLowerCase()+'"><span id="morph-b">'+PLK[s[1].k]+'</span></div><p class="morphn">'+(s[1].k==='im'||s[1].k==='jv'?'Slide to see the immature bird.':'Slide to see the plumage change.')+'</p>'+
-      '<div class="sexsw" hidden>'+s.map(function(x,i){return '<button type="button" data-sex="'+i+'">'+PLK[x.k]+'</button>'}).join('')+'</div>'+
+      '<div class="sexsw" hidden>'+s.map(function(x,i){return '<button type="button" data-sex="'+i+'">'+PLK[x.k]+'</button>'}).join('')+'</div>'+(fl?'<p class="pltag"><span>'+PLK.fl+'</span></p><div class="picsl plates">'+slide(fl,1)+'</div>':'')+
       (IDENT.a[sp.id]?'<p class="samesex">'+(IDN[IDENT.a[sp.id]]||IDN[1])+'</p>':'')+'<p class="ainote">AI-generated illustrations. May not be exact; check your field guide. In-between stages are an impression.</p>'}
   return (one?slide(s[0],0):'<div class="picsl'+(s[0].plate?' plates':'')+'" id="picsl">'+s.map(slide).join('')+'</div>')+
     (one?(s[0].k==='br'||s[0].k==='nb'||s[0].k==='im'?'<p class="pltag"><span>'+PLK[s[0].k]+(s[0].k==='im'?' bird':' plumage')+'</span></p>':'')
@@ -1960,7 +1967,7 @@ function pvShow(i,keep){if(!pv)return;i=Math.max(0,Math.min(pv.sl.length-1,i));p
   [].forEach.call($('#pv-p').children,function(b,n){b.setAttribute('aria-pressed',String(n===i))});$('#pv-prev').hidden=i<=0;$('#pv-next').hidden=i>=pv.sl.length-1}
 function pvOpen(w){var box=w.closest('#picsl')||w.closest('.pic'),ws=box?[].slice.call(box.querySelectorAll('.picw')):[w],i=Math.max(0,ws.indexOf(w)),host=(box&&box.parentNode)||document,pills=[].slice.call(host.querySelectorAll('.sexsw [data-sex]')),tag=host.querySelector('.pltag span');
   var sl=ws.map(function(q,n){var g=q.querySelector('img');return {u:g.getAttribute('src')||g.currentSrc||g.src,alt:g.alt,plate:!!q.closest('.plate'),l:pills[n]?pills[n].textContent.replace(/[\u2640\u2642]/g,'').trim():(tag?tag.textContent:'')}});
-  var nm=(sl[i].alt||'').replace(/^Illustration of (a male |a female )?/,'').replace(/, (breeding plumage|non-breeding plumage|immature|adult|dark form|pale form|black-billed|yellow-billed|yellow-billed immature|juvenile|non-breeding male)$/,'');
+  var nm=(sl[i].alt||'').replace(/^Illustration of (a male |a female )?/,'').replace(/, (breeding plumage|non-breeding plumage|immature|adult|dark form|pale form|black-billed|yellow-billed|yellow-billed immature|juvenile|non-breeding male|in flight)$/,'');
   var el=pvEl();pv={sl:sl,i:i,s:1,x:0,y:0,W:1,H:1,w:1,h:1,max:4,name:nm,from:w.querySelector('[data-mag]'),pts:{},pushed:false,first:true};
   $('#pv-p').innerHTML=sl.length>1?sl.map(function(x,n){return '<button type="button" data-pv="'+n+'" aria-pressed="false">'+esc(x.l||('Picture '+(n+1)))+'</button>'}).join(''):'';
   var fine=window.matchMedia&&matchMedia('(pointer:fine)').matches;$('#pv-h').textContent=fine?'Scroll to zoom in and out. Drag to move around.':'Pinch to zoom in and out. Drag to move side to side.';
@@ -3166,6 +3173,7 @@ function openSettings(){function row(h,n,b){return '<div style="padding:14px 0;b
     row('Year target',t?'Your target for '+CY+' is '+t+' species.':'No target set for '+CY+'.','<button class="btn" type="button" id="set-goal">'+(t?'Change target':'Set a target')+'</button>')+
     row('Rare Bird Alerts',k?'Your eBird key is saved on this device.':'Needs a free eBird key, entered once.','<button class="btn" type="button" data-rare>'+(k?'Open Rare Bird Alerts':'Add eBird key')+'</button>')+
     row('Bird calls','Each call is kept on this device the first time you play it, so it plays again with no signal.','<div id="snd-off"></div><div style="margin-top:8px"><button class="btn" type="button" data-sndcred>Sound credits</button></div>')+
+    row('Illustrations','Photographers whose pictures were used as references.','<button class="btn" type="button" data-prefcred>Photo credits</button>')+
     row('Page-turn sound','A soft page turn when you move between pictures of a bird.','<div class="chips" role="group" aria-label="Page-turn sound">'+[['1','On'],['0','Off']].map(function(o){return '<button class="chip" type="button" style="border-radius:99px;border:1px solid var(--line)" data-sndset="'+o[0]+'" aria-pressed="'+((sndOn()?'1':'0')===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>')+
     row('Linked birding apps','Roberts, eBird, Xeno-canto and BirdNET open from LIFER.AFRICA.','<button class="btn" type="button" data-gopen>See linked apps</button>')+row('Backup file','Download or restore a file of your lists.','<a class="btn" href="#about" id="set-bk">Open backup</a>')+
     row(LEGALON?'About and legal':'Version',LEGALON?'Version '+esc(VER):'',LEGALON?'<button class="btn" type="button" data-legal>About, terms and privacy</button>':'<span class="muted small">'+esc(VER)+'</span>')+'<p class="muted small" style="margin:14px 0 0">Settings are saved on this device only.</p></div>');
