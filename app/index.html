@@ -170,6 +170,7 @@ a{color:var(--ink)}a[role=button]{cursor:pointer;text-decoration:underline;-webk
     <button class="btn areabtn" type="button" data-near id="h-near" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg></i><span><b>Birds Around Me</b><span class="muted small">What is recorded where you are now</span></span><span aria-hidden="true">›</span></button>
     <button class="btn areabtn" type="button" data-areas><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></i><span><b>My Area Lists</b><span class="muted small" id="h-areas-s">South Africa and each province</span></span><span aria-hidden="true">›</span></button>
     <button class="btn areabtn" type="button" data-guides id="h-guides" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></i><span><b>Find a Local Guide</b><span class="muted small" id="h-guides-s"></span></span><span aria-hidden="true">›</span></button>
+    <button class="btn areabtn" type="button" data-dayplan id="h-dp"><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></svg></i><span><b>Birding from the city</b><span class="muted small">Plan a morning, a day or a weekend</span></span><span aria-hidden="true">›</span></button>
     <button class="btn areabtn" type="button" data-places id="h-places" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><span><b>Birding Hotspots</b><span class="muted small" id="h-places-s"></span></span><span aria-hidden="true">›</span></button>
     <button class="btn areabtn" type="button" data-mymap id="h-map" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4L3 6.5v13.5L9 17.5l6 2.5 6-2.5V4L15 6.5 9 4zM9 4v13.5M15 6.5V20"/></svg></i><span><b>My Sightings Map</b><span class="muted small" id="h-map-s"></span></span><span aria-hidden="true">›</span></button>
   </div>
@@ -476,6 +477,7 @@ button.navrow{width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
     <details><summary>Lists, areas and filters</summary><div class="in">
       <ul class="how">
         <li>Birds Around Me on Dashboard lists the birds recorded on bird atlas lists for the pentad you are standing in, with your possible lifers. It needs your location and works on lifer.africa only.</li>
+        <li>Birding from the city on Dashboard builds an itinerary for a morning, a day or a weekend from Cape Town, Johannesburg, Pretoria or Durban. Drive times are estimates, and opening hours we do not have are marked as assumed.</li>
         <li>My Area Lists on Dashboard shows your total for South Africa, each province and each neighbouring country.</li>
         <li>Still to photograph on Dashboard lists the birds you have seen but have no good photo of yet.</li>
         <li>Map of my sightings on Dashboard shows a pin for every sighting you saved a location with. Tap a pin to see which birds you logged there. It follows your filter, so you can map one trip, one year or one province.</li>
@@ -535,6 +537,7 @@ button.navrow{width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
   <div class="appfoot"><span>LIFER.AFRICA: Southern African Birding</span><br><span data-ver></span> · &copy; <span data-yr>2026</span> lifer.africa<br><button type="button" data-legal>About, terms and privacy</button></div>
 </section>
 
+<section id="v-dayplan" class="view" hidden></section>
 <style>
 .htiles .areabtn.wbtile{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px}.htiles .areabtn.wbtile .small{min-height:0}
 #v-whatbird{gap:14px;align-content:start}#v-whatbird [hidden]{display:none!important}
@@ -976,8 +979,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2027-01-02 11:34';
-var NEWS='New: play LIFER Challenges, four short birding games every day, and name a bird with What Bird Is This?'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2027-01-02 12:06';
+var NEWS='New: Birding from the city plans a morning, day or weekend out, from Cape Town, Johannesburg, Pretoria or Durban'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   lastUpd=Date.now();
@@ -1939,7 +1942,7 @@ function render(){
   renderSync();renderFbar();renderUpdBadge();
   if(sheetKind==='guides')renderGuides();
   var gs=$('#g-sub');if(gs){gs.textContent='Roberts, eBird, Xeno-canto and BirdNET'}
-  if(ui.view==='home')renderHome();else if(ui.view==='logbook')renderLogbook();else if(ui.view==='birds')renderBirds();else if(ui.view==='stats')renderStats();
+  if(ui.view==='home')renderHome();else if(ui.view==='logbook')renderLogbook();else if(ui.view==='birds')renderBirds();else if(ui.view==='stats')renderStats();else if(ui.view==='dayplan')dpOpen();
   if(sheetKind==='species')openSpecies(sheetArg,true);
   if(sheetKind==='recs')openRecs(sheetArg,true);
   if(sheetKind==='filter')openFilter(true);
@@ -1955,6 +1958,7 @@ function route(){
   ui.view=v;
   ['home','birds','logbook','stats','about','updates','whatbird'].forEach(function(k){$('#v-'+k).hidden=k!==v});
   if(v==='whatbird')wbDraw(step);
+  $('#v-dayplan').hidden=v!=='dayplan';if(v==='dayplan')dpOpen();
   /*ch*/$('#v-challenges').hidden=v!=='challenges';chRoute(v==='challenges');/*/ch*/
   if(v==='updates')openUpdates();
   if(v==='about'&&ui.openBk){ui.openBk=false;var bb=$('#bk-box');bb.open=true;setTimeout(function(){bb.scrollIntoView({block:'start'})},50)}
@@ -1963,6 +1967,21 @@ function route(){
   if(backY>0)window.scrollTo(0,backY);
 }
 
+/* ---------- Birding from the city (day planner): its own folder, src/dayplan, fetched only when it is opened. It can read the life list but not change anything. ---------- */
+TITLES.dayplan='Birding from the city';
+var dpP=null,DPV='?b='+encodeURIComponent(BUILD);
+function dpLoad(){return dpP||(dpP=Promise.all([new Promise(function(ok,no){var l=document.createElement('link');l.rel='stylesheet';l.href='dayplan/dayplan.css'+DPV;l.onload=ok;l.onerror=no;document.head.appendChild(l)})].concat(['plan.js','ui.js'].map(function(f){return new Promise(function(ok,no){var s=document.createElement('script');s.src='dayplan/'+f+DPV;s.async=false;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}))).catch(function(e){dpP=null;throw e}))}
+var dpBridge={esc:esc,toast:function(m){toast(m)},share:function(t,x){shareText(t,x)},life:function(){return D?D.life:new Map()},base:function(){return basemap()},
+  icon:'M6 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7',
+  pic:function(id){return THUMBS[id]||PICS[id]||''},text:function(t){return '<p class="plain">'+ptxt(t||'Not filled in yet.')+'</p>'},safe:function(pl){return pl.safe?plSafe(pl):'<p>Not filled in yet.</p>'},cost:function(pl){return pl.vr&&pl.vr.text?plVisit(pl.vr):'<p class="plain">'+ptxt(pl.cost||'Not filled in yet.')+'</p>'},
+  ready:function(){return Promise.all([placesLoad(),pentads()]).then(function(r){if(!r[0]||!r[1]||!SP.length)throw new Error('not loaded');dpBridge.pj=r[1]})},
+  data:function(){var PJ=dpBridge.pj,L=[];if(!PJ._ix){PJ._ix={};for(var i=0;i<PJ.n;i++)PJ._ix[PJ.R[i]+','+PJ.C[i]]=i}SP.forEach(function(sp){if(sp.sab&&!sp.st&&PJ.sp[sp.sab])L.push([sp.id,pentCells(PJ,sp.sab)])});
+    return {places:PLACES.places,find:function(n){var sp=spByName(n);return sp?sp.id:0},cls:function(la,lo){var k=PJ._ix[Math.floor(-la*12)+','+Math.floor(lo*12)],o={};if(k!==undefined)L.forEach(function(x){var v=(x[1][k>>2]>>((k&3)*2))&3;if(v)o[x[0]]=v});return o},
+      bird:function(id){var sp=byId.get(+id),o;if(!sp)return null;o=occOf(sp);return [sp.n,MONTHS&&MONTHS[sp.sab]||null,sp.st?'':sp.e==='E'||sp.e==='SLE'?'Endemic':isThr(sp)?'Threatened':sp.e?'Near endemic':o!=null&&PENTN&&o/PENTN<0.03?'Localised':'']}}}};
+function dpOpen(){var el=$('#v-dayplan');if(window.LiferDayplan&&loaded){window.LiferDayplan.open(el,dpBridge);return}
+  if(!el.innerHTML)el.innerHTML='<p class="empty" role="status">Opening the planner\u2026</p>';if(!loaded)return; // render() opens it once the birds are in
+  dpLoad().then(function(){if(ui.view==='dayplan')dpOpen()},function(){el.innerHTML='<div class="card pad"><p>The planner could not be opened. Check your connection and try again.</p><p><button class="btn primary" type="button" data-dayplan>Try again</button></p></div>'})}
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-dayplan]'):null;if(!t)return;if(location.hash==='#dayplan')dpOpen();else location.hash='dayplan'});
 /*ch*//* ---------- LIFER Challenges: kept in its own folder and only fetched when it is opened. It is handed the few things below and nothing that can write to sightings, trips or lists. ---------- */
 TITLES.challenges='Challenges';
 var chP=null,chTop=0;
@@ -3218,12 +3237,12 @@ var SET=lsGet('sabirds.set',{})||{};
 function applySet(){var r=document.documentElement;if(SET.theme==='light'||SET.theme==='dark')r.dataset.theme=SET.theme;else r.removeAttribute('data-theme');r.classList.toggle('bigtext',SET.text==='l');r.lang=SET.lang==='af'?'af':'en'}
 applySet();
 /* ---------- Home sections the person can switch off (Settings, Home screen) ---------- */
-var HSEC=[['rare','Rare Bird Alerts','#h-rare',1],['near','Birds Around Me','#h-near',1],['areas','My Area Lists','#v-home .areabtn[data-areas]'],['guides','Find a Local Guide','#h-guides',1],['places','Birding Hotspots','#h-places',1],['map','My Sightings Map','#h-map'],['likely','Likeliest lifers','#h-tg-wrap'],['year','This year, with your target','#v-home .year'],['thr','Threatened species','#v-home [data-lst="thr:seen"]'],['ph','Photographed','#v-home [data-lst="ph:seen"]'],['lifers','Latest lifers','#h-lifers-wrap'],['recent','Recent sightings','#h-latest']];
+var HSEC=[['rare','Rare Bird Alerts','#h-rare',1],['near','Birds Around Me','#h-near',1],['areas','My Area Lists','#v-home .areabtn[data-areas]'],['guides','Find a Local Guide','#h-guides',1],['dayplan','Birding from the city','#h-dp'],['places','Birding Hotspots','#h-places',1],['map','My Sightings Map','#h-map'],['likely','Likeliest lifers','#h-tg-wrap'],['year','This year, with your target','#v-home .year'],['thr','Threatened species','#v-home [data-lst="thr:seen"]'],['ph','Photographed','#v-home [data-lst="ph:seen"]'],['lifers','Latest lifers','#h-lifers-wrap'],['recent','Recent sightings','#h-latest']];
 /*ch*/HSEC.push(['ch','LIFER Challenges','#h-ch']);/*/ch*/
 if(IDHELP)HSEC.unshift(['wb','What Bird Is This?','#h-wb']);
 function hsecApply(){var hid=SET.hide||{},css='';HSEC.forEach(function(o){var el=document.querySelector(o[2]);if(!el)return;if(o[0]==='recent')el=el.parentNode;el.setAttribute('data-hsec',o[0]);if(hid[o[0]])css+='#v-home [data-hsec="'+o[0]+'"]{display:none!important}'});
   if(hid.thr&&hid.ph)css+='#v-home .trio{display:none}';else if(hid.thr||hid.ph)css+='#v-home .trio{grid-template-columns:minmax(0,1fr)}';
-  if(HSEC.slice(0,IDHELP?7:6).every(function(o){var el=document.querySelector(o[2]);return hid[o[0]]||!el||el.hidden}))css+='#v-home .htiles{display:none}';
+  if(HSEC.slice(0,IDHELP?8:7).every(function(o){var el=document.querySelector(o[2]);return hid[o[0]]||!el||el.hidden}))css+='#v-home .htiles{display:none}';
   var st=document.getElementById('hsec-css');if(!st){st=document.createElement('style');st.id='hsec-css';document.head.appendChild(st)}st.textContent=css;if(typeof tilesFix==='function')tilesFix()}
 function hsecRow(){var hid=SET.hide||{};return '<details class="more"><summary>Choose what shows on Dashboard</summary><div class="in" style="gap:2px">'+HSEC.filter(function(o){var el=document.querySelector(o[2]);return el&&!(o[3]&&el.hidden)}).map(function(o){return '<label style="display:flex;align-items:center;gap:12px;padding:9px 0;font-weight:600;font-size:14.5px;cursor:pointer"><input type="checkbox" data-hsec-t="'+o[0]+'"'+(hid[o[0]]?'':' checked')+' style="width:22px;height:22px;flex:none;accent-color:var(--olive-deep)"><span>'+esc(o[1])+'</span></label>'}).join('')+'<button class="linkbtn" type="button" data-hsec-all style="margin-top:6px">Show everything</button></div></details>'}
 document.addEventListener('change',function(e){var t=e.target;if(!t||!t.getAttribute||!t.getAttribute('data-hsec-t'))return;var h=SET.hide||(SET.hide={});if(t.checked)delete h[t.getAttribute('data-hsec-t')];else h[t.getAttribute('data-hsec-t')]=1;lsSet('sabirds.set',SET);hsecApply()});
