@@ -136,6 +136,8 @@ a{color:var(--ink)}a[role=button]{cursor:pointer;text-decoration:underline;-webk
 .endm-h span{font-weight:600}
 .endm-r{display:grid;gap:12px}
 .endm-r .pv b{font:600 14px var(--body);font-variant-numeric:tabular-nums}
+.verl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.verl li{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:10px}.verl li>div:first-child{display:grid;gap:2px}.verl span{font-size:14px}.verl b{font-size:16px}.verlink{min-height:44px}
+.imbox{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px}.imbox:empty{display:none}.imck{display:flex;gap:10px;align-items:flex-start;margin:0;min-height:44px;cursor:pointer}.imck input{width:20px;height:20px;flex:none;margin:1px 0 0}.imck span{display:grid;gap:3px}.imck small{font-size:13px;font-weight:400;color:var(--muted);line-height:1.4}.imdet summary{min-height:44px;display:flex;align-items:center;font-weight:600;font-size:14px;text-decoration:underline;cursor:pointer}.imdet ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px;max-height:260px;overflow-y:auto}.imdet li span{display:block;color:var(--muted);font-size:13px}
 .linkbtn{justify-self:start;text-align:left;border:0;background:none;padding:8px 10px;margin:-8px -10px;font-weight:600;font-size:14px;text-decoration:underline;cursor:pointer;color:var(--ink)}
 .sec-h a{padding:10px 8px;margin:-10px -8px}
 .mini{border-radius:20px;padding:14px 12px;background:var(--surface);display:grid;gap:4px}
@@ -443,13 +445,17 @@ button.navrow{width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
     </div></details>
     <details id="bk-box"><summary>Back up, restore and import my lists</summary><div class="in">
       <div id="acct-box"></div>
+      <p class="small" style="font:800 15px var(--display);margin:6px 0 4px">Saved backups</p>
+      <p class="muted small">Up to 5 backups can be saved on this device. After that, a new one replaces the oldest. Restoring one takes your lists back to exactly how they were on that date.</p>
+      <div class="btns"><button class="btn primary" type="button" data-versave>Save a backup</button></div>
+      <button class="linkbtn verlink" type="button" data-veropen>Restore a saved backup</button>
       <p class="small" style="font:800 15px var(--display);margin:6px 0 4px">Backup file</p>
       <p class="small" id="bk-last" style="font-weight:600"></p>
-      <p class="muted small">A backup file is a copy you keep yourself. It holds everything: dated sightings, birds ticked under Details Unknown, area ticks, trips, your year target and photo links. Restoring adds to what is here and never deletes. Export my lists is different: it is a spreadsheet of dated sightings only.</p>
+      <p class="muted small">A backup file is a copy you keep yourself. It holds everything: dated sightings, birds ticked under Details Unknown, area ticks, trips, your year target and photo links. Restoring a file adds to what is here and never deletes. Export my lists is different: it is a spreadsheet of dated sightings only.</p>
       <div class="btns"><button class="btn primary" id="bk-dl" hidden>Download backup</button><button class="btn" id="bk-copy">Copy backup</button></div>
       <details class="guide" id="bk-guide"><summary>How to back up, step by step</summary><div id="bk-guide-b"></div></details>
       <div class="fld"><label for="rs-file">Restore from a backup file</label><input id="rs-file" type="file"></div>
-      <div class="fld"><label for="im-file">Import a list from a CSV file (Roberts, eBird, BirdLasser or a LIFER.AFRICA export)</label><input id="im-file" type="file" accept=".csv,text/csv,text/plain"></div>
+      <div class="fld"><label for="im-file">Import a list from a CSV file (Roberts, eBird, BirdLasser or a LIFER.AFRICA export)</label><input id="im-file" type="file" accept=".csv,text/csv,text/plain"><p class="muted small" style="margin:0">Keep your list in a spreadsheet? Import it again whenever it changes. Sightings already here are updated, new ones are added, and nothing is deleted. You see the changes first.</p></div>
       <p class="err" id="io-err" hidden></p>
     </div></details>
     <details><summary>Getting started</summary><div class="in">
@@ -925,8 +931,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2027-01-02 07:10';
-var NEWS='New: an Open my photos button on the page of each bird you have saved a photo link for'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2027-01-02 07:15';
+var NEWS='New: import your CSV again to update your list, and go back to any of five saved backups'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   lastUpd=Date.now();
@@ -1260,7 +1266,7 @@ function derive(){
     else if(op.t==='l'){if(op.url)links[op.id]=op.url;else delete links[op.id]}
     else if(op.t==='g'){if(op.v)gd[op.gid]=op.v;else delete gd[op.gid]}
     else if(op.t==='tr'){if(op.v)trd[op.tid]=op.v;else delete trd[op.tid]}
-    else if(op.t==='h'){hd[op.id]=op.v}
+    else if(op.t==='h'){if(op.v)hd[op.id]=op.v;else delete hd[op.id]}
   });
   var all=[];sMap.forEach(function(s){if(/^\d{4}-\d\d-\d\d$/.test(s.d||'')){s.pq=s.pq!=null?+s.pq||0:(s.q?2:0);s.q=s.pq>0;s.how=s.how==='h'?'h':'s';if(s.tid){if(trd[s.tid])s.trip=String(trd[s.tid].n||'');else{s.tid='';s.trip=''}}all.push(s)}});
   all.sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:(b.t||0)-(a.t||0)});
@@ -2300,10 +2306,10 @@ function saveForm(again){
   return true;
 }
 function csvRows(sep){
-  var head=['Year','Month','Day','Date','Common name','Scientific name','Period','Location','Count','Quality photo? (Y/N)','Photo link','Notes','Province','Country','Trip / outing','Seen or heard','Photo quality'];
+  var head=['Year','Month','Day','Date','Common name','Scientific name','Period','Location','Count','Quality photo? (Y/N)','Photo link','Notes','Province','Country','Trip / outing','Seen or heard','Photo quality','LIFER ID'];
   function c(x){x=String(x==null?'':x);if(/^[=+\-@\t]/.test(x))x="'"+x;if(sep==='\t')return x.replace(/[\t\r\n]+/g,' ');return /[",\r\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}
   var rows=D.all.slice().reverse().map(function(s){var sp=byId.get(s.sp),p=s.d.split('-');
-    return [+p[0],+p[1],+p[2],s.d,sp?sp.n:'',sp?sp.s:'',periodOf(s.d)===PRIOR?OLDPRIOR:periodOf(s.d),s.loc,s.n,s.pq>=2?'Y':'N',s.url,s.notes,s.prov,s.country,s.trip,s.how==='h'?'Heard only':'Seen',PQ[s.pq]||'None'].map(c).join(sep)});
+    return [+p[0],+p[1],+p[2],s.d,sp?sp.n:'',sp?sp.s:'',periodOf(s.d)===PRIOR?OLDPRIOR:periodOf(s.d),s.loc,s.n,s.pq>=2?'Y':'N',s.url,s.notes,s.prov,s.country,s.trip,s.how==='h'?'Heard only':'Seen',PQ[s.pq]||'None',s.sid].map(c).join(sep)});
   return [head.join(sep)].concat(rows).join('\r\n');
 }
 
@@ -3473,7 +3479,12 @@ function tripReport(tid){
 }
 
 /* ---------- backup, restore, import ---------- */
-function bulk(ops){if(!ops.length)return;outbox=outbox.concat(ops);lsSet('sabirds.outbox',outbox);bump(ops.length);derive();render();flush()}
+// Kept on this device only, every change stays in the outbox, so only the last change to each record is worth keeping. Without this, each large import or restore would add to the browser's limited space.
+function slimOps(a){var last={},k=function(o){return o.t+'|'+(o.t==='s'?o.sid:o.t==='k'?(o.p===OLDPRIOR?PRIOR:o.p)+'|'+o.id:o.t==='g'?o.gid:o.t==='tr'?o.tid:o.id)};a.forEach(function(o,i){last[k(o)]=i});return a.filter(function(o,i){return last[k(o)]===i&&(server.size||o.v!==null)})}
+// Returns false, and changes nothing, when the browser has no room for it.
+function bulk(ops){if(!ops.length)return true;var was=outbox,now=outbox.concat(ops);if(mode==='local'&&!flushing)now=slimOps(now);
+  try{localStorage.setItem('sabirds.outbox',JSON.stringify(now))}catch(x){if(mode==='local'){lsSet('sabirds.outbox',was);toast('There is not enough room in this browser for that. Nothing was changed.',null,true);return false}}
+  outbox=now;bump(ops.length);derive();render();flush();return true}
 // Step-by-step backup guide, worded for the device in use
 function bkGuide(){var b=document.getElementById('bk-guide-b');if(!b)return;var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
   function ol(a){return '<ol style="margin:0;padding-left:22px;line-height:1.5">'+a.map(function(x){return '<li style="margin:5px 0">'+x+'</li>'}).join('')+'</ol>'}
@@ -3492,13 +3503,14 @@ function backupObj(){
     ticks:ticks,hist:D.hist,trips:D.trips.map(function(t){return {tid:t.tid,n:t.n,type:t.type,from:t.from,to:t.to,loc:t.loc,prov:t.prov,country:t.country,notes:t.notes,t:t.t}}),
     guides:D.guides.map(function(g){return {gid:g.gid,n:g.n,u:g.u,ios:g.ios,main:g.main}}),links:D.links,savedFilters:savedF(),yearTarget:lsGet('sabirds.ytarget',null)};
 }
-function restoreFrom(text){
-  var o;try{o=JSON.parse(text)}catch(e){o=null}
-  if(!o||o.app!=='LIFER'||!Array.isArray(o.sightings)){ioErr('That file is not a LIFER backup. Choose a file named LIFER backup, ending in .json or .txt.');return}
-  var ops=[],ns=0,nk=0,str=function(x){return String(x==null?'':x)};
+function bkPrefs(o){
   if(o.yearTarget&&+o.yearTarget.n>0&&+o.yearTarget.y>2000)lsSet('sabirds.ytarget',{y:+o.yearTarget.y,n:Math.round(+o.yearTarget.n)});
   if(Array.isArray(o.savedFilters)&&o.savedFilters.length)lsSet('sabirds.saved',o.savedFilters.filter(function(x){return x&&typeof x.n==='string'&&x.f&&typeof x.f==='object'}).slice(0,12));
-  (o.trips||[]).forEach(function(t){if(t&&t.tid)ops.push({t:'tr',tid:str(t.tid),v:{n:str(t.n),type:str(t.type),from:str(t.from),to:str(t.to),loc:str(t.loc),prov:str(t.prov),country:str(t.country),notes:str(t.notes),t:+t.t||Date.now()}})});
+}
+// the changes that put everything in a backup back
+function bkOps(o,now){now=now||Date.now();
+  var ops=[],ns=0,nk=0,str=function(x){return String(x==null?'':x)};
+  (o.trips||[]).forEach(function(t){if(t&&t.tid)ops.push({t:'tr',tid:str(t.tid),v:{n:str(t.n),type:str(t.type),from:str(t.from),to:str(t.to),loc:str(t.loc),prov:str(t.prov),country:str(t.country),notes:str(t.notes),t:+t.t||now}})});
   (o.guides||[]).forEach(function(g){if(g&&g.gid&&/^https:\/\//.test(g.u||''))ops.push({t:'g',gid:str(g.gid),v:{n:str(g.n),u:str(g.u),ios:/^https:\/\//.test(g.ios||'')?str(g.ios):'',main:!!g.main,home:false}})});
   Object.keys(o.links||{}).forEach(function(k){if(byId.has(+k)&&/^https:\/\//.test(o.links[k]||''))ops.push({t:'l',id:+k,url:str(o.links[k])})});
   Object.keys(o.hist||{}).forEach(function(k){var h=o.hist[k];if(byId.has(+k)&&h)ops.push({t:'h',id:+k,v:{how:h.how==='s'||h.how==='h'?h.how:'',pq:Math.max(0,Math.min(3,+h.pq||0)),reg:String(h.reg||'').split('|').filter(function(x){return AREAS.indexOf(x)>=0}).join('|'),loc:String(h.loc||'').slice(0,120),prov:PROV.indexOf(h.prov)>=0?h.prov:'',country:COUNTRY.indexOf(h.country)>=0?h.country:'',notes:String(h.notes||'').slice(0,2000)}})});
@@ -3506,14 +3518,61 @@ function restoreFrom(text){
   // every name this list of undated birds has ever had, so an older backup still restores them
   Object.keys(o.ticks||{}).forEach(function(p0){var p=(p0===PRIOR||p0===OLDPRIOR||p0==='Details Unknown'||p0==='prior'||/^(prior to|historical)/i.test(p0))?PRIOR:p0;if(p!==PRIOR&&!/^\d{4}$/.test(p))return;(o.ticks[p0]||[]).forEach(function(id){if(byId.has(+id)){ops.push({t:'k',p:p,id:+id,on:true});nk++;if(p===PRIOR){nu++;want.push(+id)}}})});
   o.sightings.forEach(function(s){if(!s||!s.sid||!byId.has(+s.sp)||!/^\d{4}-\d\d-\d\d$/.test(s.d||''))return;
-    ops.push({t:'s',sid:str(s.sid),v:sightV({d:s.d,sp:+s.sp,loc:str(s.loc),n:Math.max(1,Math.floor(+s.n||1)),how:s.how==='h'?'h':'s',pq:Math.max(0,Math.min(3,+s.pq||0)),url:/^https:\/\//.test(s.url||'')?s.url:'',notes:str(s.notes),prov:str(s.prov),country:str(s.country),t:+s.t||Date.now(),lat:typeof s.lat==='number'?s.lat:null,lng:typeof s.lng==='number'?s.lng:null},str(s.tid))});ns++});
+    ops.push({t:'s',sid:str(s.sid),v:sightV({d:s.d,sp:+s.sp,loc:str(s.loc),n:Math.max(1,Math.floor(+s.n||1)),how:s.how==='h'?'h':'s',pq:Math.max(0,Math.min(3,+s.pq||0)),url:/^https:\/\//.test(s.url||'')?s.url:'',notes:str(s.notes),prov:str(s.prov),country:str(s.country),t:+s.t||now,lat:typeof s.lat==='number'?s.lat:null,lng:typeof s.lng==='number'?s.lng:null},str(s.tid))});ns++});
+  return {ops:ops,ns:ns,nk:nk,nu:nu,want:want};
+}
+function restoreFrom(text){
+  var o;try{o=JSON.parse(text)}catch(e){o=null}
+  if(!o||o.app!=='LIFER'||!Array.isArray(o.sightings)){ioErr('That file is not a LIFER backup. Choose a file named LIFER backup, ending in .json or .txt.');return}
+  var R=bkOps(o),ops=R.ops,ns=R.ns,nk=R.nk,nu=R.nu,want=R.want;
   if(!ops.length){ioErr('That backup is empty.');return}
   ioErr('');
-  askSure('This backup from '+fmt(String(o.made||'').slice(0,10))+' holds '+plural(ns,'dated sighting')+', '+plural(nu,'bird')+' under Details Unknown'+(nk-nu?', '+plural(nk-nu,'other tick'):'')+' and '+plural((o.trips||[]).length,'trip')+'. Restoring adds them to what is here. Nothing is deleted.',function(){bulk(ops);try{acctRestored()}catch(x){}
+  askSure('This backup from '+fmt(String(o.made||'').slice(0,10))+' holds '+plural(ns,'dated sighting')+', '+plural(nu,'bird')+' under Details Unknown'+(nk-nu?', '+plural(nk-nu,'other tick'):'')+' and '+plural((o.trips||[]).length,'trip')+'. Restoring adds them to what is here. Nothing is deleted.',function(){if(!bulk(ops))return;bkPrefs(o);try{acctRestored()}catch(x){}
     // check the undated birds really arrived, and say so either way
     var got=D.ticks.get(PRIOR)||new Set(),miss=want.filter(function(id){return !got.has(id)}).length;
     toast(miss?'Restored, but '+plural(miss,'bird')+' under Details Unknown did not come through. Please tell the developer.':'Backup restored. Your life list is now '+plural(D.life.size,'bird')+(nu?', with '+got.size+' under Details Unknown':'')+'.',null,true)},'Restore this backup?','Restore');
 }
+
+/* ---------- saved backups: up to five dated copies of the lists, kept on this device ---------- */
+// Going back to one makes the lists exactly what they were, unlike restoring a file, which only adds. They live in IndexedDB, because localStorage is too small for them.
+var VMAX=5;
+function verDb(){return new Promise(function(ok,no){var r;try{r=indexedDB.open('lifer-backups',1)}catch(x){no(x);return}r.onupgradeneeded=function(){r.result.createObjectStore('v',{keyPath:'t'})};r.onsuccess=function(){ok(r.result)};r.onerror=function(){no(r.error)};r.onblocked=function(){no(new Error('blocked'))}})}
+function verList(){return verDb().then(function(db){return new Promise(function(ok,no){var q=db.transaction('v').objectStore('v').getAll();q.onsuccess=function(){db.close();ok((q.result||[]).sort(function(a,b){return b.t-a.t}))};q.onerror=function(){db.close();no(q.error)}})})}
+function verSame(a,b){function k(x){var o=JSON.parse(x);o.made='';return JSON.stringify(o)}try{return k(a)===k(b)}catch(x){return false}}
+// Saves the lists as they are now. The oldest goes when there are more than five, but never the one named in keep. Lists that have not changed since the newest backup are not saved twice.
+function verSave(why,keep){var data=JSON.stringify(backupObj()),now=Date.now(),me={t:now,why:why||'',s:D.all.length,b:D.life.size,data:data};
+  return verList().then(function(L){if(L[0]&&verSame(L[0].data,data))return {t:L[0].t,same:true};
+    if(L[0]&&L[0].t>=me.t)me.t=L[0].t+1;
+    var drop=L.slice().reverse().filter(function(x){return x.t!==keep}).slice(0,Math.max(0,L.length+1-VMAX));
+    return verDb().then(function(db){return new Promise(function(ok,no){var tx=db.transaction('v','readwrite'),st=tx.objectStore('v');st.put(me);drop.forEach(function(x){st.delete(x.t)});tx.oncomplete=function(){db.close();ok({t:me.t})};tx.onabort=tx.onerror=function(){db.close();no(tx.error)}})})})}
+function verWhen(t){var d=new Date(t);return fmt(iso(d))+', '+d.toTimeString().slice(0,5)}
+function verHolds(x){return plural(x.s,'sighting')+', '+plural(x.b,'bird')+' on the life list'}
+function openVersions(){openSheet('versions',null,'Which backup do you want to restore?','<div class="form"><div id="ver-list"><p class="muted small" style="margin:0">Looking for your backups.</p></div></div>');
+  verList().then(function(L){var el=$('#ver-list');if(!el)return;
+    el.innerHTML=(L.length?'<p class="muted small" style="margin:0 0 12px">Your lists go back to exactly how they were on that date. You\u2019ll see what changes before anything happens.</p><ul class="verl">'+L.map(function(x){return '<li><div><b>'+verWhen(x.t)+'</b><span>'+verHolds(x)+'</span>'+(x.why?'<span class="muted">'+esc(x.why)+'</span>':'')+'</div><div class="btns"><button class="btn primary" type="button" data-verback="'+x.t+'" aria-label="Restore the backup of '+verWhen(x.t)+'">Restore</button>'+(canSave()?'<button class="btn" type="button" data-verdl="'+x.t+'" aria-label="Download the backup of '+verWhen(x.t)+'">Download</button>':'')+'</div></li>'}).join('')+'</ul>':'<p style="margin:0 0 12px">There are no saved backups on this device yet. Tap Save a backup to make the first one.</p>')+
+      '<p class="muted small" style="margin:12px 0 0">Up to '+VMAX+' backups can be saved. After that, a new one replaces the oldest. They are kept on this device only, so download one if you want a copy elsewhere.</p>'},
+    function(){var el=$('#ver-list');if(el)el.innerHTML='<p class="err" style="margin:0">This browser can\u2019t keep saved backups. Use Download backup instead.</p>'})}
+// What has to change for the lists to match a backup exactly
+function verDiff(o){var at=Date.now(),R=bkOps(o,at),cur=bkOps(backupObj(),at),key=function(p){return p.t+'|'+(p.t==='s'?p.sid:p.t==='k'?p.p+'|'+p.id:p.t==='g'?p.gid:p.t==='tr'?p.tid:p.id)},now={},then={},out=[],n={gone:0,back:0,chg:0,other:0};
+  cur.ops.forEach(function(p){now[key(p)]=p});
+  R.ops.forEach(function(p){var k=key(p);then[k]=1;if(now[k]&&JSON.stringify(now[k])===JSON.stringify(p))return;out.push(p);if(p.t==='s')n[now[k]?'chg':'back']++;else n.other++});
+  cur.ops.forEach(function(p){if(then[key(p)])return;if(p.t==='s')n.gone++;else n.other++;out.push(p.t==='k'?Object.assign({},p,{on:false}):p.t==='l'?{t:'l',id:p.id,url:''}:p.t==='g'?{t:'g',gid:p.gid,v:null}:p.t==='tr'?{t:'tr',tid:p.tid,v:null}:p.t==='h'?{t:'h',id:p.id,v:null}:{t:'s',sid:p.sid,v:null})});
+  return {ops:out,n:n}}
+function verBack(t){verList().then(function(L){var x=L.filter(function(v){return v.t===t})[0];if(!x)throw 0;var o=JSON.parse(x.data),d=verDiff(o),n=d.n,w=[];
+    if(!d.ops.length){toast('Your lists are already the same as that backup.');return}
+    if(n.gone)w.push(plural(n.gone,'sighting')+' logged or imported since then will be removed.');
+    if(n.chg)w.push(plural(n.chg,'sighting')+' changed since then will go back to how '+(n.chg===1?'it was':'they were')+'.');
+    if(n.back)w.push(plural(n.back,'sighting')+' removed since then will come back.');
+    if(n.other)w.push('Ticks, trips and links go back too.');
+    var full=L.length>=VMAX&&!verSame(L[0].data,JSON.stringify(backupObj())),old=L.slice().reverse().filter(function(v){return v.t!==t})[0];
+    askSure('This backup holds '+verHolds(x)+'. You have '+plural(D.all.length,'sighting')+' now. '+w.join(' ')+' Your lists as they are now are saved as a backup first'+(full&&old?', in place of the one from '+verWhen(old.t):'')+', so you can change your mind.',function(){
+      verSave('Before going back to '+verWhen(t),t).then(function(){var d2=verDiff(o);if(!bulk(d2.ops))return;lsSet('sabirds.ytarget',null);lsSet('sabirds.saved',[]);bkPrefs(o);render();closeSheet();toast('Your lists are back to '+verWhen(t)+': '+verHolds(x)+'.',null,true)},
+        function(){toast('Your lists could not be saved first, so nothing was changed.',null,true)})},'Go back to '+verWhen(t)+'?','Restore')}).catch(function(){toast('That backup could not be opened.')})}
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-verback],[data-verdl],[data-veropen],[data-versave]'):null;if(!t||!D)return;
+  if(t.hasAttribute('data-veropen'))openVersions();
+  else if(t.hasAttribute('data-versave')){if(!D.all.length&&!D.life.size){toast('There is nothing to back up yet');return}t.disabled=true;verSave('Saved by you').then(function(r){t.disabled=false;toast(r.same?'Already saved. Nothing has changed since '+verWhen(r.t)+'.':'Backup saved on this device')},function(){t.disabled=false;toast('This browser can\u2019t keep saved backups. Use Download backup instead.')})}
+  else if(t.dataset.verback)verBack(+t.dataset.verback);
+  else verList().then(function(L){var x=L.filter(function(v){return v.t===+t.dataset.verdl})[0],d=new Date(x.t);saveFile('LIFER backup '+iso(d)+' '+d.toTimeString().slice(0,5).replace(':','')+'.json',x.data,'application/json',function(){toast('Backup file saved')},'The file could not be saved here.')}).catch(function(){toast('That backup could not be opened.')})});
 function parseCSV(text){
   text=String(text||'').replace(/^﻿/,'');
   var first=text.split(/\r?\n/)[0]||'',sep=',',best=0;[',',';','\t'].forEach(function(c){var n=first.split(c).length;if(n>best){best=n;sep=c}});
@@ -3536,7 +3595,44 @@ function parseDate(x){
 }
 var EBPROV={'za wc':'Western Cape','za ec':'Eastern Cape','za nc':'Northern Cape','za fs':'Free State','za gt':'Gauteng','za gp':'Gauteng','za nl':'KwaZulu-Natal','za kzn':'KwaZulu-Natal','za lp':'Limpopo','za mp':'Mpumalanga','za nw':'North West'};
 var EBCOUNTRY={za:'South Africa',ls:'Lesotho',sz:'Eswatini',swaziland:'Eswatini',na:'Namibia',bw:'Botswana',zw:'Zimbabwe',mz:'Mozambique'};
-function importCSV(text){
+// Which sighting in the logbook is each row of the file? rows and have are for one bird on one day. Sets row.e, or row.mv when only the place differs, or row.rep for a repeat.
+function matchDay(rows,have){
+  var used=new Set(),taken={},lk=function(x){return norm(x.loc)},left=function(f){return have.filter(function(e){return !used.has(e.sid)&&f(e)})};
+  function pair(r,e){r.e=e;used.add(e.sid);taken[lk(r)]=1;taken[lk(e)]=1}
+  function best(r,L){return L.map(function(e){return [(norm(e.notes)===norm(r.f.notes)?4:0)+((e.n||1)===(r.f.n||1)?2:0)+(e.tid&&e.tid===r.f.tid?1:0),e]}).sort(function(a,b){return b[0]-a[0]||(a[1].t||0)-(b[1].t||0)})[0]}
+  rows.forEach(function(r){if(r.e){used.add(r.e.sid);taken[lk(r)]=1;taken[lk(r.e)]=1}});
+  var open=function(){return rows.filter(function(r){return !r.e&&!r.rep&&!r.mv})};
+  [4,0].forEach(function(min){open().forEach(function(r){var b=best(r,left(function(e){return lk(e)===lk(r)}));if(b&&b[0]>=min)pair(r,b[1])})}); // the same place, or no place in either
+  open().forEach(function(r){if(taken[lk(r)])r.rep=1;taken[lk(r)]=1}); // the same bird, day and place again
+  open().forEach(function(r){var b=lk(r)&&best(r,left(function(e){return !lk(e)}));if(b)pair(r,b[1])}); // the place was blank in LIFER and is filled in now
+  open().forEach(function(r){var b=!lk(r)&&best(r,left(function(e){return !!lk(e)}));if(b)pair(r,b[1])}); // the place is blank in the file and filled in in LIFER
+  open().forEach(function(r){var b=best(r,left(function(e){return /^i/.test(e.sid)}));if(b){r.mv=b[1];used.add(b[1].sid)}}); // an earlier import put it at another place: the person is asked. A sighting logged by hand is never a candidate
+}
+var IMF={sp:'Bird',d:'Date',loc:'Place',prov:'Province',country:'Country',lat:'Map pin',n:'Count',how:'Seen or heard',pq:'Photo quality',url:'Photo link',tid:'Trip',notes:'Notes'};
+// What a row would change in a sighting: fill holds blanks it fills in, rep holds values it replaces. A blank cell never changes anything.
+function rowDiff(r,e){
+  var fill={},repl={},f=r.f,sq=function(x){return String(x==null?'':x).replace(/\s+/g,' ').trim()};
+  Object.keys(IMF).forEach(function(k){if(k==='lat'){if(f.lat==null)return;if(e.lat==null){fill.lat=f.lat;fill.lng=f.lng}else if(e.lat!==f.lat||e.lng!==f.lng){repl.lat=f.lat;repl.lng=f.lng}return}
+    var v=f[k];if(v==null||v===''||v===0||sq(v)===sq(e[k]))return;if(e[k]==null||e[k]===''||e[k]===0)fill[k]=v;else repl[k]=v});
+  if(r.guess&&!f.prov&&!f.country){var to=repl.loc?repl:!e.prov&&!e.country?fill:null;if(to){if(r.guess[0]!==(e.prov||''))to.prov=r.guess[0];if(r.guess[1]!==(e.country||''))to.country=r.guess[1]}} // a place the app knows brings its own province
+  if(repl.country&&repl.country!=='South Africa'&&!f.prov&&SAPROV.indexOf(e.prov)>=0)repl.prov='';
+  return {fill:fill,rep:repl};
+}
+function rowText(k,v){return k==='pq'?PQ[v]||'None':k==='how'?(v==='h'?'Heard only':'Seen'):k==='sp'?(byId.get(v)||{}).n||'':k==='d'?fmt(v):k==='tid'?(D.trips.filter(function(t){return t.tid===v})[0]||{}).n||'':v===''?'blank':String(v)}
+function rowSay(u,all){var e=u.e,a=[];Object.keys(IMF).forEach(function(k){if(k in u.rep&&all)a.push(IMF[k]+': '+(k==='lat'?'moved':rowText(k,e[k])+' \u2192 '+rowText(k,u.rep[k])));else if(k in u.fill)a.push(IMF[k]+': '+(k==='lat'?'added':rowText(k,u.fill[k])))});
+  return '<li><b>'+esc((byId.get(e.sp)||{}).n||'')+'</b>, '+fmt(e.d)+(e.loc&&!(all&&u.rep.loc)?', '+esc(e.loc):'')+'<span>'+esc(a.join(' \u00b7 '))+'</span></li>'}
+// The changes to make, given what is ticked in the preview
+function impPlan(){
+  var I=ui.imp,on=function(id){var x=$(id);return !!(x&&x.checked)},rp=!$('#im-rep')||on('#im-rep'),mv=on('#im-mv'),unk=on('#im-unk'),ops=[],P={add:0,upd:0,unk:0,ops:ops},got={};
+  I.add.concat(mv?[]:I.mv.map(function(m){return {op:m.op}})).forEach(function(a){if(a.bk&&unk){var id=a.op.v.sp;if(!got[id]&&!D.life.has(id)){got[id]=1;ops.push({t:'k',p:PRIOR,id:id,on:true});P.unk++}}else{ops.push(a.op);P.add++}});
+  function upd(u,r){var ch=Object.assign({},u.fill,r?u.rep:{});if(!Object.keys(ch).length)return;ops.push({t:'s',sid:u.e.sid,v:sightV(Object.assign({},u.e,ch),'tid' in ch?ch.tid:u.e.tid||'')});P.upd++}
+  I.upd.forEach(function(u){upd(u,rp)});if(mv)I.mv.forEach(function(u){upd(u,true)});
+  return P}
+function impLabel(){var b=$('#im-go');if(!b||!ui.imp)return;var P=impPlan(),ns=P.add+P.unk;b.disabled=!ns&&!P.upd;b.textContent=P.upd&&ns?'Update '+P.upd+' and add '+ns:P.upd?'Update '+plural(P.upd,'sighting'):ns?'Import '+plural(ns,'sighting'):'Nothing to change'}
+function impBackup(){var el=$('#im-bk');if(!el)return;verList().then(function(L){if(!$('#im-bk'))return;var full=L.length>=VMAX&&!verSame(L[0].data,JSON.stringify(backupObj()));
+    el.innerHTML='<label class="imck"><input type="checkbox" id="im-ver" checked><span><b>Back up my lists first</b><small>So you can go back to how they are now. Up to '+VMAX+' backups can be saved on this device.'+(full?' This one replaces your oldest, from '+verWhen(L[L.length-1].t)+'.':'')+'</small></span></label>'},
+  function(){el.innerHTML='<p class="small" style="margin:0 0 8px"><b>Back up your lists first.</b> Close this, tap Download backup, then choose your file again.</p>'})}
+function importCSV(text,fname){
   var rows=parseCSV(text);if(rows.length<2){ioErr('That file has no rows to import.');return}
   var H=rows[0].map(norm),HS=H.map(function(h){return h.replace(/[ _]/g,'')});
   function col(){var i,k;for(i=0;i<arguments.length;i++){k=H.indexOf(arguments[i]);if(k>=0)return k}for(i=0;i<arguments.length;i++){k=HS.indexOf(arguments[i].replace(/ /g,''));if(k>=0)return k}return -1} // second pass: headings written as one word, as Roberts does (BirdName, SightingDate)
@@ -3544,7 +3640,7 @@ function importCSV(text){
     name:col('common name','species','species name','english name','primary name','species primary name','bird name','bird','name'),sci:col('scientific name','latin name','scientific','species tertiary name','tertiary name'),
     sab:col('sabap2','sabap2 number','sabap2 no','spp','species number','adu number','adu'),loc:col('location','place','locality','site','location name'),n:col('count','number','quantity','individuals'),
     prov:col('state province','province','state','region'),country:col('country','country region'),lat:col('latitude','lat'),lng:col('longitude','lng','lon','long'),
-    notes:col('notes','observation details','species comments','comments','remarks','note'),trip:col('trip outing','trip','trip name','card name'),list:col('list name'),rid:col('bird id'),how:col('seen or heard'),pq:col('photo quality'),url:col('photo link')};
+    notes:col('notes','observation details','species comments','comments','remarks','note'),trip:col('trip outing','trip','trip name','card name'),list:col('list name'),rid:col('bird id'),how:col('seen or heard'),pq:col('photo quality'),url:col('photo link'),id:col('lifer id')};
   if(c.name<0&&c.sci<0&&c.sab<0&&c.rid<0){ioErr('No bird name column was found. The file needs a column called Common name, Species or Scientific name.');return}
   if(c.date<0&&(c.y<0||c.m<0||c.dd<0)){ioErr('No date column was found. The file needs a column called Date.');return}
   var bySci={},byName={},bySab={};SP.forEach(function(sp){bySci[norm(sp.s)]=sp;byName[sp._n]=sp;byName[norm(sp.c)]=sp;if(sp.fn)byName[norm(sp.fn)]=byName[norm(sp.fn)]||sp;if(sp.sab)bySab[sp.sab]=sp});
@@ -3553,36 +3649,63 @@ function importCSV(text){
   var AKA={'african hoopoe':334,'striated heron':321,'green backed heron':321,'lesser sand plover':545,'yellow throated bush sparrow':511};Object.keys(AKA).forEach(function(k){if(!byName[k]&&byId.has(AKA[k]))byName[k]=byId.get(AKA[k])});
   var ROB2={355:368,82:86,372:390}; // Roberts 2 app rows that export with a number but no name, because the bird was merged: Yellow-billed Kite -> Black Kite, Green-backed -> Bleating Camaroptera, Agulhas -> Cape Long-billed Lark
   function findName(nm){var k=norm(nm),hit=byName[k]||byName[norm(nm.replace(/\s*\(.*?\)\s*/g,' '))]||null;if(!hit)alts(nm).some(function(v){hit=byName[norm(v)]||null;return hit});return hit}
-  var have={};D.all.forEach(function(s){have[s.sp+'|'+s.d+'|'+String(s.loc||'').toLowerCase()]=1});
   var tripByName={};D.trips.forEach(function(t){tripByName[t.n.toLowerCase()]=t.tid});
-  var ops=[],dup=0,bad=0,miss={},stamp=Date.now();
+  var bad=0,nolink=0,miss={},noTrip={},stamp=Date.now(),R=[];
   function g(r,k){var v=k>=0&&r[k]!=null?String(r[k]).trim():'';return /^'[=+\-@]/.test(v)?v.slice(1):v}
   rows.slice(1).forEach(function(r,i){
     var nm=g(r,c.name),sc=g(r,c.sci),sp=(sc&&(bySci[norm(sc)]||bySci[norm(sc).split(' ').slice(0,2).join(' ')]))||(nm&&findName(nm))||(g(r,c.sab)&&bySab[g(r,c.sab)])||(!nm&&!sc&&c.list>=0&&c.rid>=0&&byId.get(ROB2[g(r,c.rid)]))||null;
     if(!sp){var k=nm||sc||'(no name)';miss[k]=(miss[k]||0)+1;return}
-    var d=c.date>=0?parseDate(g(r,c.date)):'';if(!d&&c.y>=0)d=parseDate(g(r,c.y)+'-'+g(r,c.m)+'-'+g(r,c.dd));
+    var d=c.date>=0?parseDate(g(r,c.date)):'',d3=c.y>=0?parseDate(g(r,c.y)+'-'+g(r,c.m)+'-'+g(r,c.dd)):'';if(!d||(d3&&!/^\d{4}/.test(g(r,c.date))&&d3===d.slice(0,5)+d.slice(8)+'-'+d.slice(5,7)))d=d3||d; // a spreadsheet set to American dates writes month first: the Year, Month and Day columns settle it
     if(!d||d>today()){bad++;return}
-    var loc=g(r,c.loc);if(/^southern africa$/i.test(loc))loc='';var key=sp.id+'|'+d+'|'+loc.toLowerCase();if(have[key]){dup++;return}have[key]=1;
+    var loc=g(r,c.loc);if(/^southern africa$/i.test(loc))loc='';
     var pv=g(r,c.prov),prov=EBPROV[norm(pv)]||PROV.filter(function(p){return p.toLowerCase()===pv.toLowerCase()})[0]||'';
     var cv=g(r,c.country),country=EBCOUNTRY[cv.toLowerCase()]||COUNTRY.filter(function(p){return p.toLowerCase()===cv.toLowerCase()})[0]||(SAPROV.indexOf(prov)>=0?'South Africa':'')||EBCOUNTRY[(pv.match(/^([A-Za-z]{2})-/)||['',''])[1].toLowerCase()]||'';
-    var known=LOCS.filter(function(l){return l[0].toLowerCase()===loc.toLowerCase()})[0],pc=known&&LCODE[known[1]];if(pc&&!prov&&!country){prov=pc[0];country=pc[1]}
+    var known=LOCS.filter(function(l){return l[0].toLowerCase()===loc.toLowerCase()})[0],pc=known&&LCODE[known[1]];
     var la=parseFloat(g(r,c.lat)),ln=parseFloat(g(r,c.lng)),okPin=isFinite(la)&&isFinite(ln)&&Math.abs(la)<=90&&Math.abs(ln)<=180&&(la||ln);
-    var pq=PQ.indexOf(g(r,c.pq));var url=g(r,c.url);
-    ops.push({t:'s',sid:'i'+stamp.toString(36)+i.toString(36),v:{d:d,sp:sp.id,loc:loc,n:Math.max(1,parseInt(g(r,c.n),10)||1),how:/heard/i.test(g(r,c.how))?'h':'s',pq:pq>0?pq:0,q:pq>=2,url:/^https:\/\/\S+$/.test(url)?url:'',notes:g(r,c.notes),prov:prov,country:country,trip:'',tid:tripByName[g(r,c.trip).toLowerCase()]||'',t:stamp+i,lat:okPin?Math.round(la*1e5)/1e5:null,lng:okPin?Math.round(ln*1e5)/1e5:null}});
+    var pq=PQ.map(function(x){return x.toLowerCase()}).indexOf(g(r,c.pq).toLowerCase()),url=g(r,c.url),tn=g(r,c.trip),tid=tripByName[tn.toLowerCase()]||'',hw=g(r,c.how),n=parseInt(g(r,c.n),10);
+    if(url&&!/^https:\/\/\S+$/.test(url)){url='';nolink++}
+    if(tn&&!tid)noTrip[tn]=1;
+    R.push({i:i,sp:sp.id,d:d,loc:loc,id:g(r,c.id),guess:pc||null,f:{sp:sp.id,d:d,loc:loc,prov:prov,country:country,lat:okPin?Math.round(la*1e5)/1e5:null,lng:okPin?Math.round(ln*1e5)/1e5:null,n:n>0?n:null,how:hw?(/heard/i.test(hw)?'h':'s'):'',pq:pq>0?pq:0,url:url,notes:g(r,c.notes),tid:tid}});
+  });
+  // A LIFER export carries each sighting's own ID, so it is found even when its date, place or bird was corrected. A copied row repeats an ID, so the ID only counts for one row that still has the same bird or the same date.
+  var bySid={},ids={};D.all.forEach(function(s){bySid[s.sid]=s});
+  R.forEach(function(r){if(r.id&&bySid[r.id])(ids[r.id]=ids[r.id]||[]).push(r)});
+  Object.keys(ids).forEach(function(id){var e=bySid[id],L=ids[id],x=L.filter(function(r){return r.sp===e.sp&&r.d===e.d}),hit=x.filter(function(r){return norm(r.loc)===norm(e.loc)})[0]||x[0],near=L.filter(function(r){return r.sp===e.sp||r.d===e.d});if(!hit&&near.length===1)hit=near[0];if(hit)hit.e=e});
+  var mine={},day={},taken=new Set();R.forEach(function(r){if(r.e)taken.add(r.e.sid)});
+  D.all.forEach(function(s){var k=s.sp+'|'+s.d;(mine[k]=mine[k]||[]).push(s)});
+  R.forEach(function(r){var k=r.sp+'|'+r.d;(day[k]=day[k]||[]).push(r)});
+  Object.keys(day).forEach(function(k){matchDay(day[k],(mine[k]||[]).filter(function(s){return !taken.has(s.sid)}))});
+  var ops=[],add=[],upd=[],mv=[],same=0,dup=0,hit=0,nf=0,nr=0,cnt={};
+  R.forEach(function(r){var f=r.f,df;
+    if(r.rep){dup++;return}
+    if(r.e){hit++;df=rowDiff(r,r.e);var a=Object.keys(df.fill),b=Object.keys(df.rep);if(!a.length&&!b.length){same++;return}if(b.length)nr++;else nf++;a.concat(b).forEach(function(k){if(IMF[k])cnt[k]=(cnt[k]||0)+1});upd.push({e:r.e,fill:df.fill,rep:df.rep});return}
+    var pc=!f.prov&&!f.country&&r.guess||[f.prov,f.country];
+    var op={t:'s',sid:'i'+stamp.toString(36)+r.i.toString(36),v:{d:r.d,sp:r.sp,loc:r.loc,n:f.n||1,how:f.how||'s',pq:f.pq,q:f.pq>=2,url:f.url,notes:f.notes,prov:pc[0]||'',country:pc[1]||'',trip:'',tid:f.tid,t:stamp+r.i,lat:f.lat,lng:f.lng}};
+    if(r.mv){df=rowDiff(r,r.mv);mv.push({e:r.mv,fill:df.fill,rep:df.rep,op:op})}else{ops.push(op);add.push({op:op})}
   });
   var grp={},big=[],nb=0;ops.forEach(function(o){var v=o.v,k=v.d+'|'+(v.lat!=null?v.lat.toFixed(3)+','+v.lng.toFixed(3):'')+'|'+v.loc.toLowerCase();(grp[k]=grp[k]||[]).push(o)});
-  Object.keys(grp).forEach(function(k){if(grp[k].length>=50){big.push([grp[k][0].v.d,grp[k].length]);nb+=grp[k].length;grp[k].forEach(function(o){o.bk=1})}});big.sort(function(a,b){return b[1]-a[1]});
+  Object.keys(grp).forEach(function(k){if(grp[k].length>=50){big.push([grp[k][0].v.d,grp[k].length]);nb+=grp[k].length;grp[k].forEach(function(o){add[ops.indexOf(o)].bk=1})}});big.sort(function(a,b){return b[1]-a[1]});
   var unkOn=c.list>=0||nb>=ops.length*0.6; // a list typed in at one sitting (a Roberts life list, or most of the file) starts ticked; a long day's checklist does not
   var mk=Object.keys(miss).sort(function(a,b){return miss[b]-miss[a]}),mn=mk.reduce(function(a,k){return a+miss[k]},0);
-  ui.imp=ops;ioErr('');
-  openSheet('import',null,'Import a list','<div class="form"><dl class="facts"><dt>Rows in the file</dt><dd>'+(rows.length-1)+'</dd><dt>Ready to import</dt><dd>'+ops.length+'</dd>'+
-    (dup?'<dt>Already in your logbook</dt><dd>'+dup+'</dd>':'')+(bad?'<dt>No usable date</dt><dd>'+bad+'</dd>':'')+(mn?'<dt>Bird not matched</dt><dd>'+mn+'</dd>':'')+'</dl>'+
+  var inFile=hit+mv.length,rest=D.all.length-inFile,sumry=Object.keys(IMF).filter(function(k){return cnt[k]}).map(function(k){return IMF[k]+' ('+cnt[k]+')'}).join(', '),tn=Object.keys(noTrip),
+    show=upd.slice().sort(function(a,b){return Object.keys(b.rep).length-Object.keys(a.rep).length}),busy=!!(upd.length||ops.length||mv.length);
+  ui.imp={add:add,upd:upd,mv:mv,name:String(fname||'').slice(0,80)};ioErr('');
+  openSheet('import',null,'Import a list','<div class="form"><dl class="facts"><dt>Rows in the file</dt><dd>'+(rows.length-1)+'</dd><dt>New sightings to add</dt><dd>'+ops.length+'</dd>'+
+    (upd.length?'<dt>Sightings to update</dt><dd>'+upd.length+'</dd>':'')+(mv.length?'<dt>Place is different</dt><dd>'+mv.length+'</dd>':'')+(same?'<dt>Already up to date</dt><dd>'+same+'</dd>':'')+(dup?'<dt>Repeated in the file</dt><dd>'+dup+'</dd>':'')+(bad?'<dt>No usable date</dt><dd>'+bad+'</dd>':'')+(mn?'<dt>Bird not matched</dt><dd>'+mn+'</dd>':'')+'</dl>'+
+    (rest>0&&inFile?'<p class="muted small" style="margin:0">'+plural(rest,'sighting')+' in LIFER '+(rest===1?'isn\u2019t':'aren\u2019t')+' in this file and '+(rest===1?'stays as it is':'stay as they are')+'.</p>':'')+
+    (upd.length?'<div class="imbox"><p class="small" style="margin:0"><b>What gets updated:</b> '+esc(sumry)+'. Blank cells in the file never remove anything.</p><details class="imdet"><summary>See the changes</summary><ul>'+show.slice(0,40).map(function(u){return rowSay(u,true)}).join('')+'</ul>'+(show.length>40?'<p class="muted small" style="margin:6px 0 0">And '+(show.length-40)+' more.</p>':'')+'</details>'+
+      (nr?'<label class="imck"><input type="checkbox" id="im-rep" checked><span><b>Replace details that are different</b><small>'+(nr===1?'1 sighting has a detail':nr+' sightings have details')+' in LIFER that the file would change. Untick to keep yours and only fill in blanks.</small></span></label>':'')+'</div>':'')+
+    (mv.length?'<div class="imbox"><label class="imck"><input type="checkbox" id="im-mv"'+(hit>=R.length/2?' checked':'')+'><span><b>I changed the place in my file for '+plural(mv.length,'sighting')+'</b><small>'+esc(mv.slice(0,3).map(function(m){return byId.get(m.e.sp).n+', '+fmt(m.e.d)+': '+m.e.loc+' \u2192 '+m.op.v.loc}).join('; '))+(mv.length>3?' and '+(mv.length-3)+' more':'')+'. Ticked, the place is updated. Unticked, they are added as separate sightings.</small></span></label></div>':'')+
     (mk.length?'<p class="muted small" style="margin:0">Not matched to the checklist: '+esc(mk.slice(0,12).map(function(k){return k+(miss[k]>1?' ×'+miss[k]:'')}).join(', '))+(mk.length>12?' and '+(mk.length-12)+' more':'')+'. These rows are skipped.</p>':'')+
+    (nolink?'<p class="muted small" style="margin:0">'+plural(nolink,'photo link')+' left out. A link must start with https:// and have no spaces.</p>':'')+
+    (tn.length?'<p class="muted small" style="margin:0">'+(tn.length===1?'This trip isn\u2019t':'These trips aren\u2019t')+' in LIFER yet, so the sightings come in without '+(tn.length===1?'it':'them')+': '+esc(tn.slice(0,5).join(', '))+(tn.length>5?' and '+(tn.length-5)+' more':'')+'. Add '+(tn.length===1?'it':'them')+' under Trips with the same name first, or import the file again afterwards.</p>':'')+
     (nb?'<div style="border:1px solid var(--line,#d9d4c5);border-radius:12px;padding:12px;margin:2px 0"><p style="margin:0 0 8px"><b>'+nb+' of these birds share a day and a place</b> ('+esc(big.slice(0,3).map(function(b){return b[1]+' on '+fmt(b[0])}).join(', '))+(big.length>3?' and more':'')+').</p><p class="muted small" style="margin:0 0 10px">If you saw them all that day, leave the box clear. If that is the day you typed in an older list, tick it: the birds go on your life list under Details Unknown, with no date or map pin, and the rest of the file comes in as dated sightings.</p><label style="display:flex;gap:10px;align-items:flex-start;margin:0;font-weight:600"><input type="checkbox" id="im-unk" style="width:auto;margin-top:3px"'+(unkOn?' checked':'')+'>Add these '+nb+' as Details Unknown</label></div>':'')+
-    (ops.length>1500?'<p class="muted small" style="margin:0">A file this size takes a few minutes to finish saving. Keep the app open until the dot at the top turns green.</p>':'')+
-    (ops.length?'<button class="save" type="button" id="im-go">Import '+plural(ops.length,'bird')+'</button>':'<p class="err">Nothing new to import from this file.</p>')+'</div>');
+    (ops.length+upd.length>1500&&mode!=='local'?'<p class="muted small" style="margin:0">A file this size takes a few minutes to finish saving. Keep the app open until the dot at the top turns green.</p>':'')+
+    (busy?(D.all.length||D.life.size?'<div class="imbox" id="im-bk"></div>':'')+'<button class="save" type="button" id="im-go"></button>':'<p class="err">Nothing new to import from this file.</p>')+'</div>');
+  impLabel();impBackup();
 }
-function readFile(input,fn){var f=input.files&&input.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){input.value='';fn(String(rd.result||''))};rd.onerror=function(){input.value='';ioErr('That file could not be read.')};rd.readAsText(f)}
+// Spreadsheets on Windows and Mac often save a CSV in the older Windows lettering, which would spoil names such as Hermanus–Gansbaai or Café
+function readFile(input,fn){var f=input.files&&input.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var t=String(rd.result||'');if(t.indexOf('\ufffd')>=0&&!rd.again){rd.again=1;rd.readAsText(f,'windows-1252');return}input.value='';fn(t,f.name)};rd.onerror=function(){input.value='';ioErr('That file could not be read.')};rd.readAsText(f)}
 
 /* ---------- events ---------- */
 document.addEventListener('click',function(e){
@@ -3712,9 +3835,14 @@ document.addEventListener('click',function(e){
     saveFile('Lifer sightings.csv','﻿'+csvRows(','),'text/csv',function(){toast('CSV saved')},'The file could not be saved here. Use Copy rows instead.');
   }
   else if(e.target.id==='qk-start')startQuick();
-  else if(e.target.id==='im-go'){var io=ui.imp||[],unk=!!($('#im-unk')&&$('#im-unk').checked),out=[],nu=0,ns=0,got={};ui.imp=null;
-    io.forEach(function(o){var b=o.bk;delete o.bk;if(b&&unk){var id=o.v.sp;if(!got[id]&&!D.life.has(id)){got[id]=1;out.push({t:'k',p:PRIOR,id:id,on:true});nu++}}else{out.push(o);ns++}});
-    closeSheet();bulk(out);toast(nu?'Imported '+(ns?plural(ns,'sighting')+' and ':'')+plural(nu,'bird')+' under Details Unknown':ns?'Imported '+plural(ns,'sighting'):'Those birds are already on your life list')}
+  else if(e.target.id==='im-go'){if(!ui.imp)return;var P=impPlan(),btn=e.target,wantBk=!!($('#im-ver')&&$('#im-ver').checked),undo=[],old={};
+    D.all.forEach(function(x){old[x.sid]=x});
+    P.ops.forEach(function(o){undo.push(o.t==='k'?Object.assign({},o,{on:false}):{t:'s',sid:o.sid,v:old[o.sid]?sightV(old[o.sid],old[o.sid].tid||''):null})});
+    btn.disabled=true;
+    (wantBk?verSave('Before importing '+(ui.imp.name||'a list')):Promise.resolve()).then(function(){if(!bulk(P.ops)){impLabel();return}ui.imp=null;closeSheet();
+      var m=[P.upd?'updated '+plural(P.upd,'sighting'):'',P.add?'added '+plural(P.add,'sighting'):'',P.unk?'added '+plural(P.unk,'bird')+' under Details Unknown':''].filter(Boolean).join(' and ');
+      toast(m?m.charAt(0).toUpperCase()+m.slice(1):'Those birds are already on your life list',P.ops.length?function(){if(bulk(undo))toast('Import undone')}:null)},
+    function(){impLabel();toast('The backup could not be saved, so nothing was imported. Untick it to go ahead without one.',null,true)})}
   else if(e.target.id==='bk-copy'){if(D){copyText(JSON.stringify(backupObj()),'Backup copied. Paste it into a note or file to keep it.');markBackup()}}
   else if(e.target.id==='bk-dl'){
     if(!canSave()||!D)return;
@@ -3728,6 +3856,7 @@ document.addEventListener('click',function(e){
 });
 document.addEventListener('change',function(e){
   var id=e.target.id,v=e.target.value;
+  if(id==='im-rep'||id==='im-mv'||id==='im-unk'){impLabel();return}
   if(id==='rs-file'){readFile(e.target,restoreFrom);return}
   if(id==='im-file'){readFile(e.target,importCSV);return}
   if(id==='qk-tid'){$('#qk-new').hidden=v!=='__new';var qt=D.trips.filter(function(x){return x.tid===v})[0];
