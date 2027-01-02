@@ -162,9 +162,8 @@ a{color:var(--ink)}a[role=button]{cursor:pointer;text-decoration:underline;-webk
     <div class="hero-t"><strong id="s-life-l">birds on your life list</strong><span id="s-pct">of 976 species on the southern African list</span><span class="next" id="s-next">Loading your sightings</span><button class="next nextb" type="button" id="s-list" hidden></button></div>
     <div class="hseg" id="h-seg" role="group" aria-label="Count birds by how you recorded them"></div>
   </div>
-  <!--ch--><div><!--/ch-->
   <div class="htiles">
-    <button class="btn areabtn wbtile" type="button" data-wbopen id="h-wb" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 13c3-6 7-8 11-8a4 4 0 0 1 4 4l3 1-3 1.5c0 5-4 7.5-8 7.5l-5 2 1.5-4"/><path d="M14.5 8.5h.01"/></svg></i><span><b>What Bird Is This?</b><span class="muted small">Answer a few questions and compare the likely birds</span></span><span aria-hidden="true">›</span></button>
+    <button class="btn areabtn wbtile" type="button" data-wbopen id="h-wb" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 13c3-6 7-8 11-8a4 4 0 0 1 4 4l3 1-3 1.5c0 5-4 7.5-8 7.5l-5 2 1.5-4"/><path d="M14.5 8.5h.01"/></svg></i><span><b>Help me identify a bird</b><span class="muted small">Answer a few questions and compare the likely birds</span></span><span aria-hidden="true">›</span></button>
     <button class="btn areabtn" type="button" data-rare id="h-rare" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg></i><span><b>Rare Bird Alerts</b><span class="muted small" id="h-rare-s">Recent rarities reported on eBird</span></span><span aria-hidden="true">›</span></button>
     
     <button class="btn areabtn" type="button" data-near id="h-near" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg></i><span><b>Birds Around Me</b><span class="muted small">What is recorded where you are now</span></span><span aria-hidden="true">›</span></button>
@@ -173,8 +172,8 @@ a{color:var(--ink)}a[role=button]{cursor:pointer;text-decoration:underline;-webk
     <button class="btn areabtn" type="button" data-dayplan id="h-dp"><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></svg></i><span><b>Birding from the city</b><span class="muted small">Plan a morning, a day or a weekend</span></span><span aria-hidden="true">›</span></button>
     <button class="btn areabtn" type="button" data-places id="h-places" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><span><b>Birding Hotspots</b><span class="muted small" id="h-places-s"></span></span><span aria-hidden="true">›</span></button>
     <button class="btn areabtn" type="button" data-mymap id="h-map" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4L3 6.5v13.5L9 17.5l6 2.5 6-2.5V4L15 6.5 9 4zM9 4v13.5M15 6.5V20"/></svg></i><span><b>My Sightings Map</b><span class="muted small" id="h-map-s"></span></span><span aria-hidden="true">›</span></button>
+    <!--ch--><button class="btn areabtn" type="button" data-challenges id="h-ch"><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1.2 5 3.4 5.2M17 6h3c0 3-1.2 5-3.4 5.2"/></svg></i><span><b>Daily Challenge</b><span class="muted small" id="h-ch-s">Four short games, new every day</span></span><span aria-hidden="true">›</span></button><!--/ch-->
   </div>
-  <!--ch--><button class="btn areabtn chwide" type="button" data-challenges id="h-ch"><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1.2 5 3.4 5.2M17 6h3c0 3-1.2 5-3.4 5.2"/></svg></i><span><b>Play today’s challenge</b><span class="muted small" id="h-ch-s">Four short birding games, new every day</span></span><span aria-hidden="true">›</span></button></div><!--/ch-->
   <div hidden><button class="btn areabtn" type="button" data-tophoto id="h-photo" hidden><i class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i><span><b>To photograph</b><span class="muted small" id="h-photo-s"></span></span><span aria-hidden="true">›</span></button></div>
   <div id="h-tg-wrap" hidden><div class="sec-h"><h2 id="h-tg-t">Likeliest lifers</h2><a href="#birds">Checklist</a></div><ul class="card rows" id="h-tg"></ul><p class="sum" style="margin-top:8px">Birds not on your life list, ranked by the share of SABAP2 atlas lists that include them there.</p></div>
   <div class="year">
@@ -468,7 +467,7 @@ button.navrow{width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
     <details><summary>Getting started</summary><div class="in">
       <ul class="how">
         <li>Tap the orange plus to log a bird. Only the bird is needed; date, place, trip and photo quality are optional.</li>
-        <li data-wbopen-tip hidden>Not sure what you saw? Open What Bird Is This? on Dashboard. Answer what you can and compare the birds that fit.</li>
+        <li data-wbopen-tip hidden>Not sure what you saw? Open “Help me identify a bird” on the Dashboard. Answer what you can and compare the birds that fit.</li>
         <li>To tick a bird you saw years ago, open Checklist and tap the plus next to it. It counts as a lifer with no date.</li>
         <li>On an outing, use Start a quick list in the Checklist: set the date and place once, then tap birds.</li>
         <li>A bird counts once per year and once for life. Heard-only birds are counted separately from seen birds.</li>
@@ -592,7 +591,7 @@ button.navrow{width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
 .tabs a{display:grid;justify-items:center;gap:3px;padding:10px 2px 11px;font-size:12px;font-weight:600;color:var(--muted);text-decoration:none}
 .tabs svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tabs a[aria-current="page"]{color:var(--ink)}
-/*ch*/.chwide{width:100%;display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:18px;padding:14px;margin:10px 0 0;text-align:left;break-inside:avoid}.chwide[hidden]{display:none}.chwide .ti{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--olive-deep) 16%,var(--surface))}.chwide .ti svg{width:20px;height:20px;fill:none;stroke:var(--olive-deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.chwide b{font-size:15px}.chwide>span:first-of-type{flex:1;display:grid;gap:2px;min-width:0}/*/ch*/
+
 .logbtn{justify-self:center;display:grid;justify-items:center;gap:3px;border:0;background:none;padding:0 0 11px;cursor:pointer;font-size:12px;font-weight:700;color:var(--ink)}
 .logbtn i{width:60px;height:60px;margin-top:-24px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font:500 34px/1 var(--display);font-style:normal;box-shadow:0 8px 18px color-mix(in srgb,var(--accent) 40%,transparent);border:4px solid var(--surface)}
 </style>
@@ -979,8 +978,8 @@ details.plsec>div{padding:0 2px 16px}.plsec .fqkey{margin-top:12px}
 var $=function(s,r){return (r||document).querySelector(s)};
 var SOLO=!(window.claude&&typeof window.claude.use==='function'); // true when the app runs as its own website, outside Claude
 // An installed app can sit open for days, so it never reloads by itself. Check for a newer version and offer it.
-var BUILD='2027-01-02 14:27';
-var NEWS='New: bird plates back to full size'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
+var BUILD='2027-01-02 14:43';
+var NEWS='New: Daily Challenge on your Dashboard, quit, resume and skip in the bird games, and Help me identify a bird'; // one short line on what this build brings; the Update ready card on older copies shows it (set with tools/stamp.py "text")
 var VER=/^\d{4}-\d\d-\d\d/.test(BUILD)?BUILD.slice(0,10).replace(/-/g,'.')+(BUILD.length>10?' ('+BUILD.slice(11)+')':''):BUILD;function verText(){return VER}
 function checkUpdate(){if(!SOLO||location.protocol==='file:'||document.getElementById('upd'))return;
   lastUpd=Date.now();
@@ -1062,11 +1061,11 @@ var END={E:'Endemic to South Africa',SLE:'Endemic to SA, Lesotho and Eswatini',N
 var RD={CR:'Critically Endangered',EN:'Endangered',VU:'Vulnerable',NT:'Near Threatened',LC:'Least Concern',DD:'Data Deficient',NA:'Not applicable',NR:'Not recognised',RE:'Regionally Extinct'};
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 var MILE=[1,5,10,25,50,75,100,150,200,250,300,350,400,450,500,550,600,650,700,750,800,850,900,950];
-var IDHELP=true; // What bird is this?
+var IDHELP=true; // Help me identify a bird (called What bird is this? until 2 January 2027)
 var TITLES={home:'Dashboard',birds:'Checklist',logbook:'Logbook',stats:'Stats',about:'Help',updates:'Updates'};
 var VICON={home:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',birds:'M4 6l2 2 3-4M4 15l2 2 3-4M13 7h7M13 16h7',logbook:'M6 3h12v18H6zM9 8h6M9 12h6M9 16h3',stats:'M5 20v-7M12 20V5M19 20v-10'}; // the same icons as the tab bar
 var ALIAS={trips:'logbook',sightings:'logbook',lists:'birds',species:'birds',more:'about'};
-if(IDHELP)TITLES.whatbird='What bird is this?';
+if(IDHELP)TITLES.whatbird='Help me identify a bird';
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function norm(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’'`()\-\/,]/g,' ').toLowerCase().replace(/\s+/g,' ').trim()}
@@ -1998,7 +1997,7 @@ function chRoute(on){if(!on){if(window.LiferChallenges)window.LiferChallenges.le
   el.innerHTML='<p class="empty" role="status">Opening Challenges\u2026</p>';chLoad().then(function(){if(ui.view==='challenges')chRoute(true)},function(){el.innerHTML='<div class="card pad"><p>Challenges could not be opened. Check your connection and try again.</p><p><button class="btn primary" type="button" data-challenges>Try again</button></p></div>'})}
 // The Dashboard card shows the last known level and streak, which the games leave behind for it, so that the Dashboard never has to load the games
 function chCard(){var el=$('#h-ch-s');if(!el)return;var c=lsGet('lifer.ch.card',null),a=acct(),d=new Date(Date.now()+72e5),y=function(n){return new Date(d-n*864e5).toISOString().slice(0,10)};
-  if(!c||!c.t||(c.u||'')!==(a&&!c.demo?String(a.email||'').toLowerCase():'')){el.textContent='Four short birding games, new every day';return}
+  if(!c||!c.t||(c.u||'')!==(a&&!c.demo?String(a.email||'').toLowerCase():'')){el.textContent='Four short games, new every day';return}if(c.r&&(!c.rd||c.rd===y(0))){el.textContent='Resume '+c.r;return}if(!c.d){el.textContent='Four short games, new every day';return}
   el.textContent='Level '+c.l+', '+c.t+(c.s>1&&c.d>=y(1)?' \u00b7 '+c.s+' days in a row':'')+(c.d===y(0)&&c.all?' \u00b7 All played today':'')}
 document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-challenges]'):null;if(!t)return;if((location.hash||'').indexOf('#challenges')===0)route();else location.hash='#challenges'});/*/ch*/
 
@@ -3239,10 +3238,10 @@ applySet();
 /* ---------- Home sections the person can switch off (Settings, Home screen) ---------- */
 var HSEC=[['rare','Rare Bird Alerts','#h-rare',1],['near','Birds Around Me','#h-near',1],['areas','My Area Lists','#v-home .areabtn[data-areas]'],['guides','Find a Local Guide','#h-guides',1],['dayplan','Birding from the city','#h-dp'],['places','Birding Hotspots','#h-places',1],['map','My Sightings Map','#h-map'],['likely','Likeliest lifers','#h-tg-wrap'],['year','This year, with your target','#v-home .year'],['thr','Threatened species','#v-home [data-lst="thr:seen"]'],['ph','Photographed','#v-home [data-lst="ph:seen"]'],['lifers','Latest lifers','#h-lifers-wrap'],['recent','Recent sightings','#h-latest']];
 /*ch*/HSEC.push(['ch','LIFER Challenges','#h-ch']);/*/ch*/
-if(IDHELP)HSEC.unshift(['wb','What Bird Is This?','#h-wb']);
+if(IDHELP)HSEC.unshift(['wb','Help me identify a bird','#h-wb']);
 function hsecApply(){var hid=SET.hide||{},css='';HSEC.forEach(function(o){var el=document.querySelector(o[2]);if(!el)return;if(o[0]==='recent')el=el.parentNode;el.setAttribute('data-hsec',o[0]);if(hid[o[0]])css+='#v-home [data-hsec="'+o[0]+'"]{display:none!important}'});
   if(hid.thr&&hid.ph)css+='#v-home .trio{display:none}';else if(hid.thr||hid.ph)css+='#v-home .trio{grid-template-columns:minmax(0,1fr)}';
-  if(HSEC.slice(0,IDHELP?8:7).every(function(o){var el=document.querySelector(o[2]);return hid[o[0]]||!el||el.hidden}))css+='#v-home .htiles{display:none}';
+  if(HSEC.filter(function(o,i){return i<(IDHELP?8:7)||o[0]==='ch'}).every(function(o){var el=document.querySelector(o[2]);return hid[o[0]]||!el||el.hidden}))css+='#v-home .htiles{display:none}';
   var st=document.getElementById('hsec-css');if(!st){st=document.createElement('style');st.id='hsec-css';document.head.appendChild(st)}st.textContent=css;if(typeof tilesFix==='function')tilesFix()}
 function hsecRow(){var hid=SET.hide||{};return '<details class="more"><summary>Choose what shows on Dashboard</summary><div class="in" style="gap:2px">'+HSEC.filter(function(o){var el=document.querySelector(o[2]);return el&&!(o[3]&&el.hidden)}).map(function(o){return '<label style="display:flex;align-items:center;gap:12px;padding:9px 0;font-weight:600;font-size:14.5px;cursor:pointer"><input type="checkbox" data-hsec-t="'+o[0]+'"'+(hid[o[0]]?'':' checked')+' style="width:22px;height:22px;flex:none;accent-color:var(--olive-deep)"><span>'+esc(o[1])+'</span></label>'}).join('')+'<button class="linkbtn" type="button" data-hsec-all style="margin-top:6px">Show everything</button></div></details>'}
 document.addEventListener('change',function(e){var t=e.target;if(!t||!t.getAttribute||!t.getAttribute('data-hsec-t'))return;var h=SET.hide||(SET.hide={});if(t.checked)delete h[t.getAttribute('data-hsec-t')];else h[t.getAttribute('data-hsec-t')]=1;lsSet('sabirds.set',SET);hsecApply()});

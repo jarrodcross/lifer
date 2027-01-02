@@ -54,6 +54,8 @@ function periodFrom(p,today){return p==='today'?today:p==='week'?weekStart(today
 var G={};
 function need(ok,code,msg,more){if(!ok)throw Err(code,msg,more)}
 function rounds(s,ch){return ch.items.length}
+// A skipped question scores nothing and costs nothing. It is not a mistake, so it says nothing about a skill and is not brought back to practise.
+function skipped(it,sp){return {id:it.id,stim:it.id,sp:sp,pick:[],skill:null,out:'skipped',right:false,aided:false,unique:false,credit:[],tag:null}}
 function advance(s,ch){if(s.i+1>=ch.items.length)s.over=true;else{s.i++;s.phase='play'}}
 
 /* 01 Would You Tick It? */
@@ -62,6 +64,7 @@ G.tick={
   // Is the bird identifiable from exactly what the player has seen or heard so far?
   solved:function(k,aids){return (k.solve||[]).some(function(need){return need.every(function(a){return has(aids,a)})})},
   apply:function(s,d,ch,key,c){var it=ch.items[s.i],k=key.items[it.id],aids=s.aids[s.i];
+    if(d.t==='skip'){need(s.phase!=='told','order');s.res.push({v:'skipped',p:0,c:'pass',cost:0,skip:true});s.phase='told';G.tick.apply(s,{t:'next'},ch,key,c);return}
     if(d.t==='ready'){need(s.phase==='brief','order');s.phase='play';return}
     if(d.t==='aid'){need(s.phase==='play','order');if(has(aids,d.a))return false;need(has(it.aids,d.a),'noaid','That help is not available here.');need(s.left>0,'noaids','You have used all three.');s.left--;aids.push(d.a);return}
     if(d.t==='lock'){need(s.phase==='play','order');need(d.c==='pass'||it.choices.indexOf(d.c)>=0,'choice','Pick one of the answers.');
@@ -74,6 +77,7 @@ G.tick={
   raw:function(s){return Math.max(0,s.res.reduce(function(a,r){return a+r.p-r.cost},0))},
   max:function(ch,c){return ch.items.length*c.tick.right},
   items:function(s,ch,key){return s.res.map(function(r,i){var it=ch.items[i],k=key.items[it.id],right=r.v==='good'||r.v==='leave';
+    if(r.skip)return skipped(it,[k.sp]);
     return {id:it.id,stim:k.stim||it.id,sp:[k.sp],pick:r.c==='pass'?[]:[r.c],skill:r.sure?'visual':null,out:r.v,right:right,aided:s.aids[i].length>0,unique:r.sure,
       credit:r.v==='good'&&!s.aids[i].length?[k.sp]:[],tag:k.tag}})}
 };
@@ -82,6 +86,7 @@ G.tick={
 G.ear={
   start:function(){return {i:0,phase:'play',res:[]}},
   apply:function(s,d,ch,key,c){var it=ch.items[s.i],k=key.items[it.id];
+    if(d.t==='skip'){need(s.phase==='play','order');s.res.push({ok:false,a:[],p:0,part:0,skip:true});advance(s,ch);return}
     if(d.t==='answer'){need(s.phase==='play','order');var a=uniq(d.sp||[]);need(a.length===(it.pick||1),'count','Choose '+(it.pick||1)+'.');
       if(it.choices)need(a.every(function(x){return has(it.choices,x)}),'choice','Pick from the list.');
       var ok=sameSet(a,k.sp);s.res.push({ok:ok,a:a,p:ok?c.ear.right:0,part:a.filter(function(x){return has(k.sp,x)}).length});s.phase='told';return}
@@ -90,6 +95,7 @@ G.ear={
   raw:function(s){return s.res.reduce(function(a,r){return a+r.p},0)},
   max:function(ch,c){return ch.items.length*c.ear.right},
   items:function(s,ch,key){return s.res.map(function(r,i){var it=ch.items[i],k=key.items[it.id];
+    if(r.skip)return skipped(it,k.sp);
     return {id:it.id,stim:k.stim||it.id,sp:k.sp,pick:r.a,skill:'calls',out:r.ok?'right':'wrong',right:r.ok,aided:false,unique:true,credit:r.ok?k.sp.slice():[],audio:true,tag:k.tag}})}
 };
 
@@ -112,6 +118,8 @@ G.difference={
   // every real difference is worth the same. A wrong pick costs half of one, and the second wrong pick ends the round.
   apply:function(s,d,ch,key,c){var it=ch.items[s.i],k=key.items[it.id],C=c.difference;
     function shut(){var n=k.marks.length;s.res.push({ok:s.found.length===n&&!s.miss.length,n:n,found:s.found,miss:s.miss,p:Math.max(0,s.found.length*C.each-s.miss.length*C.miss)});s.found=[];s.miss=[];s.phase='told'}
+    // skipping keeps what was already found in this pair, and any wrong pick still costs
+    if(d.t==='skip'){need(s.phase==='play','order');if(it.kind==='which')s.res.push({which:true,ok:false,n:1,b:-1,found:[],miss:[],p:0,skip:true});else{var any=s.found.length||s.miss.length;shut();if(!any)s.res[s.res.length-1].skip=true}advance(s,ch);return}
     if(d.t==='which'){need(s.phase==='play'&&it.kind==='which','order');need(d.b===-1||it.birds[d.b],'choice','Choose a bird.');
       var yes=d.b===k.b;s.res.push({which:true,ok:yes,n:1,b:d.b,found:yes?[0]:[],miss:[],p:yes?C.each:d.b<0?0:-C.miss});s.phase='told';return}
     if(d.t==='check'){need(s.phase==='play'&&it.kind!=='which','order');var f=G.difference.feature(d,it,k,c),g=-1;k.marks.forEach(function(m,i){if(has(m.f,f))g=i});
@@ -124,6 +132,7 @@ G.difference={
   raw:function(s){return Math.max(0,s.res.reduce(function(a,r){return a+r.p},0))},
   max:function(ch,c){return ch.items.reduce(function(a,it){return a+it.n},0)*c.difference.each},
   items:function(s,ch,key){return s.res.map(function(r,i){var it=ch.items[i],k=key.items[it.id];
+    if(r.skip){var z=skipped(it,it.birds.map(function(b){return b.sp}));z.n=r.n;z.found=0;z.miss=[];z.which=!!r.which;return z}
     return {id:it.id,stim:it.id,sp:it.birds.map(function(b){return b.sp}),pick:[],n:r.n,found:r.found.length,miss:r.miss,skill:'plumage',which:!!r.which,out:r.ok?'right':r.p>0||r.which&&r.b<0?'second':'wrong',right:r.ok,aided:false,unique:true,credit:[],tag:k.tag}})}
 };
 
@@ -142,7 +151,7 @@ G.mystery={
   strip:function(s,c){return c.mystery.values.map(function(_,i){return s.log[i]||'unseen'})},
   // A skill is only tested when the player guessed from the silhouette alone, and only when a reviewer marked that silhouette as enough on its own.
   items:function(s,ch,key){var it=ch.items[0],k=key.items[it.id],firstGuess=s.log[0]==='solve'||s.log[0]==='miss',tested=!!k.enough&&firstGuess,right=s.out==='solved',clean=right&&s.clue===0&&s.guesses.length===1;
-    return [{id:it.id,stim:k.stim||it.id,sp:[k.sp],pick:s.guesses.slice(),clue:s.clue+1,skill:tested?'visual':null,out:right?'right':'wrong',right:clean,aided:right&&!clean,unique:!!k.enough,credit:clean&&k.enough?[k.sp]:[],tag:k.tag}]}
+    return [{id:it.id,stim:k.stim||it.id,sp:[k.sp],pick:s.guesses.slice(),clue:s.clue+1,skill:tested?'visual':null,out:right?'right':'wrong',right:clean,aided:right&&!clean,unique:!!k.enough,credit:clean&&k.enough?[k.sp]:[],tag:s.out==='gave up'&&!s.guesses.length?null:k.tag}]}
 };
 
 /* ---------- attempts ---------- */
@@ -229,7 +238,7 @@ function badges(list,cr,ms,st,cat,o){   // cat: species groups {fam:{id:family},
   list.forEach(function(a){
     if(a.game==='ear')(a.items||[]).forEach(function(x){ear.push(x.right&&!x.aided?1:0);if(!gd&&ear.length>=B.golden.of&&ear.slice(-B.golden.of).reduce(function(p,q){return p+q},0)>=B.golden.right)gd=a.date});
     if(a.game==='difference'&&a.items&&a.items.length&&a.items.every(function(x){return x.right}))eagle.push(a.date);
-    if(a.game==='tick')(a.items||[]).forEach(function(x){if(x.out==='dodgy'){run=0;ids=0}else{run++;if(x.out==='good')ids++}runNow=run;bestRun=Math.max(bestRun,run);if(!dd&&run>=B.dodgy.run&&ids>=B.dodgy.ids)dd=a.date})});
+    if(a.game==='tick')(a.items||[]).forEach(function(x){if(x.out==='skipped')return;if(x.out==='dodgy'){run=0;ids=0}else{run++;if(x.out==='good')ids++}runNow=run;bestRun=Math.max(bestRun,run);if(!dd&&run>=B.dodgy.run&&ids>=B.dodgy.ids)dd=a.date})});
   var last=ear.slice(-B.golden.of),lr=last.reduce(function(p,q){return p+q},0);
   add('golden','Golden Ear','Answer at least 95 of your latest 100 daily audio questions correctly and without help.',lr,B.golden.right,gd,{note:last.length<B.golden.of?last.length+' of '+B.golden.of+' questions answered so far.':''});
   add('eagle','Eagle Eye','Complete 20 perfect daily Spot the Difference sessions: every difference found and every bird named, with no wrong picks.',eagle.length,B.eagle,eagle[B.eagle-1]);
@@ -272,7 +281,7 @@ function rank(l){l.sort(function(a,b){return b.score-a.score||(String(a.uid)<Str
 
 /* ---------- the result card: never names a bird ---------- */
 var NAMES={tick:'Would You Tick It?',ear:'Birding by Ear',difference:'Spot the Difference',mystery:'The Mystery Bird'};
-var MARK={good:'🟩',leave:'🟦',missed:'🟨',dodgy:'🟥',right:'🟩',second:'🟨',wrong:'🟥',skip:'⬜',miss:'🟥',solve:'🟩',unseen:'▫️'};
+var MARK={skipped:'⬜',good:'🟩',leave:'🟦',missed:'🟨',dodgy:'🟥',right:'🟩',second:'🟨',wrong:'🟥',skip:'⬜',miss:'🟥',solve:'🟩',unseen:'▫️'};
 function share(a,o){o=o||{};var c=cfg(a.rules),L=[],st=a.game==='mystery'?G.mystery.strip(o.state,c):null,d=a.date.split('-'),mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   L.push('LIFER Challenges: '+NAMES[a.game]+(a.no?' no. '+a.no:''));
   L.push((+d[2])+' '+mon[+d[1]-1]+' '+d[0]+(o.modeName?' · '+o.modeName:'')+(a.kind==='rated'?'':' · Practice'));
